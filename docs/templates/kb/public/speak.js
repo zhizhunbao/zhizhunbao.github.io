@@ -19,6 +19,8 @@
 // Step tables (same page): a table whose header starts "Step | Action" gets a button above it that reads its rows in
 // order (the Action and the result cells), highlighting the row being read, and the page a "Play all steps" button;
 // audio.json's "tables" lists, per step table in page order, one MP3 per row.
+// Issue tables (since 2026-11-28, CST8914 oral exam practice): a table whose header starts "Action | Issue" is read
+// the same way, row by row, but only its Action, Issue and Affected users cells (the code and screenshots are skipped).
 
 const LABEL = '🔊 Read aloud'
 const ALL = '▶︎ Play all'
@@ -157,10 +159,24 @@ function linesIn(roots, rootsAreLines = false) {
   return out
 }
 
-// the text of an element without the read-aloud button inside it
-const textOf = (el) => el.tagName === 'TR'
-  ? [...el.cells].slice(1).filter((c, i) => i + 1 !== zhColumn(el.closest('table'))).map(textOf).join('. ')
-  : [...el.childNodes].filter((n) => !n.classList?.contains('kb-speak')).map((n) => n.textContent).join('').trim()
+// the columns an issue table reads aloud
+const ISSUE_COLUMNS = ['Action', 'Issue', 'Affected users']
+const headerOf = (table) => [...(table.rows[0]?.cells || [])].map((c) => c.textContent.trim())
+const isStepTable = (t) => { const h = headerOf(t); return h[0] === 'Step' && /^Action/.test(h[1] || '') }
+const isIssueTable = (t) => { const h = headerOf(t); return h[0] === 'Action' && h[1] === 'Issue' }
+
+// the text of an element without the read-aloud button inside it; a step table row skips the Step number and the
+// 中文翻译 column, an issue table row reads only its Action, Issue and Affected users cells
+const textOf = (el) => {
+  if (el.tagName !== 'TR') return [...el.childNodes].filter((n) => !n.classList?.contains('kb-speak')).map((n) => n.textContent).join('').trim()
+  const table = el.closest('table')
+  const cells = [...el.cells]
+  if (isIssueTable(table)) {
+    const head = headerOf(table)
+    return cells.filter((c, i) => ISSUE_COLUMNS.includes(head[i])).map(textOf).filter(Boolean).join('. ')
+  }
+  return cells.slice(1).filter((c, i) => i + 1 !== zhColumn(table)).map(textOf).join('. ')
+}
 
 // Highlights the line being read and keeps it in view. A section title goes to the top of the window (just under the
 // header), so the section reads from the top down. A line does not move the page while it is in the upper part of the
@@ -339,8 +355,7 @@ export async function readAloud(body) {
   const hasSpeech = 'speechSynthesis' in window
   if (hasSpeech) speechSynthesis.getVoices() // starts loading the voice list before the first click
   const quotes = [...body.querySelectorAll('blockquote')].filter((q) => isEnglish(q.innerText))
-  const tables = [...body.querySelectorAll('table')].filter((t) => t.rows[0]?.cells[0]?.textContent.trim() === 'Step'
-    && /^Action/.test(t.rows[0]?.cells[1]?.textContent.trim() || '') && t.tBodies[0]?.rows.length)
+  const tables = [...body.querySelectorAll('table')].filter((t) => (isStepTable(t) || isIssueTable(t)) && t.tBodies[0]?.rows.length)
   if (!quotes.length && !tables.length) return
   const rec = await recordings()
   tables.forEach((t, i) => {
