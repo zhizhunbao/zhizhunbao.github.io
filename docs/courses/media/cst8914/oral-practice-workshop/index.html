@@ -22,6 +22,13 @@
   .note { color: #aaaaaa; }
   input.email { width: 340px; padding: 9px 10px; font-size: 16px; border: 1px solid #8a8f86; border-radius: 6px; display: block; margin: 0 0 12px; }
   .msg { margin: 10px 0 0; font-weight: bold; color: #2f5a1f; }
+  #feedbackBtn:focus { outline: none; }
+  .grid + .grid { margin-top: 20px; }
+  .chat { margin: 12px 0 0; padding: 12px; border: 1px solid #8a8f86; border-radius: 6px; }
+  .chat input { width: 100%; padding: 9px 10px; font-size: 16px; border: 1px solid #8a8f86; border-radius: 6px; }
+  .icon { background: #4f6b34; border: 0; border-radius: 6px; padding: 8px 12px; cursor: pointer; line-height: 0; }
+  .map { display: block; width: 100%; max-width: 420px; border: 1px solid #d8ddd3; border-radius: 6px; }
+  .btn { display: inline-block; }
   footer { background: #2f3b26; color: #ffffff; padding: 18px 0; }
 </style>
 </head>
@@ -88,6 +95,58 @@
       </section>
 
     </div>
+    <div class="grid">
+
+      <section class="card" id="feedbackCard" aria-labelledby="fb-h">
+        <h2 id="fb-h">Workshop feedback</h2>
+        <p>Tell us what you thought of the workshop.</p>
+        <button type="button" class="btn" id="feedbackBtn">Send feedback</button>
+        <p class="msg" id="feedbackMsg" role="status"></p>
+      </section>
+
+      <section class="card" id="slidesCard" aria-labelledby="sl-h">
+        <h2 id="sl-h">Workshop slides</h2>
+        <p>Get the slides from today's session.</p>
+        <div class="btn" id="slidesBtn" onclick="getSlides()">Download slides</div>
+        <p class="msg" id="slidesMsg" role="status"></p>
+      </section>
+
+      <section class="card" id="registerCard" aria-labelledby="reg-h">
+        <h2 id="reg-h">Next workshop</h2>
+        <p>Save your seat for the next session.</p>
+        <div class="btn" id="registerBtn" tabindex="0" onclick="register()">Register</div>
+        <p class="msg" id="registerMsg" role="status"></p>
+      </section>
+
+      <section class="card" id="mapCard" aria-labelledby="map-h">
+        <h2 id="map-h">How to find the room</h2>
+        <img class="map" id="roomMap" src="room-map.svg">
+      </section>
+
+      <section class="card" id="shareCard" aria-labelledby="share-h">
+        <h2 id="share-h">Invite a friend</h2>
+        <p>Share this workshop with a classmate.</p>
+        <button type="button" class="icon" id="shareBtn"><svg width="24" height="24" viewBox="0 0 24 24"><path fill="#ffffff" d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7l-6.7 3.4a3 3 0 1 0 0 3.2L15 17a3 3 0 1 0 3-1z"/></svg></button>
+        <p class="msg" id="shareMsg"></p>
+      </section>
+
+      <section class="card" id="saveCard" aria-labelledby="save-h">
+        <h2 id="save-h">Save the date</h2>
+        <p>Add the workshop to your calendar.</p>
+        <button type="button" class="btn" id="saveBtn">Add to calendar</button>
+        <p class="msg" id="saveMsg"></p>
+      </section>
+
+      <section class="card" id="chatCard" aria-labelledby="chat-h">
+        <h2 id="chat-h">Ask a question</h2>
+        <p>Chat with the workshop host.</p>
+        <button type="button" class="btn" id="openChat">Open chat</button>
+        <div class="chat" id="chat" hidden>
+          <input type="text" id="question" aria-label="Your question">
+        </div>
+      </section>
+
+    </div>
   </div>
 </main>
 
@@ -111,6 +170,28 @@
 
   document.getElementById('signupBtn').addEventListener('click', function () {
     document.getElementById('signupMsg').textContent = 'Demo sign-up complete.';
+  });
+  document.getElementById('feedbackBtn').addEventListener('click', function () {
+    document.getElementById('feedbackMsg').textContent = 'Thanks for your feedback.';
+  });
+  function getSlides() {
+    document.getElementById('slidesMsg').textContent = 'Slides downloaded.';
+  }
+  function register() {
+    document.getElementById('registerMsg').textContent = 'You are registered.';
+  }
+  document.getElementById('openChat').addEventListener('click', function () {
+    document.getElementById('chat').hidden = false;
+    document.getElementById('question').focus();
+  });
+  document.getElementById('question').addEventListener('keydown', function (e) {
+    if (e.key === 'Tab') e.preventDefault();
+  });
+  document.getElementById('shareBtn').addEventListener('click', function () {
+    document.getElementById('shareMsg').textContent = 'Link copied.';
+  });
+  document.getElementById('saveBtn').addEventListener('click', function () {
+    document.getElementById('saveMsg').textContent = 'Added to your calendar.';
   });
 </script>
 </body>
