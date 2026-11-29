@@ -33,7 +33,8 @@ Every quote was cut out by `build_adg.py` (session scratchpad, not kept) and com
 |---|---|
 | Overview, 1 to 5 | yes (2026-11-29; the entry and section rows) |
 | 1.1 to 1.5 | own row only (2026-11-29); 1.4 also Competency-based assessment; their other named concepts (selection decisions, job analysis in 1.1, predictive validity in 1.2, general and technical competencies, subject matter expert, critical incidents) not yet |
-| 2.1 to 2.7 | own row only (2026-11-29); not yet: random error sources and the .70 rule (2.1), content validity approach, correlation (validity) coefficient, combined and incremental validity (2.2), adverse impact, 80% (four-fifths) rule-of-thumb (2.4), multiple hurdle approach (2.6), standardizing, validation study, realistic job preview (2.7) |
+| 2.1, 2.2, 2.4, 2.6 | yes (2026-11-29; 7, 7, 7 and 5 terms after the own row: the sources of random error and the .70 rule (2.1), validity evidence, content and predictive validity, the correlation (validity) coefficient and the .30 rule, combined and incremental validity (2.2), adverse impact, groups, job-related, Uniform Guidelines, the 80% (four-fifths) rule-of-thumb and its computation (2.4), screening mechanism, number of tools, single measure, multiple methods, multiple hurdle approach (2.6)) |
+| 2.3, 2.5, 2.7 | own row only (2026-11-29); not yet: online screening of resumes (2.3), standardizing, validation study, realistic job preview (2.7) |
 | 3 (considerations) | yes (2026-11-29; the 8 considerations) |
 | 3.1 Accomplishment Records | yes (2026-11-29; 9 terms and its 8 considerations) |
 | 3.2 to 3.11, 3.13 | own row only (2026-11-29) |
@@ -42,3 +43,5 @@ Every quote was cut out by `build_adg.py` (session scratchpad, not kept) and com
 | 5 Glossary | yes (2026-11-29; all 11) |
 
 Left out of 3.1: the length of the rating process (two to six weeks) and the panel of trained raters, which are facts about the procedure, not named concepts (the raters are bolded in the Accomplishment statements row). Left out of 3.12: "application blank" and "Human Resource Specialists", named only in passing; "traditional rating schedule" is the page's own row (the guide's other name for a T & E evaluation). Formal verification is a row on both 3.1 and 3.12, since each section names it for its own method. Each method's References list and the "Sources of Additional Information" paragraph of Section II name publications, not terms.
+
+Left out of 2.1 to 2.6 (2026-11-29): Table 1 (copyrighted, see Licence) and the paragraph explaining its columns; the practical questions of 2.6 (budget, raters, timeframe), which are a checklist, not named concepts; "multi-stage process" in 2.6, the same idea as the multiple hurdle approach row; "passing rate (or selection rate)" is bolded inside the Adverse impact row, not a row of its own.
