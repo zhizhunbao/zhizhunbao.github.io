@@ -1,0 +1,24 @@
+---
+title: "2. Evaluating and Implementing Assessment Tools"
+description: "Assessment Decision Guide (U.S. Office of Personnel Management), 2. Evaluating and Implementing Assessment Tools: 7 pages."
+ms.date: 2026-11-29
+---
+
+# 2. Evaluating and Implementing Assessment Tools
+
+## Glossary
+
+| Term | Definition | 中文翻译 | Source |
+|---|---|---|---|
+| **2. Evaluating and Implementing Assessment Tools**<br>评估工具的评价与实施 | (context) "In selecting and evaluating an assessment tool, one must consider **a number of important factors** such as: (1) reliability, (2) validity, (3) technology, (4) the legal context, and (5) face validity/applicant reactions. Each of these issues is discussed below as well as **considerations concerning the design and effectiveness of selection systems**." | （语境）选择和评价评估工具时，必须考虑**若干重要因素**，例如：(1) 信度，(2) 效度，(3) 技术，(4) 法律背景，以及 (5) 表面效度/申请人反应。下文逐一讨论这些问题，以及**关于甄选系统设计和有效性的考虑**。 | [U.S. Office of Personnel Management, n.d., Section II, para. 1, p. 6](https://www.opm.gov/policy-data-oversight/assessment-and-selection/reference-materials/assessmentdecisionguide.pdf#page=8) |
+| **[2.1 Reliability](2-1-reliability.md)**<br>信度 | "The term reliability refers to **consistency**. Assessment reliability is demonstrated by **the consistency of scores** obtained when the same applicants are reexamined with the same or equivalent form of an assessment (e.g., a test of keyboarding skills)." | 信度一词指**一致性**。评估的信度体现为**分数的一致性**，即同一批申请人用同一份或等值的评估（例如键盘输入技能测验）再次受测时所得分数的一致程度。 | [U.S. Office of Personnel Management, n.d., Section II, "Reliability", p. 6](https://www.opm.gov/policy-data-oversight/assessment-and-selection/reference-materials/assessmentdecisionguide.pdf#page=8) |
+| **[2.2 Validity](2-2-validity.md)**<br>效度 | "Validity refers to the relationship between **performance on an assessment** and **performance on the job**." | 效度指**评估中的表现**与**工作中的表现**之间的关系。 | [U.S. Office of Personnel Management, n.d., Section II, "Validity", p. 7](https://www.opm.gov/policy-data-oversight/assessment-and-selection/reference-materials/assessmentdecisionguide.pdf#page=9) |
+| **[2.3 Technology](2-3-technology.md)**<br>技术 | (context) "The technology available is **another factor** in **determining the appropriate assessment tool**." | （语境）可用的技术是**另一个因素**，影响**确定合适的评估工具**。 | [U.S. Office of Personnel Management, n.d., Section II, "Technology", p. 8](https://www.opm.gov/policy-data-oversight/assessment-and-selection/reference-materials/assessmentdecisionguide.pdf#page=10) |
+| **[2.4 Legal Context of Assessment](2-4-legal-context-of-assessment.md)**<br>评估的法律背景 | (context) "Any assessment procedure used to make an employment decision (e.g., selection, promotion, pay increase) can be open to **claims of adverse impact** based on **subgroup differences**." | （语境）任何用于作出雇用决定（例如甄选、晋升、加薪）的评估程序，都可能面对基于**子群体差异**的**不利影响指控**。 | [U.S. Office of Personnel Management, n.d., Section II, "Legal Context of Assessment", p. 9](https://www.opm.gov/policy-data-oversight/assessment-and-selection/reference-materials/assessmentdecisionguide.pdf#page=11) |
+| **[2.5 Face Validity/Applicant Reactions](2-5-face-validity-applicant-reactions.md)**<br>表面效度/申请人反应 | (context) "When applicants participate in an assessment process, **they are not the only ones being evaluated**; **the agency is being evaluated as well**." | （语境）申请人参加评估流程时，**被评价的不只是他们**；**机构也在被评价**。 | [U.S. Office of Personnel Management, n.d., Section II, "Face Validity/Applicant Reactions", p. 9](https://www.opm.gov/policy-data-oversight/assessment-and-selection/reference-materials/assessmentdecisionguide.pdf#page=11) |
+| **[2.6 Designing a Selection Process](2-6-designing-a-selection-process.md)**<br>设计甄选流程 | (context) "The design of an assessment strategy should begin with **a review of the critical competencies** identified from **the job analysis results**." | （语境）评估策略的设计应从**审查关键胜任力**开始，这些胜任力是从**工作分析结果**中确定的。 | [U.S. Office of Personnel Management, n.d., Section II, "Designing a Selection Process", p. 10](https://www.opm.gov/policy-data-oversight/assessment-and-selection/reference-materials/assessmentdecisionguide.pdf#page=12) |
+| **[2.7 Ensuring an Effective Assessment Process](2-7-ensuring-an-effective-assessment-process.md)**<br>确保有效的评估流程 | (context) "Agencies are encouraged to **standardize and document the assessment process** through **the following steps**" | （语境）鼓励各机构**规范并记录评估流程**，通过**以下步骤** | [U.S. Office of Personnel Management, n.d., Section II, "Ensuring an Effective Assessment Process", p. 10](https://www.opm.gov/policy-data-oversight/assessment-and-selection/reference-materials/assessmentdecisionguide.pdf#page=12) |
+
+## References
+
+U.S. Office of Personnel Management. (n.d.). *Assessment decision guide* [PDF]. Retrieved November 29, 2026, from <https://www.opm.gov/policy-data-oversight/assessment-and-selection/reference-materials/assessmentdecisionguide.pdf>

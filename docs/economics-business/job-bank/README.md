@@ -43,7 +43,7 @@ Placement (Frank, 2026-11-06): the whole entry sits in Economics and Business, t
 | 5.4 Manage applications | no |
 | 5.5 Post a job | no |
 | 5.6 Get information about programs for hiring temporary foreign workers | no |
-| 5.7 Find the right candidates with Job Match | no |
+| 5.7 Find the right candidates with Job Match | yes (2026-11-29; all 11 question pages, 32 rows) |
 | 5.8 Questions about the Social Insurance Number (SIN) | no |
 | 5.9 Create an account or sign up on Job Bank | no |
 | 5.10 Fix a sign-in issue | no |
@@ -62,3 +62,5 @@ Placement (Frank, 2026-11-06): the whole entry sits in Economics and Business, t
 5. Support added 2026-11-08 at Frank's request (skeleton for the account module's gaps): the groups and topics of https://www.jobbank.gc.ca/helpsupport in its order, numbered 5.1 to 5.21; each page lists its official questions as Parts, cached as `urls_kb_me_gaps_20261108.txt` and `urls_kb_me_gaps_2_20261108.txt`.
 
 Licence of Support pages: https://www.canada.ca/en/transparency/terms.html (read 2026-11-08) allows non-commercial reproduction with accuracy, the complete title and the source address, so rows quote word for word. Not yet a term: "Resume viewed by employer" (the topic page cuts that answer off).
+
+5.7 filled 2026-11-29 (sources for the redesign of Offer2PR's resume and job match score): the topic page shows answers cut off, so each of its 11 questions' own page (`/support/question?qaid=<n>&tid=15`, the numbers from the cached topic page) was cached as `urls_kb_jobbank_job_match_employers_20261129.txt` (`--plain`; date modified on all 11 pages 2026-09-24). Rows follow the topic page's question order; each quotes its question page, and every quote was checked by script against the cached page (only `**` added). Row names are the page's own words: the screens and columns it names (Matches and reports, Summary of current matches, Match score, First 30 Days, 31+ Days - Canadian, 31+ Days - Express Entry candidates, Comparison chart, Reject profile), the two matching modes as "default mode" and "strict mode" (136; one row each, both quoting the same sentence, each bolding its own half) and "Minimum requirements" (61). The page prints "31+ Days – Canadians" (61) and "31+ Days - Canadian" (140) for the same column; the row keeps 140's spelling. Left out: the steps list of 206 ("To find the profile of the job seeker you invited, follow these steps"), which the cached Markdown does not hold, and 178's sign-in instructions; the employer screens behind sign-in were not opened.
