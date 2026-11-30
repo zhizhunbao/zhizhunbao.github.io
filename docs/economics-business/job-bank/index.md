@@ -1,7 +1,7 @@
 ---
 title: "Job Bank"
-description: "Job Bank, Canada's national employment service (Employment and Social Development Canada): the 4 groups of its main menu that hold terms and its Support topics, 48 pages; skeleton, definitions pending."
-ms.date: 2026-11-06
+description: "Job Bank, Canada's national employment service (Employment and Social Development Canada): the 4 groups of its main menu that hold terms and its Support topics, 59 pages; skeleton, definitions pending."
+ms.date: 2026-11-14
 ---
 
 # Job Bank

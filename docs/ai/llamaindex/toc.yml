@@ -1,0 +1,77 @@
+items:
+- name: "0. Overview"
+  href: index.md
+- name: "1. Getting Started"
+  href: 1-getting-started.md
+  items:
+  - name: "1.1 High-Level Concepts"
+    href: 1-1-high-level-concepts.md
+- name: "2. Learn"
+  href: 2-learn.md
+  items:
+  - name: "2.1 Building an LLM application"
+    href: 2-1-building-an-llm-application.md
+  - name: "2.2 Using LLMs"
+    href: 2-2-using-llms.md
+  - name: "2.3 Building agents"
+    href: 2-3-building-agents.md
+  - name: "2.4 Building a RAG pipeline"
+    href: 2-4-building-a-rag-pipeline.md
+  - name: "2.5 Structured Data Extraction"
+    href: 2-5-structured-data-extraction.md
+  - name: "2.6 Tracing And Debugging"
+    href: 2-6-tracing-and-debugging.md
+  - name: "2.7 Evaluating"
+    href: 2-7-evaluating.md
+  - name: "2.8 Putting It All Together"
+    href: 2-8-putting-it-all-together.md
+  - name: "2.9 Privacy and Security"
+    href: 2-9-privacy-and-security.md
+- name: "3. Use Cases"
+  href: 3-use-cases.md
+  items:
+  - name: "3.1 Agents"
+    href: 3-1-agents.md
+  - name: "3.2 Chatbots"
+    href: 3-2-chatbots.md
+  - name: "3.3 Structured Data Extraction"
+    href: 3-3-structured-data-extraction.md
+  - name: "3.4 Fine-tuning"
+    href: 3-4-fine-tuning.md
+  - name: "3.5 Querying Graphs"
+    href: 3-5-querying-graphs.md
+  - name: "3.6 Multi-modal"
+    href: 3-6-multi-modal.md
+  - name: "3.7 Prompting"
+    href: 3-7-prompting.md
+  - name: "3.8 Question-Answering (RAG)"
+    href: 3-8-question-answering-rag.md
+  - name: "3.9 Querying CSVs"
+    href: 3-9-querying-csvs.md
+  - name: "3.10 Parsing Tables and Charts"
+    href: 3-10-parsing-tables-and-charts.md
+  - name: "3.11 Text to SQL"
+    href: 3-11-text-to-sql.md
+- name: "4. Component Guides"
+  href: 4-component-guides.md
+  items:
+  - name: "4.1 Deploying"
+    href: 4-1-deploying.md
+  - name: "4.2 Evaluating"
+    href: 4-2-evaluating.md
+  - name: "4.3 Indexing"
+    href: 4-3-indexing.md
+  - name: "4.4 Loading"
+    href: 4-4-loading.md
+  - name: "4.5 MCP"
+    href: 4-5-mcp.md
+  - name: "4.6 Models"
+    href: 4-6-models.md
+  - name: "4.7 Observability"
+    href: 4-7-observability.md
+  - name: "4.8 Querying"
+    href: 4-8-querying.md
+  - name: "4.9 Storing"
+    href: 4-9-storing.md
+  - name: "4.10 Supporting Modules"
+    href: 4-10-supporting-modules.md

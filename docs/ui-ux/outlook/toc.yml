@@ -55,3 +55,7 @@ items:
     href: clean-up-your-inbox/4-5-deal-with-abuse-phishing-or-spoofing-in-outlook-com.md
 - name: "5. Email nondelivery reports and SMTP errors in Exchange Online"
   href: email-nondelivery-reports.md
+- name: "6. Word 2007 HTML and CSS Rendering Capabilities in Outlook 2007"
+  href: word-2007-html-and-css-rendering-capabilities.md
+- name: "7. Troubleshoot Email Rendering in Customer Insights - Journeys"
+  href: troubleshoot-email-rendering.md

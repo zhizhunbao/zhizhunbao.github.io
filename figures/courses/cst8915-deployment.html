@@ -1,0 +1,124 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Point: a Deployment declares a desired state (3 replicas of a Pod template); Kubernetes keeps it by replacing deleted Pods, scaling to a new count, and replacing Pods one at a time on an update, which can be rolled back; a Service finds the Pods by label. -->
+<style>
+  body { margin: 0; background: #fff; font-family: "Segoe UI", sans-serif; }
+  #fig { display: inline-block; padding: 4px; }
+  text { font-family: "Segoe UI", sans-serif; fill: #222; }
+  .t { font-size: 16px; font-weight: 600; }
+  .s { font-size: 13px; fill: #444; }
+  .m { font-family: Consolas, monospace; font-size: 14px; fill: #222; white-space: pre; }
+  .mh { font-family: Consolas, monospace; font-size: 14px; fill: #d83b01; font-weight: 700; white-space: pre; }
+  .g { font-size: 18px; font-weight: 600; fill: #0f6cbd; }
+  .a { font-size: 13px; font-weight: 600; fill: #107c10; }
+  .r { font-size: 13px; font-weight: 600; fill: #c50f1f; }
+  .item { fill: #f3f7fd; stroke: #0f6cbd; stroke-width: 1.5; }
+  .new { fill: #f1faf1; stroke: #107c10; stroke-width: 2; }
+  .gone { fill: #fdf3f4; stroke: #c50f1f; stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .v2 { fill: #fff4e5; stroke: #e8a317; stroke-width: 2; }
+  .code { fill: #f6f6f6; stroke: #999; stroke-width: 1; }
+  .grp { fill: none; stroke: #0f6cbd; stroke-width: 1.5; stroke-dasharray: 6 4; }
+  .act { fill: #fff; stroke: #107c10; stroke-width: 1.5; }
+  .ln { fill: none; stroke: #107c10; stroke-width: 2.5; }
+  .lg { fill: none; stroke: #666; stroke-width: 2; }
+</style></head>
+<body>
+<div id="fig">
+<svg width="1500" height="810" viewBox="0 0 1500 810">
+  <defs>
+    <marker id="hg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#107c10"/></marker>
+    <marker id="hk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#666"/></marker>
+  </defs>
+
+  <rect x="20" y="16" width="560" height="34" fill="none" stroke="#e8a317" stroke-width="2"/>
+  <text x="30" y="40" style="font-size:22px;font-weight:600">Deployment: a desired state that Kubernetes keeps</text>
+
+  <!-- YAML -->
+  <rect x="20" y="70" width="330" height="390" class="code"/>
+  <text x="32" y="92" class="s">my-deployment.yaml (Lab 7)</text>
+  <text x="32" y="118" class="m">apiVersion: apps/v1</text>
+  <text x="32" y="136" class="m">kind: Deployment</text>
+  <text x="32" y="154" class="m">metadata:</text>
+  <text x="32" y="172" class="m">  name: my-deployment</text>
+  <text x="32" y="190" class="m">spec:</text>
+  <text x="32" y="208" class="mh">  replicas: 3</text>
+  <text x="32" y="226" class="m">  selector:</text>
+  <text x="32" y="244" class="m">    matchLabels:</text>
+  <text x="32" y="262" class="mh">      app: nginx</text>
+  <text x="32" y="280" class="mh">  template:</text>
+  <text x="32" y="298" class="m">    metadata:</text>
+  <text x="32" y="316" class="m">      labels:</text>
+  <text x="32" y="334" class="mh">        app: nginx</text>
+  <text x="32" y="352" class="m">    spec:</text>
+  <text x="32" y="370" class="m">      containers:</text>
+  <text x="32" y="388" class="m">      - name: nginx</text>
+  <text x="32" y="406" class="mh">        image: nginx</text>
+  <text x="32" y="424" class="m">        ports:</text>
+  <text x="32" y="442" class="m">        - containerPort: 80</text>
+
+  <!-- apply -->
+  <line x1="350" y1="265" x2="548" y2="265" class="ln" marker-end="url(#hg)"/>
+  <rect x="385" y="253" width="120" height="24" class="act"/><text x="445" y="270" text-anchor="middle" class="a">kubectl apply</text>
+
+  <!-- Deployment and its Pods -->
+  <rect x="550" y="80" width="560" height="270" rx="8" class="grp"/>
+  <text x="565" y="106" class="g">Deployment my-deployment</text>
+  <text x="565" y="128" class="s">replicas: 3</text>
+  <rect x="580" y="170" width="160" height="150" class="item"/><text x="660" y="196" text-anchor="middle" class="t">Pod</text><text x="660" y="216" text-anchor="middle" class="s">label app: nginx</text>
+  <rect x="595" y="232" width="130" height="70" fill="#fff" stroke="#0f6cbd"/><text x="660" y="262" text-anchor="middle" class="s">container</text><text x="660" y="282" text-anchor="middle" class="s">image nginx :80</text>
+  <rect x="755" y="170" width="160" height="150" class="item"/><text x="835" y="196" text-anchor="middle" class="t">Pod</text><text x="835" y="216" text-anchor="middle" class="s">label app: nginx</text>
+  <rect x="770" y="232" width="130" height="70" fill="#fff" stroke="#0f6cbd"/><text x="835" y="262" text-anchor="middle" class="s">container</text><text x="835" y="282" text-anchor="middle" class="s">image nginx :80</text>
+  <rect x="930" y="170" width="160" height="150" class="item"/><text x="1010" y="196" text-anchor="middle" class="t">Pod</text><text x="1010" y="216" text-anchor="middle" class="s">label app: nginx</text>
+  <rect x="945" y="232" width="130" height="70" fill="#fff" stroke="#0f6cbd"/><text x="1010" y="262" text-anchor="middle" class="s">container</text><text x="1010" y="282" text-anchor="middle" class="s">image nginx :80</text>
+
+  <!-- Service -->
+  <rect x="1200" y="205" width="280" height="80" class="item"/><text x="1340" y="232" text-anchor="middle" class="t">Service my-service</text><text x="1340" y="254" text-anchor="middle" class="s">selector app: nginx</text><text x="1340" y="273" text-anchor="middle" class="s">type: LoadBalancer, port 80</text>
+  <line x1="1200" y1="245" x2="1112" y2="245" class="lg" marker-end="url(#hk)"/>
+  <rect x="1118" y="210" width="76" height="24" fill="#fff" stroke="#666"/><text x="1156" y="227" text-anchor="middle" class="s">by label</text>
+
+  <!-- three behaviours -->
+  <text x="20" y="500" class="g">Keeping the desired state</text>
+
+  <!-- self-healing -->
+  <rect x="20" y="515" width="470" height="285" rx="8" class="grp"/>
+  <text x="35" y="541" class="t">Self-healing</text>
+  <rect x="60" y="565" width="100" height="44" class="item"/><text x="110" y="592" text-anchor="middle" class="t">Pod a</text>
+  <rect x="190" y="565" width="100" height="44" class="gone"/><text x="240" y="592" text-anchor="middle" class="r">Pod b deleted</text>
+  <rect x="320" y="565" width="100" height="44" class="item"/><text x="370" y="592" text-anchor="middle" class="t">Pod c</text>
+  <line x1="240" y1="611" x2="240" y2="723" class="ln" marker-end="url(#hg)"/>
+  <rect x="160" y="652" width="160" height="24" class="act"/><text x="240" y="669" text-anchor="middle" class="a">replace to keep 3</text>
+  <rect x="60" y="725" width="100" height="44" class="item"/><text x="110" y="752" text-anchor="middle" class="t">Pod a</text>
+  <rect x="190" y="725" width="100" height="44" class="new"/><text x="240" y="752" text-anchor="middle" class="t">Pod d (new)</text>
+  <rect x="320" y="725" width="100" height="44" class="item"/><text x="370" y="752" text-anchor="middle" class="t">Pod c</text>
+
+  <!-- scaling -->
+  <rect x="515" y="515" width="470" height="285" rx="8" class="grp"/>
+  <text x="530" y="541" class="t">Scaling</text>
+  <text x="545" y="592" class="s">replicas: 1</text>
+  <rect x="690" y="565" width="100" height="44" class="item"/><text x="740" y="592" text-anchor="middle" class="t">Pod</text>
+  <line x1="740" y1="611" x2="740" y2="723" class="ln" marker-end="url(#hg)"/>
+  <rect x="640" y="652" width="200" height="24" class="act"/><text x="740" y="669" text-anchor="middle" class="a">kubectl scale --replicas=3</text>
+  <text x="545" y="752" class="s">replicas: 3</text>
+  <rect x="625" y="725" width="100" height="44" class="item"/><text x="675" y="752" text-anchor="middle" class="t">Pod</text>
+  <rect x="740" y="725" width="100" height="44" class="new"/><text x="790" y="752" text-anchor="middle" class="t">Pod</text>
+  <rect x="855" y="725" width="100" height="44" class="new"/><text x="905" y="752" text-anchor="middle" class="t">Pod</text>
+
+  <!-- rolling update -->
+  <rect x="1010" y="515" width="470" height="285" rx="8" class="grp"/>
+  <text x="1025" y="541" class="t">Rolling update and rollback</text>
+  <rect x="1045" y="565" width="90" height="40" class="item"/><text x="1090" y="590" text-anchor="middle" class="t">v1</text>
+  <rect x="1150" y="565" width="90" height="40" class="item"/><text x="1195" y="590" text-anchor="middle" class="t">v1</text>
+  <rect x="1255" y="565" width="90" height="40" class="item"/><text x="1300" y="590" text-anchor="middle" class="t">v1</text>
+  <line x1="1195" y1="607" x2="1195" y2="638" class="ln" marker-end="url(#hg)"/>
+  <rect x="1045" y="640" width="90" height="40" class="v2"/><text x="1090" y="665" text-anchor="middle" class="t">v2</text>
+  <rect x="1150" y="640" width="90" height="40" class="item"/><text x="1195" y="665" text-anchor="middle" class="t">v1</text>
+  <rect x="1255" y="640" width="90" height="40" class="item"/><text x="1300" y="665" text-anchor="middle" class="t">v1</text>
+  <line x1="1195" y1="682" x2="1195" y2="713" class="ln" marker-end="url(#hg)"/>
+  <rect x="1045" y="715" width="90" height="40" class="v2"/><text x="1090" y="740" text-anchor="middle" class="t">v2</text>
+  <rect x="1150" y="715" width="90" height="40" class="v2"/><text x="1195" y="740" text-anchor="middle" class="t">v2</text>
+  <rect x="1255" y="715" width="90" height="40" class="v2"/><text x="1300" y="740" text-anchor="middle" class="t">v2</text>
+  <path d="M1347 735 H1420 V585 H1349" class="lg" marker-end="url(#hk)"/>
+  <rect x="1380" y="648" width="84" height="24" fill="#fff" stroke="#666"/><text x="1422" y="665" text-anchor="middle" class="s">rollback</text>
+</svg>
+</div>
+</body></html>

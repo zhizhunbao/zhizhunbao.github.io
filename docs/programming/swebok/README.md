@@ -15,7 +15,7 @@ Names: the PDF's titles are kept where the topics page differs: Chapter 1 "Softw
 | 2 Software Architecture | 4 | 19 | no |
 | 3 Software Design | 6 | 36 | no |
 | 4 Software Construction | 5 | 38 | no |
-| 5 Software Testing | 8 | 99 | no |
+| 5 Software Testing | 8 | 99 | yes |
 | 6 Software Engineering Operations | 6 | 31 | no |
 | 7 Software Maintenance | 5 | 32 | no |
 | 8 Software Configuration Management | 7 | 33 | no |
@@ -59,3 +59,30 @@ Left out, named in passing with no sentence of their own:
 - 6.2: product backlog.
 - 7.2: the priority scales (enumerated, numerical, sorted lists).
 - 8.2: theorem provers, model checkers.
+
+## Chapter 5
+
+Read 2026-11-29, for the Offer2PR development diary, which cites a Chapter 5 row as the source of each test method. Text: `cache/pdf/swebok-v4-ch05.txt`, PDF pages 117 to 150, printed pages 5-1 to 5-34 (the chapter text ends on 5-30; the matrix and references follow).
+
+Unlike Chapter 1, the rows keep the skeleton's numbered table-of-contents names (the diary already cites names such as "2.2.5 Regression Testing"); no row was added or removed. Each row quotes the sentence of its section that defines or says what the subject is, word for word; a source paragraph is counted from the section heading, a new paragraph being an indented first line; the page is the printed page where the quoted sentence starts. Typos in the skeleton's English names are kept as they are: "3.1.2 Bounday Value Analysis", "3.6 ... theApplication", "4.2.3 ... ofDifferent".
+
+| Page | Rows | (No definition) |
+|---|---|---|
+| Chapter page (Introduction) | 9 | 1. Software Testing Fundamentals |
+| 1. Software Testing Fundamentals | 19 | Software Testing Fundamentals (the section only says what it covers); 1.2 Key Issues (the same) |
+| 2. Test Levels | 19 | none |
+| 3. Test Techniques | 29 | none |
+| 4. Test-Related Measures | 11 | none |
+| 5. Test Process | 18 | 5.2 Test Sub-Processes and Activities (one sentence saying the activities follow) |
+| 6. Software Testing in the Development Processes and the Application Domains | 5 | 6.1 Testing Inside Software Development Processes (the same) |
+| 7. Testing of and Testing Through Emerging Technologies | 3 | 7.1 and 7.2 (only a bulleted list, no sentence of their own) |
+| 8. Software Testing Tools | 3 | none |
+
+Named in the chapter with no row (rows were not to be added in this pass):
+
+- Introduction: the italicized key issues System Under Test, Test Case, Dynamic, Finite, Selected, Expected; test suite.
+- 3.1.5 Decision Table: a section of the PDF that the skeleton has no row for.
+- 2.2.7: the listed non-functional tests (performance, load, stress, volume, failover, reliability, compatibility, scalability, elasticity, infrastructure, back-to-back, recovery testing).
+- 3.1.9: fuzz testing, adaptive random testing. 3.3.3: Ad Hoc, monkey, pair (buddy), quick and smoke testing, gamification. 3.4: mutation testing, mutant, coupling effect, metamorphic testing. 3.6: keyword-driven testing.
+- 6.2: the domain tests (automotive, IoT, legal, mobile, avionics, healthcare, embedded, GUI, gaming, real-time, SOA, finance). 7.1 and 7.2: the bulleted technologies (AI/ML/DL, blockchain, cloud, concurrent and distributed, simulation, crowdsourcing).
+- 8.2: the tool categories (test harnesses, test generators, capture/replay, oracle and comparators, coverage analyzers, tracers, regression testing tools, and the rest of the list).

@@ -14,6 +14,8 @@ items:
     href: cloud-computing/benefits.md
   - name: "1.6 Consumption-Based Model"
     href: cloud-computing/consumption-based-model.md
+  - name: "1.7 Serverless Computing"
+    href: cloud-computing/serverless-computing.md
 - name: "2. Core Architectural Components of Azure"
   href: core-architectural-components/index.md
   items:
@@ -173,6 +175,8 @@ items:
     href: security/encryption-and-key-management.md
   - name: "18.4 Microsoft Defender for Cloud"
     href: security/microsoft-defender-for-cloud.md
+  - name: "18.5 Microsoft Defender for Cloud Apps"
+    href: security/microsoft-defender-for-cloud-apps.md
 - name: "19. Virtual Desktop Infrastructure"
   href: virtual-desktop-infrastructure/index.md
 - name: "20. Management and Governance"

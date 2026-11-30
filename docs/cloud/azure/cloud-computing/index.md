@@ -1,6 +1,6 @@
 ---
 title: "1. Cloud Computing"
-description: "Microsoft Azure, 1. Cloud computing: deployment models, service models, actors, essential characteristics, benefits and the consumption-based model."
+description: "Microsoft Azure, 1. Cloud computing: deployment models, service models, actors, essential characteristics, benefits, the consumption-based model and serverless computing."
 ms.date: 2026-10-21
 ---
 
@@ -21,6 +21,7 @@ ms.date: 2026-10-21
 | **[Essential characteristics](essential-characteristics.md)**<br>基本特征 | "This cloud model is composed of **five essential characteristics**, **three service models**, and **four deployment models**." | 这种云模型由**五个基本特征**、**三种服务模型**和**四种部署模型**组成。 | [Mell &amp; Grance, 2011, Section 2, para. 1](https://doi.org/10.6028/NIST.SP.800-145) |
 | **[Benefits](benefits.md)**<br>优势 | "You learn how cloud computing can help you **meet variable demand** while providing a **good experience** for your customer. You also learn about **security**, **governance**, sustainability, and overall **manageability** in the cloud." | 你将了解云计算如何帮助你**满足可变需求**，同时为客户提供**良好的体验**。你还将了解云中的**安全性**、**治理**、可持续性和整体**可管理性**。 | [Microsoft, n.d.-a, "Introduction" unit of "Describe the benefits of using cloud services", para. 1](https://learn.microsoft.com/en-us/training/modules/describe-benefits-use-cloud-services/1-introduction#:~:text=You%20learn%20how%20cloud%20computing%20can%20help%20you%20meet%20variable%20demand) |
 | **[Consumption-based model](consumption-based-model.md)**<br>基于消耗的模型 | "Cloud computing operates on a **consumption-based model**. You **pay for the IT resources you use**, and nothing more." | 云计算采用**基于消耗的模型**。你**只为所使用的 IT 资源付费**，仅此而已。 | [Microsoft, n.d.-a, "Describe the consumption-based model" unit, para. 1](https://learn.microsoft.com/en-us/training/modules/describe-cloud-compute/6-describe-consumption-based-model#:~:text=Cloud%20computing%20operates%20on%20a%20consumption%2Dbased%20model) |
+| **[Serverless computing](serverless-computing.md)**<br>无服务器计算 | "Serverless computing is a **cloud execution model** that **removes the need to manage servers**. It allows developers to **focus on writing code** while the **cloud provider handles infrastructure, scaling, and maintenance**." | 无服务器计算是一种**云执行模型**，它**免除了管理服务器的需要**。它让开发人员能够**专注于编写代码**，而由**云提供商负责基础结构、扩缩和维护**。 | [Microsoft, n.d.-c, "Serverless computing definition" section, para. 1](https://azure.microsoft.com/en-us/resources/cloud-computing-dictionary/what-is-serverless-computing#:~:text=Serverless%20computing%20is%20a%20cloud%20execution%20model%20that%20removes%20the%20need%20to%20manage%20servers) |
 
 ## Coverage
 
@@ -34,4 +35,5 @@ ms.date: 2026-10-21
 - Mell, P., & Grance, T. (2011). *The NIST definition of cloud computing* (NIST Special Publication 800-145). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.SP.800-145
 - Microsoft. (n.d.-a). *Microsoft Azure Fundamentals: Describe cloud concepts* [Learning path]. Microsoft Learn. Retrieved October 21, 2026, from https://learn.microsoft.com/en-us/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts/
 - Microsoft. (n.d.-b). *Types of cloud computing*. Microsoft Azure. Retrieved October 22, 2026, from https://azure.microsoft.com/en-us/resources/cloud-computing-dictionary/types-of-cloud-computing
+- Microsoft. (n.d.-c). *What is serverless computing?* Microsoft Azure. Retrieved October 19, 2026, from https://azure.microsoft.com/en-us/resources/cloud-computing-dictionary/what-is-serverless-computing
 - Microsoft. (2026). *Study guide for Exam AZ-900: Microsoft Azure Fundamentals*. Microsoft Learn. https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-900

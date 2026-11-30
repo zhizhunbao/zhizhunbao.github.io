@@ -1,7 +1,7 @@
 ---
 title: "6.13 Drawer"
-description: "Fluent 2, 6. Components (React): 6.13 Drawer, 4 titled terms so far; skeleton, definitions pending."
-ms.date: 2026-11-06
+description: "Fluent 2, 6.13 Drawer: 5 terms."
+ms.date: 2026-11-19
 ---
 
 # 6.13 Drawer
@@ -10,11 +10,11 @@ ms.date: 2026-11-06
 
 | Term | Definition | 中文翻译 | Source |
 |---|---|---|---|
-| **Drawer**<br>抽屉 | (Definition pending) | （定义待补） | [Microsoft, n.d., "Drawer"](https://fluent2.microsoft.design/components/web/react/core/drawer/usage) |
-| **Inline**<br>内联 | (Definition pending) | （定义待补） | [Microsoft, n.d., "Drawer", Types](https://fluent2.microsoft.design/components/web/react/core/drawer/usage#types) |
-| **Overlay**<br>覆盖层 | (Definition pending) | （定义待补） | [Microsoft, n.d., "Drawer", Types](https://fluent2.microsoft.design/components/web/react/core/drawer/usage#types) |
-| **Dismiss**<br>关闭 | (Definition pending) | （定义待补） | [Microsoft, n.d., "Drawer", Behavior](https://fluent2.microsoft.design/components/web/react/core/drawer/usage#behavior) |
-| **Collapse**<br>折叠 | (Definition pending) | （定义待补） | [Microsoft, n.d., "Drawer", Behavior](https://fluent2.microsoft.design/components/web/react/core/drawer/usage#behavior) |
+| **Drawer**<br>抽屉 | "A drawer is **a secondary content surface** that slides in from **one edge of a layout**." | 抽屉是**一个次要的内容界面**，从**布局的一侧边缘**滑入。 | [Microsoft, n.d., "Drawer"](https://fluent2.microsoft.design/components/web/react/core/drawer/usage#:~:text=A%20drawer%20is%20a%20secondary%20content) |
+| **Inline**<br>内联 | "An inline drawer is **a passive surface** that sits **side-by-side with main page content**." | 内联抽屉是**一个被动的界面**，与**页面主内容并排**放置。 | [Microsoft, n.d., "Drawer", Types](https://fluent2.microsoft.design/components/web/react/core/drawer/usage#:~:text=An%20inline%20drawer%20is%20a%20passive) |
+| **Overlay**<br>覆盖层 | "An overlay drawer is **an intrusive surface** that covers **all or part of the main page content**." | 覆盖式抽屉是**一个侵入式的界面**，盖住**页面主内容的全部或一部分**。 | [Microsoft, n.d., "Drawer", Types](https://fluent2.microsoft.design/components/web/react/core/drawer/usage#:~:text=An%20overlay%20drawer%20is%20an%20intrusive) |
+| **Dismiss**<br>关闭 | (context) "They can be **closed again** by interacting with the same button or **an included dismiss icon**." | （语境）抽屉可以**再次关闭**，方法是与同一个按钮或**其中自带的关闭图标**交互。 | [Microsoft, n.d., "Drawer", Behavior](https://fluent2.microsoft.design/components/web/react/core/drawer/usage#:~:text=They%20can%20be%20closed%20again%20by) |
+| **Collapse**<br>折叠 | (context) "They can be **closed again** by interacting with **the same button** or an included dismiss icon." | （语境）抽屉可以**再次关闭**，方法是与**同一个按钮**或其中自带的关闭图标交互。 | [Microsoft, n.d., "Drawer", Behavior](https://fluent2.microsoft.design/components/web/react/core/drawer/usage#:~:text=They%20can%20be%20closed%20again%20by) |
 
 ## References
 

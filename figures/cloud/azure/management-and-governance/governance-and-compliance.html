@@ -19,9 +19,10 @@
     <div class="col">
       <div class="group" style="border:none;padding:0 12px 0 12px;">
         <div class="item" id="f1">Microsoft Purview</div>
-        <div class="item">Azure Policy</div>
+        <div class="item" id="f3">Azure Policy</div>
         <div class="item">Resource locks</div>
         <div class="item">Service Trust Portal</div>
+        <div class="item" id="f4">Compliance offerings</div>
       </div>
     </div>
     <div class="col">
@@ -31,22 +32,45 @@
         <div class="item">Risk and compliance</div>
         <div class="item">Unified data governance</div>
       </div>
-    </div>
-    <div class="col">
       <div class="group">
+        <div class="title" id="t3">Azure Policy</div>
+        <div class="item">Policy definition</div>
+        <div class="item">Initiative definition</div>
+        <div class="item">Assignments</div>
+      </div>
+      <div class="group">
+        <div class="title" id="t4">Compliance offerings</div>
+        <div class="item">ISO 27017</div>
+        <div class="item" id="f5">HIPAA / HITECH</div>
+        <div class="item">PCI-DSS</div>
+        <div class="item">SOX</div>
+        <div class="item">Canadian Privacy Laws</div>
+        <div class="item">GDPR (EU)</div>
+      </div>
+    </div>
+    <div class="col" id="c3" style="position:relative;">
+      <div class="group" id="g2">
         <div class="title" id="t2">Sensitive data classification</div>
         <div class="item">Classifiers</div>
         <div class="item">Sensitivity labels</div>
+      </div>
+      <div class="group" id="g5">
+        <div class="title" id="t5">HIPAA / HITECH</div>
+        <div class="item">Business Associate Agreement</div>
       </div>
     </div>
   </div>
   <svg id="link" style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none;"></svg>
 </div>
 <script>
-  const fig = document.getElementById('fig').getBoundingClientRect();
+  const r = id => document.getElementById(id).getBoundingClientRect();
+  // place the HIPAA / HITECH group level with its box
+  const g5 = document.getElementById('g5');
+  g5.style.marginTop = (r('f5').top - (r('t5').top - r('g5').top) - r('t5').height / 2 + r('f5').height / 2 - r('g2').bottom - 14) + 'px';
+  const fig = r('fig');
   let p = '';
-  for (const [f, t] of [['f1','t1'],['f2','t2']]) {
-    const a = document.getElementById(f).getBoundingClientRect(), b = document.getElementById(t).getBoundingClientRect();
+  for (const [f, t] of [['f1','t1'],['f2','t2'],['f3','t3'],['f4','t4'],['f5','t5']]) {
+    const a = r(f), b = r(t);
     const x1 = a.right - fig.left, y1 = a.top + a.height / 2 - fig.top, x2 = b.left - fig.left, y2 = b.top + b.height / 2 - fig.top, mx = (x1 + x2) / 2;
     p += `<path d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}" fill="none" stroke="#0f6cbd" stroke-width="1.5" stroke-dasharray="5 4"/>`;
   }

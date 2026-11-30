@@ -1,7 +1,7 @@
 ---
 title: "1.9 Typography"
-description: "Fluent 2, 1. Design Language: 1.9 Typography, 0 titled terms so far; skeleton, definitions pending."
-ms.date: 2026-11-06
+description: "Fluent 2, 1.9 Typography: 1 terms."
+ms.date: 2026-11-19
 ---
 
 # 1.9 Typography
@@ -10,7 +10,7 @@ ms.date: 2026-11-06
 
 | Term | Definition | 中文翻译 | Source |
 |---|---|---|---|
-| **Typography**<br>排版 | (Definition pending) | （定义待补） | [Microsoft, n.d., "Typography"](https://fluent2.microsoft.design/typography) |
+| **Typography**<br>排版 | "Clear typographical hierarchy **organizes and structures content**, making it **easy for people to find their way** through an experience." | 清晰的排版层次**组织并构建内容**，让人们**容易在体验中找到方向**。 | [Microsoft, n.d., "Typography"](https://fluent2.microsoft.design/typography#:~:text=Clear%20typographical%20hierarchy%20organizes%20and%20structures) |
 
 ## References
 

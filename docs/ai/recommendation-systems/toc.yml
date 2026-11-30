@@ -1,0 +1,49 @@
+items:
+- name: "0. Overview"
+  href: index.md
+- name: "1. Background"
+  href: 1-background.md
+  items:
+  - name: "1.1 Large-Scale Recommendation Systems"
+    href: 1-1-large-scale-recommendation-systems.md
+  - name: "1.2 Terminology"
+    href: 1-2-terminology.md
+  - name: "1.3 Recommendation Systems Overview"
+    href: 1-3-recommendation-systems-overview.md
+- name: "2. Candidate Generation"
+  href: 2-candidate-generation.md
+  items:
+  - name: "2.1 Candidate Generation Overview"
+    href: 2-1-candidate-generation-overview.md
+- name: "3. Content-Based Filtering"
+  href: 3-content-based-filtering.md
+  items:
+  - name: "3.1 Basics"
+    href: 3-1-basics.md
+  - name: "3.2 Advantages & Disadvantages"
+    href: 3-2-advantages-and-disadvantages.md
+- name: "4. Collaborative Filtering and Matrix Factorization"
+  href: 4-collaborative-filtering-and-matrix-factorization.md
+  items:
+  - name: "4.1 Basics"
+    href: 4-1-basics.md
+  - name: "4.2 Matrix Factorization"
+    href: 4-2-matrix-factorization.md
+  - name: "4.3 Advantages & Disadvantages"
+    href: 4-3-advantages-and-disadvantages.md
+- name: "5. Recommendation Using Deep Neural Networks"
+  href: 5-recommendation-using-deep-neural-networks.md
+  items:
+  - name: "5.1 Softmax Model"
+    href: 5-1-softmax-model.md
+  - name: "5.2 Softmax Training"
+    href: 5-2-softmax-training.md
+- name: "6. Retrieval, Scoring, and Re-Ranking"
+  href: 6-retrieval-scoring-and-re-ranking.md
+  items:
+  - name: "6.1 Retrieval"
+    href: 6-1-retrieval.md
+  - name: "6.2 Scoring"
+    href: 6-2-scoring.md
+  - name: "6.3 Re-Ranking"
+    href: 6-3-re-ranking.md

@@ -1,7 +1,7 @@
 ---
 title: "1.6 Material"
-description: "Fluent 2, 1. Design Language: 1.6 Material, 0 titled terms so far; skeleton, definitions pending."
-ms.date: 2026-11-06
+description: "Fluent 2, 1.6 Material: 1 terms."
+ms.date: 2026-11-19
 ---
 
 # 1.6 Material
@@ -10,7 +10,7 @@ ms.date: 2026-11-06
 
 | Term | Definition | 中文翻译 | Source |
 |---|---|---|---|
-| **Material**<br>材质 | (Definition pending) | （定义待补） | [Microsoft, n.d., "Material"](https://fluent2.microsoft.design/material) |
+| **Material**<br>材质 | "Material describes **the texture of a surface**. Fluent supports **four materials**: solid, mica, acrylic, and smoke." | 材质描述的是**表面的质感**。Fluent 支持**四种材质**：实色、云母、亚克力和烟雾。 | [Microsoft, n.d., "Material"](https://fluent2.microsoft.design/material#:~:text=Material%20describes%20the%20texture%20of%20a) |
 
 ## References
 

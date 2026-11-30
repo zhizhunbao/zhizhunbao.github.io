@@ -1,7 +1,7 @@
 ---
 title: "6.6 Button"
-description: "Fluent 2, 6. Components (React): 6.6 Button, 4 titled terms so far; skeleton, definitions pending."
-ms.date: 2026-11-06
+description: "Fluent 2, 6.6 Button: 5 terms."
+ms.date: 2026-11-19
 ---
 
 # 6.6 Button
@@ -10,11 +10,11 @@ ms.date: 2026-11-06
 
 | Term | Definition | 中文翻译 | Source |
 |---|---|---|---|
-| **Button**<br>按钮 | (Definition pending) | （定义待补） | [Microsoft, n.d., "Button"](https://fluent2.microsoft.design/components/web/react/core/button/usage) |
-| **Split button**<br>拆分按钮 | (Definition pending) | （定义待补） | [Microsoft, n.d., "Button", Types](https://fluent2.microsoft.design/components/web/react/core/button/usage#types) |
-| **Menu button**<br>菜单按钮 | (Definition pending) | （定义待补） | [Microsoft, n.d., "Button", Types](https://fluent2.microsoft.design/components/web/react/core/button/usage#types) |
-| **Compound button**<br>复合按钮 | (Definition pending) | （定义待补） | [Microsoft, n.d., "Button", Types](https://fluent2.microsoft.design/components/web/react/core/button/usage#types) |
-| **Toggle button**<br>切换按钮 | (Definition pending) | （定义待补） | [Microsoft, n.d., "Button", Behavior](https://fluent2.microsoft.design/components/web/react/core/button/usage#behavior) |
+| **Button**<br>按钮 | "A button triggers **a single action or event**. Use buttons for **important actions** like submitting a response, committing a change, or moving to the next step." | 按钮触发**单个操作或事件**。按钮用于**重要的操作**，比如提交回复、提交更改或进入下一步。 | [Microsoft, n.d., "Button"](https://fluent2.microsoft.design/components/web/react/core/button/usage#:~:text=A%20button%20triggers%20a%20single%20action) |
+| **Split button**<br>拆分按钮 | "A split button lets someone take **one of several related actions**. The dominant action is the button label and additional actions are **tucked away in a menu**." | 拆分按钮让用户执行**几个相关操作中的一个**。主操作是按钮标签，其他操作**收在一个菜单里**。 | [Microsoft, n.d., "Button", Types](https://fluent2.microsoft.design/components/web/react/core/button/usage#:~:text=A%20split%20button%20lets%20someone%20take) |
+| **Menu button**<br>菜单按钮 | "A menu button **toggles the display of a menu of options**. Unlike the split button, the menu button **does not surface a primary action**." | 菜单按钮**切换选项菜单的显示**。与拆分按钮不同，菜单按钮**不直接露出主操作**。 | [Microsoft, n.d., "Button", Types](https://fluent2.microsoft.design/components/web/react/core/button/usage#:~:text=A%20menu%20button%20toggles%20the%20display) |
+| **Compound button**<br>复合按钮 | "A compound button includes **a main title** and **an additional description of the title**. Use it when it’s helpful to include more detail." | 复合按钮包含**一个主标题**和**对标题的补充描述**。需要多给些细节时使用。 | [Microsoft, n.d., "Button", Types](https://fluent2.microsoft.design/components/web/react/core/button/usage#:~:text=A%20compound%20button%20includes%20a%20main) |
+| **Toggle button**<br>切换按钮 | "A toggle button is **a two-state behavior** that switches a state **between on and off**." | 切换按钮是**一种双态行为**，让状态**在开和关之间**切换。 | [Microsoft, n.d., "Button", Behavior](https://fluent2.microsoft.design/components/web/react/core/button/usage#:~:text=A%20toggle%20button%20is%20a%20two-state) |
 
 ## References
 

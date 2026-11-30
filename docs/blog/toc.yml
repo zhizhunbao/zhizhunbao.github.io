@@ -15,6 +15,10 @@ items:
       href: learning/2025/ai-course-exam-crisis.md
 - name: "Projects"
   items:
+  - name: "2026"
+    items:
+    - name: "The First Payment"
+      href: projects/2026/the-first-payment.md
   - name: "2025"
     items:
     - name: "The City of Ottawa AI Chatbot"
@@ -37,6 +41,8 @@ items:
     items:
     - name: "The Full Stack Midterm Project"
       href: interview/2026/full-stack-midterm-project.md
+    - name: "The First Payment"
+      href: interview/2026/the-first-payment.md
   - name: "2025"
     items:
     - name: "The AI Course Exam Crisis"

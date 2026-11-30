@@ -15,8 +15,12 @@ items:
     href: wcag-2-2/toc.yml
 - name: Email clients
   items:
+  - name: Gmail
+    href: gmail/toc.yml
   - name: Outlook
     href: outlook/toc.yml
+  - name: Yahoo Mail
+    href: yahoo-mail/toc.yml
 - name: UI
   items:
   - name: Apple Human Interface Guidelines
@@ -27,3 +31,6 @@ items:
     href: material-design/index.md
 - name: UX
   href: ux/index.md
+  items:
+  - name: Microsoft HAX Toolkit
+    href: hax-toolkit/toc.yml

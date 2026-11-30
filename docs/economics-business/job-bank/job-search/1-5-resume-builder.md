@@ -1,10 +1,15 @@
 ---
 title: "1.5 Resume Builder"
-description: "Job Bank, 1.5 Resume Builder: 5 terms."
-ms.date: 2026-11-06
+description: "Job Bank, 1.5 Resume Builder: 5 terms; the two templates and their sections are 1.5.1 and 1.5.2."
+ms.date: 2026-11-14
 ---
 
 # 1.5 Resume Builder
+
+Parts:
+
+- [1.5.1 Traditional Template](1-5-1-traditional-template.md)
+- [1.5.2 For Youth and Recent Graduates Template](1-5-2-for-youth-and-recent-graduates-template.md)
 
 ## Glossary
 

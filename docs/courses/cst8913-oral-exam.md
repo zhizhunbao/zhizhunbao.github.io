@@ -1,7 +1,7 @@
 ---
 title: "CST8913 Oral Exam: MapleCare Case"
-description: "CST8913 final oral exam case: the professor's MapleCare Health Network case study (published 2026-11-27), headings in the order of the document, descriptions in his own words. Local review page, not for publishing."
-ms.date: 2026-11-27
+description: "CST8913 final oral exam case: the professor's MapleCare Health Network case study (published 2026-11-27), headings in the order of the document, descriptions in his own words, then practice questions for each section with keyword answers. Local review page, not for publishing."
+ms.date: 2026-11-30
 ---
 
 # CST8913 Oral Exam: MapleCare Case
@@ -643,3 +643,203 @@ MapleCare 靠收购扩张。每家诊所以前各用各的 IT 方案；中央 IT
 |  | **Autoscaling** | enable autoscaling where appropriate. | 合适的地方开自动扩缩 |  |
 | **Cost** |  | Evaluate cost optimization opportunities. | 评估成本优化机会 |  |
 | **Decommission** |  | Decommission on-prem workloads and hardware. | 淘汰本地工作负载和硬件 |  |
+
+## 2. Oral Exam Practice
+
+每节对应上面同号的案例章节。问题是口试可能问的；答案只给分类和关键词，考场上现场组句。
+
+### 2.1 Organization overview
+
+| Question | Category | Keyword | 中文翻译 | 缩写 |
+|---|---|---|---|---|
+| Why does the fragmented environment matter for the migration?<br>碎片化的环境对迁移有什么影响？ | **Inventory** | **Unknown workloads** | 不清楚到底有哪些工作负载 |  |
+|  |  | **Hidden dependencies** | 隐藏的依赖关系 |  |
+|  | **Standardize** | **One landing zone** | 一个统一的着陆区 |  |
+|  |  | **Two AD domains** | 两个 AD 域要合并 | AD 即 Active Directory，活动目录。 |
+| Which cloud and regions would you choose?<br>选哪家云、哪些区域？ | **Azure** | **Microsoft Entra ID already in use** | 已经在用 Microsoft Entra ID |  |
+|  |  | **Windows Server and SQL Server** | 现有 Windows Server 和 SQL Server | SQL 即 Structured Query Language，结构化查询语言。 |
+|  | **Regions** | **Canada Central** | 加拿大中部（多伦多），主区域 |  |
+|  |  | **Canada East** | 加拿大东部（魁北克城），灾备区域 |  |
+
+### 2.2 Current IT Landscape (On-Premises)
+
+| Question | Category | Keyword | 中文翻译 | 缩写 |
+|---|---|---|---|---|
+| How would you discover and assess the 120 VMs?<br>怎样发现和评估这 120 台虚拟机？ | **Azure Migrate** | **Azure Migrate appliance** | Azure Migrate 设备，无代理发现 VMware 虚拟机 | VM 即 virtual machine，虚拟机。 |
+|  |  | **Dependency analysis** | 依赖分析 |  |
+|  | **Assessment** | **Azure readiness** | 是否能上 Azure |  |
+|  |  | **Right-sizing** | 按实际用量定规格 |  |
+|  |  | **Cost estimation** | 成本估算 |  |
+| How do the clinics reach the cloud instead of the MPLS WAN?<br>诊所怎样连到云上，代替 MPLS 广域网？ | **Clinics** | **Azure Virtual WAN** | Azure 虚拟广域网，汇聚 18 家诊所 | MPLS 即 Multiprotocol Label Switching，多协议标签交换。<br>WAN 即 wide area network，广域网。 |
+|  |  | **Site-to-site VPN** | 站点到站点 VPN | VPN 即 virtual private network，虚拟专用网络。 |
+|  | **Head office** | **Azure ExpressRoute** | Azure 专线 |  |
+|  | **Internet breakout** | **Azure Firewall** | 在中心网络统一出口 |  |
+| How do you handle the two AD domains and the local accounts?<br>两个 AD 域和各应用里的本地账户怎么处理？ | **Hybrid identity** | **Microsoft Entra Connect Sync** | 把本地 AD 同步到 Microsoft Entra ID | AD 即 Active Directory，活动目录。 |
+|  |  | **Password hash synchronization** | 密码哈希同步 |  |
+|  | **Accounts** | **Single sign-on** | 单点登录，替代本地账户 |  |
+|  |  | **Consolidate legacy.clinic.local** | 把 legacy.clinic.local 并入主域 |  |
+| What replaces tape backup?<br>用什么代替磁带备份？ | **Azure Backup** | **Recovery Services vault** | 恢复服务保管库 |  |
+|  |  | **Geo-redundant storage** | 异地冗余存储，仍在加拿大 |  |
+
+### 2.3 Key Applications
+
+| Question | Category | Keyword | 中文翻译 | 缩写 |
+|---|---|---|---|---|
+| Which R and which services for the EMR?<br>EMR 用哪个 R、哪些服务？ | **Rehost** | **Azure Virtual Machines** | Azure 虚拟机，跑 IIS 加 .NET 应用服务器 | EMR 即 Electronic Medical Record，电子病历。<br>IIS 即 Internet Information Services，微软的 Web 服务器。 |
+|  |  | **SQL Server on Azure VMs** | Azure 虚拟机上的 SQL Server | SQL 即 Structured Query Language，结构化查询语言。<br>VM 即 virtual machine，虚拟机。 |
+|  |  | **Always On availability groups** | Always On 可用性组，替代两节点集群 |  |
+|  | **Vendor** | **IaaS VMs only** | 厂商只支持 IaaS 虚拟机 | IaaS 即 Infrastructure as a Service，基础设施即服务。<br>VM 即 virtual machine，虚拟机。 |
+|  | **RPO under 1 hour, RTO under 2 hours** | **Azure Site Recovery** | Azure Site Recovery，复制到第二区域 | RPO 即 recovery point objective，恢复点目标。<br>RTO 即 recovery time objective，恢复时间目标。 |
+|  |  | **Canada East** | 加拿大东部，灾备区域 |  |
+| How do you store 120 TB of images?<br>120 TB 影像怎么存？ | **Azure Blob Storage** | **Hot tier** | 热层，新影像 | TB 即 terabyte，太字节。 |
+|  |  | **Cool tier and Cold tier** | 冷层和更冷层，少访问的影像 |  |
+|  |  | **Archive tier** | 存档层，很旧的影像 |  |
+|  | **Lifecycle management** | **Move by age** | 按时间自动降层 |  |
+|  | **Initial transfer** | **Azure Data Box** | Azure Data Box，离线搬运大数据量 |  |
+| What happens to the intranet and the file servers?<br>内网和文件服务器怎么迁？ | **Replatform** | **SharePoint Online** | SharePoint Online，替代 SharePoint 2013 |  |
+|  |  | **SharePoint Migration Tool** | SharePoint 迁移工具 |  |
+|  |  | **Azure Files** | Azure 文件共享，替代部门共享盘 |  |
+|  |  | **Azure File Sync** | Azure 文件同步，诊所保留本地缓存 |  |
+| How do you fix the patient portal's peak-time problems?<br>患者门户高峰时段的性能问题怎么解决？ | **Refactor** | **Azure App Service** | Azure 应用服务，跑 PHP | PHP 即 PHP: Hypertext Preprocessor，一种 Web 脚本语言。 |
+|  |  | **Autoscale** | 自动扩缩，应对晚上和周末高峰 |  |
+|  |  | **Azure Database for MySQL flexible server** | Azure MySQL 灵活服务器，托管数据库 |  |
+|  | **Front end** | **Azure Front Door** | Azure Front Door，全局入口和缓存 |  |
+|  |  | **Web Application Firewall** | Web 应用防火墙 |  |
+| What about scheduling and billing?<br>排班和计费系统怎么办？ | **Retain** | **12 to 18 months** | 先留在本地 12 到 18 个月 |  |
+|  | **Replace** | **Vendor SaaS** | 换成厂商的 SaaS 版本 | SaaS 即 Software as a Service，软件即服务。 |
+|  | **Risk** | **Double migration** | 避免迁两次 |  |
+
+### 2.4 Security & Compliance
+
+| Question | Category | Keyword | 中文翻译 | 缩写 |
+|---|---|---|---|---|
+| How do you keep patient data in Canada?<br>怎样保证病人数据留在加拿大？ | **Azure Policy** | **Allowed locations** | 允许的区域，只放 Canada Central 和 Canada East |  |
+|  | **Replication** | **Paired regions** | 配对区域，两个都在加拿大 |  |
+| How do you give strong access control?<br>怎样做到严格的访问控制？ | **Least privilege** | **Azure RBAC** | Azure 基于角色的访问控制 | RBAC 即 role-based access control，基于角色的访问控制。 |
+|  |  | **Microsoft Entra Privileged Identity Management** | 特权身份管理，管理员权限按需临时开启 |  |
+|  | **Sign-in** | **Microsoft Entra Conditional Access** | 条件访问，强制多重身份验证 |  |
+| How do you audit access to patient data?<br>怎样审计对病人数据的访问？ | **Logs** | **Microsoft Entra sign-in logs** | Microsoft Entra 登录日志 |  |
+|  |  | **SQL Server Audit** | SQL Server 审计，记录谁读了 EMR 数据 | SQL 即 Structured Query Language，结构化查询语言。<br>EMR 即 Electronic Medical Record，电子病历。 |
+|  |  | **Log Analytics workspace** | Log Analytics 工作区，集中存放日志 |  |
+|  | **SIEM** | **Microsoft Sentinel** | Microsoft Sentinel，分析日志并告警 | SIEM 即 security information and event management，安全信息和事件管理。 |
+| How do you fix the current issues?<br>现有的三个问题怎么解决？ | **Patching** | **Azure Update Manager** | Azure 更新管理器，统一打补丁 |  |
+|  | **Segmentation** | **Network security groups** | 网络安全组，按层隔离 | NSG 即 network security group，网络安全组。 |
+|  | **Provisioning** | **Microsoft Entra ID Governance** | 身份治理的生命周期工作流，自动开通和停用账户 |  |
+| How do you prepare for the yearly audit?<br>每年的第三方审计怎么准备？ | **Microsoft Defender for Cloud** | **Regulatory compliance dashboard** | 法规合规仪表板 |  |
+|  | **Audit reports** | **Service Trust Portal** | 服务信任门户，下载 Azure 的审计报告 |  |
+
+### 2.5 Operations & Monitoring
+
+| Question | Category | Keyword | 中文翻译 | 缩写 |
+|---|---|---|---|---|
+| How do you replace the separate monitoring tools?<br>怎样把分散的监控工具合成一套？ | **Azure Monitor** | **Azure Monitor Agent** | Azure Monitor 代理，收集服务器数据 |  |
+|  |  | **VM insights** | 虚拟机见解 | VM 即 virtual machine，虚拟机。 |
+|  |  | **Application Insights** | 应用见解，监控患者门户 |  |
+|  |  | **Log Analytics workspace** | Log Analytics 工作区，一处查询 |  |
+|  | **Alerts** | **Action groups** | 操作组，告警通知谁、做什么 |  |
+| How do you automate the manual processes?<br>手工流程怎样自动化？ | **DR tests** | **Test failover** | Azure Site Recovery 的测试故障转移，不影响生产 | DR 即 disaster recovery，灾难恢复。 |
+|  | **Patch cycles** | **Maintenance configurations** | Azure Update Manager 的维护配置，按计划打补丁 |  |
+|  | **Backup verification** | **Azure Backup reports** | Azure 备份报告 |  |
+|  | **Custom scripts** | **Azure Automation runbooks** | Azure 自动化运行手册 |  |
+
+### 2.6 Business Drivers for Cloud Migration
+
+| Question | Category | Keyword | 中文翻译 | 缩写 |
+|---|---|---|---|---|
+| How does the cloud answer each driver?<br>上云怎样回应每个驱动因素？ | **Reduce Data Center Risk & Cost** | **No SAN refresh** | 不用再换 SAN | SAN 即 Storage Area Network，存储区域网络。 |
+|  |  | **CapEx to OpEx** | 资本支出变运营支出，按用量付费 | CapEx 即 capital expenditure，资本支出。<br>OpEx 即 operational expenditure，运营支出。 |
+|  |  | **Azure Hybrid Benefit** | Azure 混合权益，沿用 Windows Server 和 SQL Server 许可证 | SQL 即 Structured Query Language，结构化查询语言。 |
+|  | **Improve Availability & Resilience** | **Availability zones** | 可用区，Canada Central 里的多个机房 |  |
+|  |  | **Second region** | 第二区域，Canada East 做故障转移 |  |
+|  | **Enable Innovation** | **Azure Health Data Services** | Azure 医疗数据服务，FHIR 格式 | FHIR 即 Fast Healthcare Interoperability Resources，医疗数据互通标准。 |
+|  |  | **Microsoft Fabric** | Microsoft Fabric，病人结局分析 |  |
+|  |  | **Azure Communication Services** | Azure 通信服务，远程问诊视频和预约提醒 |  |
+|  | **Standardize & Simplify IT** | **Bicep** | Bicep，基础设施即代码 |  |
+|  |  | **Pipelines** | 自动化部署管道 |  |
+
+### 2.7 Migration Goals & Scope
+
+| Question | Category | Keyword | 中文翻译 | 缩写 |
+|---|---|---|---|---|
+| How do you meet each goal?<br>每个目标怎样实现？ | **Decommission** | **Phase 5** | 第 5 阶段淘汰本地数据中心 |  |
+|  | **High availability** | **Availability zones** | 可用区，EMR 和患者门户跨机房 | EMR 即 Electronic Medical Record，电子病历。 |
+|  |  | **Azure Load Balancer** | Azure 负载均衡器，分发到 4 台 EMR 应用服务器 | EMR 即 Electronic Medical Record，电子病历。 |
+|  | **Cloud-native portal** | **Azure App Service** | Azure 应用服务 |  |
+|  | **Central logging and security** | **Microsoft Sentinel** | Microsoft Sentinel |  |
+|  | **Backup and DR** | **Azure Site Recovery** | Azure Site Recovery，跨加拿大的两个区域 | DR 即 disaster recovery，灾难恢复。 |
+
+### 2.8 Not everything moves at once:
+
+| Question | Category | Keyword | 中文翻译 | 缩写 |
+|---|---|---|---|---|
+| Why not move everything at once?<br>为什么不一次全迁？ | **Risk** | **Pilot first** | 先试点，再迁核心系统 |  |
+|  | **Dependencies** | **Migration waves** | 按依赖分批迁移 |  |
+|  | **Vendor** | **SaaS in 12 to 18 months** | 排班和计费系统 12 到 18 个月后有 SaaS | SaaS 即 Software as a Service，软件即服务。 |
+|  | **Skills** | **Learn on pilots** | 团队在试点中学 |  |
+| What happens to the out-of-scope items?<br>范围外的东西怎么处理？ | **Low-value apps** | **Retire** | 退役，不迁移 |  |
+|  | **Very old archive data** | **Offline on request** | 留在离线存储，需要时再取 |  |
+|  |  | **Archive tier** | 或放到 Blob 存档层 |  |
+
+### 2.9 Constraints & Challenges
+
+| Question | Category | Keyword | 中文翻译 | 缩写 |
+|---|---|---|---|---|
+| How do you cut over the EMR within 2 hours?<br>EMR 怎样在 2 小时内完成切换？ | **Azure Migrate** | **Continuous replication** | 持续复制，切换前数据已同步 | EMR 即 Electronic Medical Record，电子病历。 |
+|  |  | **Test migration** | 测试迁移，先演练 |  |
+|  | **Cutover** | **Off-hours window** | 非工作时间的窗口 |  |
+|  |  | **Rollback plan** | 回退方案，本地系统先不关 |  |
+| How do clinics keep fast access to the EMR?<br>诊所怎样保持快速访问 EMR？ | **Connectivity** | **Azure ExpressRoute** | Azure 专线 | EMR 即 Electronic Medical Record，电子病历。 |
+|  |  | **Site-to-site VPN** | 站点到站点 VPN | VPN 即 virtual private network，虚拟专用网络。 |
+|  | **Region** | **Canada Central** | 离安大略最近的区域 |  |
+|  | **Pilot** | **Latency testing** | 试点时测延迟 |  |
+| How do you work with the EMR vendor?<br>怎样和 EMR 厂商配合？ | **Vendor** | **IaaS VMs** | 只支持 IaaS 虚拟机，所以重新托管 | IaaS 即 Infrastructure as a Service，基础设施即服务。<br>VM 即 virtual machine，虚拟机。<br>EMR 即 Electronic Medical Record，电子病历。 |
+|  |  | **Performance testing** | 厂商参与性能测试 |  |
+|  |  | **Consulting fees** | 咨询费计入预算 |  |
+| How do you close the skill gaps?<br>团队技能不足怎么办？ | **Training** | **Microsoft Learn** | Microsoft Learn 学习路径 |  |
+|  |  | **Infrastructure as Code** | 基础设施即代码 | IaC 即 Infrastructure as Code，基础设施即代码。 |
+|  | **Practice** | **Pilot migrations** | 在试点迁移中练手 |  |
+| How do you satisfy the privacy officer?<br>怎样过隐私官这一关？ | **Approval** | **Phase 1 sign-off** | 第 1 阶段就让隐私官审批迁移计划 |  |
+|  | **Evidence** | **Allowed locations** | 允许的区域策略 |  |
+|  |  | **Access logs** | 病人数据的访问日志 |  |
+
+### 2.10 Target Cloud Architecture (High-Level Vision)
+
+![Ready, in its terms and sections: Platform landing zone, Workload landing zones, Accelerators, Custom build, Design principles, Journey to the target architecture, Design areas (expanded into Azure billing and Active Directory tenant, Identity and access management, Resource organization, Network topology and connectivity, Security, Management, Governance, Platform automation and DevOps), Implementation options (expanded into Azure Landing Zones IaC Accelerator, Azure platform landing zone portal accelerator), Align, Enhance, Prepare your landing zone for migration.](../cloud/azure/cloud-adoption-framework/media/ready.png)
+
+| Question | Category | Keyword | 中文翻译 | 缩写 |
+|---|---|---|---|---|
+| What does the landing zone contain?<br>着陆区里有什么？ | **Resource organization** | **Management groups** | 管理组 |  |
+|  |  | **Prod and Non-prod subscriptions** | 生产和非生产分开的订阅 | Prod 即 production，生产环境。<br>Non-prod 即 non-production，非生产环境。 |
+|  | **Hub** | **Azure Firewall** | Azure 防火墙 |  |
+|  |  | **Azure Bastion** | Azure Bastion，管理员远程登录 |  |
+|  |  | **Azure VPN Gateway** | Azure VPN 网关 | VPN 即 virtual private network，虚拟专用网络。 |
+|  | **Spokes** | **Peered VNets** | 对等互连的虚拟网络，每个工作负载一个 | VNet 即 virtual network，虚拟网络。 |
+| How are the web, app and data tiers separated?<br>Web 层、应用层、数据层怎样隔离？ | **Subnets** | **One subnet per tier** | 每层一个子网 |  |
+|  | **Rules** | **Network security groups** | 网络安全组，只放行上一层 | NSG 即 network security group，网络安全组。 |
+| Which guardrails would you enforce?<br>要设哪些护栏？ | **Azure Policy** | **Allowed locations** | 允许的区域 |  |
+|  |  | **Required tags** | 必填标签 |  |
+|  |  | **Naming convention** | 命名规范 |  |
+|  | **Keys** | **Azure Key Vault** | Azure 密钥保管库，客户管理的密钥 |  |
+| How do you deploy with code?<br>怎样用代码部署？ | **IaC** | **Bicep** | Bicep 模板 | IaC 即 Infrastructure as Code，基础设施即代码。 |
+|  | **Pipelines** | **Azure Pipelines or GitHub Actions** | Azure Pipelines 或 GitHub Actions |  |
+
+### 2.11 Migration Phases
+
+![Plan: the Discovery and Assessment tool and the retired Movere, then Assessment with its settings (Performance-based, Group, Target location, Sizing criteria, Performance history, Comfort factor), then Azure readiness with its four readiness categories (Ready for Azure, Conditionally ready for Azure, Not ready for Azure, Readiness unknown), then Right-sizing, Azure cost estimation with its two parts (Compute cost, Storage cost), Dependency analysis with its two options (Agentless dependency analysis, Agent-based dependency analysis).](../cloud/azure/migration/media/plan.png)
+
+| Question | Category | Keyword | 中文翻译 | 缩写 |
+|---|---|---|---|---|
+| What happens in each phase?<br>每个阶段做什么、用什么？ | **1 Assessment & Discovery** | **Azure Migrate** | Azure Migrate，发现和评估 |  |
+|  |  | **6/7 Rs per app** | 每个应用定一个 R |  |
+|  |  | **Privacy officer approval** | 隐私官审批 |  |
+|  | **2 Landing Zone & Foundation** | **Azure landing zone accelerator** | Azure 着陆区加速器 |  |
+|  |  | **Microsoft Entra Connect Sync** | Microsoft Entra Connect 同步 |  |
+|  |  | **Azure Virtual WAN** | Azure 虚拟广域网，连诊所 | WAN 即 wide area network，广域网。 |
+|  | **3 Pilot Migrations** | **EMR test environment** | EMR 测试环境 | EMR 即 Electronic Medical Record，电子病历。 |
+|  |  | **Validate monitoring and backup** | 验证监控和备份 |  |
+|  | **4 Core Workload Migrations** | **EMR cutover in 2 hours** | EMR 在 2 小时内切换 | EMR 即 Electronic Medical Record，电子病历。 |
+|  |  | **PACS with Azure Data Box** | PACS 影像用 Azure Data Box 搬 | PACS 即 Picture Archiving and Communication System，医学影像存储与传输系统。 |
+|  |  | **Portal on Azure App Service** | 患者门户上 Azure 应用服务 |  |
+|  | **5 Optimization & Decommission** | **Azure Advisor** | Azure 顾问，规格和成本建议 |  |
+|  |  | **Azure Reservations** | Azure 预留实例 |  |
+|  |  | **Decommission data center** | 淘汰本地数据中心 |  |

@@ -54,6 +54,8 @@
 .content img[src$=".webp"] { width: 100%; }
 .content strong { font-weight: 600; }
 .content code { font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, Courier, monospace; font-size: .875em; padding: .1em .2em; border-radius: 3px; background: var(--theme-inline-code); }
+.content pre > code { display: block; padding: .75em 1em; overflow-x: auto; line-height: 1.5; }
+.content td strong + br + em { font-style: normal; color: var(--theme-text-subtle); }
 
 /* Heading anchors: 30px gutter on the left, link icon on hover */
 .heading-wrapper { position: relative; margin: 20px 0 20px -30px; }
@@ -189,6 +191,9 @@ body { line-height: 1.75; }
 .content table.kb-terms td mjx-container.kb-wide { display: inline-block; vertical-align: middle; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
 .content table.kb-terms td mjx-container.kb-wide[display="true"] { display: block; }
 .content table.kb-terms td:nth-child(4) { font-size: 13px; color: var(--theme-text-subtle); }
+
+/* Status tables (the Offer2PR diary, last header 状态): the label and status columns stay on one line */
+.content table.kb-status th, .content table.kb-status td:first-child, .content table.kb-status td:last-child { white-space: nowrap; }
 
 /* Coverage tables (Week | Group | Terms in the course | Source): same widths in every course table */
 .content table.kb-coverage { table-layout: fixed; }

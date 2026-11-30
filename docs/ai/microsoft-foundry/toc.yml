@@ -1,0 +1,161 @@
+items:
+- name: "0. Overview"
+  href: index.md
+- name: "1. What is Microsoft Foundry?"
+  href: 1-what-is-microsoft-foundry.md
+- name: "2. Product and capability map"
+  href: 2-product-and-capability-map.md
+- name: "3. Capability reference"
+  href: 3-capability-reference.md
+- name: "4. Get started"
+  href: 4-get-started.md
+  items:
+  - name: "4.1 Quickstarts"
+    href: 4-1-quickstarts.md
+  - name: "4.2 Create Foundry resources"
+    href: 4-2-create-foundry-resources.md
+  - name: "4.3 Tutorial: Idea to prototype"
+    href: 4-3-tutorial-idea-to-prototype.md
+  - name: "4.4 What do you want to build?"
+    href: 4-4-what-do-you-want-to-build.md
+  - name: "4.5 Explore and migrate"
+    href: 4-5-explore-and-migrate.md
+- name: "5. Developer tools and integrations"
+  href: 5-developer-tools-and-integrations.md
+  items:
+  - name: "5.1 Set up your developer environment"
+    href: 5-1-set-up-your-developer-environment.md
+  - name: "5.2 Playgrounds and quick evaluation"
+    href: 5-2-playgrounds-and-quick-evaluation.md
+  - name: "5.3 Azure Developer CLI"
+    href: 5-3-azure-developer-cli.md
+  - name: "5.4 Foundry Toolkit for Visual Studio Code"
+    href: 5-4-foundry-toolkit-for-visual-studio-code.md
+  - name: "5.5 Coding agents"
+    href: 5-5-coding-agents.md
+  - name: "5.6 SDKs and APIs"
+    href: 5-6-sdks-and-apis.md
+  - name: "5.7 Start from a template"
+    href: 5-7-start-from-a-template.md
+  - name: "5.8 Foundry samples on GitHub"
+    href: 5-8-foundry-samples-on-github.md
+  - name: "5.9 Develop with LangChain and LangGraph"
+    href: 5-9-develop-with-langchain-and-langgraph.md
+  - name: "5.10 Foundry MCP Server (preview)"
+    href: 5-10-foundry-mcp-server-preview.md
+  - name: "5.11 Fireworks on Foundry"
+    href: 5-11-fireworks-on-foundry.md
+- name: "6. Models"
+  href: 6-models.md
+  items:
+  - name: "6.1 Overview"
+    href: 6-1-overview.md
+  - name: "6.2 Explore Foundry Models"
+    href: 6-2-explore-foundry-models.md
+  - name: "6.3 Quota limits and region availability"
+    href: 6-3-quota-limits-and-region-availability.md
+  - name: "6.4 Offers, deployment types, and pricing"
+    href: 6-4-offers-deployment-types-and-pricing.md
+  - name: "6.5 Model deployment"
+    href: 6-5-model-deployment.md
+  - name: "6.6 Model support"
+    href: 6-6-model-support.md
+  - name: "6.7 Develop with AI models"
+    href: 6-7-develop-with-ai-models.md
+  - name: "6.8 Model capabilities"
+    href: 6-8-model-capabilities.md
+  - name: "6.9 Fine-tuning"
+    href: 6-9-fine-tuning.md
+  - name: "6.10 Development best practices"
+    href: 6-10-development-best-practices.md
+- name: "7. Agents"
+  href: 7-agents.md
+  items:
+  - name: "7.1 Overview"
+    href: 7-1-overview.md
+  - name: "7.2 Concepts"
+    href: 7-2-concepts.md
+  - name: "7.3 Prompt agents"
+    href: 7-3-prompt-agents.md
+  - name: "7.4 Hosted agents"
+    href: 7-4-hosted-agents.md
+  - name: "7.5 Autopilots"
+    href: 7-5-autopilots.md
+  - name: "7.6 Publish and share"
+    href: 7-6-publish-and-share.md
+  - name: "7.7 Reference"
+    href: 7-7-reference.md
+- name: "8. Toolboxes"
+  href: 8-toolboxes.md
+  items:
+  - name: "8.1 Overview"
+    href: 8-1-overview.md
+  - name: "8.2 Create and manage a toolbox"
+    href: 8-2-create-and-manage-a-toolbox.md
+  - name: "8.3 Add tools and skills"
+    href: 8-3-add-tools-and-skills.md
+  - name: "8.4 Tool search"
+    href: 8-4-tool-search.md
+  - name: "8.5 Manage toolbox"
+    href: 8-5-manage-toolbox.md
+- name: "9. Observability"
+  href: 9-observability.md
+  items:
+  - name: "9.1 Overview"
+    href: 9-1-overview.md
+  - name: "9.2 Monitoring"
+    href: 9-2-monitoring.md
+  - name: "9.3 Tracing"
+    href: 9-3-tracing.md
+  - name: "9.4 Troubleshooting"
+    href: 9-4-troubleshooting.md
+- name: "10. Evaluation"
+  href: 10-evaluation.md
+  items:
+  - name: "10.1 Overview"
+    href: 10-1-overview.md
+  - name: "10.2 Permissions for evaluation workflows"
+    href: 10-2-permissions-for-evaluation-workflows.md
+  - name: "10.3 Rate limits and regions"
+    href: 10-3-rate-limits-and-regions.md
+  - name: "10.4 Virtual network support"
+    href: 10-4-virtual-network-support.md
+  - name: "10.5 Safety evaluations transparency note"
+    href: 10-5-safety-evaluations-transparency-note.md
+  - name: "10.6 Supported evaluators"
+    href: 10-6-supported-evaluators.md
+  - name: "10.7 Evaluation datasets"
+    href: 10-7-evaluation-datasets.md
+  - name: "10.8 Run evaluations"
+    href: 10-8-run-evaluations.md
+  - name: "10.9 AI red teaming"
+    href: 10-9-ai-red-teaming.md
+  - name: "10.10 Evaluations in CI/CD pipelines"
+    href: 10-10-evaluations-in-ci-cd-pipelines.md
+- name: "11. Optimization"
+  href: 11-optimization.md
+  items:
+  - name: "11.1 Optimize agents overview"
+    href: 11-1-optimize-agents-overview.md
+  - name: "11.2 Understand optimizer costs and token usage"
+    href: 11-2-understand-optimizer-costs-and-token-usage.md
+  - name: "11.3 Run optimizations"
+    href: 11-3-run-optimizations.md
+- name: "12. Trust and safety"
+  href: 12-trust-and-safety.md
+  items:
+  - name: "12.1 Guardrails and controls"
+    href: 12-1-guardrails-and-controls.md
+  - name: "12.2 Responsible AI"
+    href: 12-2-responsible-ai.md
+- name: "13. Manage and operate"
+  href: 13-manage-and-operate.md
+  items:
+  - name: "13.1 Set up and configure"
+    href: 13-1-set-up-and-configure.md
+  - name: "13.2 Govern at scale"
+    href: 13-2-govern-at-scale.md
+  - name: "13.3 Security and governance"
+    href: 13-3-security-and-governance.md
+  - name: "13.4 Operate and support"
+    href: 13-4-operate-and-support.md

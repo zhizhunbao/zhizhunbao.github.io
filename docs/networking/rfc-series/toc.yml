@@ -4,6 +4,27 @@ items:
 - name: "Applications and Real-Time Area"
   href: applications-and-real-time-area/index.md
   items:
+  - name: "RFC 2369 The Use of URLs as Meta-Syntax for Core Mail List Commands and Their Transport Through Message Header Fields"
+    href: applications-and-real-time-area/rfc2369/index.md
+    items:
+    - name: "1. Introduction"
+      href: applications-and-real-time-area/rfc2369/1-introduction.md
+    - name: "2. The Command Syntax"
+      href: applications-and-real-time-area/rfc2369/2-the-command-syntax.md
+    - name: "3. The List Header Fields"
+      href: applications-and-real-time-area/rfc2369/3-the-list-header-fields.md
+    - name: "4. Supporting Nested Lists"
+      href: applications-and-real-time-area/rfc2369/4-supporting-nested-lists.md
+    - name: "5. Security Considerations"
+      href: applications-and-real-time-area/rfc2369/5-security-considerations.md
+    - name: "6. Acknowledgements"
+      href: applications-and-real-time-area/rfc2369/6-acknowledgements.md
+    - name: "A. Background Discussion"
+      href: applications-and-real-time-area/rfc2369/a-background-discussion.md
+    - name: "B. Client Implementation"
+      href: applications-and-real-time-area/rfc2369/b-client-implementation.md
+    - name: "References"
+      href: applications-and-real-time-area/rfc2369/references.md
   - name: "RFC 6455 The WebSocket Protocol"
     href: applications-and-real-time-area/rfc6455/index.md
     items:
@@ -35,6 +56,27 @@ items:
       href: applications-and-real-time-area/rfc6455/13-acknowledgements.md
     - name: "14. References"
       href: applications-and-real-time-area/rfc6455/14-references.md
+  - name: "RFC 8058 Signaling One-Click Functionality for List Email Headers"
+    href: applications-and-real-time-area/rfc8058/index.md
+    items:
+    - name: "1. Introduction and Motivation"
+      href: applications-and-real-time-area/rfc8058/1-introduction-and-motivation.md
+    - name: "2. Definitions"
+      href: applications-and-real-time-area/rfc8058/2-definitions.md
+    - name: "3. Implementation"
+      href: applications-and-real-time-area/rfc8058/3-implementation.md
+    - name: "4. Additional Requirements"
+      href: applications-and-real-time-area/rfc8058/4-additional-requirements.md
+    - name: "5. Header Syntax"
+      href: applications-and-real-time-area/rfc8058/5-header-syntax.md
+    - name: "6. Security Considerations"
+      href: applications-and-real-time-area/rfc8058/6-security-considerations.md
+    - name: "7. IANA Considerations"
+      href: applications-and-real-time-area/rfc8058/7-iana-considerations.md
+    - name: "8. Examples"
+      href: applications-and-real-time-area/rfc8058/8-examples.md
+    - name: "9. Normative References"
+      href: applications-and-real-time-area/rfc8058/9-normative-references.md
   - name: "RFC 9309 Robots Exclusion Protocol"
     href: applications-and-real-time-area/rfc9309/index.md
     items:

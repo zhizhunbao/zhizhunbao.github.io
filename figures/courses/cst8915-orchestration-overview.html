@@ -1,0 +1,118 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Point: without an orchestrator people run containers on many hosts by hand; an orchestrator automates eight tasks in five groups, and Kubernetes does each with a part from Lecture 9. -->
+<style>
+  body { margin: 0; background: #fff; font-family: "Segoe UI", sans-serif; }
+  #fig { display: inline-block; padding: 4px; }
+  text { font-family: "Segoe UI", sans-serif; fill: #222; }
+  .t { font-size: 16px; font-weight: 600; }
+  .s { font-size: 13px; fill: #444; }
+  .g { font-size: 18px; font-weight: 600; fill: #0f6cbd; }
+  .h { font-size: 15px; font-weight: 600; fill: #555; }
+  .r { font-size: 15px; font-weight: 600; fill: #c50f1f; }
+  .item { fill: #f3f7fd; stroke: #0f6cbd; stroke-width: 1.5; }
+  .q { fill: #fff; stroke: #e8a317; stroke-width: 2; }
+  .k { fill: #f1faf1; stroke: #107c10; stroke-width: 1.5; }
+  .bad { fill: #fdf3f4; stroke: #c50f1f; stroke-width: 1.5; }
+  .grp { fill: none; stroke: #0f6cbd; stroke-width: 1.5; stroke-dasharray: 6 4; }
+  .grpBad { fill: none; stroke: #c50f1f; stroke-width: 1.5; stroke-dasharray: 6 4; }
+  .lg { fill: none; stroke: #666; stroke-width: 2; }
+  .lk { fill: none; stroke: #107c10; stroke-width: 2; }
+  .c1 { fill: #e8a317; } .c2 { fill: #0f6cbd; } .c3 { fill: #107c10; }
+</style></head>
+<body>
+<div id="fig">
+<svg width="1500" height="790" viewBox="0 0 1500 790">
+  <defs>
+    <marker id="hk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#666"/></marker>
+    <marker id="hg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#107c10"/></marker>
+  </defs>
+
+  <rect x="20" y="16" width="520" height="34" fill="none" stroke="#e8a317" stroke-width="2"/>
+  <text x="30" y="40" style="font-size:22px;font-weight:600">Container orchestration: why and what it does</text>
+
+  <!-- Without orchestration -->
+  <rect x="20" y="75" width="420" height="600" rx="8" class="grpBad"/>
+  <text x="35" y="100" class="r" style="font-size:18px">Without orchestration</text>
+  <rect x="40" y="250" width="150" height="60" class="item"/><text x="115" y="276" text-anchor="middle" class="t">Operator</text><text x="115" y="297" text-anchor="middle" class="s">docker run</text>
+
+  <rect x="250" y="120" width="170" height="100" class="item"/><text x="335" y="145" text-anchor="middle" class="t">Host 1</text>
+  <rect x="268" y="165" width="34" height="34" class="c1"/><rect x="318" y="165" width="34" height="34" class="c1"/><rect x="368" y="165" width="34" height="34" class="c2"/>
+  <rect x="250" y="235" width="170" height="100" class="item"/><text x="335" y="260" text-anchor="middle" class="t">Host 2</text>
+  <rect x="268" y="280" width="34" height="34" class="c2"/><rect x="318" y="280" width="34" height="34" class="c3"/><rect x="368" y="280" width="34" height="34" class="c3"/>
+  <rect x="250" y="350" width="170" height="100" class="bad"/><text x="335" y="375" text-anchor="middle" class="r">Host 3: crashing node</text>
+  <rect x="268" y="395" width="34" height="34" fill="#ccc"/><rect x="318" y="395" width="34" height="34" fill="#ccc"/><rect x="368" y="395" width="34" height="34" fill="#ccc"/>
+  <path d="M190 270 L248 170" class="lg" marker-end="url(#hk)"/>
+  <path d="M190 280 L248 285" class="lg" marker-end="url(#hk)"/>
+  <path d="M190 290 L248 400" class="lg" marker-end="url(#hk)"/>
+
+  <rect x="40" y="490" width="380" height="40" class="bad"/><text x="230" y="516" text-anchor="middle" class="r">manual work</text>
+  <rect x="40" y="545" width="380" height="40" class="bad"/><text x="230" y="571" text-anchor="middle" class="r">human cost</text>
+  <rect x="40" y="600" width="380" height="40" class="bad"/><text x="230" y="626" text-anchor="middle" class="r">public cloud bill</text>
+
+  <!-- the orchestrator -->
+  <line x1="440" y1="365" x2="498" y2="365" class="lg" marker-end="url(#hk)"/>
+  <rect x="500" y="305" width="170" height="120" class="q"/>
+  <text x="585" y="352" text-anchor="middle" class="t">Container</text><text x="585" y="374" text-anchor="middle" class="t">orchestrator</text><text x="585" y="398" text-anchor="middle" class="s">Kubernetes (K8s)</text>
+
+  <!-- what it does: header -->
+  <text x="730" y="100" class="h">Question</text>
+  <text x="890" y="100" class="h">Task</text>
+  <text x="1215" y="100" class="h">Kubernetes part</text>
+
+  <!-- row 1: Where? -->
+  <rect x="720" y="120" width="140" height="78" class="item"/><text x="790" y="165" text-anchor="middle" class="t">Where?</text>
+  <rect x="880" y="120" width="300" height="36" class="item"/><text x="1030" y="144" text-anchor="middle" class="t">Scheduling</text>
+  <rect x="880" y="162" width="300" height="36" class="item"/><text x="1030" y="186" text-anchor="middle" class="t">Affinity/anti-affinity</text>
+  <line x1="1180" y1="159" x2="1218" y2="159" class="lk" marker-end="url(#hg)"/>
+  <rect x="1220" y="139" width="260" height="40" class="k"/><text x="1350" y="165" text-anchor="middle" class="t">Scheduler</text>
+
+  <!-- row 2: Broken? -->
+  <rect x="720" y="215" width="140" height="78" class="item"/><text x="790" y="260" text-anchor="middle" class="t">Broken?</text>
+  <rect x="880" y="215" width="300" height="36" class="item"/><text x="1030" y="239" text-anchor="middle" class="t">Health monitoring</text>
+  <rect x="880" y="257" width="300" height="36" class="item"/><text x="1030" y="281" text-anchor="middle" class="t">Failover</text>
+  <line x1="1180" y1="254" x2="1218" y2="254" class="lk" marker-end="url(#hg)"/>
+  <rect x="1220" y="234" width="260" height="40" class="k"/><text x="1350" y="260" text-anchor="middle" class="t">Controller manager: self-healing</text>
+
+  <!-- row 3: How many? -->
+  <rect x="720" y="310" width="140" height="40" class="item"/><text x="790" y="336" text-anchor="middle" class="t">How many?</text>
+  <rect x="880" y="312" width="300" height="36" class="item"/><text x="1030" y="336" text-anchor="middle" class="t">Scaling</text>
+  <line x1="1180" y1="330" x2="1218" y2="330" class="lk" marker-end="url(#hg)"/>
+  <rect x="1220" y="310" width="260" height="40" class="k"/><text x="1350" y="336" text-anchor="middle" class="t">Deployment replicas, HPA</text>
+
+  <!-- row 4: Talk? -->
+  <rect x="720" y="367" width="140" height="78" class="item"/><text x="790" y="412" text-anchor="middle" class="t">Talk?</text>
+  <rect x="880" y="367" width="300" height="36" class="item"/><text x="1030" y="391" text-anchor="middle" class="t">Networking (overlay)</text>
+  <rect x="880" y="409" width="300" height="36" class="item"/><text x="1030" y="433" text-anchor="middle" class="t">Service discovery</text>
+  <line x1="1180" y1="406" x2="1218" y2="406" class="lk" marker-end="url(#hg)"/>
+  <rect x="1220" y="386" width="260" height="40" class="k"/><text x="1350" y="412" text-anchor="middle" class="t">Service, kube-proxy</text>
+
+  <!-- row 5: Upgrade? -->
+  <rect x="720" y="462" width="140" height="40" class="item"/><text x="790" y="488" text-anchor="middle" class="t">Upgrade?</text>
+  <rect x="880" y="464" width="300" height="36" class="item"/><text x="1030" y="488" text-anchor="middle" class="t">Rolling upgrades</text>
+  <line x1="1180" y1="482" x2="1218" y2="482" class="lk" marker-end="url(#hg)"/>
+  <rect x="1220" y="462" width="260" height="40" class="k"/><text x="1350" y="488" text-anchor="middle" class="t">Rolling updates and rollbacks</text>
+
+  <!-- orchestrator to the five questions -->
+  <path d="M670 330 L718 159" class="lg" marker-end="url(#hk)"/>
+  <path d="M670 345 L718 254" class="lg" marker-end="url(#hk)"/>
+  <path d="M670 360 L718 330" class="lg" marker-end="url(#hk)"/>
+  <path d="M670 375 L718 406" class="lg" marker-end="url(#hk)"/>
+  <path d="M670 390 L718 482" class="lg" marker-end="url(#hk)"/>
+
+  <!-- benefits and Twelve-Factor -->
+  <path d="M585 425 V590 H718" class="lg" marker-end="url(#hk)"/>
+  <rect x="720" y="535" width="760" height="110" rx="6" class="grp"/>
+  <text x="735" y="560" class="g">Benefits</text>
+  <rect x="735" y="575" width="300" height="50" class="item"/><text x="885" y="606" text-anchor="middle" class="t">Simplified operations</text>
+  <rect x="1050" y="575" width="200" height="50" class="item"/><text x="1150" y="606" text-anchor="middle" class="t">Resilience</text>
+  <rect x="1265" y="575" width="200" height="50" class="item"/><text x="1365" y="606" text-anchor="middle" class="t">Added security</text>
+
+  <path d="M585 425 V715 H718" class="lg" marker-end="url(#hk)"/>
+  <rect x="720" y="665" width="760" height="100" rx="6" class="grp"/>
+  <text x="735" y="690" class="g">Twelve-Factor</text>
+  <rect x="735" y="703" width="300" height="46" class="item"/><text x="885" y="732" text-anchor="middle" class="t">VIII. Concurrency</text>
+  <rect x="1050" y="703" width="300" height="46" class="item"/><text x="1200" y="732" text-anchor="middle" class="t">IX. Disposability</text>
+</svg>
+</div>
+</body></html>

@@ -1,14 +1,14 @@
 ---
 title: "18. Security"
-description: "Microsoft Azure, 18. Security: Zero Trust model, defense-in-depth, encryption and key management, and Microsoft Defender for Cloud."
-ms.date: 2026-10-24
+description: "Microsoft Azure, 18. Security: Zero Trust model, defense-in-depth, encryption and key management, Microsoft Defender for Cloud, and Microsoft Defender for Cloud Apps."
+ms.date: 2026-11-26
 ---
 
 # 18. Security
 
 ## Classification
 
-![Security sorted into the four security units of the AZ-900 identity, access and security module: the Zero Trust model, defense-in-depth, encryption and key management, and Microsoft Defender for Cloud.](media/security.png)
+![Security sorted into the four security units of the AZ-900 identity, access and security module: the Zero Trust model, defense-in-depth, encryption and key management, and Microsoft Defender for Cloud; then Microsoft Defender for Cloud Apps, added from its product overview.](media/security.png)
 
 ## Glossary
 
@@ -19,6 +19,7 @@ ms.date: 2026-10-24
 | **[Defense-in-depth](defense-in-depth.md)**<br>纵深防御 | "The objective of **defense-in-depth** is to **protect information** and **prevent it from being stolen** by those who aren't authorized to access it." | **纵深防御**的目标是**保护信息**，**防止它被**无权访问的人**窃取**。 | [Microsoft, 2026a, "Describe defense-in-depth" unit, para. 1](https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/8-describe-defense-depth#:~:text=The%20objective%20of%20defense-in-depth) |
 | **[Encryption and key management](encryption-and-key-management.md)**<br>加密和密钥管理 | "**Encryption** helps protect **data confidentiality** by **making data unreadable** to unauthorized users." | **加密**通过**让数据对未授权用户不可读**来帮助保护**数据机密性**。 | [Microsoft, 2026a, "Describe encryption and key management in Azure" unit, para. 1](https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/9a-describe-encryption-key-management#:~:text=Encryption%20helps%20protect%20data%20confidentiality) |
 | **[Microsoft Defender for Cloud](microsoft-defender-for-cloud.md)**<br>Microsoft Defender for Cloud | "**Defender for Cloud** is a **security posture management** and **threat protection service**." | **Defender for Cloud** 是一项**安全态势管理**和**威胁防护服务**。 | [Microsoft, 2026a, "Describe Microsoft Defender for Cloud" unit, para. 1](https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/9-describe-microsoft-defender-for-cloud#:~:text=Defender%20for%20Cloud%20is%20a%20security%20posture) |
+| **[Microsoft Defender for Cloud Apps](microsoft-defender-for-cloud-apps.md)**<br>Microsoft Defender for Cloud Apps | "Microsoft Defender for Cloud Apps delivers **full protection for SaaS applications**, helping you **monitor and protect your cloud app data** across the following feature areas:" | Microsoft Defender for Cloud Apps 为 SaaS 应用提供**全面保护**，帮助你在以下功能领域中**监视和保护云应用数据**： | [Microsoft, 2026b, para. 2](https://learn.microsoft.com/en-us/defender-cloud-apps/what-is-defender-for-cloud-apps#:~:text=delivers%20full%20protection%20for%20SaaS%20applications) |
 
 ## Coverage
 
@@ -31,4 +32,5 @@ ms.date: 2026-10-24
 
 - Microsoft. (n.d.). *What is cybersecurity?* Microsoft Security. Retrieved October 24, 2026, from https://www.microsoft.com/en-us/security/business/security-101/what-is-cybersecurity
 - Microsoft. (2026a). *Describe Azure identity, access, and security* [Training module]. Microsoft Learn. https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/
-- Microsoft. (2026b). *Study guide for Exam AZ-500: Microsoft Azure Security Technologies*. Microsoft Learn. https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-500
+- Microsoft. (2026b, June 14). *Microsoft Defender for Cloud Apps overview*. Microsoft Learn. https://learn.microsoft.com/en-us/defender-cloud-apps/what-is-defender-for-cloud-apps
+- Microsoft. (2026c). *Study guide for Exam AZ-500: Microsoft Azure Security Technologies*. Microsoft Learn. https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-500

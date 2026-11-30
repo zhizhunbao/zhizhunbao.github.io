@@ -1,0 +1,7 @@
+items:
+- name: Overview
+  href: index.md
+- name: "1. Email Sender Guidelines"
+  href: email-sender-guidelines.md
+- name: "2. Email Sender Guidelines FAQ"
+  href: email-sender-guidelines-faq.md

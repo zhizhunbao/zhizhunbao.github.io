@@ -14,12 +14,64 @@ items:
     href: job-search/1-4-job-match.md
   - name: "1.5 Resume Builder"
     href: job-search/1-5-resume-builder.md
+    items:
+    - name: "1.5.1 Traditional Template"
+      href: job-search/1-5-1-traditional-template.md
+      items:
+      - name: "1.5.1.1 Contact Information"
+        href: job-search/1-5-1-1-contact-information.md
+      - name: "1.5.1.2 Professional Summary"
+        href: job-search/1-5-1-2-professional-summary.md
+      - name: "1.5.1.3 Work Experience"
+        href: job-search/1-5-1-3-work-experience.md
+      - name: "1.5.1.4 Education"
+        href: job-search/1-5-1-4-education.md
+      - name: "1.5.1.5 Skills"
+        href: job-search/1-5-1-5-skills.md
+      - name: "1.5.1.6 Professional Credentials"
+        href: job-search/1-5-1-6-professional-credentials.md
+      - name: "1.5.1.7 Volunteer Work"
+        href: job-search/1-5-1-7-volunteer-work.md
+      - name: "1.5.1.8 Awards and Honours"
+        href: job-search/1-5-1-8-awards-and-honours.md
+      - name: "1.5.1.9 Additional Sections"
+        href: job-search/1-5-1-9-additional-sections.md
+    - name: "1.5.2 For Youth and Recent Graduates Template"
+      href: job-search/1-5-2-for-youth-and-recent-graduates-template.md
+      items:
+      - name: "1.5.2.1 Contact Information"
+        href: job-search/1-5-2-1-contact-information.md
+      - name: "1.5.2.2 Objective"
+        href: job-search/1-5-2-2-objective.md
+      - name: "1.5.2.3 Education"
+        href: job-search/1-5-2-3-education.md
+      - name: "1.5.2.4 Skills"
+        href: job-search/1-5-2-4-skills.md
+      - name: "1.5.2.5 Work Experience"
+        href: job-search/1-5-2-5-work-experience.md
+      - name: "1.5.2.6 Volunteer Work"
+        href: job-search/1-5-2-6-volunteer-work.md
+      - name: "1.5.2.7 Awards and Honours"
+        href: job-search/1-5-2-7-awards-and-honours.md
+      - name: "1.5.2.8 Additional Sections"
+        href: job-search/1-5-2-8-additional-sections.md
   - name: "1.6 Browse Jobs"
     href: job-search/1-6-browse-jobs.md
   - name: "1.7 Employment Centres"
     href: job-search/1-7-employment-centres.md
   - name: "1.8 Help for Specific Audiences"
     href: job-search/1-8-help-for-specific-audiences.md
+  - name: "1.9 Resources for Job Seekers"
+    href: job-search/1-9-resources-for-job-seekers.md
+    items:
+    - name: "1.9.1 Search for Job Opportunities"
+      href: job-search/1-9-1-search-for-job-opportunities.md
+    - name: "1.9.2 Write a Good Resume"
+      href: job-search/1-9-2-write-a-good-resume.md
+    - name: "1.9.3 Apply for a Job"
+      href: job-search/1-9-3-apply-for-a-job.md
+    - name: "1.9.4 Prepare for an Interview"
+      href: job-search/1-9-4-prepare-for-an-interview.md
 - name: "2. Training and Careers"
   href: training-and-careers/index.md
   items:
@@ -33,6 +85,19 @@ items:
     href: training-and-careers/2-4-job-transition-tool.md
   - name: "2.5 Training Finder"
     href: training-and-careers/2-5-training-finder.md
+  - name: "2.6 Career Planning Advice"
+    href: training-and-careers/2-6-career-planning-advice.md
+    items:
+    - name: "2.6.1 Get to Know Yourself"
+      href: training-and-careers/2-6-1-get-to-know-yourself.md
+    - name: "2.6.2 Explore the Labour Market"
+      href: training-and-careers/2-6-2-explore-the-labour-market.md
+    - name: "2.6.3 Plan Your Education and Training"
+      href: training-and-careers/2-6-3-plan-your-education-and-training.md
+    - name: "2.6.4 Stand Out to Employers"
+      href: training-and-careers/2-6-4-stand-out-to-employers.md
+    - name: "2.6.5 Network and Stay Connected"
+      href: training-and-careers/2-6-5-network-and-stay-connected.md
 - name: "3. Labour Market Information"
   href: labour-market-information/index.md
   items:

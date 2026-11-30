@@ -5,6 +5,8 @@ items:
   href: cs2023/toc.yml
 - name: Machine Learning
   items:
+  - name: Recommendation Systems
+    href: recommendation-systems/toc.yml
   - name: scikit-learn
     href: scikit-learn/toc.yml
 - name: Deep Learning
@@ -32,7 +34,7 @@ items:
 - name: Agents and Cognitive Systems
   items:
   - name: LlamaIndex
-    href: llamaindex/index.md
+    href: llamaindex/toc.yml
   - name: Model Context Protocol
     href: model-context-protocol/index.md
 - name: AI Platforms
@@ -42,7 +44,7 @@ items:
   - name: Hugging Face
     href: hugging-face/toc.yml
   - name: Microsoft Foundry
-    href: microsoft-foundry/index.md
+    href: microsoft-foundry/toc.yml
   - name: Ollama
     href: ollama/toc.yml
   - name: OpenAI

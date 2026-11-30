@@ -1,7 +1,7 @@
 ---
 title: "Assessment Decision Guide"
-description: "Assessment Decision Guide, U.S. Office of Personnel Management: its 5 sections and 29 pages, plus the Glossary; skeleton, terms read on 3.1 and 3.12 only."
-ms.date: 2026-11-29
+description: "Assessment Decision Guide, U.S. Office of Personnel Management: its 5 sections and 29 pages, plus the Glossary; terms read on 1.4, 1.5, 2.1 to 2.6, the Section 3 considerations, 3.1, 3.11 to 3.13 and the Glossary; the other pages have their own row only."
+ms.date: 2026-11-30
 ---
 
 # Assessment Decision Guide

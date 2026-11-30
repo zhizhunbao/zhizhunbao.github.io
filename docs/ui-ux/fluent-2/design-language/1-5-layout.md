@@ -1,7 +1,7 @@
 ---
 title: "1.5 Layout"
-description: "Fluent 2, 1. Design Language: 1.5 Layout, 18 titled terms so far; skeleton, definitions pending."
-ms.date: 2026-11-06
+description: "Fluent 2, 1.5 Layout: 19 terms."
+ms.date: 2026-11-19
 ---
 
 # 1.5 Layout
@@ -10,25 +10,25 @@ ms.date: 2026-11-06
 
 | Term | Definition | 中文翻译 | Source |
 |---|---|---|---|
-| **Layout**<br>布局 | (Definition pending) | （定义待补） | [Microsoft, n.d., "Layout"](https://fluent2.microsoft.design/layout) |
-| **Component spacing**<br>组件间距 | (Definition pending) | （定义待补） | [Microsoft, n.d., "Layout", Spacing and proximity](https://fluent2.microsoft.design/layout#spacing-and-proximity) |
-| **Pattern Spacing**<br>模式间距 | (Definition pending) | （定义待补） | [Microsoft, n.d., "Layout", Spacing and proximity](https://fluent2.microsoft.design/layout#spacing-and-proximity) |
-| **Layout spacing**<br>布局间距 | (Definition pending) | （定义待补） | [Microsoft, n.d., "Layout", Spacing and proximity](https://fluent2.microsoft.design/layout#spacing-and-proximity) |
-| **Responsive spacing**<br>响应式间距 | (Definition pending) | （定义待补） | [Microsoft, n.d., "Layout", Spacing and proximity](https://fluent2.microsoft.design/layout#spacing-and-proximity) |
-| **Columns**<br>列 | (Definition pending) | （定义待补） | [Microsoft, n.d., "Layout", Grid](https://fluent2.microsoft.design/layout#grid) |
-| **Gutters**<br>沟槽 | (Definition pending) | （定义待补） | [Microsoft, n.d., "Layout", Grid](https://fluent2.microsoft.design/layout#grid) |
-| **Margins**<br>边距 | (Definition pending) | （定义待补） | [Microsoft, n.d., "Layout", Grid](https://fluent2.microsoft.design/layout#grid) |
-| **Regions**<br>区域 | (Definition pending) | （定义待补） | [Microsoft, n.d., "Layout", Grid](https://fluent2.microsoft.design/layout#grid) |
-| **Baseline grid**<br>基线网格 | (Definition pending) | （定义待补） | [Microsoft, n.d., "Layout", Grid](https://fluent2.microsoft.design/layout#grid) |
-| **Column grid**<br>列网格 | (Definition pending) | （定义待补） | [Microsoft, n.d., "Layout", Grid](https://fluent2.microsoft.design/layout#grid) |
-| **Manuscript grid**<br>手稿网格 | (Definition pending) | （定义待补） | [Microsoft, n.d., "Layout", Grid](https://fluent2.microsoft.design/layout#grid) |
-| **Modular grid**<br>模块化网格 | (Definition pending) | （定义待补） | [Microsoft, n.d., "Layout", Grid](https://fluent2.microsoft.design/layout#grid) |
-| **Vertical alignment**<br>垂直对齐 | (Definition pending) | （定义待补） | [Microsoft, n.d., "Layout", Alignment](https://fluent2.microsoft.design/layout#alignment) |
-| **Horizontal alignment**<br>水平对齐 | (Definition pending) | （定义待补） | [Microsoft, n.d., "Layout", Alignment](https://fluent2.microsoft.design/layout#alignment) |
-| **Object alignment**<br>对象对齐 | (Definition pending) | （定义待补） | [Microsoft, n.d., "Layout", Alignment](https://fluent2.microsoft.design/layout#alignment) |
-| **Central alignment**<br>居中对齐 | (Definition pending) | （定义待补） | [Microsoft, n.d., "Layout", Alignment](https://fluent2.microsoft.design/layout#alignment) |
-| **Responsive**<br>响应式（Responsive） | (Definition pending) | （定义待补） | [Microsoft, n.d., "Layout", Responsive design](https://fluent2.microsoft.design/layout#responsive-design) |
-| **Adaptive**<br>自适应（Adaptive） | (Definition pending) | （定义待补） | [Microsoft, n.d., "Layout", Responsive design](https://fluent2.microsoft.design/layout#responsive-design) |
+| **Layout**<br>布局 | "Fluent’s layout system defines how our apps **use space to create relationships between components**, highlight what’s most important, and **help people make decisions comfortably** on any screen." | Fluent 的布局系统规定我们的应用如何**利用空间在组件之间建立关系**、突出最重要的内容，并在任何屏幕上**帮助人们从容地做决定**。 | [Microsoft, n.d., "Layout"](https://fluent2.microsoft.design/layout#:~:text=Fluent%E2%80%99s%20layout%20system%20defines%20how%20our) |
+| **Component spacing**<br>组件间距 | "Within components, **smaller spacers** are used to ensure **a strong implied relationship between each element** while also guaranteeing they are perceivable and distinct." | 在组件内部，使用**较小的间距**来确保**各元素之间有很强的隐含关系**，同时保证它们可被感知、彼此分明。 | [Microsoft, n.d., "Layout", Spacing and proximity](https://fluent2.microsoft.design/layout#:~:text=Within%20components%2C%20smaller%20spacers%20are%20used) |
+| **Pattern Spacing**<br>模式间距 | "**Consistent spacing in patterns** is crucial to creating **familiar visual rhythm and design cohesion** across products so people can jump in quickly and easily." | **模式中一致的间距**对于在各产品间营造**熟悉的视觉节奏和设计上的统一**至关重要，让人们能快速、轻松地上手。 | [Microsoft, n.d., "Layout", Spacing and proximity](https://fluent2.microsoft.design/layout#:~:text=Consistent%20spacing%20in%20patterns%20is%20crucial) |
+| **Layout spacing**<br>布局间距 | "Use space in layouts to **direct the eye to areas of high importance** and **guide people to what they’ll need to see next**." | 在布局中用空间**把视线引向高度重要的区域**，并**引导人们看到接下来需要看的内容**。 | [Microsoft, n.d., "Layout", Spacing and proximity](https://fluent2.microsoft.design/layout#:~:text=Use%20space%20in%20layouts%20to%20direct) |
+| **Responsive spacing**<br>响应式间距 | "In responsive scenarios, consider **changing the spacing** within components, patterns, and layouts to **fit the scale of various devices**." | 在响应式场景中，考虑**调整间距**（组件、模式和布局内部的间距），以**适应各种设备的尺寸**。 | [Microsoft, n.d., "Layout", Spacing and proximity](https://fluent2.microsoft.design/layout#:~:text=In%20responsive%20scenarios%2C%20consider%20changing%20the) |
+| **Columns**<br>列 | "Columns are **the building blocks of a grid** and **mark where elements should be placed**." | 列是**网格的基本构件**，**标示出元素应放置的位置**。 | [Microsoft, n.d., "Layout", Grid](https://fluent2.microsoft.design/layout#:~:text=Columns%20are%20the%20building%20blocks%20of) |
+| **Gutters**<br>沟槽 | "Gutters are **the negative space between columns** and their width should be **a multiple of the base unit**." | 沟槽是**列与列之间的负空间**，其宽度应为**基本单位的倍数**。 | [Microsoft, n.d., "Layout", Grid](https://fluent2.microsoft.design/layout#:~:text=Gutters%20are%20the%20negative%20space%20between) |
+| **Margins**<br>边距 | "Margins are **the space outside of the grid columns and rows**. Margin widths can be **fixed or percentage-based** and can change at different breakpoints." | 边距是**网格列和行之外的空间**。边距宽度可以是**固定值或按百分比**，并可在不同断点处变化。 | [Microsoft, n.d., "Layout", Grid](https://fluent2.microsoft.design/layout#:~:text=Margins%20are%20the%20space%20outside%20of) |
+| **Regions**<br>区域 | "Regions are **groupings of columns, rows, or modules** that **form an element of a composition**." | 区域是**列、行或模块的组合**，**构成版面中的一个元素**。 | [Microsoft, n.d., "Layout", Grid](https://fluent2.microsoft.design/layout#:~:text=Regions%20are%20groupings%20of%20columns%2C%20rows%2C) |
+| **Baseline grid**<br>基线网格 | "Baseline grids consist of **dense horizontal rows** that provide **alignment and spacing guidelines for text**." | 基线网格由**密集的水平行**组成，为**文字提供对齐和间距的参照**。 | [Microsoft, n.d., "Layout", Grid](https://fluent2.microsoft.design/layout#:~:text=Baseline%20grids%20consist%20of%20dense%20horizontal) |
+| **Column grid**<br>列网格 | "Column grids are **the most common layout used for web applications**. The grid splits the frame into **evenly spaced vertical fields** which objects are aligned to." | 列网格是**Web 应用最常用的布局**。这种网格把画面分成**等距的竖向区域**，对象与之对齐。 | [Microsoft, n.d., "Layout", Grid](https://fluent2.microsoft.design/layout#:~:text=Column%20grids%20are%20the%20most%20common) |
+| **Manuscript grid**<br>手稿网格 | "Manuscript grids have a primary structure defined by **large continuous blocks of text** surrounded by margins. Think of them as **single column grids**." | 手稿网格的主体结构由**大段连续的文字块**及其周围的边距构成。可以把它们看作**单列网格**。 | [Microsoft, n.d., "Layout", Grid](https://fluent2.microsoft.design/layout#:~:text=Manuscript%20grids%20have%20a%20primary%20structure) |
+| **Modular grid**<br>模块化网格 | "This is **a variation of the column grid**. Modular grids have both vertical columns and horizontal rows which intersect and create **a matrix of cells, or modules**." | 这是**列网格的一种变体**。模块化网格同时有竖向的列和水平的行，二者相交，形成**由单元格（即模块）构成的矩阵**。 | [Microsoft, n.d., "Layout", Grid](https://fluent2.microsoft.design/layout#:~:text=This%20is%20a%20variation%20of%20the) |
+| **Vertical alignment**<br>垂直对齐 | "Vertical alignment is when the placement of **the top, center and bottom elements** align together on **the same horizontal plane**." | 垂直对齐是指**顶部、中部和底部元素**的位置在**同一水平面**上对齐。 | [Microsoft, n.d., "Layout", Alignment](https://fluent2.microsoft.design/layout#:~:text=Vertical%20alignment%20is%20when%20the%20placement) |
+| **Horizontal alignment**<br>水平对齐 | "Horizontal alignment is the alignment of **the left, center and right edges** of **components**." | 水平对齐是**组件**的**左、中、右边缘**的对齐。 | [Microsoft, n.d., "Layout", Alignment](https://fluent2.microsoft.design/layout#:~:text=Horizontal%20alignment%20is%20the%20alignment%20of) |
+| **Object alignment**<br>对象对齐 | "UI objects can include **images, graphics, or icons**–all of which are typically inconsistent in their width and their height. A good tip when combining objects with content is to **align objects centrally and to align text left**." | 界面对象可以包括**图片、图形或图标**，它们的宽度和高度通常并不一致。把对象与内容组合在一起时，一个好办法是**对象居中对齐、文字左对齐**。 | [Microsoft, n.d., "Layout", Alignment](https://fluent2.microsoft.design/layout#:~:text=UI%20objects%20can%20include%20images%2C%20graphics%2C) |
+| **Central alignment**<br>居中对齐 | "Central alignment is typically a good practice to employ if the intention is to **concentrate user focus toward a specific location** and **away from other interface elements**." | 如果目的是**把用户的注意力集中到某个特定位置**、**使其离开其他界面元素**，居中对齐通常是一种好做法。 | [Microsoft, n.d., "Layout", Alignment](https://fluent2.microsoft.design/layout#:~:text=Central%20alignment%20is%20typically%20a%20good) |
+| **Responsive**<br>响应式（Responsive） | "Responsive design uses **just one layout** where the content is fluid and can **adapt to changing format size**." | 响应式设计**只用一种布局**，其中的内容是流动的，能**适应不断变化的版面尺寸**。 | [Microsoft, n.d., "Layout", Responsive design](https://fluent2.microsoft.design/layout#:~:text=Responsive%20design%20uses%20just%20one%20layout) |
+| **Adaptive**<br>自适应（Adaptive） | "An adaptive layout is one that **changes entirely based on the format it’s presented in**. Adaptive design has **multiple fixed layout sizes** and triggers the browser to load a given layout created based on the available space." | 自适应布局会**根据呈现它的版面完全改变**。自适应设计有**多种固定的布局尺寸**，并让浏览器根据可用空间加载相应的布局。 | [Microsoft, n.d., "Layout", Responsive design](https://fluent2.microsoft.design/layout#:~:text=An%20adaptive%20layout%20is%20one%20that) |
 
 ## References
 

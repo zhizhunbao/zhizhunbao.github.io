@@ -7,11 +7,21 @@ full build took 390 s instead of about 55 s (measured 2026-10-25, 4,300 pages).
 
 Since 2026-11-07 a change inside one section is rebuilt alone (a section = the outermost folder below docs/ with its
 own toc.yml, such as docs/market or docs/programming, never an entry inside it such as docs/programming/swebok): docfx builds that folder into _site_partial, and its files are copied into _site, so a change
-costs seconds instead of a full build of 13,000 pages. Startup, and a change outside every section (docs/toc.yml,
-docfx.json, templates/, a root page) still build the whole site. Until the next full build, the search index keeps
+costs seconds instead of a full build of 13,000 pages. Until the next full build, the search index keeps
 the previous full build's entries, and links from the section to other sections are rewritten from .md to .html.
+
+Since 2026-11-30 (user: "不要整站啊", after an evening of 21-minute whole-site builds, 27,000 pages) nothing rebuilds
+the whole site on its own:
+- any number of changed sections is built as sections (the old limit of 3 is gone);
+- a root page or docs/toc.yml (the top menu) rebuilds the root only: index.html, toc.html and toc.json;
+- a file under templates/kb/public (CSS, scripts) is copied into _site/public;
+- a file under docs/images is copied into _site/images;
+- anything else outside the sections (the layout, the docfx config) is reported, not built: it reaches a page when
+  that page's section is next rebuilt, or all pages with a full build;
+- startup serves the last build as it is; only an empty _site, or --full, builds the whole site.
+A page deleted from a section is removed from _site when that section is rebuilt.
 Run it with start-knowledge-base.bat, or:
-    python docs/templates/kb/watch.py [port]
+    python docs/templates/kb/watch.py [port] [--full]
 """
 import functools
 import http.server
@@ -32,8 +42,11 @@ BUILD_CONFIG = DOCS / "docfx.build.json"        # written by git_times.py
 PARTIAL_CONFIG = DOCS / "docfx.partial.json"    # written here for a section build
 GENERATED = {"docfx.build.json", "docfx.partial.json"}
 DOCFX = Path.home() / ".dotnet" / "tools" / "docfx.exe"
-PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8080
-MAX_SECTIONS = 3  # more sections changed at once: build the whole site
+ARGS = [a for a in sys.argv[1:] if a != "--full"]
+FULL = "--full" in sys.argv[1:]
+PORT = int(ARGS[0]) if ARGS else 8080
+ROOT = "."  # the pseudo-section of the root pages and the top menu (docs/*.md, docs/toc.yml)
+ROOT_OUTPUT_SKIP = {"index.json", "manifest.json", "sitemap.xml", "kb-build.txt"}  # whole-site files: a root build must not replace them
 
 
 def snapshot():
@@ -70,17 +83,40 @@ def section_of(path):
     return found
 
 
-def sections_to_build(changes):
-    """The sections to rebuild, or None when the whole site must be built."""
-    sections = set()
-    for p in changes:
+def plan(changes):
+    """What a set of changed files needs: (sections to build, files to copy as (source, destination), files only reported).
+
+    Never the whole site (2026-11-30). ROOT among the sections = the root pages and the top menu.
+    """
+    sections, copies, others = set(), [], []
+    for p in sorted(changes):
+        rel = Path(p).relative_to(DOCS)
         s = section_of(p)
-        if s is None:
-            return None
-        sections.add(s)
+        if s is not None:
+            sections.add(s)
+        elif len(rel.parts) == 1 and rel.suffix in (".md", ".yml"):
+            sections.add(ROOT)
+        elif rel.parts[:3] == ("templates", "kb", "public"):
+            copies.append((Path(p), SITE / "public" / Path(*rel.parts[3:])))
+        elif rel.parts[0] == "images" or (len(rel.parts) == 1 and rel.suffix == ".svg"):
+            copies.append((Path(p), SITE / rel))
+        else:
+            others.append(rel.as_posix())
     # a section inside another changed section is covered by it
     sections = {s for s in sections if not any(s != o and s.startswith(o + "/") for o in sections)}
-    return sections if 0 < len(sections) <= MAX_SECTIONS else None
+    return sections, copies, others
+
+
+def copy_files(copies):
+    """Static files that need no build: copied into _site (a deleted source removes the copy)."""
+    for src, dst in copies:
+        if src.is_file():
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src, dst)
+        elif dst.is_file():
+            dst.unlink()
+    print(f"[{time.strftime('%H:%M:%S')}] copied {len(copies)} static file(s)", flush=True)
+    (SITE / "kb-build.txt").write_text(str(time.time()), encoding="utf-8")
 
 
 def run_git_times():
@@ -126,9 +162,14 @@ def build_sections(sections):
     config = json.loads(BUILD_CONFIG.read_text(encoding="utf-8"))
     b = config["build"]
     content_excludes = b["content"][0].get("exclude", [])
-    b["content"] = [{"files": [f"{s}/**/*.{{md,yml}}" for s in sorted(sections)], "exclude": content_excludes}]
-    b["resource"] = [{"files": [f"{s}/**/{d}/**" for s in sorted(sections) for d in ("images", "media")]
-                               + [f"{s}/**/quiz/*.json" for s in sorted(sections)]}]
+    real = sorted(s for s in sections if s != ROOT)
+    files = [f"{s}/**/*.{{md,yml}}" for s in real]
+    if ROOT in sections:
+        # the root pages, the top menu, and each section's own toc.yml so the top menu's "href: ai/" entries resolve
+        files += ["*.md", "toc.yml", "*/toc.yml"]
+    b["content"] = [{"files": files, "exclude": content_excludes}]
+    b["resource"] = [{"files": [f"{s}/**/{d}/**" for s in real for d in ("images", "media")]
+                               + [f"{s}/**/quiz/*.json" for s in real]}]
     b.pop("sitemap", None)
     PARTIAL_CONFIG.write_text(json.dumps(config, ensure_ascii=False, indent=2), encoding="utf-8")
     if PARTIAL_SITE.exists():
@@ -136,13 +177,21 @@ def build_sections(sections):
     r = run_docfx(PARTIAL_CONFIG, PARTIAL_SITE)
     copied = 0
     for s in sections:
-        src = PARTIAL_SITE / s
+        src = PARTIAL_SITE if s == ROOT else PARTIAL_SITE / s
         if not src.is_dir():
             continue
-        for f in src.rglob("*"):
-            if f.is_dir():
-                continue
-            dst = SITE / s / f.relative_to(src)
+        if s == ROOT:
+            built = [f for f in src.iterdir() if f.is_file() and f.suffix in (".html", ".json") and f.name not in ROOT_OUTPUT_SKIP]
+        else:
+            built = [f for f in src.rglob("*") if f.is_file()]
+            # a page deleted from the section: its old output goes too
+            keep = {f.relative_to(src) for f in built}
+            if (SITE / s).is_dir():
+                for old in list((SITE / s).rglob("*")):
+                    if old.is_file() and old.relative_to(SITE / s) not in keep:
+                        old.unlink()
+        for f in built:
+            dst = (SITE if s == ROOT else SITE / s) / f.relative_to(src)
             dst.parent.mkdir(parents=True, exist_ok=True)
             if f.suffix == ".html":
                 # links to pages outside the built sections stay as .md (docfx cannot resolve them): make them .html
@@ -152,6 +201,10 @@ def build_sections(sections):
                 depth = len(dst.relative_to(SITE).parts) - 1
                 text = text.replace(EMPTY_NAVREL, f'<meta name="kb:navrel" content="{"../" * depth}toc.html">')
                 dst.write_text(text, encoding="utf-8")
+            elif s == ROOT and f.suffix == ".json":
+                # the top menu's data: its links to section pages are outside the root build too
+                dst.write_text(re.sub(r'"([^"#:]*?)\.md(#[^"]*)?"', lambda m: f'"{m.group(1)}.html{m.group(2) or ""}"',
+                                      f.read_text(encoding="utf-8")), encoding="utf-8")
             else:
                 shutil.copyfile(f, dst)
             copied += 1
@@ -179,16 +232,22 @@ if __name__ == "__main__":
     threading.Thread(target=serve, daemon=True).start()
     print(f"serving http://localhost:{PORT}/ ; watching {DOCS}", flush=True)
     last = snapshot()
-    build()
+    if FULL or not (SITE / "index.html").is_file():
+        build()
+    else:
+        print("serving the last build as it is; changes rebuild their own section only (--full for the whole site)", flush=True)
     while True:
         time.sleep(1)
         now = snapshot()
         if now != last:
             time.sleep(0.5)  # let an editor or script finish writing
             now = snapshot()  # taken before the build, so a save during the build triggers the next one
-            sections = sections_to_build(changed_files(last, now))
+            sections, copies, others = plan(changed_files(last, now))
             last = now
+            if others:
+                print(f"[{time.strftime('%H:%M:%S')}] not built (outside every section): {', '.join(others[:5])}"
+                      f"{' ...' if len(others) > 5 else ''}; restart with --full to apply it to every page", flush=True)
+            if copies:
+                copy_files(copies)
             if sections:
                 build_sections(sections)
-            else:
-                build()
