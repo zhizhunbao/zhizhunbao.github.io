@@ -290,7 +290,8 @@ function playStep(run, steps, j) {
     return
   }
   const v = step.zh ? speechSynthesis.getVoices().find((x) => /^zh/i.test(x.lang)) : voice()
-  const u = new SpeechSynthesisUtterance(step.text)
+  // abbreviations a reader expands aloud (since 2026-12-01): "e.g." is said "for example"
+  const u = new SpeechSynthesisUtterance(step.text.replace(/\be\.g\.,?/gi, 'for example,'))
   u.lang = v?.lang || (step.zh ? 'zh-CN' : 'en-US')
   if (v) u.voice = v
   u.rate = 0.9
