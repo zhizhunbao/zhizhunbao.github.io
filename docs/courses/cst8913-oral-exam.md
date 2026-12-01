@@ -523,61 +523,38 @@ ms.date: 2026-11-30
 ## 3. Case Tree（案例总树）
 
 ```text
-MapleCare Health Network Cloud Migration Case Study
-├─ 1.1 Organization overview
-│   ├─ Organization
-│   ├─ Locations
-│   ├─ Staff
-│   └─ Program
-├─ 1.2 Current IT Landscape (On-Premises)
-│   ├─ Single data center
-│   ├─ Network
-│   ├─ Identity
-│   └─ SSO
-├─ 1.3 Key Applications
-│   ├─ EMR
-│   ├─ PACS
-│   ├─ Intranet & Collaboration
-│   ├─ Public Website & Patient Portal
-│   └─ Clinical Scheduling and Billing
-├─ 1.4 Security & Compliance
-│   ├─ PHIPA
-│   ├─ Requirements
-│   └─ Current issues
-├─ 1.5 Operations & Monitoring
-│   ├─ IT team
-│   ├─ Monitoring
-│   └─ Manual processes
-├─ 1.6 Business Drivers for Cloud Migration
-│   ├─ Reduce Data Center Risk & Cost
-│   ├─ Improve Availability & Resilience
-│   ├─ Enable Innovation
-│   └─ Standardize & Simplify IT
-├─ 1.7 Migration Goals & Scope
-│   ├─ Plan
-│   └─ Goals
-├─ 1.8 Not everything moves at once:
-│   ├─ In-scope for Migration
-│   └─ Potentially Out-of-Scope / Later Phases
-├─ 1.9 Constraints & Challenges
-│   ├─ Data Residency
-│   ├─ Downtime limits
-│   ├─ Third-party EMR vendor
-│   ├─ Network Connectivity
-│   ├─ Skill Gaps
-│   └─ Compliance & Audit
-├─ 1.10 Target Cloud Architecture (High-Level Vision)
-│   ├─ 1. Landing Zone Approach
-│   ├─ 2. Identity & Access
-│   ├─ 3. Networking
-│   ├─ 4. Application Strategies (6/7 Rs)
-│   ├─ 5. Data, Backup & DR
-│   ├─ 6. Security & Governance
-│   └─ 7. Operations & Automation
-└─ 1.11 Migration Phases
-    ├─ 1. Assessment & Discovery
-    ├─ 2. Landing Zone & Foundation
-    ├─ 3. Pilot Migrations
-    ├─ 4. Core Workload Migrations
-    └─ 5. Optimization & Decommission
+MapleCare Cloud Migration（按主题去重；[ ] 里是原文出处）
+├─ 现状 Current state
+│   ├─ Organization: Ottawa HQ, 18 clinics, ~900 staff, acquisitions [1.1]
+│   ├─ Data center, network, backup [1.2]
+│   ├─ Identity: two AD domains, partial SSO [1.2]
+│   ├─ Applications: EMR, PACS, intranet, patient portal, scheduling and billing [1.3]
+│   ├─ Security issues: patching, segmentation, manual provisioning [1.4]
+│   └─ Operations: 8-person IT team, fragmented monitoring, manual processes [1.5]
+├─ 为什么 Why (drivers and goals)
+│   ├─ Cost and data center risk → decommission the data center [1.6, 1.7]
+│   ├─ Availability and resilience → high availability, backup and DR [1.6, 1.7]
+│   ├─ Innovation → analytics, mobile apps, modern patient portal [1.6, 1.7]
+│   └─ Standardize and simplify → IaC, centralized logging and security [1.6, 1.7]
+├─ 约束 Constraints
+│   ├─ Data residency and compliance: PHIPA, privacy officer, audit logging [1.4, 1.9]
+│   ├─ Downtime: EMR cutover at most 2 hours [1.9]
+│   ├─ EMR vendor: on-prem or IaaS VMs only [1.9]
+│   ├─ Clinic connectivity: fast and reliable EMR access [1.9]
+│   ├─ Skill gaps: limited cloud experience [1.9]
+│   └─ Scope: what moves now, what later or retired [1.8]
+├─ 目标架构 Target (what)
+│   ├─ Landing zone and governance [1.10]
+│   ├─ Identity and access [1.10]
+│   ├─ Networking and hybrid connectivity [1.10]
+│   ├─ Security and governance [1.10]
+│   ├─ Application strategies (6/7 Rs) [1.8, 1.10]
+│   ├─ Data, backup and DR [1.10]
+│   └─ Operations and automation [1.10]
+└─ 迁移步骤 Phases (when)
+    ├─ Phase 1: Assessment and discovery [1.11]
+    ├─ Phase 2: Landing zone and foundation [1.11]
+    ├─ Phase 3: Pilot migrations [1.11]
+    ├─ Phase 4: Core workload migrations [1.11]
+    └─ Phase 5: Optimization and decommission [1.11]
 ```
