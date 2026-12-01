@@ -141,43 +141,73 @@ ms.date: 2026-11-30
 
 - 4.1 Platform landing zone
   - Resource organization
-    - Subscriptions: separate prod and non-prod
-    - Network model: hub-and-spoke or VNet peering
-    - Central controls: security, identity and logging in one place
-    - Solves: fragmented environment and monitoring
+    - Subscriptions
+      - Separate prod and non-prod
+    - Network model
+      - Hub-and-spoke or VNet peering
+    - Central controls
+      - Security, identity and logging in one place
+    - Solves
+      - Fragmented environment and monitoring
   - Identity and access
-    - Cloud identity: Entra ID as the primary identity provider
-    - Hybrid identity: integrate with on-premises AD for a while
-    - RBAC: role-based access control for admins and apps
-    - Solves: separate local accounts in legacy apps
+    - Cloud identity
+      - Entra ID as the primary identity provider
+    - Hybrid identity
+      - Integrate with on-premises AD for a while
+    - RBAC
+      - Role-based access control for admins and apps
+    - Solves
+      - Separate local accounts in legacy apps
   - Networking
-    - Hybrid connectivity: site-to-site VPN or private dedicated connectivity from the clinics
-    - Firewalls and NSGs: filter traffic in the cloud
-    - Tier segmentation: separate web, app and data tiers
-    - Solves: limited network segmentation
+    - Hybrid connectivity
+      - Site-to-site VPN or private dedicated connectivity from the clinics
+    - Firewalls and NSGs
+      - Filter traffic in the cloud
+    - Tier segmentation
+      - Separate web, app and data tiers
+    - Solves
+      - Limited network segmentation
   - Security and governance
-    - Encryption: at rest and in transit
-    - Key management: Key Vault or KMS
-    - Logging: SIEM integration and alerting
-    - Guardrails: naming, tagging, allowed regions
-    - Solves: patient data must stay in Canada
+    - Encryption
+      - At rest and in transit
+    - Key management
+      - Key Vault or KMS
+    - Logging
+      - SIEM integration and alerting
+    - Guardrails
+      - Naming, tagging, allowed regions
+    - Solves
+      - Patient data must stay in Canada
   - Operations and automation
-    - IaC: Bicep, Terraform or CloudFormation for network, resource groups, policies and app infrastructure
-    - Pipelines: automated application updates
-    - Automation: patching, scaling and monitoring alerts
-    - Solves: inconsistent patching and manual processes
+    - IaC
+      - Bicep, Terraform or CloudFormation for network, resource groups, policies and app infrastructure
+    - Pipelines
+      - Automated application updates
+    - Automation
+      - Patching, scaling and monitoring alerts
+    - Solves
+      - Inconsistent patching and manual processes
 - 4.2 Workloads
   - Application strategies (6/7 Rs)
-    - EMR: Rehost first, later refactor parts such as reporting to PaaS
-    - Patient portal: Refactor or Rebuild as a cloud-native web app with a managed database
-    - File servers and intranet: Replatform to cloud file services or SharePoint Online
-    - Legacy low-value apps: Retire instead of migrating
-    - Solves: patient portal slow at peak
+    - EMR
+      - Rehost first, later refactor parts such as reporting to PaaS
+    - Patient portal
+      - Refactor or Rebuild as a cloud-native web app with a managed database
+    - File servers and intranet
+      - Replatform to cloud file services or SharePoint Online
+    - Legacy low-value apps
+      - Retire instead of migrating
+    - Solves
+      - Patient portal slow at peak
   - Data, backup and DR
-    - Backup: cloud-native backup and snapshots
-    - Geo-redundancy: storage across Canadian regions for DR
-    - RPO and RTO: defined per workload, design follows them
-    - Solves: no secondary site for failover
+    - Backup
+      - Cloud-native backup and snapshots
+    - Geo-redundancy
+      - Storage across Canadian regions for DR
+    - RPO and RTO
+      - Defined per workload, design follows them
+    - Solves
+      - No secondary site for failover
 
 ### 5 Migration Phases
 
