@@ -134,6 +134,14 @@ ms.date: 2026-12-01
 |---|---|---|---|
 | <ul><li>Fragmented environment from acquisitions</li><li>No central security, identity or logging</li></ul> | <ul><li>Landing zone</li></ul> | <ul><li>Azure landing zone accelerator</li><li>Management groups</li><li>Prod and Non-prod subscriptions</li><li>Hub-and-spoke virtual networks</li></ul> | <ul><li>Guardrails before workloads</li><li>Repeatable through code</li><li>Platform landing zone shared, application landing zones per workload</li></ul> |
 
+### 4.2 Networking
+
+**Question:** How would you **design the network** for MapleCare in the cloud?
+
+| Problem | Recommend | Azure | Why |
+|---|---|---|---|
+| <ul><li>Hub-and-spoke MPLS WAN</li><li>Single internet breakout</li><li>Limited network segmentation</li></ul> | <ul><li>Hub-and-spoke network</li><li>Hybrid connectivity</li><li>Segmentation between tiers</li></ul> | <ul><li>Hub-and-spoke virtual networks</li><li>Azure ExpressRoute</li><li>Site-to-site VPN</li><li>Azure Firewall</li><li>Network security groups</li></ul> | <ul><li>Central control in the hub</li><li>Private, stable link for clinics</li><li>Each tier only reaches the next one</li></ul> |
+
 ## 5. Migration Phases
 
 The five phases, in order:
@@ -274,6 +282,13 @@ The five phases, in order:
 - **Landing zone**
 - Azure landing zone accelerator; Management groups; Prod and Non-prod subscriptions; Hub-and-spoke virtual networks
 - Guardrails before workloads; Repeatable through code; Platform landing zone shared, application landing zones per workload
+
+**4.2 Networking**
+
+- Hub-and-spoke MPLS WAN; Single internet breakout; Limited network segmentation
+- **Hub-and-spoke network; Hybrid connectivity; Segmentation between tiers**
+- Hub-and-spoke virtual networks; Azure ExpressRoute; Site-to-site VPN; Azure Firewall; Network security groups
+- Central control in the hub; Private, stable link for clinics; Each tier only reaches the next one
 
 ### 5. Migration Phases
 
