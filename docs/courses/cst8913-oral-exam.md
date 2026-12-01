@@ -158,64 +158,64 @@ ms.date: 2026-11-30
 
 - Availability
   - Single data center is a **single point of failure**
-    - → High availability for EMR and the patient portal
-    - → **DR to a second Canadian region**
+    - High availability for EMR and the patient portal
+    - **DR to a second Canadian region**
   - Backups offsite, but **no secondary site for failover**
-    - → Cloud-native backup
-    - → **Geo-redundant storage** across Canadian regions
+    - Cloud-native backup
+    - **Geo-redundant storage** across Canadian regions
 - Security
   - **Inconsistent patching** of servers
-    - → **Automated patching**
+    - **Automated patching**
   - **Limited network segmentation** inside the data center
-    - → Separate web, app and data tiers
-    - → Firewalls and NSGs
+    - Separate web, app and data tiers
+    - Firewalls and NSGs
   - **Manual user provisioning** and deprovisioning
-    - → Entra ID with RBAC
+    - Entra ID with RBAC
 - Cost
   - **SAN near end-of-life**
-    - → Move the data to cloud storage instead of buying a new SAN
+    - Move the data to cloud storage instead of buying a new SAN
   - Expensive hardware and support contract renewals
-    - → **Decommission** the on-premises data center
+    - **Decommission** the on-premises data center
   - Rising power and cooling costs
-    - → **Decommission** the data center
-    - → Right-size and autoscale in the cloud
+    - **Decommission** the data center
+    - Right-size and autoscale in the cloud
 - Operations
   - **Fragmented monitoring** tools
-    - → Centralized logging, monitoring and SIEM in the landing zone
+    - Centralized logging, monitoring and SIEM in the landing zone
   - Manual DR tests, patch cycles and backup verification
-    - → Infrastructure as Code
-    - → Pipelines
-    - → Automated alerts
+    - Infrastructure as Code
+    - Pipelines
+    - Automated alerts
   - Environment **still fragmented** after acquisitions
-    - → One landing zone with guardrails for naming, tagging and regions
+    - One landing zone with guardrails for naming, tagging and regions
 - Identity
   - Many users still have **separate local accounts** in legacy apps
-    - → Entra ID as the primary identity provider
-    - → Hybrid with on-premises AD
+    - Entra ID as the primary identity provider
+    - Hybrid with on-premises AD
 - Performance
   - Patient portal on a **single VM** is **slow at peak**, evenings and weekends
-    - → **Refactor or rebuild** as a cloud-native web app with a managed database
+    - **Refactor or rebuild** as a cloud-native web app with a managed database
 
 #### 3.2 Constraints
 
 - Data residency and compliance
   - All patient data **must remain in Canada** (PHIPA)
-    - → Canadian regions only
-    - → Enforced by the **allowed-regions guardrail**
+    - Canadian regions only
+    - Enforced by the **allowed-regions guardrail**
   - The **privacy officer must approve** the migration plan
   - Detailed logging of **all access to patient data**, yearly third-party security audit
-    - → Central logging and SIEM
-    - → Encryption
-    - → Key Vault
+    - Central logging and SIEM
+    - Encryption
+    - Key Vault
 - Downtime limits
   - EMR cutover **at most 2 hours**
-    - → **Continuous replication**
-    - → **A test migration first**
-    - → An off-hours cutover with a **rollback plan**
+    - **Continuous replication**
+    - **A test migration first**
+    - An off-hours cutover with a **rollback plan**
   - Patient portal can take **longer windows**, overnight or weekend
 - Third-party EMR vendor
   - Supports only on-premises or **IaaS VMs**, **no SaaS option yet**
-    - → **Rehost** EMR on **IaaS VMs** first
+    - **Rehost** EMR on **IaaS VMs** first
   - Must take part in migration and performance testing
   - **Charges consulting fees**
 
@@ -223,11 +223,11 @@ ms.date: 2026-11-30
 
 - Network connectivity
   - Clinics need **fast and reliable access** to EMR
-    - → **Site-to-site VPN or ExpressRoute** from the clinics into the hub
+    - **Site-to-site VPN or ExpressRoute** from the clinics into the hub
 - Skill gaps
   - IT team has **limited cloud experience**
-    - → Training on Infrastructure as Code, automation and cloud security
-    - → Learn on pilot migrations first
+    - Training on Infrastructure as Code, automation and cloud security
+    - Learn on pilot migrations first
 
 ### 4 Target Cloud Architecture
 
