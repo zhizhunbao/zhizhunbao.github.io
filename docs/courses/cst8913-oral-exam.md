@@ -12,114 +12,201 @@ ms.date: 2026-11-30
 
 - **1 Current State**
   - 1.1 Organization
-    - Head office in Ottawa with a small on-premises data center
-    - 18 outpatient clinics across Ontario
-    - ~900 employees
-    - Grown via acquisitions, IT still fragmented
+    - Head office
+      - Ottawa, with a small on-premises data center
+    - Clinics
+      - 18 outpatient clinics across Ontario
+    - Staff
+      - ~900 employees: doctors, nurses, admin staff, IT
+    - Acquisitions
+      - Grown via acquisitions, each clinic had its own IT
+      - Problem: the environment is still fragmented
   - 1.2 Infrastructure
-    - Single data center: 8 ESXi hosts, one shared SAN, ~120 VMs
-    - Hub-and-spoke MPLS WAN, single internet breakout at HQ
-    - Tape plus nightly disk-to-disk backup
+    - Data center
+      - One data center at head office: 8 VMware ESXi hosts, one shared SAN, ~120 VMs
+      - Problem: single point of failure, SAN near end-of-life
+    - Network
+      - Hub-and-spoke MPLS WAN from every clinic to HQ, no SD-WAN
+      - Single internet breakout at HQ
+      - Problem: every clinic depends on the HQ link
+    - Backup
+      - Tape plus nightly disk-to-disk backup, stored offsite
+      - Problem: no secondary site for failover
   - 1.3 Identity
-    - One AD forest with two domains, one from an acquisition
-    - SSO only for some SaaS apps, local accounts in legacy apps
+    - Active Directory
+      - One forest with two domains, one of them from an acquisition
+    - SSO
+      - Entra ID SSO only for some SaaS apps
+      - Problem: many users still have separate local accounts in legacy apps
   - 1.4 Applications
-    - EMR: vendor-provided, critical 24x7, RPO < 1 hour, RTO < 2 hours
-    - PACS: ~120 TB imaging, older images rarely accessed
-    - Intranet: SharePoint 2013 farm and file servers
-    - Patient portal: PHP + MySQL on a single VM, slow at peak
-    - Scheduling and billing: thick client, SaaS version in 12–18 months
+    - EMR
+      - Vendor-provided: 4 IIS app servers and a 2-node SQL Server cluster
+      - Used by all clinics, critical 24x7, RPO < 1 hour, RTO < 2 hours
+    - PACS
+      - X-rays and ultrasounds, ~120 TB and growing
+      - Older images are rarely accessed
+    - Intranet
+      - Legacy SharePoint 2013 farm and departmental file servers
+    - Patient portal
+      - PHP + MySQL on a single VM, built 8 years ago
+      - Problem: performance issues at peak, evenings and weekends
+    - Scheduling and billing
+      - Thick client on clinic PCs, on-premises app server and SQL database
+      - Vendor SaaS version expected in 12–18 months
   - 1.5 Security issues
-    - Inconsistent patching of servers
-    - Limited network segmentation inside the data center
-    - Manual user provisioning and deprovisioning
+    - Patching
+      - Problem: servers are patched inconsistently
+    - Segmentation
+      - Problem: limited network segmentation inside the data center
+    - Provisioning
+      - Problem: users are provisioned and deprovisioned by hand
   - 1.6 Operations
-    - 8-person IT team
-    - Fragmented monitoring tools
-    - Manual DR tests, patch cycles and backup verification
+    - IT team
+      - 8 people: 3 infrastructure admins, 2 network engineers, 1 security analyst, 2 application support
+    - Monitoring
+      - Problem: separate tools for servers, network and application logs
+    - Processes
+      - Problem: DR tests, patch cycles and backup verification are manual
 - **2 Business Drivers and Goals**
   - 2.1 Reduce data center risk and cost
-    - SAN near end-of-life, expensive contracts, rising power and cooling
-    - Goal: decommission the on-premises data center
+    - Why
+      - SAN near end-of-life, expensive hardware and support renewals, rising power and cooling
+    - Goal
+      - Decommission the on-premises data center, except a minimal footprint if needed
   - 2.2 Improve availability and resilience
-    - Single data center is a single point of failure, no failover site
-    - Goal: high availability for EMR and patient portal, backup and DR within Canada
+    - Why
+      - Single data center is a single point of failure, backups offsite but no failover site
+    - Goal
+      - High availability for EMR and patient portal
+      - Backup and DR across regions, still within Canada
   - 2.3 Enable innovation
-    - Analytics for patient outcomes, mobile apps for patients
-    - Goal: modernize the patient portal to cloud-native
+    - Why
+      - Analytics for patient outcomes, mobile apps for reminders and telehealth
+    - Goal
+      - Modernize the patient portal to a scalable cloud-native architecture
   - 2.4 Standardize and simplify IT
-    - Fewer technologies, Infrastructure as Code, cloud-first
-    - Goal: centralized logging, monitoring and security controls
+    - Why
+      - Too many technologies and custom scripts, cloud-first for new projects
+    - Goal
+      - Infrastructure as Code and automated deployments
+      - Centralized logging, monitoring and security controls
+  - 2.5 Scope
+    - In scope
+      - EMR, PACS storage and archive, intranet, file servers, patient portal, scheduling and billing database
+    - Later or retired
+      - Non-critical internal tools and legacy apps, very old archive data
 - **3 Constraints and Challenges**
-  - 3.1 Data residency and compliance
-    - Patient data must stay in Canadian regions (PHIPA)
-    - Migration plan approved by the privacy officer
-    - Logging and auditing of all access to patient data
-  - 3.2 Downtime limits
-    - EMR: at most 2 hours planned downtime for cutover
-    - Patient portal: overnight or weekend windows are fine
-  - 3.3 Third-party EMR vendor
-    - Supports on-premises or IaaS VMs only, no SaaS yet
-    - Must be involved in migration and testing, charges consulting fees
-  - 3.4 Network connectivity
-    - Clinics need fast and reliable access to EMR
-    - VPN or ExpressRoute for hybrid connectivity
-  - 3.5 Skill gaps
-    - Limited cloud experience
-    - Training needed on IaC, automation and cloud security
-  - 3.6 Scope
-    - In scope: EMR, PACS, intranet, file servers, patient portal, scheduling and billing
-    - Later or retired: non-critical legacy tools, very old archive data
+  - 3.1 Constraints
+    - Data residency and compliance
+      - All patient data must remain in Canada (PHIPA)
+      - The privacy officer must approve the migration plan
+      - Detailed logging of all access to patient data, yearly third-party security audit
+    - Downtime limits
+      - EMR: at most 2 hours planned downtime for cutover
+      - Patient portal: longer windows are fine, overnight or weekend
+    - Third-party EMR vendor
+      - Supports only on-premises or IaaS VMs, no SaaS option yet
+      - Must take part in migration and performance testing, charges consulting fees
+  - 3.2 Challenges
+    - Network connectivity
+      - Clinics need fast and reliable access to EMR
+      - Options: VPN, ExpressRoute or Direct Connect
+    - Skill gaps
+      - IT team has limited cloud experience
+      - Training needed on Infrastructure as Code, automation and cloud security
 - **4 Target Cloud Architecture**
   - 4.1 Landing zone approach
-    - Prod and non-prod subscriptions
-    - Hub-and-spoke or peering
-    - Centralized security, identity and logging
+    - Subscriptions
+      - Separate prod and non-prod
+    - Network model
+      - Hub-and-spoke or VNet peering
+    - Central controls
+      - Centralized security, identity and logging
+      - Solves: fragmented environment and monitoring
   - 4.2 Identity and access
-    - Entra ID as primary identity provider
-    - Hybrid identity with on-prem AD
-    - RBAC for admins and apps
+    - Cloud identity
+      - Entra ID as the primary identity provider
+      - Solves: separate local accounts in legacy apps
+    - Hybrid identity
+      - Integrate with on-premises AD for a while
+    - RBAC
+      - Role-based access control for admins and apps
   - 4.3 Networking
-    - Site-to-site VPN or private dedicated connectivity
+    - Hybrid connectivity
+      - Site-to-site VPN or private dedicated connectivity from the clinics
     - Firewalls and NSGs
-    - Segmentation between web, app and data tiers
+      - Filter traffic in the cloud
+    - Tier segmentation
+      - Separate web, app and data tiers
+      - Solves: limited network segmentation
   - 4.4 Application strategies (6/7 Rs)
-    - EMR: Rehost, later Refactor reporting
-    - Patient portal: Refactor or Rebuild
-    - File servers and intranet: Replatform
-    - Legacy low-value apps: Retire
+    - EMR
+      - Rehost first, later refactor parts such as reporting to PaaS
+    - Patient portal
+      - Refactor or rebuild as a cloud-native web app with a managed database
+      - Solves: performance issues at peak
+    - File servers and intranet
+      - Replatform to cloud file services or SharePoint Online
+    - Legacy low-value apps
+      - Retire instead of migrating
   - 4.5 Data, backup and DR
-    - Cloud-native backup and snapshots
-    - Geo-redundant storage across Canadian regions
-    - RPO and RTO per workload
+    - Backup
+      - Cloud-native backup and snapshots
+    - Geo-redundancy
+      - Storage across Canadian regions for DR
+      - Solves: no secondary site for failover
+    - RPO and RTO
+      - Defined per workload, design follows them
   - 4.6 Security and governance
-    - Encryption at rest and in transit
-    - Key Vault
-    - Logging, SIEM and alerting
-    - Guardrails: naming, tagging, allowed regions
+    - Encryption
+      - At rest and in transit
+    - Key management
+      - Key Vault or KMS
+    - Logging
+      - SIEM integration and alerting
+    - Guardrails
+      - Naming, tagging, allowed regions
+      - Solves: patient data must stay in Canada
   - 4.7 Operations and automation
-    - IaC: Bicep or Terraform
-    - Automated pipelines for app updates
-    - Automated patching, scaling and alerts
+    - IaC
+      - Bicep, Terraform or CloudFormation for network, resource groups, policies and app infrastructure
+    - Pipelines
+      - Automated application updates
+    - Automation
+      - Automated patching, scaling and monitoring alerts
+      - Solves: inconsistent patching and manual processes
 - **5 Migration Phases**
   - 5.1 Assessment and discovery
-    - Inventory workloads, dependencies and data flows
-    - Classify apps (6/7 Rs)
-    - Identify technical and business risks
+    - Inventory
+      - All workloads, dependencies and data flows
+    - Classify
+      - Each app by the 6/7 Rs
+    - Risks
+      - Technical and business risks
   - 5.2 Landing zone and foundation
-    - Identity, networking, security baseline, subscriptions
-    - Clinic-to-cloud connectivity
+    - Baseline
+      - Identity, networking, security baseline, subscriptions
+    - Connectivity
+      - From the clinics to the cloud
   - 5.3 Pilot migrations
-    - Non-critical apps first
-    - Validate performance, monitoring and backup
+    - Non-critical first
+      - EMR test environment, small internal tools
+    - Validate
+      - Performance, monitoring and backup
   - 5.4 Core workload migrations
-    - EMR and database with planned cutover
-    - PACS storage and archive
-    - Patient portal modernized
+    - EMR
+      - EMR and database with a carefully planned cutover
+    - PACS
+      - Storage and archive
+    - Patient portal
+      - Modernize and migrate
   - 5.5 Optimization and decommission
-    - Right-size and autoscale
-    - Cost optimization
-    - Decommission on-prem workloads and hardware
+    - Right-size
+      - Right-size resources, autoscaling where appropriate
+    - Cost
+      - Evaluate cost optimization opportunities
+    - Decommission
+      - Shut down on-premises workloads and hardware
 
 </div>
 

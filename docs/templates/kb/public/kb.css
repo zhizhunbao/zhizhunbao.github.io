@@ -360,3 +360,4 @@ html.kb-reading body { padding-bottom: 50vh; }
 .content .kb-numbered ul { list-style: none; padding-inline-start: 0; }
 .content .kb-numbered ul ul { padding-inline-start: 1.5em; }
 .content .kb-numbered ul ul ul { list-style: disc; padding-inline-start: 2.5em; }
+.content .kb-numbered ul ul ul ul { list-style: circle; padding-inline-start: 1.5em; color: #555; }
