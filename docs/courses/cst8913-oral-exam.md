@@ -231,7 +231,7 @@ ms.date: 2026-11-30
 
 ### 4 Target Cloud Architecture
 
-#### 4.1 Platform landing zone
+#### 4.1 Landing zone
 
 - Resource organization
   - Subscriptions
