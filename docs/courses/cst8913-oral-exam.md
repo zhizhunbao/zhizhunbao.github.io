@@ -322,7 +322,7 @@ ms.date: 2026-11-30
 
 **Answer:** I would deploy the **Azure Migrate appliance** to discover the 120 VMs, and its assessment tells me their **Azure readiness**, **right size**, **monthly cost** and **dependencies**, so I can plan **migration waves** starting with a pilot.
 
-- **Azure Migrate appliance** (AWS Application Discovery Service)
+- **Azure Migrate appliance**
   - Agentless discovery of VMware VMs
   - Collects configuration, performance data, installed applications
 - **Azure readiness**
