@@ -232,7 +232,7 @@ ms.date: 2026-11-30
   - Subscriptions
     - Separate prod and non-prod
   - Network model
-    - **Hub-and-spoke** with one hub VNet with the shared firewall and gateway
+    - **Hub-and-spoke**, one hub VNet holds the shared firewall and gateway
     - Each spoke VNet joined to the hub by **VNet peering**
   - Central controls
     - Security
