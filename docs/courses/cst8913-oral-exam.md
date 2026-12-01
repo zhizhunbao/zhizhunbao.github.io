@@ -226,10 +226,14 @@ ms.date: 2026-11-30
 - Application strategies (6/7 Rs)
   - EMR
     - Rehost first, later refactor parts such as reporting to PaaS
-  - Patient portal
-    - Refactor or Rebuild as a cloud-native web app with a managed database
+  - PACS
+    - Replatform the storage and archive to Blob Storage with Hot, Cool and Archive tiers
   - File servers and intranet
     - Replatform to cloud file services or SharePoint Online
+  - Patient portal
+    - Refactor or Rebuild as a cloud-native web app with a managed database
+  - Scheduling and billing
+    - Retain until the vendor's SaaS version arrives, then Replace
   - Legacy low-value apps
     - Retire instead of migrating
 - Data, backup and DR
