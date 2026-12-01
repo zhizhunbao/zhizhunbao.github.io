@@ -19,14 +19,21 @@ ms.date: 2026-11-30
 - Clinics
   - 18 outpatient clinics across Ontario
 - Staff
-  - ~900 employees: doctors, nurses, admin staff, IT
+  - ~900 employees
+    - Doctors
+    - Nurses
+    - Admin staff
+    - IT
 - Acquisitions
   - Grown via acquisitions, each clinic had its own IT
 
 #### 1.2 Infrastructure
 
 - Data center
-  - One data center at head office: 8 VMware ESXi hosts, one shared SAN, ~120 VMs
+  - One data center at head office
+    - 8 VMware ESXi hosts
+    - One shared SAN
+    - ~120 VMs
 - Network
   - Hub-and-spoke MPLS WAN from every clinic to HQ, no SD-WAN
   - Single internet breakout at HQ
@@ -43,7 +50,9 @@ ms.date: 2026-11-30
 #### 1.4 Applications
 
 - EMR
-  - Vendor-provided: 4 IIS app servers and a 2-node SQL Server cluster
+  - Vendor-provided
+    - 4 IIS app servers
+    - 2-node SQL Server cluster
   - Used by all clinics, critical 24x7, RPO < 1 hour, RTO < 2 hours
 - PACS
   - X-rays and ultrasounds, ~120 TB and growing
@@ -59,7 +68,11 @@ ms.date: 2026-11-30
 #### 1.5 Operations
 
 - IT team
-  - 8 people: 3 infrastructure admins, 2 network engineers, 1 security analyst, 2 application support
+  - 8 people
+    - 3 infrastructure admins
+    - 2 network engineers
+    - 1 security analyst
+    - 2 application support
 - Monitoring
   - Separate tools for servers, network and application logs
 - Processes
@@ -120,64 +133,98 @@ ms.date: 2026-11-30
 
 - Availability
   - Single data center is a single point of failure
-    - Fix: high availability for EMR and the patient portal, DR to a second Canadian region
+    - Fix
+      - High availability for EMR and the patient portal
+      - DR to a second Canadian region
   - Backups offsite, but no secondary site for failover
-    - Fix: cloud-native backup, geo-redundant storage across Canadian regions
+    - Fix
+      - Cloud-native backup
+      - Geo-redundant storage across Canadian regions
 - Security
   - Inconsistent patching of servers
-    - Fix: automated patching
+    - Fix
+      - Automated patching
   - Limited network segmentation inside the data center
-    - Fix: separate web, app and data tiers with firewalls and NSGs
+    - Fix
+      - Separate web, app and data tiers
+      - Firewalls and NSGs
   - Manual user provisioning and deprovisioning
-    - Fix: Entra ID with RBAC
+    - Fix
+      - Entra ID with RBAC
 - Cost
   - SAN near end-of-life
-    - Fix: move the data to cloud storage instead of buying a new SAN
+    - Fix
+      - Move the data to cloud storage instead of buying a new SAN
   - Expensive hardware and support contract renewals
-    - Fix: decommission the on-premises data center
+    - Fix
+      - Decommission the on-premises data center
   - Rising power and cooling costs
-    - Fix: decommission the data center, right-size and autoscale in the cloud
+    - Fix
+      - Decommission the data center
+      - Right-size and autoscale in the cloud
 - Operations
   - Fragmented monitoring tools
-    - Fix: centralized logging, monitoring and SIEM in the landing zone
+    - Fix
+      - Centralized logging, monitoring and SIEM in the landing zone
   - Manual DR tests, patch cycles and backup verification
-    - Fix: Infrastructure as Code, pipelines and automated alerts
+    - Fix
+      - Infrastructure as Code
+      - Pipelines
+      - Automated alerts
   - Environment still fragmented after acquisitions
-    - Fix: one landing zone with guardrails for naming, tagging and regions
+    - Fix
+      - One landing zone with guardrails for naming, tagging and regions
 - Identity
   - Many users still have separate local accounts in legacy apps
-    - Fix: Entra ID as the primary identity provider, hybrid with on-premises AD
+    - Fix
+      - Entra ID as the primary identity provider
+      - Hybrid with on-premises AD
 - Performance
   - Patient portal on a single VM is slow at peak, evenings and weekends
-    - Fix: refactor or rebuild as a cloud-native web app with a managed database
+    - Fix
+      - Refactor or rebuild as a cloud-native web app with a managed database
 
 #### 3.2 Constraints
 
 - Data residency and compliance
   - All patient data must remain in Canada (PHIPA)
-    - Meet: Canadian regions only, enforced by the allowed-regions guardrail
+    - Meet
+      - Canadian regions only
+      - Enforced by the allowed-regions guardrail
   - The privacy officer must approve the migration plan
-    - Meet: sign-off in Phase 1, before any patient data moves
+    - Meet
+      - Sign-off in Phase 1, before any patient data moves
   - Detailed logging of all access to patient data, yearly third-party security audit
-    - Meet: central logging and SIEM, encryption, Key Vault
+    - Meet
+      - Central logging and SIEM
+      - Encryption
+      - Key Vault
 - Downtime limits
-  - EMR: at most 2 hours planned downtime for cutover
-    - Meet: continuous replication, a test migration first, an off-hours cutover with a rollback plan
-  - Patient portal: longer windows are fine, overnight or weekend
+  - EMR cutover at most 2 hours
+    - Meet
+      - Continuous replication
+      - A test migration first
+      - An off-hours cutover with a rollback plan
+  - Patient portal can take longer windows, overnight or weekend
 - Third-party EMR vendor
   - Supports only on-premises or IaaS VMs, no SaaS option yet
-    - Meet: rehost EMR on IaaS VMs first
+    - Meet
+      - Rehost EMR on IaaS VMs first
   - Must take part in migration and performance testing, charges consulting fees
-    - Meet: book the vendor for the pilot and the cutover tests
+    - Meet
+      - Book the vendor for the pilot and the cutover tests
 
 #### 3.3 Challenges
 
 - Network connectivity
   - Clinics need fast and reliable access to EMR
-    - Fix: site-to-site VPN or ExpressRoute from the clinics into the hub
+    - Fix
+      - Site-to-site VPN or ExpressRoute from the clinics into the hub
 - Skill gaps
   - IT team has limited cloud experience
-    - Fix: training on Infrastructure as Code, automation and cloud security, then learn on pilot migrations
+    - Fix
+      - Training on Infrastructure as Code, automation and cloud security
+      - Learn on pilot migrations first
 
 ### 4 Target Cloud Architecture
 
@@ -255,7 +302,9 @@ ms.date: 2026-11-30
 - Risks
   - Technical and business risks
 - Decides
-  - Scope: what moves now, what later or retired
+  - Scope
+    - What moves now
+    - What later or retired
 
 #### 5.2 Landing zone and foundation
 
@@ -273,7 +322,8 @@ ms.date: 2026-11-30
 - Validate
   - Performance, monitoring and backup
 - Handles
-  - Skill gaps: the team learns on low-risk apps first
+  - Skill gaps
+    - The team learns on low-risk apps first
 
 #### 5.4 Core workload migrations
 
