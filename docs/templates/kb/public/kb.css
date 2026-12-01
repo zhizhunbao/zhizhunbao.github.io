@@ -356,8 +356,8 @@ html.kb-reading body { padding-bottom: 50vh; }
 /* nested lists (a list inside a list item) sit right under their item, without the 16 px gap of a top-level list (since 2026-11-27) */
 .content li > ul, .content li > ol { margin-top: 0; }
 
-/* numbered lists without bullets: wrap the list in <div class="kb-numbered"> when each item already starts with its own number (since 2026-12-01) */
+/* numbered lists without bullets: wrap the list in <div class="kb-numbered"> when its top-level items start with their own number;
+   the level below gets bullets, the level below that grey circles (since 2026-12-01) */
 .content .kb-numbered ul { list-style: none; padding-inline-start: 0; }
-.content .kb-numbered ul ul { padding-inline-start: 1.5em; }
-.content .kb-numbered ul ul ul { list-style: disc; padding-inline-start: 2.5em; }
-.content .kb-numbered ul ul ul ul { list-style: circle; padding-inline-start: 1.5em; color: #555; }
+.content .kb-numbered ul ul { list-style: disc; padding-inline-start: 2.5em; }
+.content .kb-numbered ul ul ul { list-style: circle; padding-inline-start: 1.5em; color: #555; }
