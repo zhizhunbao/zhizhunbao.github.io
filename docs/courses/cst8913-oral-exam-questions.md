@@ -162,6 +162,8 @@ The five phases, in order:
 
 ## 6. All Answers
 
+### 1. Current State
+
 **1.1 SAN and the single data center**
 
 - SAN near end of life; Single data center; No secondary site; Tape and nightly backups
@@ -232,6 +234,8 @@ The five phases, in order:
 - Azure Monitor; Log Analytics workspace; Bicep; Azure Pipelines
 - One view, one set of alerts; Repeatable deployments; Fewer custom scripts
 
+### 2. Drivers, Goals and Scope
+
 **2.1 Business drivers**
 
 - SAN near end of life; Rising power and cooling costs; Single data center, single point of failure; Fragmented IT, custom scripts
@@ -245,6 +249,8 @@ The five phases, in order:
 - **Pilot first, then core workloads; Retire low-value legacy apps; Keep very old archive data offline, accessible on request**
 - Azure Migrate dependency analysis; Migration waves
 - Lower risk; Learn on non-critical apps; No effort on what will be retired
+
+### 3. Constraints and Challenges
 
 **3.1 Clinics and the network**
 
@@ -260,12 +266,16 @@ The five phases, in order:
 - Microsoft Learn; Azure landing zone accelerator
 - Learn on non-critical apps; Accelerator gives a tested baseline
 
+### 4. Target Cloud Architecture
+
 **4.1 Before any workload moves**
 
 - Fragmented environment from acquisitions; No central security, identity or logging
 - **Landing zone**
 - Azure landing zone accelerator; Management groups; Prod and Non-prod subscriptions; Hub-and-spoke virtual networks
 - Guardrails before workloads; Repeatable through code; Platform landing zone shared, application landing zones per workload
+
+### 5. Migration Phases
 
 **Migration phases**
 
