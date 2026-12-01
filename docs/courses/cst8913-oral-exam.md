@@ -69,27 +69,19 @@ ms.date: 2026-11-30
       - Problem: DR tests, patch cycles and backup verification are manual
 - **2 Business Drivers and Goals**
   - 2.1 Reduce data center risk and cost
-    - Why
-      - SAN near end-of-life, expensive hardware and support renewals, rising power and cooling
-    - Goal
-      - Decommission the on-premises data center, except a minimal footprint if needed
+    - SAN near end-of-life, expensive hardware and support renewals, rising power and cooling
+    - Decommission the on-premises data center, except a minimal footprint if needed
   - 2.2 Improve availability and resilience
-    - Why
-      - Single data center is a single point of failure, backups offsite but no failover site
-    - Goal
-      - High availability for EMR and patient portal
-      - Backup and DR across regions, still within Canada
+    - Single data center is a single point of failure, backups offsite but no failover site
+    - High availability for EMR and patient portal
+    - Backup and DR across regions, still within Canada
   - 2.3 Enable innovation
-    - Why
-      - Analytics for patient outcomes, mobile apps for reminders and telehealth
-    - Goal
-      - Modernize the patient portal to a scalable cloud-native architecture
+    - Analytics for patient outcomes, mobile apps for reminders and telehealth
+    - Modernize the patient portal to a scalable cloud-native architecture
   - 2.4 Standardize and simplify IT
-    - Why
-      - Too many technologies and custom scripts, cloud-first for new projects
-    - Goal
-      - Infrastructure as Code and automated deployments
-      - Centralized logging, monitoring and security controls
+    - Too many technologies and custom scripts, cloud-first for new projects
+    - Infrastructure as Code and automated deployments
+    - Centralized logging, monitoring and security controls
   - 2.5 Scope
     - In scope
       - EMR, PACS storage and archive, intranet, file servers, patient portal, scheduling and billing database
