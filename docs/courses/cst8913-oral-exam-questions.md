@@ -12,11 +12,7 @@ ms.date: 2026-12-01
 
 **Question:** The SAN is near end of life, and the single data center has no secondary site. What would you recommend?
 
-问题：SAN 快到使用寿命，唯一的数据中心没有第二个站点。你推荐什么？
-
 **Answer:** Migrate to Azure; Azure Backup, geo-redundant storage, Azure Site Recovery, second Canadian region; no SAN refresh, no single point of failure.
-
-答案：迁到 Azure；Azure Backup、异地冗余存储、Azure Site Recovery、加拿大第二区域；不换 SAN，没有单点故障。
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -26,11 +22,7 @@ ms.date: 2026-12-01
 
 **Question:** MapleCare has two AD domains, local accounts in legacy apps, and manual provisioning. What would you recommend?
 
-问题：有两个 AD 域，旧应用里有本地账户，账户开通靠手工。你推荐什么？
-
 **Answer:** Hybrid identity; Microsoft Entra ID, Microsoft Entra Connect, Azure RBAC; single sign-on, one account, role-based access.
-
-答案：混合身份；Microsoft Entra ID、Microsoft Entra Connect、Azure RBAC；单点登录、一个账户、按角色授权。
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -42,11 +34,7 @@ ms.date: 2026-12-01
 
 **Question:** The EMR vendor supports IaaS VMs only, and the EMR needs RPO under 1 hour and RTO under 2 hours. What would you recommend?
 
-问题：EMR 厂商只支持 IaaS 虚拟机，要求 RPO 小于 1 小时、RTO 小于 2 小时。你推荐什么？
-
 **Answer:** Rehost; Azure Migrate, Azure VMs, Azure Site Recovery; vendor supports IaaS only, continuous replication, 2-hour cutover, Canada East for RPO and RTO.
-
-答案：重新托管；Azure Migrate、Azure 虚拟机、Azure Site Recovery；厂商只支持 IaaS、持续复制、2 小时切换、Canada East 满足 RPO 和 RTO。
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -56,11 +44,7 @@ ms.date: 2026-12-01
 
 **Question:** PACS holds about 120 TB of images, and older images are rarely accessed. What would you recommend?
 
-问题：PACS 有约 120 TB 影像，旧影像很少访问。你推荐什么？
-
 **Answer:** Replatform storage; Azure Blob Storage, Cool and Archive tiers, lifecycle management, Azure Data Box; no SAN, cheaper old images.
-
-答案：平台迁移存储；Azure Blob Storage、冷层和存档层、生命周期管理、Azure Data Box；不用 SAN，旧影像更便宜。
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -70,11 +54,7 @@ ms.date: 2026-12-01
 
 **Question:** The intranet is SharePoint 2013, and departments use file servers. What would you recommend?
 
-问题：内网是 SharePoint 2013，各部门用文件服务器。你推荐什么？
-
 **Answer:** Replatform; SharePoint Online, Azure Files; no servers to patch, access from every clinic.
-
-答案：平台迁移；SharePoint Online、Azure Files；不用打补丁，各诊所都能访问。
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -84,11 +64,7 @@ ms.date: 2026-12-01
 
 **Question:** The patient portal runs on a single VM and is slow at peak times. What would you recommend?
 
-问题：患者门户跑在一台虚拟机上，高峰时段很慢。你推荐什么？
-
 **Answer:** Refactor; Azure App Service, autoscale, Azure Database for MySQL; scale out at peak, no single VM, managed PaaS.
-
-答案：重构；Azure App Service、自动扩缩、Azure Database for MySQL；高峰自动扩容、没有单台虚拟机、托管 PaaS。
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -98,11 +74,7 @@ ms.date: 2026-12-01
 
 **Question:** The scheduling and billing vendor will offer SaaS in 12 to 18 months. What would you recommend?
 
-问题：排班和计费系统的厂商 12 到 18 个月后会推出 SaaS。你推荐什么？
-
 **Answer:** Retain, then Replace; vendor SaaS in 12 to 18 months; avoid migrating twice.
-
-答案：先保留，再替换；12 到 18 个月后的厂商 SaaS；避免迁两次。
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -114,11 +86,7 @@ ms.date: 2026-12-01
 
 **Question:** Under PHIPA, patient data must stay in Canada and every access must be logged. What would you recommend?
 
-问题：按 PHIPA，病人数据必须留在加拿大，每次访问都要记录。你推荐什么？
-
 **Answer:** Governance guardrails; Azure Policy allowed locations, Canada Central and Canada East, Azure RBAC, Log Analytics, Microsoft Sentinel; data stays in Canada, least privilege, audit evidence.
-
-答案：治理护栏；Azure Policy 允许的区域、Canada Central 和 Canada East、Azure RBAC、Log Analytics、Microsoft Sentinel；数据留在加拿大、最小权限、审计证据。
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -128,11 +96,7 @@ ms.date: 2026-12-01
 
 **Question:** Patching is inconsistent, and the network has little segmentation. What would you recommend?
 
-问题：补丁打得不一致，网络分段不够。你推荐什么？
-
 **Answer:** Security baseline; Azure Update Manager, network security groups, Azure Firewall; scheduled patching, web, app and data tiers separated.
-
-答案：安全基线；Azure Update Manager、网络安全组、Azure Firewall；按计划打补丁，Web 层、应用层、数据层隔离。
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -144,11 +108,7 @@ ms.date: 2026-12-01
 
 **Question:** Monitoring tools are fragmented, and most processes are manual. What would you recommend?
 
-问题：监控工具分散，大部分流程靠手工。你推荐什么？
-
 **Answer:** Central monitoring and automation; Azure Monitor, Log Analytics, Bicep, pipelines; one view, repeatable deployments.
-
-答案：集中监控和自动化；Azure Monitor、Log Analytics、Bicep、自动化管道；一处查看，部署可重复。
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -160,11 +120,7 @@ ms.date: 2026-12-01
 
 **Question:** The 18 clinics need fast, reliable access to the EMR. What would you recommend?
 
-问题：18 家诊所要快速、稳定地访问 EMR。你推荐什么？
-
 **Answer:** Hybrid connectivity; ExpressRoute via the MPLS provider, site-to-site VPN as backup; private, stable latency, VPN cheap.
-
-答案：混合连接；通过 MPLS 运营商接 ExpressRoute，站点到站点 VPN 做备份；专线、延迟稳定，VPN 便宜。
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -174,11 +130,7 @@ ms.date: 2026-12-01
 
 **Question:** The IT team has limited cloud skills. What would you recommend?
 
-问题：IT 团队云经验不足。你推荐什么？
-
 **Answer:** Training and pilot first; Microsoft Learn, Azure landing zone accelerator; learn on non-critical apps, tested baseline.
-
-答案：先培训、先试点；Microsoft Learn、Azure 着陆区加速器；在非关键应用上练手，有现成的基线。
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -190,11 +142,7 @@ ms.date: 2026-12-01
 
 **Question:** What would you build before migrating any workload?
 
-问题：迁移任何工作负载之前，你先建什么？
-
 **Answer:** Landing zone in Phase 2; Azure landing zone accelerator, management groups, Prod and Non-prod subscriptions, hub-and-spoke, Microsoft Entra ID, Azure Policy; guardrails before workloads.
-
-答案：第 2 阶段建着陆区；Azure 着陆区加速器、管理组、生产和非生产订阅、中心辐射型网络、Microsoft Entra ID、Azure Policy；先有护栏再迁工作负载。
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -206,11 +154,7 @@ ms.date: 2026-12-01
 
 **Question:** How would you assess the 120 VMs before migrating?
 
-问题：迁移前怎样评估这 120 台虚拟机？
-
 **Answer:** Discover and assess; Azure Migrate appliance, assessment, dependency analysis; readiness, right size, cost, migration waves.
-
-答案：发现和评估；Azure Migrate 设备、评估、依赖分析；是否就绪、合适规格、成本、迁移批次。
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -220,11 +164,7 @@ ms.date: 2026-12-01
 
 **Question:** How would you control cost after migration?
 
-问题：迁移后怎样控制成本？
-
 **Answer:** Optimize in Phase 5; Azure Advisor, Azure Reservations, Azure Hybrid Benefit, budgets and tags; right size, discounts, visible spending.
-
-答案：第 5 阶段优化；Azure Advisor、Azure 预留实例、Azure 混合权益、预算和标签；合适规格、折扣、支出可见。
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
