@@ -12,244 +12,216 @@ ms.date: 2026-11-30
 
 ### 1 Current State
 
-#### 1.1 Organization
+#### 1.1 Organization overview
 
-- Head office
-  - Ottawa, with a small on-premises data center
-- Clinics
-  - **18 outpatient clinics** across Ontario
-- **~900 staff**
+- Head office in Ottawa
+  - Small on-premises data center
+- **18** outpatient clinics across Ontario
+- **~900** employees
   - Doctors
   - Nurses
   - Admin staff
   - IT
-- Acquisitions
-  - **Grown via acquisitions**
-  - Each clinic had its own IT
+- **Grown via acquisitions**
+  - Each clinic used its own IT
+  - The environment is still fragmented
+- The Board approved a **3-year** digital transformation program
 
-#### 1.2 Infrastructure
+#### 1.2 Current IT landscape
 
-- One data center at head office
-  - 8 VMware ESXi hosts
-  - One shared SAN
-  - **~120 VMs**
+- Data center and infrastructure
+  - **Single data center** at head office
+  - 8 VMware ESXi hosts, one shared SAN
+  - **~120 VMs**, Windows and Linux
+  - Backup via tape plus nightly disk-to-disk
 - Network
   - Hub-and-spoke MPLS WAN from every clinic to HQ
+  - Single internet breakout at HQ
   - **No SD-WAN**
-  - **Single internet breakout** at HQ
-- Backup
-  - **Tape** plus nightly disk-to-disk backup, stored offsite
+- Identity
+  - One AD forest with **two domains**, one from an acquisition
+  - Some SaaS apps use Entra ID for SSO
+  - Many users still have **separate local accounts** in legacy apps
 
-#### 1.3 Identity
-
-- Active Directory
-  - One forest with **two domains**
-  - One domain came from an acquisition
-- SSO
-  - Entra ID SSO **only for some SaaS apps**
-
-#### 1.4 Applications
+#### 1.3 Key applications
 
 - EMR
-  - Vendor-provided
-    - 4 IIS app servers
-    - 2-node SQL Server cluster
-  - Used by all clinics
+  - Vendor-provided, hosted on-premises
+  - 4 Windows app servers and 2 SQL Server cluster nodes
+  - Used by all clinics, **critical 24x7**
+  - <mark class="kb-memorize">**RPO < 1 hour** and **RTO < 2 hours**</mark>
 - PACS
-  - X-rays and ultrasounds
+  - X-rays, ultrasounds and other imaging
   - **~120 TB** and growing
   - Older images are **rarely accessed**
-- Intranet
-  - **Legacy SharePoint 2013** farm
-  - Departmental file servers
-- Patient portal
-  - PHP + MySQL on a **single VM**
-  - Built **8 years ago**
+- Intranet and collaboration
+  - Legacy SharePoint 2013 farm
+  - File servers with shared drives for each department
+- Public website and patient portal
+  - Website hosted by an external provider
+  - Portal in PHP and MySQL on a **single VM**, built 8 years ago
+  - **Performance issues** at peak, evenings and weekends
 - Scheduling and billing
-  - **Thick client** on clinic PCs
-  - On-premises app server and SQL database
-  - Vendor SaaS version expected in **12–18 months**
+  - Thick client on clinic PCs
+  - On-premises application server and SQL database
+  - Vendor **SaaS version in 12–18 months**
 
-#### 1.5 Operations
+#### 1.4 Security and compliance
+
+- Subject to **PHIPA**
+- Requirements
+  - <mark class="kb-memorize">All patient data **must remain in Canada**</mark>
+  - Strong access controls and auditing
+  - Yearly third-party security audit
+- Current issues
+  - **Inconsistent patching** of servers
+  - **Limited network segmentation** inside the data center
+  - **Manual** user provisioning and deprovisioning
+
+#### 1.5 Operations and monitoring
 
 - **8-person** IT team
   - 3 infrastructure admins
   - 2 network engineers
   - 1 security analyst
-  - 2 application support
-- Separate monitoring tools for
-  - Servers
-  - Network
-  - Application logs
-- Processes **done by hand**
+  - 2 application support specialists
+- **Fragmented monitoring** tools
+- Most processes are **manual**
   - DR tests
   - Patch cycles
   - Backup verification
 
-### 2 Business Drivers and Goals
+### 2 Why and What Moves
 
-#### 2.1 Improve availability and resilience
+#### 2.1 Business drivers
 
-- High availability
-  - For EMR and the patient portal
-- Backup and DR
-  - Across regions if possible, still within Canada
-
-#### 2.2 Reduce data center risk and cost
-
-- **Decommission**
-  - **Close the on-premises data center**, except a minimal footprint if needed
-
-#### 2.3 Standardize and simplify IT
-
-- Fewer technologies
-  - Reduce the number of technologies and custom scripts
-- Infrastructure as Code
-  - Automated deployments
-- Cloud-first
-  - New projects start in the cloud
-- Centralized controls
-  - Centralized logging
-  - Centralized monitoring
-  - Centralized security controls
-
-#### 2.4 Enable innovation
-
-- Analytics
+- Reduce data center risk and cost
+  - **SAN near end-of-life**
+  - Expensive hardware and support renewals
+  - Rising power and cooling costs
+- Improve availability and resilience
+  - Single data center is a **single point of failure**
+  - Limited DR, **no secondary site** for failover
+- Enable innovation
   - Analytics for patient outcomes
-- Mobile apps
-  - Appointment reminders and telehealth for patients
-- Modern patient portal
-  - Scalable, cloud-native architecture
+  - Mobile apps for patients
+- Standardize and simplify IT
+  - Fewer technologies and custom scripts
+  - Infrastructure as Code and automated deployments
+  - Cloud-first for new projects
 
-#### 2.5 Scope
+#### 2.2 Migration goals
+
+- Move most workloads over **24–30 months**
+- **Decommission** the on-premises data center
+- **High availability** for EMR and the patient portal
+- Modernize the patient portal to cloud-native
+- Centralized logging, monitoring and security controls
+- Backup and DR across regions, **still within Canada**
+
+#### 2.3 Scope
 
 - In scope
-  - EMR
-  - PACS storage and archive
+  - EMR application and database
+  - PACS, at least its storage and archive
   - Intranet
   - File servers
   - Patient portal
   - Scheduling and billing database
-- Later or retired
-  - Non-critical internal tools and legacy apps
+- Later or out of scope
+  - Non-critical tools and legacy apps that might be retired
   - Very old archive data
 
-### 3 Problems, Constraints and Challenges
+### 3 Constraints and Challenges
 
-#### 3.1 Problems
-
-- Availability
-  - Single data center is a **single point of failure**
-  - Backups offsite, but **no secondary site for failover**
-  - All clinic traffic goes through HQ, **no SD-WAN**
-- Security
-  - **Inconsistent patching** of servers
-  - **Limited network segmentation** inside the data center
-  - **Manual user provisioning** and deprovisioning
-- Cost
-  - **SAN near end-of-life**
-  - Expensive hardware and support contract renewals
-  - Rising power and cooling costs
-- Operations
-  - **Fragmented monitoring** tools
-  - Manual DR tests, patch cycles and backup verification
-  - Environment **still fragmented** after acquisitions
-- Identity
-  - Many users still have **separate local accounts** in legacy apps
-- Performance
-  - Patient portal on a **single VM** is **slow at peak**, evenings and weekends
-
-#### 3.2 Constraints
-
-- Data residency and compliance
-  - All patient data **must remain in Canada** (PHIPA)
-  - The **privacy officer must approve** the migration plan
-  - Detailed logging of **all access to patient data**, yearly third-party security audit
-- EMR availability targets
-  - **Critical 24x7**
-  - **RPO < 1 hour**
-  - **RTO < 2 hours**
+- Data residency
+  - Patient data must stay in **Canadian regions**
 - Downtime limits
-  - EMR cutover **at most 2 hours**
-  - Patient portal can take **longer windows**, overnight or weekend
+  - <mark class="kb-memorize">EMR **at most 2 hours** planned downtime for cutover</mark>
+  - Patient portal can take overnight or weekend windows
 - Third-party EMR vendor
-  - Supports only on-premises or **IaaS VMs**, **no SaaS option yet**
-  - Must take part in migration and performance testing
-  - **Charges consulting fees**
-
-#### 3.3 Challenges
-
+  - Supports EMR on-premises or on **IaaS VMs only**
+  - No SaaS option yet
+  - Must be involved in migration and testing, charges fees
 - Network connectivity
-  - Clinics need **fast and reliable access** to EMR
+  - Clinics need **fast and reliable** access to EMR
+  - VPN or ExpressRoute for hybrid connectivity
 - Skill gaps
-  - IT team has **limited cloud experience**
+  - **Limited cloud experience**
+  - Training on IaC, automation and cloud security
+- Compliance and audit
+  - The **privacy officer** must approve the plan
+  - Detailed logging of all access to patient data
 
 ### 4 Target Cloud Architecture
 
-#### 4.1 Landing zone
+#### 4.1 Landing zone approach
 
-- Resource organization
-  - **Prod** and **Non-prod** subscriptions per workload
-- Identity and access
-  - Cloud identity
-    - **Microsoft Entra ID** as the primary identity provider
-  - Hybrid identity
-    - Integrate with on-premises AD for a while
-  - RBAC
-    - Role-based access control for admins and apps
-- Networking
-  - Network model
-    - <mark class="kb-memorize">**Hub-and-spoke**, the hub holds Azure Firewall, the ExpressRoute and VPN gateways and Azure Bastion</mark>
-    - One spoke VNet per workload, joined to the hub by **VNet peering**
-  - Hybrid connectivity
-    - <mark class="kb-memorize">**ExpressRoute** through the existing MPLS provider, primary</mark>
-    - **Site-to-site VPN** as backup and for small clinics
-  - Firewalls and NSGs
-    - Azure Firewall in the hub
-    - NSGs on the subnets
-  - Tier segmentation
-    - Separate web, app and data tiers
-- Security and governance
-  - Encryption
-    - At rest and in transit
-  - Key management
-    - Azure Key Vault
-  - Logging
-    - **Log Analytics** workspace
-    - **Microsoft Sentinel** as the SIEM
-  - Guardrails with **Azure Policy**
-    - <mark class="kb-memorize">Allowed locations, Canada Central and Canada East</mark>
-    - Required tags
-- Operations and automation
-  - IaC with Bicep or Terraform
-    - Network
-    - Resource groups
-    - Policies
-    - App infrastructure
-  - Pipelines
-    - Automated application updates
-  - Automation
-    - Patching
-    - Scaling
-    - Monitoring alerts
+- Multiple subscriptions, **Prod** and **Non-prod**
+- <mark class="kb-memorize">**Hub-and-spoke** network</mark>
+- Centralized security, identity and logging
 
-#### 4.2 Data, backup and DR
+#### 4.2 Identity and access
 
-- Backup
-  - **Azure Backup** to a Recovery Services vault in Canada
-- Geo-redundancy
-  - **Geo-redundant storage**, both paired regions in Canada
-- DR
-  - <mark class="kb-memorize">**Azure Site Recovery** to Canada East</mark>
-  - **Recovery plan** for a one-click failover
-  - Regular **test failover** drills
-  - SQL Server **Always On availability groups**
-- High availability
-  - Two or more VMs per tier across **availability zones**
-  - Azure Load Balancer
-- RPO and RTO
-  - Defined per workload, design follows them
+- **Entra ID** as the primary identity provider
+- Hybrid identity with on-premises AD for a while
+- **RBAC** for admins and apps
+
+#### 4.3 Networking
+
+- Hybrid connectivity from the clinics
+  - Site-to-site VPN
+  - Or private dedicated connectivity, **ExpressRoute**
+- **Firewalls** and **NSGs**
+- Segmentation between web, app and data tiers
+
+#### 4.4 Application strategies (6/7 Rs)
+
+- The Rs
+  - **Rehost**, move as is, lift and shift
+  - **Replatform**, move to PaaS with minimal code changes
+  - **Refactor**, modernize the code
+  - **Rebuild**, build again cloud-native
+  - **Replace**, switch to a SaaS product
+  - **Retain**, keep as is for now
+  - **Retire**, switch off
+- Each application
+  - EMR
+    - <mark class="kb-memorize">**Rehost** first, later **Refactor** reporting to PaaS</mark>
+  - PACS
+    - **Replatform** the storage and archive
+  - File servers
+    - **Replatform** to cloud file services
+  - Intranet
+    - SharePoint Online, a SaaS, so **Replace**
+  - Patient portal
+    - **Refactor** or **Rebuild** as cloud-native
+  - Scheduling and billing
+    - **Retain**, then **Replace** with the vendor's SaaS
+  - Legacy low-value apps
+    - **Retire**
+
+#### 4.5 Data, backup and DR
+
+- Cloud-native backup and snapshots
+- <mark class="kb-memorize">**Geo-redundant** storage across **Canadian regions**</mark>
+- RPO and RTO defined for each workload
+
+#### 4.6 Security and governance
+
+- Encryption at rest and in transit
+- Key management with **Key Vault**
+- Logging, **SIEM** and alerting
+- Guardrails
+  - Naming
+  - Tagging
+  - <mark class="kb-memorize">**Allowed regions**</mark>
+
+#### 4.7 Operations and automation
+
+- **Infrastructure as Code**, Bicep or Terraform
+- Automated pipelines for application updates
+- Automated patching, scaling and monitoring alerts
 
 ### 5 Migration Phases
 
@@ -259,27 +231,23 @@ ms.date: 2026-11-30
   - All workloads
   - Dependencies
   - Data flows
-- Classify
-  - Apps by the **6/7 Rs**
-- Risks
-  - Technical risks
-  - Business risks
+- Classify apps by the **6/7 Rs**
+- Identify technical and business risks
 
 #### 5.2 Landing zone and foundation
 
-- Build the landing zone
-  - **Azure landing zone accelerator**, then customize
-  - Allowed regions limited to Canada from day one
-- Connect the clinics
-  - ExpressRoute and VPN in place before any workload moves
+- Foundation
+  - Identity
+  - Networking
+  - Security baseline
+  - Subscriptions
+- Connectivity from the clinics to the cloud
 
 #### 5.3 Pilot migrations
 
-- Non-critical first
+- **Non-critical** apps first
   - EMR test environment
   - Small internal tools
-- Intranet
-  - **Replace** with **SharePoint Online**, a SaaS
 - Validate
   - Performance
   - Monitoring
@@ -287,27 +255,15 @@ ms.date: 2026-11-30
 
 #### 5.4 Core workload migrations
 
-- EMR
-  - <mark class="kb-memorize">**Rehost** on IaaS VMs, later refactor reporting to PaaS</mark>
-- PACS
-  - **Replatform** the storage and archive to **Blob Storage** with **Hot, Cool and Archive tiers**
-- Patient portal
-  - **Refactor or Rebuild** as a cloud-native web app with a managed database
-- File servers
-  - **Replatform** to Azure Files
+- **EMR** and database with a carefully planned cutover
+- **PACS** storage and archive
+- **Patient portal**, modernize and migrate
 
 #### 5.5 Optimization and decommission
 
-- Right-size
-  - Right-size resources, autoscaling where appropriate
-- Cost
-  - Evaluate cost optimization opportunities
-- **Decommission**
-  - Shut down on-premises workloads and hardware
-- Legacy low-value apps
-  - **Retire** instead of migrating
-- Scheduling and billing
-  - **Retain** until the vendor's SaaS version arrives, then **Replace**
+- Right-size, autoscaling where appropriate
+- Cost optimization
+- **Decommission** on-premises workloads and hardware
 
 </div>
 
