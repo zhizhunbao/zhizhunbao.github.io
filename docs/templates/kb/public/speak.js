@@ -194,8 +194,15 @@ const isIssueTable = (t) => { const h = headerOf(t); return h[0] === 'Action' &&
 
 // the text of an element without the read-aloud button inside it; a step table row skips the Step number and the
 // 中文翻译 column, an issue table row reads only its Action, Issue and Affected users cells
+// the number the browser draws before an item of a numbered list (it is not in the text), e.g. "1. " (since 2026-12-01)
+const numberOf = (el) => {
+  const li = el.tagName === 'LI' ? el : el.parentElement?.tagName === 'LI' ? el.parentElement : null
+  const ol = li?.parentElement
+  if (ol?.tagName !== 'OL') return ''
+  return `${(ol.start || 1) + [...ol.children].indexOf(li)}. `
+}
 const textOf = (el) => {
-  if (el.tagName !== 'TR') return [...el.childNodes].filter((n) => !n.classList?.contains('kb-speak')).map((n) => n.textContent).join('').trim()
+  if (el.tagName !== 'TR') return numberOf(el) + [...el.childNodes].filter((n) => !n.classList?.contains('kb-speak')).map((n) => n.textContent).join('').trim()
   const table = el.closest('table')
   const cells = [...el.cells]
   if (isIssueTable(table)) {
