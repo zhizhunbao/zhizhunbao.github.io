@@ -522,33 +522,33 @@ ms.date: 2026-11-30
 
 ## 3. Cheat Sheet
 
-3.0 是为什么迁移：公司、业务驱动、目标、约束，每条后面的 → 指向解决它的那一类。3.1 到 3.6 按案例 1.11 的迁移阶段排，每类以 MapleCare 的问题为根，下面是解决它的组件，括号里是用的 Azure 技术。可单独打印：[一页 A4 PDF](media/cst8913/maplecare-cheat-sheet.pdf)。
+3.0 是为什么迁移：公司、业务驱动、目标、约束，每条后面的 → 是解决它的那一类。3.1 到 3.6 按案例 1.11 的迁移阶段排，每类以 MapleCare 的问题为根，下面是解决它的组件，括号里是用的 Azure 技术。可单独打印：[一页 A4 PDF](media/cst8913/maplecare-cheat-sheet.pdf)。
 
 ### 3.0 Why: Company, Drivers, Goals（为什么迁移）
 
 - **Company**
-  - mid-sized healthcare organization in Ontario
-  - head office in Ottawa, 18 outpatient clinics, ~900 employees
-  - grew via acquisitions, environment still fragmented
-  - 3-year digital transformation program; most workloads move in 24–30 months
+  - **mid-sized healthcare** organization in **Ontario**
+  - head office in **Ottawa**, **18 outpatient clinics**, **~900 employees**
+  - grew via **acquisitions**, environment still **fragmented**
+  - **3-year** digital transformation program; most workloads move in **24–30 months**
 - **Business drivers**
-  - Reduce data center risk and cost: SAN near end-of-life, expensive contracts, rising power and cooling → 3.5
-  - Improve availability and resilience: single data center = single point of failure, no failover site → 3.6
-  - Enable innovation: analytics, mobile apps for patients → 3.5
-  - Standardize and simplify IT: fewer technologies, Infrastructure as Code, cloud-first → 3.2
+  - **Reduce data center risk and cost**: SAN near end-of-life, expensive contracts, rising power and cooling → Migration Strategy
+  - **Improve availability and resilience**: single data center = single point of failure, no failover site → Business Continuity
+  - **Enable innovation**: analytics, mobile apps for patients → Migration Strategy
+  - **Standardize and simplify IT**: fewer technologies, Infrastructure as Code, cloud-first → Landing Zone
 - **Goals**
-  - Decommission the on-prem data center → 3.1, 3.5
-  - High availability for EMR and patient portal → 3.6
-  - Modernize the patient portal, cloud-native → 3.5
-  - Centralized logging, monitoring and security → 3.2, 3.4
-  - Backup and DR across regions, still in Canada → 3.4, 3.6
+  - **Decommission** the on-prem data center → Assessment, Migration Strategy
+  - **High availability** for EMR and patient portal → Business Continuity
+  - **Modernize** the patient portal, **cloud-native** → Migration Strategy
+  - **Centralized logging, monitoring and security** → Landing Zone, Security
+  - **Backup and DR** across regions, still **in Canada** → Security, Business Continuity
 - **Constraints**
-  - Patient data stays in Canadian regions → 3.4
-  - EMR cutover at most 2 hours of downtime → 3.6
-  - EMR vendor supports on-prem or IaaS VMs only, must be involved → 3.5
-  - Clinics need fast and reliable EMR access → 3.3
-  - IT team has limited cloud experience → 3.2
-  - Privacy officer approves the plan; all patient data access logged → 3.4
+  - **Patient data** stays in **Canadian regions** → Security
+  - **EMR cutover** at most **2 hours** of downtime → Business Continuity
+  - **EMR vendor** supports on-prem or **IaaS VMs only**, must be involved → Migration Strategy
+  - **Clinics** need **fast and reliable** EMR access → Connectivity
+  - IT team has **limited cloud experience** → Landing Zone
+  - **Privacy officer** approves the plan; all patient data access **logged** → Security
 
 
 ### 3.1 Phase 1: Assessment and Discovery（评估与发现）
