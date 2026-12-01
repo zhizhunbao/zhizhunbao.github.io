@@ -22,11 +22,11 @@ ms.date: 2026-11-30
 >
 > The Board has approved a 3-year digital transformation program with a major component being migration from on-premises infrastructure to a public cloud provider (e.g., Azure or AWS).
 
-| 缩写 | 英文全称 | 中文 |
-|---|---|---|
-| MCHN | MapleCare Health Network | MapleCare 医疗网络 |
-| IT | information technology | 信息技术 |
-| AWS | Amazon Web Services | 亚马逊云服务 |
+缩写：
+
+- MCHN 即 MapleCare Health Network，MapleCare 医疗网络。
+- IT 即 information technology，信息技术。
+- AWS 即 Amazon Web Services，亚马逊云服务。
 
 ### 1.2 Current IT Landscape (On-Premises)
 
@@ -45,19 +45,19 @@ ms.date: 2026-11-30
 >     - legacy.clinic.local (from an acquisition)
 >   - Some SaaS apps use Azure AD / Entra ID for SSO, but many users still have separate local accounts in legacy apps.
 
-| 缩写 | 英文全称 | 中文 |
-|---|---|---|
-| ESXi |  | VMware 的虚拟化主机系统 |
-| SAN | Storage Area Network | 存储区域网络 |
-| VM | virtual machine | 虚拟机 |
-| MPLS | Multiprotocol Label Switching | 多协议标签交换 |
-| WAN | wide area network | 广域网 |
-| HQ | headquarters | 总部 |
-| SD-WAN | Software-Defined Wide Area Network | 软件定义广域网 |
-| AD | Active Directory | 活动目录；林（forest）是它最大的管理边界 |
-| SaaS | Software as a Service | 软件即服务 |
-| Azure AD |  | Entra ID 的旧名 |
-| SSO | single sign-on | 单点登录 |
+缩写：
+
+- ESXi 是 VMware 的虚拟化主机系统。
+- SAN 即 Storage Area Network，存储区域网络。
+- VM 即 virtual machine，虚拟机。
+- MPLS 即 Multiprotocol Label Switching，多协议标签交换。
+- WAN 即 wide area network，广域网。
+- HQ 即 headquarters，总部。
+- SD-WAN 即 Software-Defined Wide Area Network，软件定义广域网。
+- AD 即 Active Directory，活动目录；林（forest）是它最大的管理边界。
+- SaaS 即 Software as a Service，软件即服务。
+- Azure AD 是 Entra ID 的旧名。
+- SSO 即 single sign-on，单点登录。
 
 ### 1.3 Key Applications
 
@@ -84,19 +84,19 @@ ms.date: 2026-11-30
 >    - Client talks to an on-prem application server and SQL database.
 >    - Vendor roadmap suggests SaaS version in 12–18 months.
 
-| 缩写 | 英文全称 | 中文 |
-|---|---|---|
-| EMR | Electronic Medical Record | 电子病历 |
-| IIS | Internet Information Services | 微软的 Web 服务器 |
-| SQL | Structured Query Language | 结构化查询语言 |
-| RPO | recovery point objective | 恢复点目标 |
-| RTO | recovery time objective | 恢复时间目标 |
-| PACS | Picture Archiving and Communication System | 医学影像存储与传输系统 |
-| TB | terabyte | 太字节 |
-| PHP | PHP: Hypertext Preprocessor | 一种 Web 编程语言 |
-| VM | virtual machine | 虚拟机 |
-| PC | personal computer | 个人电脑 |
-| SaaS | Software as a Service | 软件即服务 |
+缩写：
+
+- EMR 即 Electronic Medical Record，电子病历。
+- IIS 即 Internet Information Services，微软的 Web 服务器。
+- SQL 即 Structured Query Language，结构化查询语言。
+- RPO 即 recovery point objective，恢复点目标。
+- RTO 即 recovery time objective，恢复时间目标。
+- PACS 即 Picture Archiving and Communication System，医学影像存储与传输系统。
+- TB 即 terabyte，太字节。
+- PHP 即 PHP: Hypertext Preprocessor，一种 Web 编程语言。
+- VM 即 virtual machine，虚拟机。
+- PC 即 personal computer，个人电脑。
+- SaaS 即 Software as a Service，软件即服务。
 
 ### 1.4 Security & Compliance
 
@@ -110,10 +110,10 @@ ms.date: 2026-11-30
 >   - Limited network segmentation inside the data center.
 >   - Manual user provisioning & deprovisioning.
 
-| 缩写 | 英文全称 | 中文 |
-|---|---|---|
-| PHIPA | Personal Health Information Protection Act | 个人健康信息保护法 |
-| HIPAA | Health Insurance Portability and Accountability Act | 美国的健康保险流通与责任法案 |
+缩写：
+
+- PHIPA 即 Personal Health Information Protection Act，个人健康信息保护法。
+- HIPAA 即 Health Insurance Portability and Accountability Act，美国的健康保险流通与责任法案。
 
 ### 1.5 Operations & Monitoring
 
@@ -125,10 +125,10 @@ ms.date: 2026-11-30
 > - Monitoring tools are fragmented: separate tools for servers, network, and application logs.
 > - Most processes are manual (e.g., DR tests, patch cycles, backup verification).
 
-| 缩写 | 英文全称 | 中文 |
-|---|---|---|
-| IT | information technology | 信息技术 |
-| DR | disaster recovery | 灾难恢复 |
+缩写：
+
+- IT 即 information technology，信息技术。
+- DR 即 disaster recovery，灾难恢复。
 
 ### 1.6 Business Drivers for Cloud Migration
 
@@ -149,11 +149,11 @@ ms.date: 2026-11-30
 >    - Move towards Infrastructure as Code and automated deployments.
 >    - Align with “cloud-first” strategy for new projects.
 
-| 缩写 | 英文全称 | 中文 |
-|---|---|---|
-| SAN | Storage Area Network | 存储区域网络 |
-| DR | disaster recovery | 灾难恢复 |
-| IT | information technology | 信息技术 |
+缩写：
+
+- SAN 即 Storage Area Network，存储区域网络。
+- DR 即 disaster recovery，灾难恢复。
+- IT 即 information technology，信息技术。
 
 ### 1.7 Migration Goals & Scope
 
@@ -165,10 +165,10 @@ ms.date: 2026-11-30
 > - Introduce centralized logging, monitoring, and security controls in the cloud.
 > - Implement a robust backup and DR strategy in the cloud (across regions if possible, still within Canada).
 
-| 缩写 | 英文全称 | 中文 |
-|---|---|---|
-| EMR | Electronic Medical Record | 电子病历 |
-| DR | disaster recovery | 灾难恢复 |
+缩写：
+
+- EMR 即 Electronic Medical Record，电子病历。
+- DR 即 disaster recovery，灾难恢复。
 
 ### 1.8 Not everything moves at once:
 
@@ -183,11 +183,11 @@ ms.date: 2026-11-30
 >   - Non-critical internal tools and legacy apps that might be retired.
 >   - Very old archive data that could stay offline but accessible on request.
 
-| 缩写 | 英文全称 | 中文 |
-|---|---|---|
-| EMR | Electronic Medical Record | 电子病历 |
-| PACS | Picture Archiving and Communication System | 医学影像存储与传输系统 |
-| SaaS | Software as a Service | 软件即服务 |
+缩写：
+
+- EMR 即 Electronic Medical Record，电子病历。
+- PACS 即 Picture Archiving and Communication System，医学影像存储与传输系统。
+- SaaS 即 Software as a Service，软件即服务。
 
 ### 1.9 Constraints & Challenges
 
@@ -209,15 +209,15 @@ ms.date: 2026-11-30
 >   - Migration plan must be approved by the privacy officer.
 >   - Detailed logging/auditing needed for all access to patient data.
 
-| 缩写 | 英文全称 | 中文 |
-|---|---|---|
-| EMR | Electronic Medical Record | 电子病历 |
-| IaaS | Infrastructure as a Service | 基础设施即服务 |
-| VM | virtual machine | 虚拟机 |
-| SaaS | Software as a Service | 软件即服务 |
-| VPN | virtual private network | 虚拟专用网络 |
-| ExpressRoute |  | Azure 的专线，Direct Connect 是 AWS 的专线 |
-| IT | information technology | 信息技术 |
+缩写：
+
+- EMR 即 Electronic Medical Record，电子病历。
+- IaaS 即 Infrastructure as a Service，基础设施即服务。
+- VM 即 virtual machine，虚拟机。
+- SaaS 即 Software as a Service，软件即服务。
+- VPN 即 virtual private network，虚拟专用网络。
+- ExpressRoute 是 Azure 的专线，Direct Connect 是 AWS 的专线。
+- IT 即 information technology，信息技术。
 
 ### 1.10 Target Cloud Architecture (High-Level Vision)
 
@@ -264,25 +264,25 @@ ms.date: 2026-11-30
 >    - Automated pipelines for application updates.
 >    - Automated patching, scaling, and monitoring alerts.
 
-| 缩写 | 英文全称 | 中文 |
-|---|---|---|
-| Prod | production | 生产环境 |
-| Non-prod | non-production | 非生产环境 |
-| VNet | virtual network | 虚拟网络 |
-| VPC | Virtual Private Cloud | AWS 的虚拟私有云 |
-| AD | Active Directory | 活动目录 |
-| Azure AD |  | Entra ID 的旧名 |
-| RBAC | role-based access control | 基于角色的访问控制 |
-| VPN | virtual private network | 虚拟专用网络 |
-| NSG | network security group | 网络安全组 |
-| EMR | Electronic Medical Record | 电子病历 |
-| PaaS | Platform as a Service | 平台即服务 |
-| DR | disaster recovery | 灾难恢复 |
-| RPO | recovery point objective | 恢复点目标 |
-| RTO | recovery time objective | 恢复时间目标 |
-| KMS | Key Management Service | AWS 的密钥管理服务 |
-| SIEM | security information and event management | 安全信息和事件管理 |
-| IaC | Infrastructure as Code | 基础设施即代码 |
+缩写：
+
+- Prod 即 production，生产环境。
+- Non-prod 即 non-production，非生产环境。
+- VNet 即 virtual network，虚拟网络。
+- VPC 即 Virtual Private Cloud，AWS 的虚拟私有云。
+- AD 即 Active Directory，活动目录。
+- Azure AD 是 Entra ID 的旧名。
+- RBAC 即 role-based access control，基于角色的访问控制。
+- VPN 即 virtual private network，虚拟专用网络。
+- NSG 即 network security group，网络安全组。
+- EMR 即 Electronic Medical Record，电子病历。
+- PaaS 即 Platform as a Service，平台即服务。
+- DR 即 disaster recovery，灾难恢复。
+- RPO 即 recovery point objective，恢复点目标。
+- RTO 即 recovery time objective，恢复时间目标。
+- KMS 即 Key Management Service，AWS 的密钥管理服务。
+- SIEM 即 security information and event management，安全信息和事件管理。
+- IaC 即 Infrastructure as Code，基础设施即代码。
 
 ### 1.11 Migration Phases
 
@@ -305,10 +305,10 @@ ms.date: 2026-11-30
 >    - Evaluate cost optimization opportunities.
 >    - Decommission on-prem workloads and hardware.
 
-| 缩写 | 英文全称 | 中文 |
-|---|---|---|
-| EMR | Electronic Medical Record | 电子病历 |
-| PACS | Picture Archiving and Communication System | 医学影像存储与传输系统 |
+缩写：
+
+- EMR 即 Electronic Medical Record，电子病历。
+- PACS 即 Picture Archiving and Communication System，医学影像存储与传输系统。
 
 ## 2. Oral Exam Practice
 
@@ -344,12 +344,12 @@ ms.date: 2026-11-30
   - Pilot first: EMR test environment, small internal tools
   - Group by dependencies and criticality
 
-| 缩写 | 英文全称 | 中文 |
-|---|---|---|
-| VM | virtual machine | 虚拟机 |
-| EMR | Electronic Medical Record | 电子病历 |
-| SQL | Structured Query Language | 结构化查询语言 |
-| AWS | Amazon Web Services | 亚马逊云服务 |
+缩写：
+
+- VM 即 virtual machine，虚拟机。
+- EMR 即 Electronic Medical Record，电子病历。
+- SQL 即 Structured Query Language，结构化查询语言。
+- AWS 即 Amazon Web Services，亚马逊云服务。
 
 ### 2.2 Landing zone
 
@@ -386,15 +386,15 @@ ms.date: 2026-11-30
   - Azure landing zone accelerator
   - Customize
 
-| 缩写 | 英文全称 | 中文 |
-|---|---|---|
-| IaC | Infrastructure as Code | 基础设施即代码 |
-| VNet | virtual network | 虚拟网络 |
-| VPC | virtual private cloud | 虚拟私有云 |
-| VPN | virtual private network | 虚拟专用网络 |
-| RBAC | role-based access control | 基于角色的访问控制 |
-| Prod | production | 生产环境 |
-| Non-prod | non-production | 非生产环境 |
+缩写：
+
+- IaC 即 Infrastructure as Code，基础设施即代码。
+- VNet 即 virtual network，虚拟网络。
+- VPC 即 virtual private cloud，虚拟私有云。
+- VPN 即 virtual private network，虚拟专用网络。
+- RBAC 即 role-based access control，基于角色的访问控制。
+- Prod 即 production，生产环境。
+- Non-prod 即 non-production，非生产环境。
 
 ### 2.3 Migration strategy for each application
 
@@ -423,16 +423,16 @@ ms.date: 2026-11-30
   - Why: vendor SaaS in 12 to 18 months, avoid migrating twice
 - **Legacy, low-value apps**: Retire
 
-| 缩写 | 英文全称 | 中文 |
-|---|---|---|
-| EMR | Electronic Medical Record | 电子病历 |
-| PACS | Picture Archiving and Communication System | 医学影像存储与传输系统 |
-| IaaS | Infrastructure as a Service | 基础设施即服务 |
-| PaaS | Platform as a Service | 平台即服务 |
-| SaaS | Software as a Service | 软件即服务 |
-| VM | virtual machine | 虚拟机 |
-| TB | terabyte | 太字节 |
-| RDS | Relational Database Service | 关系型数据库服务 |
+缩写：
+
+- EMR 即 Electronic Medical Record，电子病历。
+- PACS 即 Picture Archiving and Communication System，医学影像存储与传输系统。
+- IaaS 即 Infrastructure as a Service，基础设施即服务。
+- PaaS 即 Platform as a Service，平台即服务。
+- SaaS 即 Software as a Service，软件即服务。
+- VM 即 virtual machine，虚拟机。
+- TB 即 terabyte，太字节。
+- RDS 即 Relational Database Service，关系型数据库服务。
 
 ### 2.4 EMR: RPO, RTO and the 2-hour cutover
 
@@ -462,12 +462,12 @@ ms.date: 2026-11-30
   - Availability zones
   - Azure Load Balancer (Elastic Load Balancing)
 
-| 缩写 | 英文全称 | 中文 |
-|---|---|---|
-| RPO | recovery point objective | 恢复点目标 |
-| RTO | recovery time objective | 恢复时间目标 |
-| DR | disaster recovery | 灾难恢复 |
-| EMR | Electronic Medical Record | 电子病历 |
+缩写：
+
+- RPO 即 recovery point objective，恢复点目标。
+- RTO 即 recovery time objective，恢复时间目标。
+- DR 即 disaster recovery，灾难恢复。
+- EMR 即 Electronic Medical Record，电子病历。
 
 ### 2.5 Patient data stays in Canada
 
@@ -491,12 +491,12 @@ ms.date: 2026-11-30
 - **Evidence for the privacy officer**
   - Policy compliance report
 
-| 缩写 | 英文全称 | 中文 |
-|---|---|---|
-| PHIPA | Personal Health Information Protection Act | 安大略省个人健康信息保护法 |
-| DR | disaster recovery | 灾难恢复 |
-| SCP | service control policy | 服务控制策略 |
-| AWS | Amazon Web Services | 亚马逊云服务 |
+缩写：
+
+- PHIPA 即 Personal Health Information Protection Act，安大略省个人健康信息保护法。
+- DR 即 disaster recovery，灾难恢复。
+- SCP 即 service control policy，服务控制策略。
+- AWS 即 Amazon Web Services，亚马逊云服务。
 
 ### 2.6 Connecting the clinics: VPN or ExpressRoute
 
@@ -522,10 +522,10 @@ ms.date: 2026-11-30
 - **Trade-off**
   - Expensive link only for the critical path: EMR 24x7
 
-| 缩写 | 英文全称 | 中文 |
-|---|---|---|
-| VPN | virtual private network | 虚拟专用网络 |
-| IPsec | Internet Protocol Security | IP 安全协议 |
-| SLA | service level agreement | 服务等级协议 |
-| MPLS | Multiprotocol Label Switching | 多协议标签交换 |
-| EMR | Electronic Medical Record | 电子病历 |
+缩写：
+
+- VPN 即 virtual private network，虚拟专用网络。
+- IPsec 即 Internet Protocol Security，IP 安全协议。
+- SLA 即 service level agreement，服务等级协议。
+- MPLS 即 Multiprotocol Label Switching，多协议标签交换。
+- EMR 即 Electronic Medical Record，电子病历。
