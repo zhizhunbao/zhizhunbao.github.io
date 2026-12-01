@@ -519,3 +519,65 @@ ms.date: 2026-11-30
 - RTO 即 recovery time objective，恢复时间目标。
 - DR 即 disaster recovery，灾难恢复。
 - EMR 即 Electronic Medical Record，电子病历。
+
+## 3. Case Tree（案例总树）
+
+```text
+MapleCare Health Network Cloud Migration Case Study
+├─ 1.1 Organization overview
+│   ├─ Organization
+│   ├─ Locations
+│   ├─ Staff
+│   └─ Program
+├─ 1.2 Current IT Landscape (On-Premises)
+│   ├─ Single data center
+│   ├─ Network
+│   ├─ Identity
+│   └─ SSO
+├─ 1.3 Key Applications
+│   ├─ EMR
+│   ├─ PACS
+│   ├─ Intranet & Collaboration
+│   ├─ Public Website & Patient Portal
+│   └─ Clinical Scheduling and Billing
+├─ 1.4 Security & Compliance
+│   ├─ PHIPA
+│   ├─ Requirements
+│   └─ Current issues
+├─ 1.5 Operations & Monitoring
+│   ├─ IT team
+│   ├─ Monitoring
+│   └─ Manual processes
+├─ 1.6 Business Drivers for Cloud Migration
+│   ├─ Reduce Data Center Risk & Cost
+│   ├─ Improve Availability & Resilience
+│   ├─ Enable Innovation
+│   └─ Standardize & Simplify IT
+├─ 1.7 Migration Goals & Scope
+│   ├─ Plan
+│   └─ Goals
+├─ 1.8 Not everything moves at once:
+│   ├─ In-scope for Migration
+│   └─ Potentially Out-of-Scope / Later Phases
+├─ 1.9 Constraints & Challenges
+│   ├─ Data Residency
+│   ├─ Downtime limits
+│   ├─ Third-party EMR vendor
+│   ├─ Network Connectivity
+│   ├─ Skill Gaps
+│   └─ Compliance & Audit
+├─ 1.10 Target Cloud Architecture (High-Level Vision)
+│   ├─ 1. Landing Zone Approach
+│   ├─ 2. Identity & Access
+│   ├─ 3. Networking
+│   ├─ 4. Application Strategies (6/7 Rs)
+│   ├─ 5. Data, Backup & DR
+│   ├─ 6. Security & Governance
+│   └─ 7. Operations & Automation
+└─ 1.11 Migration Phases
+    ├─ 1. Assessment & Discovery
+    ├─ 2. Landing Zone & Foundation
+    ├─ 3. Pilot Migrations
+    ├─ 4. Core Workload Migrations
+    └─ 5. Optimization & Decommission
+```
