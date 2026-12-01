@@ -24,12 +24,14 @@
 // Question and answer units (since 2026-12-01, CST8913 oral exam practice): a paragraph that starts with a bold
 // "Question:" begins a unit that runs to the next heading; it is read like a quote, but only its English lines (the
 // question and each answer item), skipping the "Answer:" label and every line with Chinese in it. audio.json's
-// "sections" maps its section number to one MP3 per line read.
+// "sections" maps its section number to one MP3 per line read. A page with two or more of them gets a "Play questions"
+// button beside "Play all" that reads only these units, in page order (since 2026-12-01).
 
 const LABEL = '🔊 Read aloud'
 const ALL = '▶︎ Play all'
 const ALL_STEPS = '▶︎ Play all steps'
 const BY_PRIORITY = '★ Play by importance'
+const QUESTIONS = '▶︎ Play questions'
 const ICON = {
   pause: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>',
   play: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',
@@ -432,6 +434,11 @@ export async function readAloud(body) {
       const pri = makeButton(BY_PRIORITY, 'kb-speak kb-speak-all', () => start(pri, BY_PRIORITY, order))
       pri.title = `Order: ${rec.priority.join(', ')}`
       toolbar().append(pri)
+    }
+    const qa = playable.filter((q) => q.classList.contains('kb-qa'))
+    if (qa.length > 1) {
+      const qb = makeButton(QUESTIONS, 'kb-speak kb-speak-all', () => start(qb, QUESTIONS, qa))
+      toolbar().append(qb)
     }
     // English then Chinese, line by line, when the page has the Chinese recordings ("zh" in audio.json)
     for (const q of playable) {
