@@ -156,102 +156,119 @@ ms.date: 2026-12-01
 
 **1.1 SAN and the single data center**
 
-- **Migrate to Azure**
-- Azure Backup, geo-redundant storage, Azure Site Recovery, second Canadian region
-- No SAN refresh, no single point of failure
+- SAN near end of life; Single data center; No secondary site; Tape and nightly backups
+- **Migrate, then back up and replicate across Canadian regions**
+- Azure Backup; Geo-redundant storage; Azure Site Recovery
+- No SAN refresh; Two regions, no single point of failure; Automated backups instead of tape
 
 **1.2 Identity**
 
+- Two AD domains; Local accounts in legacy apps; Manual provisioning and deprovisioning
 - **Hybrid identity**
-- Microsoft Entra ID, Microsoft Entra Connect, Azure RBAC
-- Single sign-on, one account, role-based access
+- Microsoft Entra ID; Microsoft Entra Connect; Azure RBAC
+- One identity, single sign-on; Disable one account, access gone everywhere; Role-based access for admins and apps
 
 **1.3 EMR**
 
-- **Rehost**
-- Azure Migrate, Azure VMs, Azure Site Recovery
-- Vendor supports IaaS only, continuous replication, 2-hour cutover, Canada East for RPO and RTO
+- Vendor supports on-prem or IaaS VMs only; Critical 24x7, used by all clinics; RPO under 1 hour, RTO under 2 hours; At most 2 hours of downtime for cutover
+- **Rehost; Later, Refactor reporting to PaaS**
+- Azure Migrate; Azure Virtual Machines; SQL Server on Azure VMs; Azure Site Recovery
+- No code change, so the vendor still supports it; Continuous replication keeps the cutover short; Replica in Canada East meets RPO and RTO
 
 **1.4 PACS**
 
-- **Replatform storage**
-- Azure Blob Storage, Cool and Archive tiers, lifecycle management, Azure Data Box
-- No SAN, cheaper old images
+- About 120 TB and growing; Older images rarely accessed; SAN near end of life
+- **Replatform the storage and archive**
+- Azure Blob Storage; Hot, Cool and Archive tiers; Lifecycle management; Azure Data Box
+- Grows without buying a SAN; Old images on cheaper tiers; 120 TB too large to copy over the network quickly
 
 **1.5 Intranet and file servers**
 
+- Legacy SharePoint 2013 farm; File servers with shared drives
 - **Replatform**
-- SharePoint Online, Azure Files
-- No servers to patch, access from every clinic
+- SharePoint Online; Azure Files; Azure File Sync
+- No servers to patch; Access from every clinic
 
 **1.6 Patient portal**
 
+- Single VM, single point of failure; Slow at peak times, evenings and weekends; Needs to become scalable and cloud-native
 - **Refactor**
-- Azure App Service, autoscale, Azure Database for MySQL
-- Scale out at peak, no single VM, managed PaaS
+- Azure App Service; Autoscale; Azure Database for MySQL
+- Scales out at peak, scales in after; Managed PaaS, no OS to patch; Longer maintenance windows allowed, overnight or weekend
 
 **1.7 Scheduling and billing**
 
-- **Rehost, then Replace**
-- Azure VMs, SQL Server on Azure VMs, then vendor SaaS
-- In scope, minimal change, SaaS in 12 to 18 months
+- Thick client on clinic PCs; On-prem application server and SQL database; Database in scope for migration; Vendor SaaS in 12 to 18 months
+- **Rehost the application server and database; Replace with the vendor SaaS later**
+- Azure Virtual Machines; SQL Server on Azure VMs; Vendor SaaS
+- In scope, minimal change; No big investment in a system about to be replaced; Server and database stay together, low latency
 
 **1.8 PHIPA and patient data**
 
-- **Governance guardrails**
-- Azure Policy allowed locations, Canada Central and Canada East, Azure RBAC, Log Analytics, Microsoft Sentinel
-- Data stays in Canada, least privilege, audit evidence
+- Patient data must stay in Canada; Strong access controls and auditing; Logging of all access to patient data; Yearly third-party security audit
+- **Governance guardrails before migration**
+- Azure Policy; Azure RBAC; Log Analytics workspace; Microsoft Sentinel
+- Other regions are denied; Least privilege; One audit trail as evidence
 
 **1.9 Patching and segmentation**
 
+- Inconsistent patching; Limited network segmentation
 - **Security baseline**
-- Azure Update Manager, network security groups, Azure Firewall
-- Scheduled patching, web, app and data tiers separated
+- Azure Update Manager; Network security groups; Azure Firewall
+- Automated, consistent patching; Each tier only reaches the next one
 
 **1.10 Monitoring and manual processes**
 
+- Separate tools for servers, network and application logs; Manual DR tests, patch cycles, backup verification
 - **Central monitoring and automation**
-- Azure Monitor, Log Analytics, Bicep, pipelines
-- One view, repeatable deployments
+- Azure Monitor; Log Analytics workspace; Bicep; Azure Pipelines
+- One view, one set of alerts; Repeatable deployments; Fewer custom scripts
 
 **2.1 Business drivers**
 
-- **Four drivers**
-- Reduce data center risk and cost, improve availability and resilience, enable innovation, standardize and simplify IT
-- No SAN refresh, second region, analytics and telehealth, Infrastructure as Code
+- SAN near end of life; Rising power and cooling costs; Single data center, single point of failure; Fragmented IT, custom scripts
+- **Move most workloads to the cloud in 24 to 30 months; Decommission the data center**
+- Azure VMs and PaaS services; Two Canadian regions; Bicep
+- Reduce Data Center Risk & Cost; Improve Availability & Resilience; Enable Innovation; Standardize & Simplify IT
 
 **2.2 Scope**
 
-- **Phased migration**
-- Azure Migrate dependency analysis, pilot first, migration waves
-- Lower risk, learn first, Retire legacy apps, old archives offline
+- EMR critical, 2-hour downtime limit; Dependencies between apps; Limited cloud skills; Low-value legacy apps, very old archive data
+- **Pilot first, then core workloads; Retire low-value legacy apps; Keep very old archive data offline, accessible on request**
+- Azure Migrate dependency analysis; Migration waves
+- Lower risk; Learn on non-critical apps; No effort on what will be retired
 
 **3.1 Clinics and the network**
 
+- EMR critical 24x7 for all clinics; Hub-and-spoke MPLS WAN, single internet breakout
 - **Hybrid connectivity**
-- ExpressRoute via the MPLS provider, site-to-site VPN as backup
-- Private, stable latency, VPN cheap
+- Azure ExpressRoute; Azure VPN Gateway, site-to-site VPN
+- Private, stable latency, SLA; VPN cheap, quick, backup
 
 **3.2 Skill gaps**
 
+- Limited cloud experience; Need IaC, automation, cloud security
 - **Training and pilot first**
-- Microsoft Learn, Azure landing zone accelerator
-- Learn on non-critical apps, tested baseline
+- Microsoft Learn; Azure landing zone accelerator
+- Learn on non-critical apps; Accelerator gives a tested baseline
 
 **4.1 Before any workload moves**
 
+- Fragmented environment from acquisitions; No central security, identity or logging
 - **Landing zone**
-- Azure landing zone accelerator, management groups, Prod and Non-prod subscriptions, hub-and-spoke, Microsoft Entra ID, Azure Policy
-- Guardrails before workloads
+- Azure landing zone accelerator; Management groups; Prod and Non-prod subscriptions; Hub-and-spoke virtual networks
+- Guardrails before workloads; Repeatable through code; Platform landing zone shared, application landing zones per workload
 
 **5.1 Assessment**
 
+- About 120 VMs, fragmented from acquisitions; Dependencies unknown
 - **Discover and assess**
-- Azure Migrate appliance, assessment, dependency analysis
-- Readiness, right size, cost, migration waves
+- Azure Migrate appliance; Assessment; Dependency analysis
+- Readiness for Azure; Right size and monthly cost; Dependent servers move in the same wave
 
 **5.2 Cost after migration**
 
+- Resources sized for on-prem peaks; Cloud spending can grow unnoticed
 - **Optimize**
-- Azure Advisor, Azure Reservations, Azure Hybrid Benefit, budgets and tags
-- Right size, discounts, visible spending
+- Azure Advisor; Azure Reservations; Azure Hybrid Benefit; Microsoft Cost Management budgets
+- Size from real usage; Discounts for steady workloads, reuse licenses; Budgets and tags show who spends what
