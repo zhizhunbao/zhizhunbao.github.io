@@ -30,7 +30,7 @@ ms.date: 2026-12-01
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
-| <ul><li>Critical 24x7, used by all clinics</li><li>Integrated with lab systems and billing</li><li>RPO under 1 hour, RTO under 2 hours</li><li>At most 2 hours of downtime for cutover</li><li>Vendor supports on-prem or IaaS VMs only</li><li>Vendor in migration and performance testing, consulting fees</li></ul> | <ul><li>Rehost</li><li>Later, Refactor reporting to PaaS</li></ul> | <ul><li>Azure Migrate</li><li>Azure Virtual Machines</li><li>SQL Server on Azure VMs</li><li>Availability zones</li><li>Azure Load Balancer</li><li>Azure Site Recovery</li></ul> | <ul><li>No code change, so the vendor still supports it</li><li>Continuous replication keeps the cutover short</li><li>Availability zones and load balancer keep it highly available</li><li>Replica in Canada East meets RPO and RTO</li><li>RPO = maximum data loss, RTO = maximum time to restore</li></ul> |
+| <ul><li>4 Windows app servers (IIS + .NET), 2 SQL Server cluster nodes</li><li>Critical 24x7, used by all clinics</li><li>Integrated with lab systems and billing</li><li>RPO under 1 hour, RTO under 2 hours</li><li>At most 2 hours of downtime for cutover</li><li>Vendor supports on-prem or IaaS VMs only</li><li>Vendor in migration and performance testing, consulting fees</li></ul> | <ul><li>Rehost</li><li>Later, Refactor reporting to PaaS</li></ul> | <ul><li>Azure Migrate</li><li>Azure Virtual Machines</li><li>SQL Server on Azure VMs</li><li>Availability zones</li><li>Azure Load Balancer</li><li>Azure Site Recovery</li></ul> | <ul><li>No code change, so the vendor still supports it</li><li>Continuous replication keeps the cutover short</li><li>Availability zones and load balancer keep it highly available</li><li>Replica in Canada East meets RPO and RTO</li><li>RPO = maximum data loss, RTO = maximum time to restore</li></ul> |
 
 ### 1.4 PACS
 
@@ -86,7 +86,7 @@ ms.date: 2026-12-01
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
-| <ul><li>Separate tools for servers, network and application logs</li><li>Manual DR tests, patch cycles, backup verification</li></ul> | <ul><li>Central monitoring and automation</li></ul> | <ul><li>Azure Monitor</li><li>Log Analytics workspace</li><li>Bicep</li><li>Azure Pipelines</li></ul> | <ul><li>One view, one set of alerts</li><li>Repeatable deployments</li><li>Fewer custom scripts</li></ul> |
+| <ul><li>Separate tools for servers, network and application logs</li><li>Manual DR tests, patch cycles, backup verification</li></ul> | <ul><li>Central monitoring and automation</li></ul> | <ul><li>Azure Monitor</li><li>Log Analytics workspace</li><li>Bicep or Terraform</li><li>Azure Pipelines</li></ul> | <ul><li>One view, one set of alerts</li><li>Repeatable deployments</li><li>Fewer custom scripts</li></ul> |
 
 ## 2. Drivers, Goals and Scope
 
@@ -196,7 +196,7 @@ ms.date: 2026-12-01
 
 **1.3 EMR**
 
-- Critical 24x7, used by all clinics; Integrated with lab systems and billing; RPO under 1 hour, RTO under 2 hours; At most 2 hours of downtime for cutover; Vendor supports on-prem or IaaS VMs only; Vendor in migration and performance testing, consulting fees
+- 4 Windows app servers (IIS + .NET), 2 SQL Server cluster nodes; Critical 24x7, used by all clinics; Integrated with lab systems and billing; RPO under 1 hour, RTO under 2 hours; At most 2 hours of downtime for cutover; Vendor supports on-prem or IaaS VMs only; Vendor in migration and performance testing, consulting fees
 - **Rehost; Later, Refactor reporting to PaaS**
 - Azure Migrate; Azure Virtual Machines; SQL Server on Azure VMs; Availability zones; Azure Load Balancer; Azure Site Recovery
 - No code change, so the vendor still supports it; Continuous replication keeps the cutover short; Availability zones and load balancer keep it highly available; Replica in Canada East meets RPO and RTO; RPO = maximum data loss, RTO = maximum time to restore
@@ -247,7 +247,7 @@ ms.date: 2026-12-01
 
 - Separate tools for servers, network and application logs; Manual DR tests, patch cycles, backup verification
 - **Central monitoring and automation**
-- Azure Monitor; Log Analytics workspace; Bicep; Azure Pipelines
+- Azure Monitor; Log Analytics workspace; Bicep or Terraform; Azure Pipelines
 - One view, one set of alerts; Repeatable deployments; Fewer custom scripts
 
 ### 2. Drivers, Goals and Scope
