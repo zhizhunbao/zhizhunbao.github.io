@@ -190,18 +190,7 @@ ms.date: 2026-11-30
 #### 4.1 Landing zone
 
 - Resource organization
-  - **Platform** management group
-    - Identity subscription
-    - Management subscription
-    - Connectivity subscription, which holds the hub
-  - **Landing zones** management group
-    - **Corp** for internal workloads such as EMR and PACS
-    - **Online** for the internet-facing patient portal
-  - Subscriptions per workload
-    - **Prod** and **Non-prod**
-  - Network model
-    - <mark class="kb-memorize">**Hub-and-spoke**, the hub holds Azure Firewall, the ExpressRoute and VPN gateways and Azure Bastion</mark>
-    - One spoke VNet per workload, joined to the hub by **VNet peering**
+  - **Prod** and **Non-prod** subscriptions per workload
 - Identity and access
   - Cloud identity
     - **Microsoft Entra ID** as the primary identity provider
@@ -210,6 +199,9 @@ ms.date: 2026-11-30
   - RBAC
     - Role-based access control for admins and apps
 - Networking
+  - Network model
+    - <mark class="kb-memorize">**Hub-and-spoke**, the hub holds Azure Firewall, the ExpressRoute and VPN gateways and Azure Bastion</mark>
+    - One spoke VNet per workload, joined to the hub by **VNet peering**
   - Hybrid connectivity
     - <mark class="kb-memorize">**ExpressRoute** through the existing MPLS provider, primary</mark>
     - **Site-to-site VPN** as backup and for small clinics
