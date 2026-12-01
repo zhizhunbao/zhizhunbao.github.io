@@ -17,207 +17,132 @@
 <body>
 <h1>CST8913 Oral Exam: MapleCare Cheat Sheet</h1>
 <div class="cols">
-<section><h2>3.1 Assessment and Discovery（评估与发现）</h2><ul>
-<li><strong>关键字</strong><ul>
-<li>digital estate</li>
-<li>discovery</li>
-<li>assessment</li>
-<li>readiness</li>
-<li>right-sizing</li>
-<li>dependencies</li>
-<li>migration waves</li>
-<li>pilot</li>
+<section><h2>3.0 Why: Company, Drivers, Goals（为什么迁移）</h2><ul>
+<li><strong>Company</strong><ul>
+<li>mid-sized healthcare organization in Ontario</li>
+<li>head office in Ottawa, 18 outpatient clinics, ~900 employees</li>
+<li>grew via acquisitions, environment still fragmented</li>
+<li>3-year digital transformation program; most workloads move in 24–30 months</li>
 </ul>
 </li>
-<li><strong>关键组件</strong><ul>
-<li>Azure Migrate appliance (agentless VMware discovery)</li>
-<li>assessment (readiness, sizing, cost)</li>
-<li>dependency analysis</li>
-<li>wave plan</li>
+<li><strong>Business drivers</strong><ul>
+<li>Reduce data center risk and cost: SAN near end-of-life, expensive contracts, rising power and cooling → 3.5</li>
+<li>Improve availability and resilience: single data center = single point of failure, no failover site → 3.6</li>
+<li>Enable innovation: analytics, mobile apps for patients → 3.5</li>
+<li>Standardize and simplify IT: fewer technologies, Infrastructure as Code, cloud-first → 3.2</li>
 </ul>
 </li>
-<li><strong>关键问题</strong><ul>
-<li>120 VMs on 8 VMware ESXi hosts</li>
-<li>EMR = 4 app servers + 2 SQL Server nodes, moved together</li>
-<li>fragmented environment from acquisitions</li>
+<li><strong>Goals</strong><ul>
+<li>Decommission the on-prem data center → 3.1, 3.5</li>
+<li>High availability for EMR and patient portal → 3.6</li>
+<li>Modernize the patient portal, cloud-native → 3.5</li>
+<li>Centralized logging, monitoring and security → 3.2, 3.4</li>
+<li>Backup and DR across regions, still in Canada → 3.4, 3.6</li>
 </ul>
 </li>
-<li><strong>关键技术</strong><ul>
-<li>Azure Migrate</li>
-</ul>
-</li>
-</ul></section>
-<section><h2>3.2 Landing Zone and Governance（着陆区与治理）</h2><ul>
-<li><strong>关键字</strong><ul>
-<li>landing zone</li>
-<li>Infrastructure as Code</li>
-<li>platform and application landing zones</li>
-<li>hub-and-spoke</li>
-<li>guardrails</li>
-</ul>
-</li>
-<li><strong>关键组件</strong><ul>
-<li>management groups</li>
-<li>Prod and Non-prod subscriptions</li>
-<li>hub (Azure Firewall, VPN Gateway, Bastion)</li>
-<li>one spoke VNet per workload</li>
-<li>identity and RBAC</li>
-<li>policies</li>
-<li>central logging</li>
-</ul>
-</li>
-<li><strong>关键问题</strong><ul>
-<li>two AD domains from an acquisition</li>
-<li>manual user provisioning</li>
-<li>fragmented monitoring tools</li>
-<li>limited cloud skills</li>
-</ul>
-</li>
-<li><strong>关键技术</strong><ul>
-<li>Bicep / Terraform</li>
-<li>Azure landing zone accelerator</li>
-<li>Microsoft Entra ID</li>
-<li>Azure Policy</li>
-<li>Log Analytics</li>
-<li>Microsoft Sentinel</li>
+<li><strong>Constraints</strong><ul>
+<li>Patient data stays in Canadian regions → 3.4</li>
+<li>EMR cutover at most 2 hours of downtime → 3.6</li>
+<li>EMR vendor supports on-prem or IaaS VMs only, must be involved → 3.5</li>
+<li>Clinics need fast and reliable EMR access → 3.3</li>
+<li>IT team has limited cloud experience → 3.2</li>
+<li>Privacy officer approves the plan; all patient data access logged → 3.4</li>
 </ul>
 </li>
 </ul></section>
-<section><h2>3.3 Migration Strategy（迁移策略，6/7 Rs）</h2><ul>
-<li><strong>关键字</strong><ul>
-<li>Rehost</li>
-<li>Replatform</li>
-<li>Refactor</li>
-<li>Rebuild</li>
-<li>Replace</li>
-<li>Retain</li>
-<li>Retire</li>
+<section><h2>3.1 Phase 1: Assessment and Discovery（评估与发现）</h2><ul>
+<li><strong>120 VMs on 8 VMware ESXi hosts, fragmented from acquisitions</strong><ul>
+<li><strong>Discover</strong> them agentlessly: configuration, performance, installed apps (Azure Migrate appliance)</li>
+<li><strong>Assess</strong> readiness, right size, monthly cost (Azure Migrate)</li>
 </ul>
 </li>
-<li><strong>关键组件</strong><ul>
-<li>EMR: Rehost</li>
-<li>PACS: Replatform</li>
-<li>file servers: Replatform</li>
-<li>intranet: SharePoint Online</li>
-<li>patient portal: Refactor</li>
-<li>scheduling and billing: Retain, then Replace</li>
-<li>legacy apps: Retire</li>
-</ul>
-</li>
-<li><strong>关键问题</strong><ul>
-<li>EMR vendor supports IaaS VMs only</li>
-<li>PACS 120 TB and growing, old images rarely accessed</li>
-<li>portal on a single VM, slow at peak</li>
-<li>billing SaaS due in 12 to 18 months</li>
-</ul>
-</li>
-<li><strong>关键技术</strong><ul>
-<li>Azure VMs</li>
-<li>Azure Blob Storage (Hot, Cool, Archive tiers)</li>
-<li>Azure Files</li>
-<li>SharePoint Online</li>
-<li>Azure App Service + Autoscale</li>
-<li>Azure Database for MySQL</li>
+<li><strong>EMR = 4 app servers + 2 SQL Server nodes, must move together</strong><ul>
+<li><strong>Dependency analysis</strong> groups the servers, nothing left behind (Azure Migrate)</li>
+<li><strong>Migration waves</strong>, pilot first: EMR test environment, small internal tools</li>
 </ul>
 </li>
 </ul></section>
-<section><h2>3.4 Business Continuity（业务连续性：RPO、RTO、切换）</h2><ul>
-<li><strong>关键字</strong><ul>
-<li>RPO</li>
-<li>RTO</li>
-<li>cutover</li>
-<li>continuous replication</li>
-<li>test migration</li>
-<li>rollback</li>
-<li>failover</li>
-<li>high availability</li>
+<section><h2>3.2 Phase 2: Landing Zone and Governance（着陆区与治理）</h2><ul>
+<li><strong>No standard cloud environment yet; limited cloud skills</strong><ul>
+<li><strong>Landing zone</strong> built through code before migration (Bicep / Terraform, Azure landing zone accelerator)</li>
+<li><strong>Management groups</strong> with Prod and Non-prod subscriptions</li>
+<li><strong>Hub-and-spoke</strong> network: hub with firewall, VPN gateway and Bastion; one spoke VNet per workload (Azure Firewall, Azure VPN Gateway, Azure Bastion)</li>
 </ul>
 </li>
-<li><strong>关键组件</strong><ul>
-<li>replication to Azure</li>
-<li>test migration</li>
-<li>off-hours window</li>
-<li>rollback plan</li>
-<li>DR region Canada East</li>
-<li>availability zones</li>
+<li><strong>Two AD domains; manual user provisioning</strong><ul>
+<li><strong>Cloud identity</strong> with <strong>RBAC</strong> (Microsoft Entra ID)</li>
 </ul>
 </li>
-<li><strong>关键问题</strong><ul>
-<li>EMR RPO under 1 hour, RTO under 2 hours</li>
-<li>cutover at most 2 hours of downtime</li>
-<li>single data center = single point of failure</li>
-<li>no secondary site for failover</li>
-</ul>
-</li>
-<li><strong>关键技术</strong><ul>
-<li>Azure Migrate replication</li>
-<li>Azure Site Recovery</li>
-<li>SQL Server Always On availability groups</li>
-<li>Azure Load Balancer</li>
+<li><strong>Fragmented monitoring tools</strong><ul>
+<li><strong>Guardrails</strong>: allowed locations, required tags (Azure Policy)</li>
+<li><strong>Central logging</strong> and SIEM (Log Analytics, Microsoft Sentinel)</li>
 </ul>
 </li>
 </ul></section>
-<section><h2>3.5 Security and Compliance（安全与合规：数据留在加拿大）</h2><ul>
-<li><strong>关键字</strong><ul>
-<li>PHIPA</li>
-<li>data residency</li>
-<li>allowed locations</li>
-<li>deny</li>
-<li>auditing</li>
-<li>compliance evidence</li>
+<section><h2>3.3 Phase 2: Connectivity（网络连接）</h2><ul>
+<li><strong>18 clinics on a hub-and-spoke MPLS WAN to HQ; EMR needs fast, reliable access 24x7</strong><ul>
+<li><strong>ExpressRoute</strong> through the existing MPLS provider: private, stable latency, SLA (Azure ExpressRoute)</li>
 </ul>
 </li>
-<li><strong>关键组件</strong><ul>
-<li>policy at the management group</li>
-<li>allowed locations Canada Central and Canada East</li>
-<li>geo-redundant storage in Canada</li>
-<li>Site Recovery target and Recovery Services vault in Canada</li>
-<li>policy compliance report</li>
-</ul>
-</li>
-<li><strong>关键问题</strong><ul>
-<li>all patient data must remain in Canada</li>
-<li>strong access controls and auditing</li>
-<li>yearly third-party audit</li>
-<li>inconsistent patching</li>
-<li>limited network segmentation</li>
-</ul>
-</li>
-<li><strong>关键技术</strong><ul>
-<li>Azure Policy</li>
-<li>Microsoft Entra ID + RBAC</li>
-<li>Key Vault</li>
-<li>Microsoft Sentinel</li>
+<li><strong>Small clinics; a backup path</strong><ul>
+<li><strong>Site-to-site VPN</strong>: encrypted tunnel over the internet (Azure VPN Gateway)</li>
 </ul>
 </li>
 </ul></section>
-<section><h2>3.6 Connectivity（网络连接）</h2><ul>
-<li><strong>关键字</strong><ul>
-<li>hybrid connectivity</li>
-<li>site-to-site VPN</li>
-<li>ExpressRoute</li>
-<li>private connection</li>
-<li>latency</li>
-<li>SLA</li>
+<section><h2>3.4 Phase 2: Security and Compliance（安全与合规：数据留在加拿大）</h2><ul>
+<li><strong>PHIPA: all patient data must remain in Canada</strong><ul>
+<li><strong>Allowed locations</strong> Canada Central and Canada East at the management group, <strong>deny</strong> the rest (Azure Policy)</li>
+<li>Backups and DR stay in Canada: geo-redundant storage, Site Recovery target, Recovery Services vault</li>
+<li><strong>Policy compliance report</strong> as evidence for the privacy officer</li>
 </ul>
 </li>
-<li><strong>关键组件</strong><ul>
-<li>ExpressRoute through the existing MPLS provider (primary)</li>
-<li>site-to-site VPN (backup and small clinics)</li>
-<li>Azure Bastion for admins</li>
+<li><strong>Strong access controls and auditing; yearly third-party audit</strong><ul>
+<li>Identity with <strong>RBAC</strong> (Microsoft Entra ID)</li>
+<li>Logging, SIEM and alerting on all access (Microsoft Sentinel)</li>
+<li><strong>Key management</strong> (Key Vault)</li>
 </ul>
 </li>
-<li><strong>关键问题</strong><ul>
-<li>18 clinics need fast and reliable EMR access 24x7</li>
-<li>hub-and-spoke MPLS WAN</li>
-<li>single internet breakout at HQ</li>
-<li>no SD-WAN</li>
+<li><strong>Inconsistent patching; limited network segmentation</strong><ul>
+<li><strong>Automated patching</strong></li>
+<li><strong>Segmentation</strong> between web, app and data tiers (network security groups, Azure Firewall)</li>
 </ul>
 </li>
-<li><strong>关键技术</strong><ul>
-<li>Azure ExpressRoute</li>
-<li>Azure VPN Gateway</li>
-<li>Azure Bastion</li>
+</ul></section>
+<section><h2>3.5 Phases 3–4: Migration Strategy（迁移策略，6/7 Rs）</h2><ul>
+<li><strong>EMR vendor supports IaaS VMs only, no SaaS</strong><ul>
+<li><strong>Rehost</strong> to VMs (Azure VMs); later refactor reporting to PaaS</li>
+</ul>
+</li>
+<li><strong>PACS 120 TB and growing, old images rarely accessed</strong><ul>
+<li><strong>Replatform</strong> storage with Hot, Cool and Archive tiers, lifecycle management (Azure Blob Storage)</li>
+</ul>
+</li>
+<li><strong>File servers; SharePoint 2013 intranet</strong><ul>
+<li><strong>Replatform</strong> file shares (Azure Files); intranet to <strong>SharePoint Online</strong></li>
+</ul>
+</li>
+<li><strong>Patient portal on a single VM, slow at peak</strong><ul>
+<li><strong>Refactor</strong> to a web app with autoscale and a managed database (Azure App Service, Azure Database for MySQL)</li>
+</ul>
+</li>
+<li><strong>Billing vendor's SaaS due in 12 to 18 months</strong><ul>
+<li><strong>Retain</strong>, then <strong>Replace</strong> with the SaaS: avoid migrating twice</li>
+</ul>
+</li>
+<li><strong>Legacy, low-value apps</strong><ul>
+<li><strong>Retire</strong></li>
+</ul>
+</li>
+</ul></section>
+<section><h2>3.6 Phase 4: Business Continuity（业务连续性：EMR 切换和灾备）</h2><ul>
+<li><strong>EMR cutover at most 2 hours of downtime</strong><ul>
+<li><strong>Continuous replication</strong>, <strong>test migration</strong>, off-hours window, <strong>rollback plan</strong> (Azure Migrate)</li>
+</ul>
+</li>
+<li><strong>EMR RPO under 1 hour, RTO under 2 hours; single data center, no failover site</strong><ul>
+<li><strong>Replicate</strong> to <strong>Canada East</strong>, test failover (Azure Site Recovery)</li>
+<li>Database replicas (SQL Server Always On availability groups)</li>
+<li><strong>High availability</strong> across availability zones (Azure Load Balancer)</li>
 </ul>
 </li>
 </ul></section>
