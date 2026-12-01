@@ -255,25 +255,15 @@ ms.date: 2026-11-30
 
 #### 5.1 Assessment and discovery
 
-- **Azure Migrate appliance**
-  - Agentless discovery of the **~120 VMware VMs**
-  - Collects configuration, performance data and installed applications
-- Assessment
-  - **Azure readiness** of each VM
-  - **Right size**, performance-based
-  - **Monthly cost**
-- **Dependency analysis**
-  - Data flows between servers
-  - Group servers, EMR = 4 app servers + 2 SQL Server nodes
+- Inventory
+  - All workloads
+  - Dependencies
+  - Data flows
 - Classify
-  - Choose one of the **6/7 Rs** for each app
+  - Apps by the **6/7 Rs**
 - Risks
-  - Technical risks, such as VMs not ready for Azure
+  - Technical risks
   - Business risks
-- **Migration waves** decide the scope
-  - Pilot first
-  - Group by dependencies and criticality
-  - Later or retired apps wait
 
 #### 5.2 Landing zone and foundation
 
