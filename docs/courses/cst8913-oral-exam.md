@@ -55,13 +55,13 @@ ms.date: 2026-11-30
     - Processes
       - DR tests, patch cycles and backup verification done by hand
   - 1.6 Problems
+    - Availability
+      - Single data center is a single point of failure
+      - Backups offsite, but no secondary site for failover
     - Security
       - Inconsistent patching of servers
       - Limited network segmentation inside the data center
       - Manual user provisioning and deprovisioning
-    - Availability
-      - Single data center is a single point of failure
-      - Backups offsite, but no secondary site for failover
     - Cost
       - SAN near end-of-life
       - Expensive hardware and support contract renewals
