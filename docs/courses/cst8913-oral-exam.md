@@ -6,8 +6,6 @@ ms.date: 2026-11-30
 
 # CST8913 Oral Exam: MapleCare Case
 
-![The MapleCare case on one page: its 11 sections as dashed groups, read left to right, from the current state (organization, IT landscape, key applications, security and compliance, operations), to why and what moves (business drivers, goals and scope, what moves at once, constraints), to how (target cloud architecture, migration phases).](media/cst8913/maplecare-case.png)
-
 ## 0. Case Tree
 
 <div class="kb-numbered">
@@ -632,3 +630,7 @@ ms.date: 2026-11-30
 - RTO 即 recovery time objective，恢复时间目标。
 - DR 即 disaster recovery，灾难恢复。
 - EMR 即 Electronic Medical Record，电子病历。
+
+## 3. Case Figure
+
+![The MapleCare case on one page: its 11 sections as dashed groups, read left to right, from the current state (organization, IT landscape, key applications, security and compliance, operations), to why and what moves (business drivers, goals and scope, what moves at once, constraints), to how (target cloud architecture, migration phases).](media/cst8913/maplecare-case.png)
