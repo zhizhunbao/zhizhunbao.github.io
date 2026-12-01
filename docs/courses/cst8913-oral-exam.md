@@ -183,21 +183,27 @@ ms.date: 2026-11-30
 
 - 5.1 Assessment and discovery
   - Inventory
-    - All workloads, dependencies and data flows
+    - All workloads, dependencies and data flows, about 120 VMs
   - Classify
-    - Each app by the 6/7 Rs
+    - Choose one of the 6/7 Rs for each app
   - Risks
     - Technical and business risks
+  - Decides
+    - Scope: what moves now, what later or retired
 - 5.2 Landing zone and foundation
   - Baseline
     - Identity, networking, security baseline, subscriptions
   - Connectivity
     - From the clinics to the cloud
+  - Builds
+    - The platform landing zone, with allowed regions limited to Canada
 - 5.3 Pilot migrations
   - Non-critical first
     - EMR test environment, small internal tools
   - Validate
     - Performance, monitoring and backup
+  - Handles
+    - Skill gaps: the team learns on low-risk apps first
 - 5.4 Core workload migrations
   - EMR
     - EMR and database with a carefully planned cutover
@@ -205,6 +211,8 @@ ms.date: 2026-11-30
     - Storage and archive
   - Patient portal
     - Modernize and migrate
+  - Meets
+    - EMR downtime at most 2 hours, vendor takes part in testing
 - 5.5 Optimization and decommission
   - Right-size
     - Right-size resources, autoscaling where appropriate
@@ -212,6 +220,8 @@ ms.date: 2026-11-30
     - Evaluate cost optimization opportunities
   - Decommission
     - Shut down on-premises workloads and hardware
+  - Achieves
+    - The data center closes, cost and data center risk go down
 
 </div>
 
