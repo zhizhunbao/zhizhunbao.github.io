@@ -17,15 +17,15 @@ ms.date: 2026-11-30
 - Head office
   - Ottawa, with a small on-premises data center
 - Clinics
-  - 18 outpatient clinics across Ontario
+  - **18 outpatient clinics** across Ontario
 - Staff
-  - ~900 employees
+  - **~900 employees**
     - Doctors
     - Nurses
     - Admin staff
     - IT
 - Acquisitions
-  - Grown via acquisitions, each clinic had its own IT
+  - **Grown via acquisitions**, each clinic had its own IT
 
 #### 1.2 Infrastructure
 
@@ -33,19 +33,19 @@ ms.date: 2026-11-30
   - One data center at head office
     - 8 VMware ESXi hosts
     - One shared SAN
-    - ~120 VMs
+    - **~120 VMs**
 - Network
-  - Hub-and-spoke MPLS WAN from every clinic to HQ, no SD-WAN
-  - Single internet breakout at HQ
+  - Hub-and-spoke MPLS WAN from every clinic to HQ, **no SD-WAN**
+  - **Single internet breakout** at HQ
 - Backup
-  - Tape plus nightly disk-to-disk backup, stored offsite
+  - **Tape** plus nightly disk-to-disk backup, stored offsite
 
 #### 1.3 Identity
 
 - Active Directory
-  - One forest with two domains, one of them from an acquisition
+  - One forest with **two domains**, one of them from an acquisition
 - SSO
-  - Entra ID SSO only for some SaaS apps
+  - Entra ID SSO **only for some SaaS apps**
 
 #### 1.4 Applications
 
@@ -53,22 +53,22 @@ ms.date: 2026-11-30
   - Vendor-provided
     - 4 IIS app servers
     - 2-node SQL Server cluster
-  - Used by all clinics, critical 24x7, RPO < 1 hour, RTO < 2 hours
+  - Used by all clinics, **critical 24x7**, **RPO < 1 hour**, **RTO < 2 hours**
 - PACS
-  - X-rays and ultrasounds, ~120 TB and growing
-  - Older images are rarely accessed
+  - X-rays and ultrasounds, **~120 TB** and growing
+  - Older images are **rarely accessed**
 - Intranet
-  - Legacy SharePoint 2013 farm and departmental file servers
+  - **Legacy SharePoint 2013** farm and departmental file servers
 - Patient portal
-  - PHP + MySQL on a single VM, built 8 years ago
+  - PHP + MySQL on a **single VM**, built **8 years ago**
 - Scheduling and billing
-  - Thick client on clinic PCs, on-premises app server and SQL database
-  - Vendor SaaS version expected in 12–18 months
+  - **Thick client** on clinic PCs, on-premises app server and SQL database
+  - Vendor SaaS version expected in **12–18 months**
 
 #### 1.5 Operations
 
 - IT team
-  - 8 people
+  - **8 people**
     - 3 infrastructure admins
     - 2 network engineers
     - 1 security analyst
@@ -76,14 +76,14 @@ ms.date: 2026-11-30
 - Monitoring
   - Separate tools for servers, network and application logs
 - Processes
-  - DR tests, patch cycles and backup verification done by hand
+  - DR tests, patch cycles and backup verification **done by hand**
 
 ### 2 Business Drivers and Goals
 
 #### 2.1 Improve availability and resilience
 
 - Single point of failure
-  - One data center, backups offsite but no secondary site for failover
+  - One data center, backups offsite but **no secondary site for failover**
 - High availability
   - For EMR and the patient portal
 - Backup and DR
@@ -92,13 +92,13 @@ ms.date: 2026-11-30
 #### 2.2 Reduce data center risk and cost
 
 - SAN end-of-life
-  - The current SAN is near end-of-life
+  - The current **SAN is near end-of-life**
 - Contracts
   - Renewing hardware and support contracts is expensive
 - Power and cooling
   - Data center power and cooling costs are rising
-- Decommission
-  - Close the on-premises data center, except a minimal footprint if needed
+- **Decommission**
+  - **Close the on-premises data center**, except a minimal footprint if needed
 
 #### 2.3 Standardize and simplify IT
 
@@ -132,38 +132,38 @@ ms.date: 2026-11-30
 #### 3.1 Problems
 
 - Availability
-  - Single data center is a single point of failure
+  - Single data center is a **single point of failure**
     - Fix
       - High availability for EMR and the patient portal
-      - DR to a second Canadian region
-  - Backups offsite, but no secondary site for failover
+      - **DR to a second Canadian region**
+  - Backups offsite, but **no secondary site for failover**
     - Fix
       - Cloud-native backup
-      - Geo-redundant storage across Canadian regions
+      - **Geo-redundant storage** across Canadian regions
 - Security
-  - Inconsistent patching of servers
+  - **Inconsistent patching** of servers
     - Fix
-      - Automated patching
-  - Limited network segmentation inside the data center
+      - **Automated patching**
+  - **Limited network segmentation** inside the data center
     - Fix
       - Separate web, app and data tiers
       - Firewalls and NSGs
-  - Manual user provisioning and deprovisioning
+  - **Manual user provisioning** and deprovisioning
     - Fix
       - Entra ID with RBAC
 - Cost
-  - SAN near end-of-life
+  - **SAN near end-of-life**
     - Fix
       - Move the data to cloud storage instead of buying a new SAN
   - Expensive hardware and support contract renewals
     - Fix
-      - Decommission the on-premises data center
+      - **Decommission** the on-premises data center
   - Rising power and cooling costs
     - Fix
-      - Decommission the data center
+      - **Decommission** the data center
       - Right-size and autoscale in the cloud
 - Operations
-  - Fragmented monitoring tools
+  - **Fragmented monitoring** tools
     - Fix
       - Centralized logging, monitoring and SIEM in the landing zone
   - Manual DR tests, patch cycles and backup verification
@@ -171,57 +171,57 @@ ms.date: 2026-11-30
       - Infrastructure as Code
       - Pipelines
       - Automated alerts
-  - Environment still fragmented after acquisitions
+  - Environment **still fragmented** after acquisitions
     - Fix
       - One landing zone with guardrails for naming, tagging and regions
 - Identity
-  - Many users still have separate local accounts in legacy apps
+  - Many users still have **separate local accounts** in legacy apps
     - Fix
       - Entra ID as the primary identity provider
       - Hybrid with on-premises AD
 - Performance
-  - Patient portal on a single VM is slow at peak, evenings and weekends
+  - Patient portal on a **single VM** is **slow at peak**, evenings and weekends
     - Fix
-      - Refactor or rebuild as a cloud-native web app with a managed database
+      - **Refactor or rebuild** as a cloud-native web app with a managed database
 
 #### 3.2 Constraints
 
 - Data residency and compliance
-  - All patient data must remain in Canada (PHIPA)
+  - All patient data **must remain in Canada** (PHIPA)
     - Meet
       - Canadian regions only
-      - Enforced by the allowed-regions guardrail
-  - The privacy officer must approve the migration plan
+      - Enforced by the **allowed-regions guardrail**
+  - The **privacy officer must approve** the migration plan
     - Meet
       - Sign-off in Phase 1, before any patient data moves
-  - Detailed logging of all access to patient data, yearly third-party security audit
+  - Detailed logging of **all access to patient data**, yearly third-party security audit
     - Meet
       - Central logging and SIEM
       - Encryption
       - Key Vault
 - Downtime limits
-  - EMR cutover at most 2 hours
+  - EMR cutover **at most 2 hours**
     - Meet
-      - Continuous replication
-      - A test migration first
-      - An off-hours cutover with a rollback plan
-  - Patient portal can take longer windows, overnight or weekend
+      - **Continuous replication**
+      - **A test migration first**
+      - An off-hours cutover with a **rollback plan**
+  - Patient portal can take **longer windows**, overnight or weekend
 - Third-party EMR vendor
-  - Supports only on-premises or IaaS VMs, no SaaS option yet
+  - Supports only on-premises or **IaaS VMs**, **no SaaS option yet**
     - Meet
-      - Rehost EMR on IaaS VMs first
-  - Must take part in migration and performance testing, charges consulting fees
+      - **Rehost** EMR on **IaaS VMs** first
+  - Must take part in migration and performance testing, **charges consulting fees**
     - Meet
       - Book the vendor for the pilot and the cutover tests
 
 #### 3.3 Challenges
 
 - Network connectivity
-  - Clinics need fast and reliable access to EMR
+  - Clinics need **fast and reliable access** to EMR
     - Fix
-      - Site-to-site VPN or ExpressRoute from the clinics into the hub
+      - **Site-to-site VPN or ExpressRoute** from the clinics into the hub
 - Skill gaps
-  - IT team has limited cloud experience
+  - IT team has **limited cloud experience**
     - Fix
       - Training on Infrastructure as Code, automation and cloud security
       - Learn on pilot migrations first
@@ -272,17 +272,17 @@ ms.date: 2026-11-30
 
 - Application strategies (6/7 Rs)
   - EMR
-    - Rehost first, later refactor parts such as reporting to PaaS
+    - **Rehost** first, later refactor parts such as reporting to PaaS
   - PACS
-    - Replatform the storage and archive to Blob Storage with Hot, Cool and Archive tiers
+    - **Replatform** the storage and archive to **Blob Storage** with **Hot, Cool and Archive tiers**
   - File servers and intranet
-    - Replatform to cloud file services or SharePoint Online
+    - **Replatform** to cloud file services or **SharePoint Online**
   - Patient portal
-    - Refactor or Rebuild as a cloud-native web app with a managed database
+    - **Refactor or Rebuild** as a cloud-native web app with a managed database
   - Scheduling and billing
-    - Retain until the vendor's SaaS version arrives, then Replace
+    - **Retain** until the vendor's SaaS version arrives, then **Replace**
   - Legacy low-value apps
-    - Retire instead of migrating
+    - **Retire** instead of migrating
 - Data, backup and DR
   - Backup
     - Cloud-native backup and snapshots
@@ -334,7 +334,7 @@ ms.date: 2026-11-30
 - Patient portal
   - Modernize and migrate
 - Meets
-  - EMR downtime at most 2 hours, vendor takes part in testing
+  - EMR downtime **at most 2 hours**, vendor takes part in testing
 
 #### 5.5 Optimization and decommission
 
@@ -342,7 +342,7 @@ ms.date: 2026-11-30
   - Right-size resources, autoscaling where appropriate
 - Cost
   - Evaluate cost optimization opportunities
-- Decommission
+- **Decommission**
   - Shut down on-premises workloads and hardware
 - Achieves
   - The data center closes, cost and data center risk go down
