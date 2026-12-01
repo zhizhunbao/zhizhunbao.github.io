@@ -153,11 +153,11 @@ ms.date: 2026-11-30
 
 - Availability
   - Single data center is a **single point of failure**
-    - High availability for EMR and the patient portal
-    - **DR to a second Canadian region**
+    - **Availability zones** and Azure Load Balancer
+    - **Azure Site Recovery** to Canada East
   - Backups offsite, but **no secondary site for failover**
-    - Cloud-native backup
-    - **Geo-redundant storage** across Canadian regions
+    - **Azure Backup** to a Recovery Services vault in Canada
+    - **Geo-redundant storage**, both paired regions in Canada
 - Security
   - **Inconsistent patching** of servers
     - **Automated patching**
@@ -165,7 +165,7 @@ ms.date: 2026-11-30
     - Separate web, app and data tiers
     - Firewalls and NSGs
   - **Manual user provisioning** and deprovisioning
-    - Entra ID with RBAC
+    - **Microsoft Entra ID** with RBAC
 - Cost
   - **SAN near end-of-life**
     - Move the data to cloud storage instead of buying a new SAN
@@ -176,16 +176,16 @@ ms.date: 2026-11-30
     - Right-size and autoscale in the cloud
 - Operations
   - **Fragmented monitoring** tools
-    - Centralized logging, monitoring and SIEM in the landing zone
+    - **Log Analytics** and **Microsoft Sentinel** in the landing zone
   - Manual DR tests, patch cycles and backup verification
     - Infrastructure as Code
     - Pipelines
     - Automated alerts
   - Environment **still fragmented** after acquisitions
-    - One landing zone with guardrails for naming, tagging and regions
+    - One landing zone with **Azure Policy** for tags and regions
 - Identity
   - Many users still have **separate local accounts** in legacy apps
-    - Entra ID as the primary identity provider
+    - **Microsoft Entra ID** as the primary identity provider
     - Hybrid with on-premises AD
 - Performance
   - Patient portal on a **single VM** is **slow at peak**, evenings and weekends
@@ -195,16 +195,17 @@ ms.date: 2026-11-30
 
 - Data residency and compliance
   - All patient data **must remain in Canada** (PHIPA)
-    - Canadian regions only
-    - Enforced by the **allowed-regions guardrail**
+    - **Azure Policy** allowed locations, Canada Central and Canada East
+    - Assigned at the management group, **denies** other regions
   - The **privacy officer must approve** the migration plan
+    - Policy compliance report as evidence
   - Detailed logging of **all access to patient data**, yearly third-party security audit
-    - Central logging and SIEM
-    - Encryption
-    - Key Vault
+    - **Log Analytics** and **Microsoft Sentinel**
+    - Encryption at rest and in transit
+    - Azure Key Vault
 - Downtime limits
   - EMR cutover **at most 2 hours**
-    - **Continuous replication**
+    - **Continuous replication** with Azure Migrate
     - **A test migration first**
     - An off-hours cutover with a **rollback plan**
   - Patient portal can take **longer windows**, overnight or weekend
@@ -218,7 +219,8 @@ ms.date: 2026-11-30
 
 - Network connectivity
   - Clinics need **fast and reliable access** to EMR
-    - **Site-to-site VPN or ExpressRoute** from the clinics into the hub
+    - **ExpressRoute** through the existing MPLS provider, primary
+    - **Site-to-site VPN** as backup and for small clinics
 - Skill gaps
   - IT team has **limited cloud experience**
     - Training on Infrastructure as Code, automation and cloud security
@@ -229,43 +231,45 @@ ms.date: 2026-11-30
 #### 4.1 Landing zone
 
 - Resource organization
-  - Subscriptions
-    - Separate prod and non-prod
+  - **Management groups**
+    - Prod subscriptions
+    - Non-prod subscriptions
   - Network model
-    - **Hub-and-spoke**, one hub VNet holds the shared firewall and gateway
-    - Each spoke VNet joined to the hub by **VNet peering**
+    - **Hub-and-spoke**, the hub holds Azure Firewall, VPN Gateway and Azure Bastion
+    - One spoke VNet per workload, joined to the hub by **VNet peering**
   - Central controls
     - Security
     - Identity
     - Logging
 - Identity and access
   - Cloud identity
-    - Entra ID as the primary identity provider
+    - **Microsoft Entra ID** as the primary identity provider
   - Hybrid identity
     - Integrate with on-premises AD for a while
   - RBAC
     - Role-based access control for admins and apps
 - Networking
   - Hybrid connectivity
-    - Site-to-site VPN or private dedicated connectivity from the clinics
+    - **ExpressRoute** through the existing MPLS provider, primary
+    - **Site-to-site VPN** as backup and for small clinics
   - Firewalls and NSGs
-    - Filter traffic in the cloud
+    - Azure Firewall in the hub
+    - NSGs on the subnets
   - Tier segmentation
     - Separate web, app and data tiers
 - Security and governance
   - Encryption
     - At rest and in transit
   - Key management
-    - Key Vault or KMS
+    - Azure Key Vault
   - Logging
-    - SIEM integration
-    - Alerting
-  - Guardrails
-    - Naming
-    - Tagging
-    - Allowed regions
+    - **Log Analytics** workspace
+    - **Microsoft Sentinel** as the SIEM
+  - Guardrails with **Azure Policy**
+    - Allowed locations, Canada Central and Canada East
+    - Required tags
 - Operations and automation
-  - IaC with Bicep, Terraform or CloudFormation
+  - IaC with Bicep or Terraform
     - Network
     - Resource groups
     - Policies
@@ -276,6 +280,8 @@ ms.date: 2026-11-30
     - Patching
     - Scaling
     - Monitoring alerts
+  - Deployment
+    - **Azure landing zone accelerator**, then customize
 
 #### 4.2 Workloads
 
@@ -296,9 +302,16 @@ ms.date: 2026-11-30
     - **Retire** instead of migrating
 - Data, backup and DR
   - Backup
-    - Cloud-native backup and snapshots
+    - **Azure Backup** to a Recovery Services vault in Canada
   - Geo-redundancy
-    - Storage across Canadian regions for DR
+    - **Geo-redundant storage**, both paired regions in Canada
+  - DR
+    - **Azure Site Recovery** to Canada East
+    - Test failover
+    - SQL Server **Always On availability groups**
+  - High availability
+    - **Availability zones**
+    - Azure Load Balancer
   - RPO and RTO
     - Defined per workload, design follows them
 
@@ -306,18 +319,25 @@ ms.date: 2026-11-30
 
 #### 5.1 Assessment and discovery
 
-- Inventory
-  - All workloads, about 120 VMs
-  - Dependencies
-  - Data flows
+- **Azure Migrate appliance**
+  - Agentless discovery of the **~120 VMware VMs**
+  - Collects configuration, performance data and installed applications
+- Assessment
+  - **Azure readiness** of each VM
+  - **Right size**, performance-based
+  - **Monthly cost**
+- **Dependency analysis**
+  - Data flows between servers
+  - Group servers, EMR = 4 app servers + 2 SQL Server nodes
 - Classify
-  - Choose one of the 6/7 Rs for each app
+  - Choose one of the **6/7 Rs** for each app
 - Risks
-  - Technical risks
+  - Technical risks, such as VMs not ready for Azure
   - Business risks
-- Decides the scope
-  - What moves now
-  - What later or retired
+- **Migration waves** decide the scope
+  - Pilot first
+  - Group by dependencies and criticality
+  - Later or retired apps wait
 
 #### 5.2 Landing zone and foundation
 
