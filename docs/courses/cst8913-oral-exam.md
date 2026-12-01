@@ -171,17 +171,15 @@ ms.date: 2026-11-30
     - Hub-and-spoke or VNet peering
   - Central controls
     - Security, identity and logging in one place
-  - Solves
-    - Fragmented environment and monitoring
+    - Solves: fragmented environment and monitoring
 - Identity and access
   - Cloud identity
     - Entra ID as the primary identity provider
+    - Solves: separate local accounts in legacy apps
   - Hybrid identity
     - Integrate with on-premises AD for a while
   - RBAC
     - Role-based access control for admins and apps
-  - Solves
-    - Separate local accounts in legacy apps
 - Networking
   - Hybrid connectivity
     - Site-to-site VPN or private dedicated connectivity from the clinics
@@ -189,8 +187,7 @@ ms.date: 2026-11-30
     - Filter traffic in the cloud
   - Tier segmentation
     - Separate web, app and data tiers
-  - Solves
-    - Limited network segmentation
+    - Solves: limited network segmentation
 - Security and governance
   - Encryption
     - At rest and in transit
@@ -200,8 +197,7 @@ ms.date: 2026-11-30
     - SIEM integration and alerting
   - Guardrails
     - Naming, tagging, allowed regions
-  - Solves
-    - Patient data must stay in Canada
+    - Meets: patient data must stay in Canada
 - Operations and automation
   - IaC
     - Bicep, Terraform or CloudFormation for network, resource groups, policies and app infrastructure
@@ -209,31 +205,31 @@ ms.date: 2026-11-30
     - Automated application updates
   - Automation
     - Patching, scaling and monitoring alerts
-  - Solves
-    - Inconsistent patching and manual processes
+    - Solves: inconsistent patching and manual processes
 
 #### 4.2 Workloads
 
 - Application strategies (6/7 Rs)
   - EMR
     - Rehost first, later refactor parts such as reporting to PaaS
+    - Meets: the vendor supports only on-premises or IaaS VMs
   - Patient portal
     - Refactor or Rebuild as a cloud-native web app with a managed database
+    - Solves: slow at peak on a single VM
   - File servers and intranet
     - Replatform to cloud file services or SharePoint Online
   - Legacy low-value apps
     - Retire instead of migrating
-  - Solves
-    - Patient portal slow at peak
+    - Supports: fewer technologies to run
 - Data, backup and DR
   - Backup
     - Cloud-native backup and snapshots
   - Geo-redundancy
     - Storage across Canadian regions for DR
+    - Solves: no secondary site for failover
   - RPO and RTO
     - Defined per workload, design follows them
-  - Solves
-    - No secondary site for failover
+    - Meets: EMR needs RPO < 1 hour and RTO < 2 hours
 
 ### 5 Migration Phases
 
