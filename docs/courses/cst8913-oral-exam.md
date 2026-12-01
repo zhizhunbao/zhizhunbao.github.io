@@ -646,7 +646,7 @@ MapleCare 靠收购扩张。每家诊所以前各用各的 IT 方案；中央 IT
 
 ## 2. Oral Exam Practice
 
-题目按 slides 讲得多少排序：评估、landing zone、迁移策略，然后是案例里的 EMR、数据驻留和网络连接。每题一个答案，答案只有关键词，考场上现场组句。括号里是 AWS 的对应服务，用来应付 "What would that be on AWS?" 这类追问。
+题目按 slides 讲得多少排序：评估、landing zone、迁移策略，然后是案例里的 EMR、数据驻留和网络连接。每题先给一句话答案（关键词加粗），下面是关键词清单，用来应付追问。括号里是 AWS 的对应服务，用来应付 "What would that be on AWS?" 这类追问。
 
 ### 2.1 Discover and assess the 120 VMs
 
@@ -654,7 +654,7 @@ MapleCare 靠收购扩张。每家诊所以前各用各的 IT 方案；中央 IT
 
 问题：迁移之前，你怎样发现和评估 MapleCare 的 120 台虚拟机？Azure Migrate 能告诉你哪些信息？
 
-**Answer:**
+**Answer:** I would deploy the **Azure Migrate appliance** to discover the 120 VMs, and its assessment tells me their **Azure readiness**, **right size**, **monthly cost** and **dependencies**, so I can plan **migration waves** starting with a pilot.
 
 - **Azure Migrate appliance** (AWS Application Discovery Service)
   - Agentless discovery of VMware VMs
@@ -686,7 +686,7 @@ MapleCare 靠收购扩张。每家诊所以前各用各的 IT 方案；中央 IT
 
 问题：管理层要求用 landing zone。什么是 landing zone？MapleCare 的 landing zone 里应该有什么？
 
-**Answer:**
+**Answer:** A landing zone is an environment for hosting workloads, **pre-provisioned through code** before migration; MapleCare's would have **management groups** with **Prod and Non-prod subscriptions**, a **hub-and-spoke network**, **Microsoft Entra ID** with **RBAC**, and **Azure Policy** with central logging in **Log Analytics** and **Microsoft Sentinel**.
 
 - **Definition** (AWS Control Tower)
   - Environment for hosting workloads
@@ -723,7 +723,7 @@ MapleCare 靠收购扩张。每家诊所以前各用各的 IT 方案；中央 IT
 
 问题：MapleCare 的五个关键应用分别用哪种迁移策略（哪个 R）？为什么？
 
-**Answer:**
+**Answer:** I would **Rehost** the EMR because the vendor supports IaaS VMs only, **Replatform** PACS to **Azure Blob Storage** with access tiers and the file servers to **Azure Files**, move the intranet to **SharePoint Online**, **Refactor** the patient portal to **Azure App Service**, **Retain** scheduling and billing until the vendor's SaaS arrives, and **Retire** legacy low-value apps.
 
 - **EMR**: Rehost
   - Why: vendor supports IaaS VMs only, no SaaS, 2-hour cutover
@@ -752,7 +752,7 @@ MapleCare 靠收购扩张。每家诊所以前各用各的 IT 方案；中央 IT
 
 问题：EMR 要求 RPO 小于 1 小时、RTO 小于 2 小时，切换停机最多 2 小时。RPO 和 RTO 分别是什么意思？你怎么满足这些要求？
 
-**Answer:**
+**Answer:** **RPO** is the maximum data loss measured in time and **RTO** the maximum time to restore service, so I would meet the 2-hour cutover with **continuous replication** in **Azure Migrate**, a **test migration** and a **rollback plan**, and meet the RPO and RTO with **Azure Site Recovery** to **Canada East** plus **SQL Server Always On availability groups** across **availability zones**.
 
 - **RPO**
   - Maximum data loss, measured in time
@@ -782,7 +782,7 @@ MapleCare 靠收购扩张。每家诊所以前各用各的 IT 方案；中央 IT
 
 问题：为什么只靠备份满足不了 EMR 的 RPO 和 RTO？
 
-**Answer:**
+**Answer:** Nightly **backup** can lose up to **24 hours** of data and a **restore is slow**, while **continuous replication** loses only **seconds to minutes** and keeps a **standby in Canada East** ready to fail over, so replication meets the RPO and RTO and backup stays for **accidental deletion, ransomware and long-term retention**.
 
 - **Backup**
   - Nightly: up to 24 hours of data loss
@@ -803,7 +803,7 @@ MapleCare 靠收购扩张。每家诊所以前各用各的 IT 方案；中央 IT
 
 问题：SQL Server 自己就带复制功能，这对 EMR 还不够吗？
 
-**Answer:**
+**Answer:** No, because **Always On availability groups** protect only the **database layer**, while the **4 IIS app servers** also need **Azure Site Recovery**; if the database comes back but the app servers are down, the **EMR is still unusable**.
 
 - **Database layer**
   - SQL Server Always On availability groups
@@ -825,7 +825,7 @@ MapleCare 靠收购扩张。每家诊所以前各用各的 IT 方案；中央 IT
 
 问题：SQL Server 可以装成集群。哪种集群能给 EMR 做灾备？
 
-**Answer:**
+**Answer:** A **Failover Cluster Instance** shares **one copy of the data**, so it survives a server failure but not a storage or site failure, while **Always On availability groups** keep **a copy on each node** and can place a **replica in Canada East**, so they give the EMR **cross-region DR**.
 
 - **Failover Cluster Instance**
   - Shared storage: one copy of data
@@ -846,7 +846,7 @@ MapleCare 靠收购扩张。每家诊所以前各用各的 IT 方案；中央 IT
 
 问题：按 PHIPA 的要求，所有病人数据必须留在加拿大。在云上怎么保证这一点？备份和灾备也要算在内。
 
-**Answer:**
+**Answer:** I would assign an **Azure Policy** of **allowed locations**, Canada Central and Canada East, at the **management group** so it **denies** deployment in any other region, keep **geo-redundant storage**, the **Site Recovery target** and the **Recovery Services vault** in Canada, and give the privacy officer the **policy compliance report** as evidence.
 
 - **Azure Policy** (AWS Organizations SCP)
   - Allowed locations: Canada Central, Canada East
@@ -870,7 +870,7 @@ MapleCare 靠收购扩张。每家诊所以前各用各的 IT 方案；中央 IT
 
 问题：EMR 上云以后，18 家诊所仍然要能快速、稳定地访问它。你会怎样把诊所和总部连到云上？请比较 VPN 和 ExpressRoute。
 
-**Answer:**
+**Answer:** A **site-to-site VPN** is cheap and quick but runs over the **public internet** with variable latency, while **ExpressRoute** is a **private connection** with stable latency, high bandwidth and an **SLA**, so I would use **ExpressRoute through the existing MPLS provider** as the primary link for the 24x7 EMR and **VPN as backup** and for small clinics.
 
 - **Site-to-site VPN**
   - Public internet
@@ -896,7 +896,7 @@ MapleCare 靠收购扩张。每家诊所以前各用各的 IT 方案；中央 IT
 
 问题：ExpressRoute 是专线。运营商会给每家公司单独拉一根线吗？
 
-**Answer:**
+**Answer:** No, **private** means the traffic stays **off the public internet** and is **logically isolated** with MPLS labels and VLANs on **shared physical fiber**, and only **ExpressRoute Direct** gives a **dedicated port** of 10 or 100 Gbps.
 
 - **Private**
   - Not over the public internet
@@ -917,7 +917,7 @@ MapleCare 靠收购扩张。每家诊所以前各用各的 IT 方案；中央 IT
 
 问题：ExpressRoute 比 VPN 贵。为什么对 MapleCare 值得？
 
-**Answer:**
+**Answer:** It adds a **monthly circuit fee** to Microsoft and to the provider, but the **EMR runs 24x7** and a lost link stops the clinics, and MapleCare's **existing MPLS provider** only has to add a connection, so I would keep the cost low with **ExpressRoute for the critical path** and **VPN for backup**.
 
 - **Cost**
   - Microsoft: monthly circuit fee by bandwidth
@@ -937,7 +937,7 @@ MapleCare 靠收购扩张。每家诊所以前各用各的 IT 方案；中央 IT
 
 问题：ExpressRoute 只在迁移时用吗？迁完以后员工怎样访问服务器？
 
-**Answer:**
+**Answer:** No, after the data center closes the **18 clinics** still use the EMR every day, so **hybrid connectivity stays**: a **site-to-site VPN** for each clinic network, a **point-to-site VPN** for a single laptop from home, and **Azure Bastion** for admins to sign in from the browser.
 
 - **During migration**
   - Links on-premises and cloud networks
