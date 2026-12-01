@@ -312,7 +312,7 @@ ms.date: 2026-11-30
 
 ## 2. Oral Exam Practice
 
-题目按 slides 讲得多少排序：评估、landing zone、迁移策略，然后是案例里的 EMR、数据驻留和网络连接。每题先给一句话答案（关键词加粗），下面是关键词清单，用来应付追问。括号里是 AWS 的对应服务，用来应付 "What would that be on AWS?" 这类追问。
+题目按 slides 讲得多少排序：评估、landing zone、迁移策略，然后是案例里的 EMR、数据驻留和网络连接。每题先给一句话答案（关键词加粗），下面是关键词清单，用来应付追问。
 
 ### 2.1 Discover and assess the 120 VMs
 
@@ -349,7 +349,6 @@ ms.date: 2026-11-30
 - VM 即 virtual machine，虚拟机。
 - EMR 即 Electronic Medical Record，电子病历。
 - SQL 即 Structured Query Language，结构化查询语言。
-- AWS 即 Amazon Web Services，亚马逊云服务。
 
 ### 2.2 Landing zone
 
@@ -359,19 +358,19 @@ ms.date: 2026-11-30
 
 **Answer:** A landing zone is an environment for hosting workloads, **pre-provisioned through code** before migration; MapleCare's would have **management groups** with **Prod and Non-prod subscriptions**, a **hub-and-spoke network**, **Microsoft Entra ID** with **RBAC**, and **Azure Policy** with central logging in **Log Analytics** and **Microsoft Sentinel**.
 
-- **Definition** (AWS Control Tower)
+- **Definition**
   - Environment for hosting workloads
-  - Pre-provisioned through code: Bicep / Terraform / CloudFormation
+  - Pre-provisioned through code: Bicep / Terraform
   - Built before migration: Phase 2
 - **Two types**
   - Platform landing zone: network, identity, management
   - Application landing zones: EMR, patient portal
 - **Resource organization**
   - Management groups
-  - Subscriptions (AWS accounts): Prod, Non-prod
+  - Subscriptions: Prod, Non-prod
 - **Network**
   - Hub: Azure Firewall, Azure VPN Gateway, Azure Bastion
-  - Spokes: one VNet (VPC) per workload, peered
+  - Spokes: one VNet per workload, peered
 - **Identity**
   - Microsoft Entra ID
   - RBAC
@@ -390,7 +389,6 @@ ms.date: 2026-11-30
 
 - IaC 即 Infrastructure as Code，基础设施即代码。
 - VNet 即 virtual network，虚拟网络。
-- VPC 即 virtual private cloud，虚拟私有云。
 - VPN 即 virtual private network，虚拟专用网络。
 - RBAC 即 role-based access control，基于角色的访问控制。
 - Prod 即 production，生产环境。
@@ -408,17 +406,17 @@ ms.date: 2026-11-30
   - Why: vendor supports IaaS VMs only, no SaaS, 2-hour cutover
   - Later: Refactor reporting to PaaS
 - **PACS**: Replatform storage
-  - Azure Blob Storage (Amazon S3)
+  - Azure Blob Storage
     - Hot, Cool, Archive tiers
     - Lifecycle management
   - Why: 120 TB and growing, old images rarely accessed
 - **Intranet**: SharePoint Online
 - **File servers**: Replatform
-  - Azure Files (Amazon FSx)
+  - Azure Files
 - **Patient Portal**: Refactor / Rebuild
   - Why: single VM, slow at peak times
-  - Azure App Service + Autoscale (AWS Elastic Beanstalk)
-  - Azure Database for MySQL (Amazon RDS for MySQL)
+  - Azure App Service + Autoscale
+  - Azure Database for MySQL
 - **Scheduling and Billing**: Retain, then Replace
   - Why: vendor SaaS in 12 to 18 months, avoid migrating twice
 - **Legacy, low-value apps**: Retire
@@ -432,7 +430,6 @@ ms.date: 2026-11-30
 - SaaS 即 Software as a Service，软件即服务。
 - VM 即 virtual machine，虚拟机。
 - TB 即 terabyte，太字节。
-- RDS 即 Relational Database Service，关系型数据库服务。
 
 ### 2.4 EMR: RPO, RTO and the 2-hour cutover
 
@@ -449,18 +446,18 @@ ms.date: 2026-11-30
   - Maximum time to restore service
   - EMR: back online within 2 hours
 - **Cutover (2-hour downtime)**
-  - Continuous replication: Azure Migrate (AWS Application Migration Service)
+  - Continuous replication: Azure Migrate
   - Test migration first
   - Off-hours window
   - Rollback plan: keep on-premises running
 - **DR (RPO and RTO)**
-  - Azure Site Recovery (AWS Elastic Disaster Recovery)
+  - Azure Site Recovery
     - Replicate to Canada East
     - Test failover
   - SQL Server Always On availability groups
 - **High availability inside the region**
   - Availability zones
-  - Azure Load Balancer (Elastic Load Balancing)
+  - Azure Load Balancer
 
 缩写：
 
@@ -477,7 +474,7 @@ ms.date: 2026-11-30
 
 **Answer:** I would assign an **Azure Policy** of **allowed locations**, Canada Central and Canada East, at the **management group** so it **denies** deployment in any other region, keep **geo-redundant storage**, the **Site Recovery target** and the **Recovery Services vault** in Canada, and give the privacy officer the **policy compliance report** as evidence.
 
-- **Azure Policy** (AWS Organizations SCP)
+- **Azure Policy**
   - Allowed locations: Canada Central, Canada East
   - Assigned at management group: covers every subscription
   - Deny: blocks deployment in other regions
@@ -485,9 +482,6 @@ ms.date: 2026-11-30
   - Geo-redundant storage: paired regions, both in Canada
   - Azure Site Recovery target: Canada East
   - Recovery Services vault: in Canada
-- **AWS regions**
-  - ca-central-1 (Montreal)
-  - ca-west-1 (Calgary)
 - **Evidence for the privacy officer**
   - Policy compliance report
 
@@ -495,8 +489,6 @@ ms.date: 2026-11-30
 
 - PHIPA 即 Personal Health Information Protection Act，安大略省个人健康信息保护法。
 - DR 即 disaster recovery，灾难恢复。
-- SCP 即 service control policy，服务控制策略。
-- AWS 即 Amazon Web Services，亚马逊云服务。
 
 ### 2.6 Connecting the clinics: VPN or ExpressRoute
 
@@ -511,7 +503,7 @@ ms.date: 2026-11-30
   - Encrypted tunnel (IPsec)
   - Cheap, set up in hours
   - Variable latency
-- **Azure ExpressRoute** (AWS Direct Connect)
+- **Azure ExpressRoute**
   - Private connection through a provider
   - Not over the public internet
   - Stable latency, high bandwidth, SLA
