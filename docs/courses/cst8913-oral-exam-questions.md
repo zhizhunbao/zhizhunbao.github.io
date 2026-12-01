@@ -12,7 +12,11 @@ ms.date: 2026-12-01
 
 **Question:** The SAN is near end of life, and the single data center has no secondary site. What would you recommend?
 
-**Answer:** **Migrate to Azure**; Azure Backup, geo-redundant storage, Azure Site Recovery, second Canadian region; no SAN refresh, no single point of failure.
+**Answer:**
+
+- **Migrate to Azure**
+- Azure Backup, geo-redundant storage, Azure Site Recovery, second Canadian region
+- No SAN refresh, no single point of failure
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -22,7 +26,11 @@ ms.date: 2026-12-01
 
 **Question:** MapleCare has two AD domains, local accounts in legacy apps, and manual provisioning. What would you recommend?
 
-**Answer:** **Hybrid identity**; Microsoft Entra ID, Microsoft Entra Connect, Azure RBAC; single sign-on, one account, role-based access.
+**Answer:**
+
+- **Hybrid identity**
+- Microsoft Entra ID, Microsoft Entra Connect, Azure RBAC
+- Single sign-on, one account, role-based access
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -32,7 +40,11 @@ ms.date: 2026-12-01
 
 **Question:** The EMR vendor supports IaaS VMs only, and the EMR needs RPO under 1 hour and RTO under 2 hours. What would you recommend?
 
-**Answer:** **Rehost**; Azure Migrate, Azure VMs, Azure Site Recovery; vendor supports IaaS only, continuous replication, 2-hour cutover, Canada East for RPO and RTO.
+**Answer:**
+
+- **Rehost**
+- Azure Migrate, Azure VMs, Azure Site Recovery
+- Vendor supports IaaS only, continuous replication, 2-hour cutover, Canada East for RPO and RTO
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -42,7 +54,11 @@ ms.date: 2026-12-01
 
 **Question:** PACS holds about 120 TB of images, and older images are rarely accessed. What would you recommend?
 
-**Answer:** **Replatform storage**; Azure Blob Storage, Cool and Archive tiers, lifecycle management, Azure Data Box; no SAN, cheaper old images.
+**Answer:**
+
+- **Replatform storage**
+- Azure Blob Storage, Cool and Archive tiers, lifecycle management, Azure Data Box
+- No SAN, cheaper old images
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -52,7 +68,11 @@ ms.date: 2026-12-01
 
 **Question:** The intranet is SharePoint 2013, and departments use file servers. What would you recommend?
 
-**Answer:** **Replatform**; SharePoint Online, Azure Files; no servers to patch, access from every clinic.
+**Answer:**
+
+- **Replatform**
+- SharePoint Online, Azure Files
+- No servers to patch, access from every clinic
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -62,7 +82,11 @@ ms.date: 2026-12-01
 
 **Question:** The patient portal runs on a single VM and is slow at peak times. What would you recommend?
 
-**Answer:** **Refactor**; Azure App Service, autoscale, Azure Database for MySQL; scale out at peak, no single VM, managed PaaS.
+**Answer:**
+
+- **Refactor**
+- Azure App Service, autoscale, Azure Database for MySQL
+- Scale out at peak, no single VM, managed PaaS
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -72,7 +96,11 @@ ms.date: 2026-12-01
 
 **Question:** The scheduling and billing vendor will offer SaaS in 12 to 18 months. What would you recommend?
 
-**Answer:** **Retain, then Replace**; vendor SaaS in 12 to 18 months; avoid migrating twice.
+**Answer:**
+
+- **Retain, then Replace**
+- Vendor SaaS in 12 to 18 months
+- Avoid migrating twice
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -82,7 +110,11 @@ ms.date: 2026-12-01
 
 **Question:** Under PHIPA, patient data must stay in Canada and every access must be logged. What would you recommend?
 
-**Answer:** **Governance guardrails**; Azure Policy allowed locations, Canada Central and Canada East, Azure RBAC, Log Analytics, Microsoft Sentinel; data stays in Canada, least privilege, audit evidence.
+**Answer:**
+
+- **Governance guardrails**
+- Azure Policy allowed locations, Canada Central and Canada East, Azure RBAC, Log Analytics, Microsoft Sentinel
+- Data stays in Canada, least privilege, audit evidence
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -92,7 +124,11 @@ ms.date: 2026-12-01
 
 **Question:** Patching is inconsistent, and the network has little segmentation. What would you recommend?
 
-**Answer:** **Security baseline**; Azure Update Manager, network security groups, Azure Firewall; scheduled patching, web, app and data tiers separated.
+**Answer:**
+
+- **Security baseline**
+- Azure Update Manager, network security groups, Azure Firewall
+- Scheduled patching, web, app and data tiers separated
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -102,7 +138,11 @@ ms.date: 2026-12-01
 
 **Question:** Monitoring tools are fragmented, and most processes are manual. What would you recommend?
 
-**Answer:** **Central monitoring and automation**; Azure Monitor, Log Analytics, Bicep, pipelines; one view, repeatable deployments.
+**Answer:**
+
+- **Central monitoring and automation**
+- Azure Monitor, Log Analytics, Bicep, pipelines
+- One view, repeatable deployments
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -114,7 +154,11 @@ ms.date: 2026-12-01
 
 **Question:** Why does MapleCare want to move to the cloud?
 
-**Answer:** **Four drivers**; reduce data center risk and cost, improve availability and resilience, enable innovation, standardize and simplify IT; no SAN refresh, second region, analytics and telehealth, Infrastructure as Code.
+**Answer:**
+
+- **Four drivers**
+- Reduce data center risk and cost, improve availability and resilience, enable innovation, standardize and simplify IT
+- No SAN refresh, second region, analytics and telehealth, Infrastructure as Code
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -124,7 +168,11 @@ ms.date: 2026-12-01
 
 **Question:** Why not move everything at once, and what stays out of scope?
 
-**Answer:** **Phased migration**; Azure Migrate dependency analysis, pilot first, migration waves; lower risk, learn first, Retire legacy apps, old archives offline.
+**Answer:**
+
+- **Phased migration**
+- Azure Migrate dependency analysis, pilot first, migration waves
+- Lower risk, learn first, Retire legacy apps, old archives offline
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -136,7 +184,11 @@ ms.date: 2026-12-01
 
 **Question:** The 18 clinics need fast, reliable access to the EMR. What would you recommend?
 
-**Answer:** **Hybrid connectivity**; ExpressRoute via the MPLS provider, site-to-site VPN as backup; private, stable latency, VPN cheap.
+**Answer:**
+
+- **Hybrid connectivity**
+- ExpressRoute via the MPLS provider, site-to-site VPN as backup
+- Private, stable latency, VPN cheap
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -146,7 +198,11 @@ ms.date: 2026-12-01
 
 **Question:** The IT team has limited cloud skills. What would you recommend?
 
-**Answer:** **Training and pilot first**; Microsoft Learn, Azure landing zone accelerator; learn on non-critical apps, tested baseline.
+**Answer:**
+
+- **Training and pilot first**
+- Microsoft Learn, Azure landing zone accelerator
+- Learn on non-critical apps, tested baseline
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -158,7 +214,11 @@ ms.date: 2026-12-01
 
 **Question:** What would you build before migrating any workload?
 
-**Answer:** **Landing zone in Phase 2**; Azure landing zone accelerator, management groups, Prod and Non-prod subscriptions, hub-and-spoke, Microsoft Entra ID, Azure Policy; guardrails before workloads.
+**Answer:**
+
+- **Landing zone in Phase 2**
+- Azure landing zone accelerator, management groups, Prod and Non-prod subscriptions, hub-and-spoke, Microsoft Entra ID, Azure Policy
+- Guardrails before workloads
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -170,7 +230,11 @@ ms.date: 2026-12-01
 
 **Question:** How would you assess the 120 VMs before migrating?
 
-**Answer:** **Discover and assess**; Azure Migrate appliance, assessment, dependency analysis; readiness, right size, cost, migration waves.
+**Answer:**
+
+- **Discover and assess**
+- Azure Migrate appliance, assessment, dependency analysis
+- Readiness, right size, cost, migration waves
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -180,7 +244,11 @@ ms.date: 2026-12-01
 
 **Question:** How would you control cost after migration?
 
-**Answer:** **Optimize in Phase 5**; Azure Advisor, Azure Reservations, Azure Hybrid Benefit, budgets and tags; right size, discounts, visible spending.
+**Answer:**
+
+- **Optimize in Phase 5**
+- Azure Advisor, Azure Reservations, Azure Hybrid Benefit, budgets and tags
+- Right size, discounts, visible spending
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -190,68 +258,102 @@ ms.date: 2026-12-01
 
 **1.1 SAN and the single data center**
 
-**Migrate to Azure**; Azure Backup, geo-redundant storage, Azure Site Recovery, second Canadian region; no SAN refresh, no single point of failure.
+- **Migrate to Azure**
+- Azure Backup, geo-redundant storage, Azure Site Recovery, second Canadian region
+- No SAN refresh, no single point of failure
 
 **1.2 Identity**
 
-**Hybrid identity**; Microsoft Entra ID, Microsoft Entra Connect, Azure RBAC; single sign-on, one account, role-based access.
+- **Hybrid identity**
+- Microsoft Entra ID, Microsoft Entra Connect, Azure RBAC
+- Single sign-on, one account, role-based access
 
 **1.3 EMR**
 
-**Rehost**; Azure Migrate, Azure VMs, Azure Site Recovery; vendor supports IaaS only, continuous replication, 2-hour cutover, Canada East for RPO and RTO.
+- **Rehost**
+- Azure Migrate, Azure VMs, Azure Site Recovery
+- Vendor supports IaaS only, continuous replication, 2-hour cutover, Canada East for RPO and RTO
 
 **1.4 PACS**
 
-**Replatform storage**; Azure Blob Storage, Cool and Archive tiers, lifecycle management, Azure Data Box; no SAN, cheaper old images.
+- **Replatform storage**
+- Azure Blob Storage, Cool and Archive tiers, lifecycle management, Azure Data Box
+- No SAN, cheaper old images
 
 **1.5 Intranet and file servers**
 
-**Replatform**; SharePoint Online, Azure Files; no servers to patch, access from every clinic.
+- **Replatform**
+- SharePoint Online, Azure Files
+- No servers to patch, access from every clinic
 
 **1.6 Patient portal**
 
-**Refactor**; Azure App Service, autoscale, Azure Database for MySQL; scale out at peak, no single VM, managed PaaS.
+- **Refactor**
+- Azure App Service, autoscale, Azure Database for MySQL
+- Scale out at peak, no single VM, managed PaaS
 
 **1.7 Scheduling and billing**
 
-**Retain, then Replace**; vendor SaaS in 12 to 18 months; avoid migrating twice.
+- **Retain, then Replace**
+- Vendor SaaS in 12 to 18 months
+- Avoid migrating twice
 
 **1.8 PHIPA and patient data**
 
-**Governance guardrails**; Azure Policy allowed locations, Canada Central and Canada East, Azure RBAC, Log Analytics, Microsoft Sentinel; data stays in Canada, least privilege, audit evidence.
+- **Governance guardrails**
+- Azure Policy allowed locations, Canada Central and Canada East, Azure RBAC, Log Analytics, Microsoft Sentinel
+- Data stays in Canada, least privilege, audit evidence
 
 **1.9 Patching and segmentation**
 
-**Security baseline**; Azure Update Manager, network security groups, Azure Firewall; scheduled patching, web, app and data tiers separated.
+- **Security baseline**
+- Azure Update Manager, network security groups, Azure Firewall
+- Scheduled patching, web, app and data tiers separated
 
 **1.10 Monitoring and manual processes**
 
-**Central monitoring and automation**; Azure Monitor, Log Analytics, Bicep, pipelines; one view, repeatable deployments.
+- **Central monitoring and automation**
+- Azure Monitor, Log Analytics, Bicep, pipelines
+- One view, repeatable deployments
 
 **2.1 Business drivers**
 
-**Four drivers**; reduce data center risk and cost, improve availability and resilience, enable innovation, standardize and simplify IT; no SAN refresh, second region, analytics and telehealth, Infrastructure as Code.
+- **Four drivers**
+- Reduce data center risk and cost, improve availability and resilience, enable innovation, standardize and simplify IT
+- No SAN refresh, second region, analytics and telehealth, Infrastructure as Code
 
 **2.2 Scope**
 
-**Phased migration**; Azure Migrate dependency analysis, pilot first, migration waves; lower risk, learn first, Retire legacy apps, old archives offline.
+- **Phased migration**
+- Azure Migrate dependency analysis, pilot first, migration waves
+- Lower risk, learn first, Retire legacy apps, old archives offline
 
 **3.1 Clinics and the network**
 
-**Hybrid connectivity**; ExpressRoute via the MPLS provider, site-to-site VPN as backup; private, stable latency, VPN cheap.
+- **Hybrid connectivity**
+- ExpressRoute via the MPLS provider, site-to-site VPN as backup
+- Private, stable latency, VPN cheap
 
 **3.2 Skill gaps**
 
-**Training and pilot first**; Microsoft Learn, Azure landing zone accelerator; learn on non-critical apps, tested baseline.
+- **Training and pilot first**
+- Microsoft Learn, Azure landing zone accelerator
+- Learn on non-critical apps, tested baseline
 
 **4.1 Before any workload moves**
 
-**Landing zone in Phase 2**; Azure landing zone accelerator, management groups, Prod and Non-prod subscriptions, hub-and-spoke, Microsoft Entra ID, Azure Policy; guardrails before workloads.
+- **Landing zone in Phase 2**
+- Azure landing zone accelerator, management groups, Prod and Non-prod subscriptions, hub-and-spoke, Microsoft Entra ID, Azure Policy
+- Guardrails before workloads
 
 **5.1 Assessment**
 
-**Discover and assess**; Azure Migrate appliance, assessment, dependency analysis; readiness, right size, cost, migration waves.
+- **Discover and assess**
+- Azure Migrate appliance, assessment, dependency analysis
+- Readiness, right size, cost, migration waves
 
 **5.2 Cost after migration**
 
-**Optimize in Phase 5**; Azure Advisor, Azure Reservations, Azure Hybrid Benefit, budgets and tags; right size, discounts, visible spending.
+- **Optimize in Phase 5**
+- Azure Advisor, Azure Reservations, Azure Hybrid Benefit, budgets and tags
+- Right size, discounts, visible spending
