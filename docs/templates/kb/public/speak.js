@@ -254,6 +254,7 @@ function stop() {
 function nextQuote(run) {
   if (current !== run) return // stopped or replaced
   run.index += 1
+  if (run.index >= run.quotes.length && loopToggle?.checked) run.index = 0 // 循环: start again from the first unit
   if (run.index < run.quotes.length) readQuote(run)
   else stop()
 }
@@ -308,6 +309,10 @@ function readQuote(run) {
 // then its Chinese; it starts checked and the choice is remembered in this browser.
 let zhToggle = null
 const ZH_KEY = 'kb-speak-zh'
+// "循环" checkbox (since 2026-12-01): checked, a reading that reaches its end starts again from its first unit (a single
+// section's button repeats that section); the choice is remembered in this browser.
+let loopToggle = null
+const LOOP_KEY = 'kb-speak-loop'
 
 function start(button, label, quotes, mode = zhToggle?.checked ? 'both' : 'en') {
   const again = current?.button === button
@@ -386,6 +391,7 @@ async function recordings() {
 export async function readAloud(body) {
   stop() // a page swapped in place stops the previous page's reading
   zhToggle = null
+  loopToggle = null
   const hasSpeech = 'speechSynthesis' in window
   if (hasSpeech) speechSynthesis.getVoices() // starts loading the voice list before the first click
   const quotes = [...[...body.querySelectorAll('blockquote')].filter((q) => isEnglish(q.innerText)), ...qaUnits(body)]
@@ -461,6 +467,16 @@ export async function readAloud(body) {
     zhToggle.checked = localStorage.getItem(ZH_KEY) !== '0'
     zhToggle.addEventListener('change', () => localStorage.setItem(ZH_KEY, zhToggle.checked ? '1' : '0'))
     box.append(zhToggle, document.createTextNode(' 中英对照'))
+    toolbar().append(box)
+  }
+  if (playable.length || playableTables.length) {
+    const box = document.createElement('label')
+    box.className = 'kb-speak-loop'
+    loopToggle = document.createElement('input')
+    loopToggle.type = 'checkbox'
+    loopToggle.checked = localStorage.getItem(LOOP_KEY) === '1'
+    loopToggle.addEventListener('change', () => localStorage.setItem(LOOP_KEY, loopToggle.checked ? '1' : '0'))
+    box.append(loopToggle, document.createTextNode(' 循环'))
     toolbar().append(box)
   }
 }
