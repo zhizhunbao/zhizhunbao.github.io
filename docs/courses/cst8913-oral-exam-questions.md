@@ -10,9 +10,9 @@ ms.date: 2026-12-01
 
 ### 1.1 SAN and the single data center
 
-**Question:** The SAN is near end of life, renewing hardware is expensive, and the single data center is a single point of failure, with backups stored offsite but no secondary site. What would you recommend?
+**Question:** The SAN is near end of life, and the single data center has no secondary site. What would you recommend?
 
-问题：SAN 快到使用寿命，更换硬件很贵；只有一个数据中心，是单点故障；备份存在异地，但没有第二个站点可以切换。你会推荐什么？
+问题：SAN 快到使用寿命，唯一的数据中心没有第二个站点。你推荐什么？
 
 **Answer:** Migrate to Azure; Azure Backup, geo-redundant storage, Azure Site Recovery, second Canadian region; no SAN refresh, no single point of failure.
 
@@ -24,9 +24,9 @@ ms.date: 2026-12-01
 
 ### 1.2 Identity
 
-**Question:** MapleCare has one Active Directory forest with two domains, many users have separate local accounts in legacy apps, and user provisioning and deprovisioning is manual. What would you recommend?
+**Question:** MapleCare has two AD domains, local accounts in legacy apps, and manual provisioning. What would you recommend?
 
-问题：MapleCare 有一个 AD 林、两个域，很多用户在旧应用里还有单独的本地账户，账户的开通和停用都靠手工。你会推荐什么？
+问题：有两个 AD 域，旧应用里有本地账户，账户开通靠手工。你推荐什么？
 
 **Answer:** Hybrid identity; Microsoft Entra ID, Microsoft Entra Connect, Azure RBAC; single sign-on, one account, role-based access.
 
@@ -40,9 +40,9 @@ ms.date: 2026-12-01
 
 ### 2.1 EMR
 
-**Question:** The EMR vendor officially supports running EMR on-prem or on IaaS VMs, with no full SaaS option yet. The EMR requires less than 1 hour RPO and less than 2 hours RTO, and the cutover can have at most 2 hours of planned downtime. What would you recommend?
+**Question:** The EMR vendor supports IaaS VMs only, and the EMR needs RPO under 1 hour and RTO under 2 hours. What would you recommend?
 
-问题：EMR 厂商只支持本地或 IaaS 虚拟机，还没有 SaaS 版本。EMR 要求 RPO 小于 1 小时、RTO 小于 2 小时，切换时计划停机最多 2 小时。你会推荐什么？
+问题：EMR 厂商只支持 IaaS 虚拟机，要求 RPO 小于 1 小时、RTO 小于 2 小时。你推荐什么？
 
 **Answer:** Rehost; Azure Migrate, Azure VMs, Azure Site Recovery; vendor supports IaaS only, continuous replication, 2-hour cutover, Canada East for RPO and RTO.
 
@@ -54,9 +54,9 @@ ms.date: 2026-12-01
 
 ### 2.2 PACS
 
-**Question:** PACS stores X-rays and ultrasounds, about 120 TB and growing. It is mostly accessed during business hours, and older images are rarely accessed. What would you recommend?
+**Question:** PACS holds about 120 TB of images, and older images are rarely accessed. What would you recommend?
 
-问题：PACS 存放 X 光和超声影像，约 120 TB 而且还在增长。主要在工作时间访问，旧影像很少访问。你会推荐什么？
+问题：PACS 有约 120 TB 影像，旧影像很少访问。你推荐什么？
 
 **Answer:** Replatform storage; Azure Blob Storage, Cool and Archive tiers, lifecycle management, Azure Data Box; no SAN, cheaper old images.
 
@@ -68,9 +68,9 @@ ms.date: 2026-12-01
 
 ### 2.3 Intranet and file servers
 
-**Question:** The intranet is a legacy SharePoint 2013 farm, and each department has shared drives on file servers. What would you recommend?
+**Question:** The intranet is SharePoint 2013, and departments use file servers. What would you recommend?
 
-问题：内网是一套旧的 SharePoint 2013，各部门的共享盘放在文件服务器上。你会推荐什么？
+问题：内网是 SharePoint 2013，各部门用文件服务器。你推荐什么？
 
 **Answer:** Replatform; SharePoint Online, Azure Files; no servers to patch, access from every clinic.
 
@@ -82,9 +82,9 @@ ms.date: 2026-12-01
 
 ### 2.4 Patient portal
 
-**Question:** The patient portal was built 8 years ago in PHP and MySQL and runs on a single VM, with performance issues during peak usage in the evenings and on weekends. What would you recommend?
+**Question:** The patient portal runs on a single VM and is slow at peak times. What would you recommend?
 
-问题：患者门户是 8 年前用 PHP 和 MySQL 做的，跑在一台虚拟机上，晚上和周末高峰时段有性能问题。你会推荐什么？
+问题：患者门户跑在一台虚拟机上，高峰时段很慢。你推荐什么？
 
 **Answer:** Refactor; Azure App Service, autoscale, Azure Database for MySQL; scale out at peak, no single VM, managed PaaS.
 
@@ -96,9 +96,9 @@ ms.date: 2026-12-01
 
 ### 2.5 Scheduling and billing
 
-**Question:** Scheduling and billing is a thick client talking to an on-prem application server and SQL database, and the vendor roadmap suggests a SaaS version in 12 to 18 months. What would you recommend?
+**Question:** The scheduling and billing vendor will offer SaaS in 12 to 18 months. What would you recommend?
 
-问题：排班和计费系统是装在诊所电脑上的胖客户端，连本地的应用服务器和 SQL 数据库。厂商路线图显示 12 到 18 个月后会有 SaaS 版本。你会推荐什么？
+问题：排班和计费系统的厂商 12 到 18 个月后会推出 SaaS。你推荐什么？
 
 **Answer:** Retain, then Replace; vendor SaaS in 12 to 18 months; avoid migrating twice.
 
@@ -112,9 +112,9 @@ ms.date: 2026-12-01
 
 ### 3.1 PHIPA and patient data
 
-**Question:** MapleCare is subject to PHIPA. All patient data must remain in Canada, with strong access controls, auditing and detailed logging of all access to patient data. What would you recommend?
+**Question:** Under PHIPA, patient data must stay in Canada and every access must be logged. What would you recommend?
 
-问题：MapleCare 受 PHIPA 约束。所有病人数据必须留在加拿大，要有严格的访问控制和审计，对病人数据的每次访问都要详细记录。你会推荐什么？
+问题：按 PHIPA，病人数据必须留在加拿大，每次访问都要记录。你推荐什么？
 
 **Answer:** Governance guardrails; Azure Policy allowed locations, Canada Central and Canada East, Azure RBAC, Log Analytics, Microsoft Sentinel; data stays in Canada, least privilege, audit evidence.
 
@@ -126,9 +126,9 @@ ms.date: 2026-12-01
 
 ### 3.2 Patching and segmentation
 
-**Question:** Servers are patched inconsistently, and there is limited network segmentation inside the data center. What would you recommend?
+**Question:** Patching is inconsistent, and the network has little segmentation. What would you recommend?
 
-问题：服务器补丁打得不一致，数据中心内部网络分段不够。你会推荐什么？
+问题：补丁打得不一致，网络分段不够。你推荐什么？
 
 **Answer:** Security baseline; Azure Update Manager, network security groups, Azure Firewall; scheduled patching, web, app and data tiers separated.
 
@@ -142,9 +142,9 @@ ms.date: 2026-12-01
 
 ### 4.1 Monitoring and manual processes
 
-**Question:** Monitoring tools are fragmented, and most processes are manual, such as DR tests, patch cycles and backup verification. What would you recommend?
+**Question:** Monitoring tools are fragmented, and most processes are manual. What would you recommend?
 
-问题：监控工具分散，大部分流程靠手工，比如灾备演练、补丁周期和备份验证。你会推荐什么？
+问题：监控工具分散，大部分流程靠手工。你推荐什么？
 
 **Answer:** Central monitoring and automation; Azure Monitor, Log Analytics, Bicep, pipelines; one view, repeatable deployments.
 
@@ -158,9 +158,9 @@ ms.date: 2026-12-01
 
 ### 5.1 Clinics and the network
 
-**Question:** Clinics must keep fast and reliable access to the EMR. Today all 18 clinics connect to head office over an MPLS WAN. What would you recommend?
+**Question:** The 18 clinics need fast, reliable access to the EMR. What would you recommend?
 
-问题：诊所必须能快速、稳定地访问 EMR。现在 18 家诊所都通过 MPLS 广域网连到总部。你会推荐什么？
+问题：18 家诊所要快速、稳定地访问 EMR。你推荐什么？
 
 **Answer:** Hybrid connectivity; ExpressRoute via the MPLS provider, site-to-site VPN as backup; private, stable latency, VPN cheap.
 
@@ -172,9 +172,9 @@ ms.date: 2026-12-01
 
 ### 5.2 Skill gaps
 
-**Question:** The IT team has limited cloud experience and needs training on Infrastructure as Code, automation and cloud security. What would you recommend?
+**Question:** The IT team has limited cloud skills. What would you recommend?
 
-问题：IT 团队云经验不足，需要学习基础设施即代码、自动化和云安全。你会推荐什么？
+问题：IT 团队云经验不足。你推荐什么？
 
 **Answer:** Training and pilot first; Microsoft Learn, Azure landing zone accelerator; learn on non-critical apps, tested baseline.
 
@@ -188,9 +188,9 @@ ms.date: 2026-12-01
 
 ### 6.1 Before any workload moves
 
-**Question:** The executives expect a landing zone approach: a central, standardized cloud environment with Prod and Non-prod subscriptions, a hub-and-spoke network, and centralized security, identity and logging. What would you build before migrating any workload?
+**Question:** What would you build before migrating any workload?
 
-问题：管理层要求采用 landing zone：一个集中、标准化的云环境，有生产和非生产订阅、中心辐射型网络，以及集中的安全、身份和日志。迁移任何工作负载之前，你会先建什么？
+问题：迁移任何工作负载之前，你先建什么？
 
 **Answer:** Landing zone in Phase 2; Azure landing zone accelerator, management groups, Prod and Non-prod subscriptions, hub-and-spoke, Microsoft Entra ID, Azure Policy; guardrails before workloads.
 
@@ -204,9 +204,9 @@ ms.date: 2026-12-01
 
 ### 7.1 Assessment
 
-**Question:** MapleCare has about 120 VMs from several acquisitions. Phase 1 asks you to inventory all workloads, dependencies and data flows. What would you recommend?
+**Question:** How would you assess the 120 VMs before migrating?
 
-问题：MapleCare 有约 120 台来自多次收购的虚拟机。第 1 阶段要求清点所有工作负载、依赖关系和数据流。你会推荐什么？
+问题：迁移前怎样评估这 120 台虚拟机？
 
 **Answer:** Discover and assess; Azure Migrate appliance, assessment, dependency analysis; readiness, right size, cost, migration waves.
 
@@ -218,9 +218,9 @@ ms.date: 2026-12-01
 
 ### 7.2 Cost after migration
 
-**Question:** In Phase 5 the case asks you to right-size resources, enable autoscaling and evaluate cost optimization opportunities. What would you recommend?
+**Question:** How would you control cost after migration?
 
-问题：第 5 阶段要求调整资源规格、开启自动扩缩、评估成本优化机会。你会推荐什么？
+问题：迁移后怎样控制成本？
 
 **Answer:** Optimize in Phase 5; Azure Advisor, Azure Reservations, Azure Hybrid Benefit, budgets and tags; right size, discounts, visible spending.
 
