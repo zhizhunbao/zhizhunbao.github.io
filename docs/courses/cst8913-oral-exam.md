@@ -132,66 +132,45 @@ ms.date: 2026-11-30
       - IT team has limited cloud experience
       - Training needed on Infrastructure as Code, automation and cloud security
 - **4 Target Cloud Architecture**
-  - 4.1 Landing zone approach
-    - Subscriptions
-      - Separate prod and non-prod
-    - Network model
-      - Hub-and-spoke or VNet peering
-    - Central controls
-      - Centralized security, identity and logging
+  - 4.1 Platform landing zone
+    - Resource organization
+      - Subscriptions: separate prod and non-prod
+      - Network model: hub-and-spoke or VNet peering
+      - Central controls: security, identity and logging in one place
       - Solves: fragmented environment and monitoring
-  - 4.2 Identity and access
-    - Cloud identity
-      - Entra ID as the primary identity provider
+    - Identity and access
+      - Cloud identity: Entra ID as the primary identity provider
+      - Hybrid identity: integrate with on-premises AD for a while
+      - RBAC: role-based access control for admins and apps
       - Solves: separate local accounts in legacy apps
-    - Hybrid identity
-      - Integrate with on-premises AD for a while
-    - RBAC
-      - Role-based access control for admins and apps
-  - 4.3 Networking
-    - Hybrid connectivity
-      - Site-to-site VPN or private dedicated connectivity from the clinics
-    - Firewalls and NSGs
-      - Filter traffic in the cloud
-    - Tier segmentation
-      - Separate web, app and data tiers
+    - Networking
+      - Hybrid connectivity: site-to-site VPN or private dedicated connectivity from the clinics
+      - Firewalls and NSGs: filter traffic in the cloud
+      - Tier segmentation: separate web, app and data tiers
       - Solves: limited network segmentation
-  - 4.4 Application strategies (6/7 Rs)
-    - EMR
-      - Rehost first, later refactor parts such as reporting to PaaS
-    - Patient portal
-      - Refactor or rebuild as a cloud-native web app with a managed database
-      - Solves: performance issues at peak
-    - File servers and intranet
-      - Replatform to cloud file services or SharePoint Online
-    - Legacy low-value apps
-      - Retire instead of migrating
-  - 4.5 Data, backup and DR
-    - Backup
-      - Cloud-native backup and snapshots
-    - Geo-redundancy
-      - Storage across Canadian regions for DR
-      - Solves: no secondary site for failover
-    - RPO and RTO
-      - Defined per workload, design follows them
-  - 4.6 Security and governance
-    - Encryption
-      - At rest and in transit
-    - Key management
-      - Key Vault or KMS
-    - Logging
-      - SIEM integration and alerting
-    - Guardrails
-      - Naming, tagging, allowed regions
+    - Security and governance
+      - Encryption: at rest and in transit
+      - Key management: Key Vault or KMS
+      - Logging: SIEM integration and alerting
+      - Guardrails: naming, tagging, allowed regions
       - Solves: patient data must stay in Canada
-  - 4.7 Operations and automation
-    - IaC
-      - Bicep, Terraform or CloudFormation for network, resource groups, policies and app infrastructure
-    - Pipelines
-      - Automated application updates
-    - Automation
-      - Automated patching, scaling and monitoring alerts
+    - Operations and automation
+      - IaC: Bicep, Terraform or CloudFormation for network, resource groups, policies and app infrastructure
+      - Pipelines: automated application updates
+      - Automation: patching, scaling and monitoring alerts
       - Solves: inconsistent patching and manual processes
+  - 4.2 Workloads
+    - Application strategies (6/7 Rs)
+      - EMR: Rehost first, later refactor parts such as reporting to PaaS
+      - Patient portal: Refactor or Rebuild as a cloud-native web app with a managed database
+      - File servers and intranet: Replatform to cloud file services or SharePoint Online
+      - Legacy low-value apps: Retire instead of migrating
+      - Solves: patient portal slow at peak
+    - Data, backup and DR
+      - Backup: cloud-native backup and snapshots
+      - Geo-redundancy: storage across Canadian regions for DR
+      - RPO and RTO: defined per workload, design follows them
+      - Solves: no secondary site for failover
 - **5 Migration Phases**
   - 5.1 Assessment and discovery
     - Inventory
