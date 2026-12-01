@@ -392,7 +392,63 @@ ms.date: 2026-11-30
 - Prod 即 production，生产环境。
 - Non-prod 即 non-production，非生产环境。
 
-### 2.3 Migration strategy for each application
+### 2.3 Connecting the clinics: VPN or ExpressRoute
+
+**Question:** The 18 clinics must keep fast and reliable access to the EMR after it moves to the cloud. How would you connect the clinics and head office to the cloud? Compare VPN and ExpressRoute.
+
+问题：EMR 上云以后，18 家诊所仍然要能快速、稳定地访问它。你会怎样把诊所和总部连到云上？请比较 VPN 和 ExpressRoute。
+
+**Answer:** A **site-to-site VPN** is cheap and quick but runs over the **public internet** with variable latency, while **ExpressRoute** is a **private connection** with stable latency, high bandwidth and an **SLA**, so I would use **ExpressRoute through the existing MPLS provider** as the primary link for the 24x7 EMR and **VPN as backup** and for small clinics.
+
+- **Site-to-site VPN**
+  - Public internet
+  - Encrypted tunnel (IPsec)
+  - Cheap, set up in hours
+  - Variable latency
+- **Azure ExpressRoute**
+  - Private connection through a provider
+  - Not over the public internet
+  - Stable latency, high bandwidth, SLA
+  - Monthly cost, weeks to set up
+- **MapleCare**
+  - ExpressRoute via the existing MPLS provider: primary
+  - Site-to-site VPN: backup and small clinics
+- **Trade-off**
+  - Expensive link only for the critical path: EMR 24x7
+
+缩写：
+
+- VPN 即 virtual private network，虚拟专用网络。
+- IPsec 即 Internet Protocol Security，IP 安全协议。
+- SLA 即 service level agreement，服务等级协议。
+- MPLS 即 Multiprotocol Label Switching，多协议标签交换。
+- EMR 即 Electronic Medical Record，电子病历。
+
+### 2.4 Patient data stays in Canada
+
+**Question:** All patient data must remain in Canada under PHIPA. How do you guarantee that in the cloud, including backups and DR?
+
+问题：按 PHIPA 的要求，所有病人数据必须留在加拿大。在云上怎么保证这一点？备份和灾备也要算在内。
+
+**Answer:** I would assign an **Azure Policy** of **allowed locations**, Canada Central and Canada East, at the **management group** so it **denies** deployment in any other region, keep **geo-redundant storage**, the **Site Recovery target** and the **Recovery Services vault** in Canada, and give the privacy officer the **policy compliance report** as evidence.
+
+- **Azure Policy**
+  - Allowed locations: Canada Central, Canada East
+  - Assigned at management group: covers every subscription
+  - Deny: blocks deployment in other regions
+- **Backup and DR stay in Canada**
+  - Geo-redundant storage: paired regions, both in Canada
+  - Azure Site Recovery target: Canada East
+  - Recovery Services vault: in Canada
+- **Evidence for the privacy officer**
+  - Policy compliance report
+
+缩写：
+
+- PHIPA 即 Personal Health Information Protection Act，安大略省个人健康信息保护法。
+- DR 即 disaster recovery，灾难恢复。
+
+### 2.5 Migration strategy for each application
 
 **Question:** For each of MapleCare's five key applications, which migration strategy (which R) would you choose, and why?
 
@@ -429,7 +485,7 @@ ms.date: 2026-11-30
 - VM 即 virtual machine，虚拟机。
 - TB 即 terabyte，太字节。
 
-### 2.4 EMR: RPO, RTO and the 2-hour cutover
+### 2.6 EMR: RPO, RTO and the 2-hour cutover
 
 **Question:** The EMR needs an RPO under 1 hour and an RTO under 2 hours, and the cutover can have at most 2 hours of downtime. What do RPO and RTO mean, and how would you meet them?
 
@@ -462,62 +518,6 @@ ms.date: 2026-11-30
 - RPO 即 recovery point objective，恢复点目标。
 - RTO 即 recovery time objective，恢复时间目标。
 - DR 即 disaster recovery，灾难恢复。
-- EMR 即 Electronic Medical Record，电子病历。
-
-### 2.5 Patient data stays in Canada
-
-**Question:** All patient data must remain in Canada under PHIPA. How do you guarantee that in the cloud, including backups and DR?
-
-问题：按 PHIPA 的要求，所有病人数据必须留在加拿大。在云上怎么保证这一点？备份和灾备也要算在内。
-
-**Answer:** I would assign an **Azure Policy** of **allowed locations**, Canada Central and Canada East, at the **management group** so it **denies** deployment in any other region, keep **geo-redundant storage**, the **Site Recovery target** and the **Recovery Services vault** in Canada, and give the privacy officer the **policy compliance report** as evidence.
-
-- **Azure Policy**
-  - Allowed locations: Canada Central, Canada East
-  - Assigned at management group: covers every subscription
-  - Deny: blocks deployment in other regions
-- **Backup and DR stay in Canada**
-  - Geo-redundant storage: paired regions, both in Canada
-  - Azure Site Recovery target: Canada East
-  - Recovery Services vault: in Canada
-- **Evidence for the privacy officer**
-  - Policy compliance report
-
-缩写：
-
-- PHIPA 即 Personal Health Information Protection Act，安大略省个人健康信息保护法。
-- DR 即 disaster recovery，灾难恢复。
-
-### 2.6 Connecting the clinics: VPN or ExpressRoute
-
-**Question:** The 18 clinics must keep fast and reliable access to the EMR after it moves to the cloud. How would you connect the clinics and head office to the cloud? Compare VPN and ExpressRoute.
-
-问题：EMR 上云以后，18 家诊所仍然要能快速、稳定地访问它。你会怎样把诊所和总部连到云上？请比较 VPN 和 ExpressRoute。
-
-**Answer:** A **site-to-site VPN** is cheap and quick but runs over the **public internet** with variable latency, while **ExpressRoute** is a **private connection** with stable latency, high bandwidth and an **SLA**, so I would use **ExpressRoute through the existing MPLS provider** as the primary link for the 24x7 EMR and **VPN as backup** and for small clinics.
-
-- **Site-to-site VPN**
-  - Public internet
-  - Encrypted tunnel (IPsec)
-  - Cheap, set up in hours
-  - Variable latency
-- **Azure ExpressRoute**
-  - Private connection through a provider
-  - Not over the public internet
-  - Stable latency, high bandwidth, SLA
-  - Monthly cost, weeks to set up
-- **MapleCare**
-  - ExpressRoute via the existing MPLS provider: primary
-  - Site-to-site VPN: backup and small clinics
-- **Trade-off**
-  - Expensive link only for the critical path: EMR 24x7
-
-缩写：
-
-- VPN 即 virtual private network，虚拟专用网络。
-- IPsec 即 Internet Protocol Security，IP 安全协议。
-- SLA 即 service level agreement，服务等级协议。
-- MPLS 即 Multiprotocol Label Switching，多协议标签交换。
 - EMR 即 Electronic Medical Record，电子病历。
 
 ## 3. Cheat Sheet
