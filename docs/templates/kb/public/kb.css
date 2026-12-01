@@ -341,9 +341,8 @@ body.layout-body { min-height: 100vh; min-height: 100dvh; }
 /* toolbar (since 2026-12-01): the loop switch shows when it is on */
 .content .kb-speak-toolbar > button.kb-speak-loop { font-weight: 400; }
 .content .kb-speak-toolbar > button.kb-speak-loop[aria-pressed="true"] { background: #ebf3fc; color: #0f6cbd; border-color: #0f6cbd; font-weight: 600; }
-/* what to memorize (since 2026-12-01): the bold words of a numbered tree and of each one-sentence answer get a full
-   green highlighter background, so they differ from the yellow of the line being read */
-.content .kb-numbered strong, .content .kb-qa p > strong:not(:first-child) { background: #b7ebc0; padding: 0 2px; border-radius: 2px; }
+/* a numbered tree's link labels (Solves, Meets, Handles: which problem, constraint or challenge an item answers) in blue */
+.content .kb-numbered .kb-tag { background: #cfe4fa; color: #0f548c; font-weight: 600; padding: 0 6px; border-radius: 3px; }
 .content tr.kb-line-reading > td { background: #fff3b0; }
 /* the reading controls: two round icon buttons fixed at the bottom right (speak.js); while reading, the page gets room
    at its end so the last lines can scroll above them */
@@ -358,6 +357,8 @@ html.kb-reading body { padding-bottom: 50vh; }
 .content .heading-wrapper.kb-has-speak > .heading-anchor { flex: 0 1 auto; min-width: 0; }
 .content .kb-speak.kb-speak-head { flex: none; margin: 0; padding: 4px 6px; display: inline-flex; align-items: center; color: #0f6cbd; }
 .content .kb-line-reading { background: #fff3b0; box-shadow: 0 0 0 2px #fff3b0; border-radius: 2px; }
+/* a heading being read: only its text area, not the 30 px its wrapper reserves on the left for the anchor (since 2026-12-01) */
+.content :is(h2, h3, h4, h5).kb-line-reading { background-clip: content-box; box-shadow: none; }
 
 /* nested lists (a list inside a list item) sit right under their item, without the 16 px gap of a top-level list (since 2026-11-27) */
 .content li > ul, .content li > ol { margin-top: 0; }
@@ -367,3 +368,5 @@ html.kb-reading body { padding-bottom: 50vh; }
 .content .kb-numbered h4 { margin-block: 12px 4px; }
 .content .kb-numbered ul ul { color: #555; }
 .doc-outline li.kb-outline-h4 { margin-inline-start: 32px !important; margin-block: 2px; font-size: 12px; }
+/* sentences to memorize (since 2026-12-01): wrap them in <mark class="kb-memorize">; light green, not the yellow of the line being read */
+.content mark.kb-memorize { background: #d3f9d8; color: inherit; padding: 1px 2px; border-radius: 2px; }

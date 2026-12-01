@@ -27,7 +27,8 @@
 // "sections" maps its section number to one MP3 per line read. A page with two or more of them gets a "Play questions"
 // button beside "Play all" that reads only these units, in page order (since 2026-12-01).
 // Numbered trees (since 2026-12-01, CST8913 Case Tree): a <div class="kb-numbered"> is one unit; its button sits beside
-// the heading right before it, and it reads the tree's own h3 and h4 headings and every list line, in page order.
+// the heading right before it, and it reads the tree's own h3 and h4 headings and every list line, in page order;
+// audio.json "trees" gives, per tree in page order, { title, lines } recordings (title and headings in the heading voice).
 
 const LABEL = '🔊 Read aloud'
 const ICON = {
@@ -400,7 +401,7 @@ async function recordings() {
     const r = await fetch(new URL(`media/${slug}.audio.json`, location.href), { cache: 'no-store' })
     if (!r.ok) return null
     const data = await r.json()
-    return { sections: data.sections || {}, tables: data.tables || [], headings: data.headings || {}, zhTables: data.zhTables || [], priority: data.priority || [], zh: data.zh || {}, base: new URL('media/', location.href) }
+    return { sections: data.sections || {}, tables: data.tables || [], headings: data.headings || {}, zhTables: data.zhTables || [], priority: data.priority || [], zh: data.zh || {}, trees: data.trees || [], base: new URL('media/', location.href) }
   } catch {
     return null
   }
@@ -436,6 +437,12 @@ export async function readAloud(body) {
     if (Array.isArray(files)) q._audio = files.map((f) => new URL(f, rec.base).href)
   }
   for (const q of quotes) q._heading = q.classList.contains('kb-numbered') ? treeTitle(q) : titleStep(q, rec)
+  // audio.json "trees": per numbered tree in page order, its title clip and one clip per line read
+  quotes.filter((q) => q.classList.contains('kb-numbered')).forEach((t, i) => {
+    const r = rec?.trees?.[i]
+    if (Array.isArray(r?.lines) && r.lines.length === linesOf(t).length) t._audio = r.lines.map((f) => new URL(f, rec.base).href)
+    if (r?.title && t._heading) t._heading.src = new URL(r.title, rec.base).href
+  })
   const playable = quotes.filter((q) => q._audio || hasSpeech)
   for (const quote of playable) {
     const b = makeButton(LABEL, 'kb-speak', () => start(b, LABEL, [quote]))
