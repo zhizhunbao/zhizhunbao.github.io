@@ -355,3 +355,7 @@ html.kb-reading body { padding-bottom: 50vh; }
 
 /* nested lists (a list inside a list item) sit right under their item, without the 16 px gap of a top-level list (since 2026-11-27) */
 .content li > ul, .content li > ol { margin-top: 0; }
+
+/* numbered lists without bullets: wrap the list in <div class="kb-numbered"> when each item already starts with its own number (since 2026-12-01) */
+.content .kb-numbered ul { list-style: none; padding-inline-start: 0; }
+.content .kb-numbered ul ul { padding-inline-start: 1.5em; }

@@ -10,6 +10,8 @@ ms.date: 2026-11-30
 
 ## 0. Case Tree
 
+<div class="kb-numbered">
+
 - **1 Current State**
   - 1.1 Organization: Ottawa HQ, 18 clinics, ~900 staff, acquisitions
   - 1.2 Data center, network, backup
@@ -43,6 +45,8 @@ ms.date: 2026-11-30
   - 5.3 Pilot migrations
   - 5.4 Core workload migrations
   - 5.5 Optimization and decommission
+
+</div>
 
 ## 1. MapleCare Health Network Cloud Migration Case Study
 
