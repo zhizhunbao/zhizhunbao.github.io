@@ -29,8 +29,6 @@ ms.date: 2026-11-29
 | # | 问题 | 提出 | 状态 |
 |---|---|---|---|
 | 234 | 「补充经历」不知道怎么用：文本框是空的，系统猜不出是哪条要求就报错；用户习惯的是像用 ChatGPT 那样说一句就改 | Frank 11-29 截图「这个怎么补充经历」「现在用户补充经历 方便吗」「但是现在改东西 大家都习惯用 gpt 沟通然后生成啊」「补充经历 这部分做完善」「这个不能一次性修完吗」 | 未解决 |
-| 237 | 改写等待时求职信那一栏写「等简历改完」，看着像求职信被简历卡住；写信那一步两栏都写「正在写求职信」，简历栏写的不是简历的事 | Frank 11-29 深夜截图「这个 等简历改写完 是不是应该换个名 叫 正在按职位写求职信吧，这两个应该互相不影响了吧 现在」；11-30 凌晨看真改写中途的截图「为什么 两个 都在写 求职信」；主会话查代码：现在仍是先后做（读要求、改简历、写信、核对），写信那一步读的是改写后简历的文字和它的匹配分，所以两件事并没有分开 | 未解决 |
-| 229 | 求职信里同一件事说两遍 | Frank 11-29「求职信 还老有重复的内容」；他的截图里 Cisco CCNA 培训在列表里说了一次、结尾段又说一次，Java Developer 出现在两行 | 未解决 |
 | 220 | 上线时没跑的测试（11-29 五笔） | 日记规矩第 1 条；Frank 11-29「测了吗」 | 未解决 |
 | 194 | 经验完全不匹配的人被引去改写，花掉一个额度，得到一封硬凑的信 | Frank 11-29「这种经验完全不匹配的怎么弄」「我觉得这种不应该让用户来改写」「在点击改写之前就拦截」「完全不相关是不是 改写也不让改写」 | 未解决 |
 | 195 | 有些帖子把装备和证件列成技能，这类岗永远是 0 分 | 查库 11-29：两笔零分的投递，「技能」是安全鞋、安全帽、手套、驾照 | 未解决 |
@@ -47,12 +45,11 @@ ms.date: 2026-11-29
 | 212 | Objective 那一节读起来还是个人简介的写法 | 「补充信息与简历排版功能」会话的交接，11-29 | 未解决 |
 | 187 | 有些帖子没有整理版，用户改写时用的是原帖 | Frank 11-29「如果某个职位没整理，是不是可以先整理」 | 未解决 |
 | 214 | 知识库的改动都还没提交 | 「知识库补充」会话的交接，11-29；Frank 11-29「整份放知识库」 | 未解决 |
-| 253 | 求职信页边的序号，在一行回应两条同号要求时出现两个相同的号（3 3） | 主会话 11-30 验收 a2b64bce4 的截图 | 未解决 |
 | 254 | 改写后简历的技能一格改得随意：加了原简历没有的词（两份都多出 Pallet jack operation，第一封信里还有一句会开托盘车），删了有用的（可全职排班、安全整理与团队协作），第一份两组技能之间少了换行连成一行 | 主会话 11-30 查当天付费用户的两份投递（2667、2668）；Frank 11-30「怎么这么多问题」「先加到问题吧」；Frank 11-30 定「岗位无关的也别删掉了。毕竟是用户自己填的信息，给删了 不对」 | 未解决 |
 | 255 | 帖子短的时候要求读错：仓库工的帖子只读出 4 条设备名（手推车、叉车等），唯一的职责「装卸、搬运货物」没算进去，用户的经历正好对得上这一条，匹配分给了 0（与 #195 相近：那一条是装备、证件被列成技能） | 主会话 11-30 查当天付费用户的两份投递（2667、2668）；Frank 11-30「怎么这么多问题」「先加到问题吧」 | 未解决 |
 | 256 | 上传的文件里带求职信没认出来：PDF 第 1 页是用户自己写给第一家的求职信，第 2 页才是简历，两页都被当成简历读；两封信都照抄了那一封，没有用站上的列表格式，第二封只换了公司名；信里他原话的一句态度句被标成「没有依据」 | 主会话 11-30 查当天付费用户的两份投递（2667、2668）；Frank 11-30「怎么这么多问题」「先加到问题吧」 | 未解决 |
-| 257 | 改写的运行留档表是空的（一行都没有），查不出某句话是模型写的还是用户在对照屏里手改的 | 主会话 11-30 查库：想查「托盘车」的出处，查不到 | 未解决 |
 | 258 | 测试只用 Frank 的简历和 IT 岗，真实付费的人是另一种情况（一页简历、两段工作、低技能岗、帖子只有一条职责），这种情况没有固定测试 | Frank 11-30「怎么这么多问题」；主会话对比当天付费用户与测试用例 | 未解决 |
+| 259 | 会员的「新职位匹配」信会推本人投过、收藏过的岗：上封信之后上架、下封信之前已被本人收藏或投了的岗，信里照样出现（今日推荐、每日推送信、投完后的「接着投」都已排除投过的） | Frank 12-01「人家投出去 保存的 不会再推荐一遍吧」「加到问题里」；主会话查代码：匹配信的取岗只按上架时间，没看本人投过、收藏过什么 | 未解决 |
 
 ### 功能
 
@@ -61,8 +58,6 @@ ms.date: 2026-11-29
 | # | 功能 | 故事点 | 来源 | 状态 |
 |---|---|---|---|---|
 | 234 | 「补充经历」改成对话式，一次做完整：猜不出是哪条就反问并列出几条让人点；文本框有例句；留着这次说过的话，可以接着说；能接受修改指令（改某一行、缩短、换一段经历来回应）；每次摆出改前改后，点了才换；数字、时长、专有名词只能出自用户的话或简历（下一批；新界面，先核知识库来源、出效果图） | 13 | 知识库里还没有 | 未做 |
-| 237 | 求职信栏等待时的那行字改掉（只改字，还是把写信改成与改简历同时进行，等 Frank 定） | 1 | [Fluent 2, Spinner: Spinner](../ui-ux/fluent-2/components-react/6-37-spinner.md) | 等 Frank 定 |
-| 229 | 求职信里同一门课、同一个专业、同一个职位只说一次 | 5 | 知识库里还没有 | 未做 |
 | 220 | 把上线时没跑的测试补完（真改写要花模型钱，当天用量已过上限） | 3 | 知识库里还没有 | 未做 |
 | 194 | 完全不匹配的岗开框就拦：改写钮不出、不扣额度；只留「补充经历」和原帖链接；补充后对上了才放开（建议：除学历外一条都没对上） | 5 | [OPM, Assessment Decision Guide, 3.12 Training and Experience (T & E) Evaluations: Minimum proficiency levels](../economics-business/assessment-decision-guide/overview-of-assessment-methods/3-12-training-and-experience-t-e-evaluations.md); [OPM, Assessment Decision Guide, 2.6 Designing a Selection Process: Multiple hurdle approach](../economics-business/assessment-decision-guide/evaluating-and-implementing-assessment-tools/2-6-designing-a-selection-process.md) | 等 Frank 定判据 |
 | 195 | 帖子技能栏里的装备和证件不算技能要求 | 3 | 知识库里还没有 | 未做 |
@@ -79,8 +74,8 @@ ms.date: 2026-11-29
 | 212 | Objective 标题下的内容照求职目标的写法 | 2 | [Job Bank, Objective: Objective](../economics-business/job-bank/job-search/1-5-2-2-objective.md); [Job Bank, Professional Summary: Professional Summary](../economics-business/job-bank/job-search/1-5-1-2-professional-summary.md) | 等 Frank 定 |
 | 187 | 没整理的帖子先整理再改写（建议不加：批量整理修好后，在招没有整理版的已从 243 条降到 77 条） | 3 | 知识库里还没有 | 等 Frank 定 |
 | 214 | 发布知识库的改动：Recommendation Systems 条目、Job Bank 三页、这份日记 | 1 | 知识库里还没有 | 等 Frank 说提交和推送 |
-| 253 | 页边同一行只出一个序号 | 1 | [Fluent 2, Tag: Tag](../ui-ux/fluent-2/components-react/6-40-tag.md) | 未做 |
 | 254 | 改写后的技能栏一项不删，只把和这个岗位相关的排到前面；原件没分组的不分组、不拆项，原件分了组的保留原来的组与组名；不加原简历没有的项；各组之间换行 | 3 | Frank 11-30 定「岗位无关的也别删掉了。毕竟是用户自己填的信息，给删了 不对」「全留,只调顺序」（推翻 11-27 的「技能栏按本岗归纳、无关的整组去掉」） | 未做 |
+| 259 | 匹配信的取岗按人去掉本人投过（任何状态）、收藏过、点过「不感兴趣」的岗，口径与今日推荐相同 | 1 | 知识库里还没有 | 未做 |
 
 ### 测试
 
@@ -93,10 +88,6 @@ ms.date: 2026-11-29
 | 234.3 | 说「把我写得厉害点」：只改措辞，不出现简历和这句话里没有的数字、时长、专有名词 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
 | 234.4 | 连着说三句：前面说过的还在，能接着改 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
 | 234.5 | 375 与桌面、中英文四种屏，每步截图；按住说话照旧能用 | [SWEBOK, Test Levels: 2.2.11 Configuration Testing](../programming/swebok/software-testing/2-test-levels.md); [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 237.1 | 改写进行中截图：求职信栏的那行字是新写法；375 与桌面、中英文 | [SWEBOK, Test Levels: 2.2.11 Configuration Testing](../programming/swebok/software-testing/2-test-levels.md); [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 229.1 | 先量：上周的信里，同一门课、专业或职位在两处出现的有多少封 | [SWEBOK, Test-Related Measures: 4.1.2 Fault Types, Classification and Statistics](../programming/swebok/software-testing/4-test-related-measures.md) | 未完成 |
-| 229.2 | 先写测试（用那封信的文字）：结尾段不重复列表里已写的培训 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 未完成 |
-| 229.3 | 重写那封信，逐行读一遍 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
 | 220.1 | #199：在线上对着真麦克风说一句 | [SWEBOK, Test Levels: 2.1.3 System Testing](../programming/swebok/software-testing/2-test-levels.md); [SWEBOK, Software Testing Fundamentals: 1.2.15 Offline vs. Online Testing](../programming/swebok/software-testing/1-software-testing-fundamentals.md) | 未完成 |
 | 220.2 | #200：say-open、say-gen、say-apply 三个埋点进了库 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
 | 220.3 | #201：真改写一次，学历行不重复列培训名 | [SWEBOK, Test Levels: 2.1.3 System Testing](../programming/swebok/software-testing/2-test-levels.md); [SWEBOK, Software Testing Fundamentals: 1.2.15 Offline vs. Online Testing](../programming/swebok/software-testing/1-software-testing-fundamentals.md) | 未完成 |
@@ -129,19 +120,18 @@ ms.date: 2026-11-29
 | 212.1 | 定了之后再写 | 知识库里还没有 | 未完成 |
 | 187.1 | 如果要做：对没有整理版的帖子点改写，先出整理版 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
 | 214.1 | 推送之后，公开站上的页面与本地预览一致 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 253.1 | 对照屏截图：求职信每一行页边的序号没有重复；375 与桌面、中英文 | [SWEBOK, Test Levels: 2.2.11 Configuration Testing](../programming/swebok/software-testing/2-test-levels.md); [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
 | 254.1 | 先量：近两周改写稿里，技能栏比原简历少了项的有多少份、多出原简历没有的项的有多少份 | [SWEBOK, Test-Related Measures: 4.1.2 Fault Types, Classification and Statistics](../programming/swebok/software-testing/4-test-related-measures.md) | 未完成 |
 | 254.2 | 先查：付费用户那两份里多出的 Pallet jack operation 是模型写的还是本人改的（留档是空的，见 #257），查清再定修哪一头 | [SWEBOK, Test-Related Measures: 4.1.2 Fault Types, Classification and Statistics](../programming/swebok/software-testing/4-test-related-measures.md) | 未完成 |
 | 254.3 | 先写测试：四条没分组的技能改写后还是四条、一字不少、不分组；分了组的长清单改写后各组各项都在，只是顺序变了；原简历没有的项进不来；先红后绿 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 未完成 |
 | 254.4 | 真改写一次仓库工岗（用一页简历的测试副本）与一次 Frank 简历投非软件岗：技能栏逐项对原件，一项不少、没有多出的；PDF 里各组各占一行 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 259.1 | 先写测试：测试号收藏一岗、投一岗、点一岗「不感兴趣」，三岗都是上封信之后上架的；跑一轮匹配信，三岗都不在候选里；先红后绿 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 未完成 |
 
 ## 分批
 
-每一批是一次上线，不超过 8 个故事点；按排队的先后装，装不下的进下一批。等 Frank 定的、来源还没补齐的新界面和新规则不排进来。
+每一批是一次上线，不超过 8 个故事点；按排队的先后装，装不下的进下一批。等 Frank 定的、来源还没补齐的新界面和新规则不排进来。12-01 第 3 批改成 #229、#253：#237 在等 Frank 定（只改字还是并行），按本节规矩退出批次；#253 是 Frank 看到「❶❶」后同日并进来的；同日 Frank「哪有有问题的还往上推」，229.3 真改写看到的 #260 也并进来；查 #260 要先有 #257 的记录，Frank「照这个顺序做」，这一批超到 11 点。
 
 | 批 | 功能 | 故事点 |
 |---|---|---|
-| 3 | #229、#237 | 6 |
 | 4 | #194 | 5 |
 | 5 | #234 | 13 |
 | 6 | #205、#195 | 6 |
@@ -164,5 +154,6 @@ ms.date: 2026-11-29
 
 | 日期 | 记录 |
 |---|---|
+| [2026-12-01](2026-12-01.md) | #229、#253、#257、#260、#237 |
 | [2026-11-30](2026-11-30.md) | #215、#248、#249、#206、#251、#252、#250、#228 |
 | [2026-11-29](2026-11-29.md) | #197 到 #204、#216 到 #218、#221 到 #225、#227、#230 到 #233、#235、#238 到 #247 |

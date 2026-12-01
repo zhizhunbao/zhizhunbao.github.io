@@ -12,6 +12,6 @@ Which page a row quotes: an item with a page of its own quotes that page; a grou
 
 "(No definition)" on pages that exist: 4.2, 5.1, 8.2, 9.4, 10.2, 10.3 are how-to or troubleshooting articles that open with "This article shows" or a task, not a definition.
 
-9.3 Tracing quotes the Traces row of the "Key concepts" table of the tracing overview: the page opens with preview and availability notes.
+9.3 Tracing quotes the Traces row of the "Key concepts" table of the tracing overview: the page opens with preview and availability notes. Its terms (2026-12-01, Frank, the source for Offer2PR diary #257 run records): the other four rows of the Key concepts table, the three Best practices and two of the Security and privacy practices (the one about secrets is covered by Redact Sensitive Content); the GenAI span and attribute table under "Extend OpenTelemetry with multi-agent observability" is left out (agent and tool spans; Offer2PR runs no agents).
 
 Not written: everything below the second level (about 1,150 items in the table of contents, 461 of them under 5.6 SDKs and APIs), to be added when needed.

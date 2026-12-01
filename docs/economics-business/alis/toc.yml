@@ -1,0 +1,159 @@
+items:
+- name: Overview
+  href: index.md
+- name: "1. Plan Your Career"
+  href: plan-your-career/index.md
+  items:
+  - name: "1.1 Explore Your Occupational Options"
+    href: plan-your-career/1-1-explore-your-occupational-options.md
+  - name: "1.2 Follow These 4 Steps to Plan Your Career"
+    href: plan-your-career/1-2-follow-these-4-steps-to-plan-your-career.md
+  - name: "1.3 Get Career Planning Help"
+    href: plan-your-career/1-3-get-career-planning-help.md
+  - name: "1.4 Learn More About Yourself"
+    href: plan-your-career/1-4-learn-more-about-yourself.md
+  - name: "1.5 Make Choices About Work and Life"
+    href: plan-your-career/1-5-make-choices-about-work-and-life.md
+  - name: "1.6 Quizzes to Get to Know Yourself"
+    href: plan-your-career/1-6-quizzes-to-get-to-know-yourself.md
+  - name: "1.7 Set SMARTER Goals"
+    href: plan-your-career/1-7-set-smarter-goals.md
+  - name: "1.8 Still in High School? Start Planning Your Career Now"
+    href: plan-your-career/1-8-still-in-high-school-start-planning-your-career-now.md
+  - name: "1.9 Take Action to Achieve Your Career Goals"
+    href: plan-your-career/1-9-take-action-to-achieve-your-career-goals.md
+  - name: "1.10 Workplace Trends"
+    href: plan-your-career/1-10-workplace-trends.md
+  - name: "1.11 Career Streams in the Canadian Armed Forces"
+    href: plan-your-career/1-11-career-streams-in-the-canadian-armed-forces.md
+- name: "2. Explore Education and Training"
+  href: explore-education-and-training/index.md
+  items:
+  - name: "2.1 Explore School and Program Options"
+    href: explore-education-and-training/2-1-explore-school-and-program-options.md
+  - name: "2.2 Learn About Apprenticeship"
+    href: explore-education-and-training/2-2-learn-about-apprenticeship.md
+  - name: "2.3 Learn About Transferring and Admissions"
+    href: explore-education-and-training/2-3-learn-about-transferring-and-admissions.md
+  - name: "2.4 Pay for Your Education"
+    href: explore-education-and-training/2-4-pay-for-your-education.md
+  - name: "2.5 Plan Your Education"
+    href: explore-education-and-training/2-5-plan-your-education.md
+  - name: "2.6 Plan for Graduate School"
+    href: explore-education-and-training/2-6-plan-for-graduate-school.md
+  - name: "2.7 Post-Secondary Education and Training Testimonials"
+    href: explore-education-and-training/2-7-post-secondary-education-and-training-testimonials.md
+  - name: "2.8 Ready to Go Back to High School?"
+    href: explore-education-and-training/2-8-ready-to-go-back-to-high-school.md
+  - name: "2.9 Retraining: How to Launch a New Career"
+    href: explore-education-and-training/2-9-retraining-how-to-launch-a-new-career.md
+  - name: "2.10 Student Services at Post-Secondary Schools"
+    href: explore-education-and-training/2-10-student-services-at-post-secondary-schools.md
+  - name: "2.11 Time to Choose Your Post-Secondary Education"
+    href: explore-education-and-training/2-11-time-to-choose-your-post-secondary-education.md
+- name: "3. Look for Work"
+  href: look-for-work/index.md
+  items:
+  - name: "3.1 Apply for Work"
+    href: look-for-work/3-1-apply-for-work.md
+  - name: "3.2 Cover Letters"
+    href: look-for-work/3-2-cover-letters.md
+    items:
+    - name: "3.2.1 Cover Letters Open the Door to an Interview"
+      href: look-for-work/3-2-1-cover-letters-open-the-door-to-an-interview.md
+    - name: "3.2.2 Cover Letter Outline"
+      href: look-for-work/3-2-2-cover-letter-outline.md
+    - name: "3.2.3 Cover Letter for an Advertised Position"
+      href: look-for-work/3-2-3-cover-letter-for-an-advertised-position.md
+    - name: "3.2.4 Cover Letter for an Unadvertised Position"
+      href: look-for-work/3-2-4-cover-letter-for-an-unadvertised-position.md
+    - name: "3.2.5 Cover Letter for a Referral-Based Application"
+      href: look-for-work/3-2-5-cover-letter-for-a-referral-based-application.md
+    - name: "3.2.6 Sample Cover Letter as an Email"
+      href: look-for-work/3-2-6-sample-cover-letter-as-an-email.md
+  - name: "3.3 Find Work"
+    href: look-for-work/3-3-find-work.md
+  - name: "3.4 Interviews and Offers"
+    href: look-for-work/3-4-interviews-and-offers.md
+  - name: "3.5 Job Banks"
+    href: look-for-work/3-5-job-banks.md
+  - name: "3.6 Job Loss: Creating a New Future"
+    href: look-for-work/3-6-job-loss-creating-a-new-future.md
+  - name: "3.7 Labour Market Information"
+    href: look-for-work/3-7-labour-market-information.md
+  - name: "3.8 Networking"
+    href: look-for-work/3-8-networking.md
+  - name: "3.9 Resumés and References"
+    href: look-for-work/3-9-resumes-and-references.md
+  - name: "3.10 Self-Employment"
+    href: look-for-work/3-10-self-employment.md
+  - name: "3.11 Work Options"
+    href: look-for-work/3-11-work-options.md
+- name: "4. Succeed at Work"
+  href: succeed-at-work/index.md
+  items:
+  - name: "4.1 Be Safe at Work"
+    href: succeed-at-work/4-1-be-safe-at-work.md
+  - name: "4.2 Employment Laws and Standards"
+    href: succeed-at-work/4-2-employment-laws-and-standards.md
+  - name: "4.3 Grow Your Career"
+    href: succeed-at-work/4-3-grow-your-career.md
+  - name: "4.4 Make Your Work Life More Satisfying"
+    href: succeed-at-work/4-4-make-your-work-life-more-satisfying.md
+  - name: "4.5 Manage Challenges"
+    href: succeed-at-work/4-5-manage-challenges.md
+  - name: "4.6 Manage Change and Transitions"
+    href: succeed-at-work/4-6-manage-change-and-transitions.md
+  - name: "4.7 Skills for Success Videos"
+    href: succeed-at-work/4-7-skills-for-success-videos.md
+  - name: "4.8 Start Your New Job"
+    href: succeed-at-work/4-8-start-your-new-job.md
+- name: "5. Inspire and Motivate"
+  href: inspire-and-motivate/index.md
+  items:
+  - name: "5.1 Alis Tutorial Videos"
+    href: inspire-and-motivate/5-1-alis-tutorial-videos.md
+  - name: "5.2 Career Services"
+    href: inspire-and-motivate/5-2-career-services.md
+  - name: "5.3 Counselling Diverse Clients"
+    href: inspire-and-motivate/5-3-counselling-diverse-clients.md
+  - name: "5.4 Easy Reading Dictionary"
+    href: inspire-and-motivate/5-4-easy-reading-dictionary.md
+  - name: "5.5 Easy Reading Job Profiles"
+    href: inspire-and-motivate/5-5-easy-reading-job-profiles.md
+  - name: "5.6 Low Literacy Resources for Career Advisors"
+    href: inspire-and-motivate/5-6-low-literacy-resources-for-career-advisors.md
+  - name: "5.7 The 9 Skills for Success"
+    href: inspire-and-motivate/5-7-the-9-skills-for-success.md
+  - name: "5.8 What's New on Alis"
+    href: inspire-and-motivate/5-8-whats-new-on-alis.md
+  - name: "5.9 Working With Employers"
+    href: inspire-and-motivate/5-9-working-with-employers.md
+  - name: "5.10 What Education and Training Is Best for Your Client?"
+    href: inspire-and-motivate/5-10-what-education-and-training-is-best-for-your-client.md
+- name: "6. Tools and Resources"
+  href: tools-and-resources/index.md
+  items:
+  - name: "6.1 About Alis"
+    href: tools-and-resources/6-1-about-alis.md
+  - name: "6.2 WorkFirst Alberta"
+    href: tools-and-resources/6-2-workfirst-alberta.md
+  - name: "6.3 Articles"
+    href: tools-and-resources/6-3-articles.md
+  - name: "6.4 Collections"
+    href: tools-and-resources/6-4-collections.md
+  - name: "6.5 Guides"
+    href: tools-and-resources/6-5-guides.md
+  - name: "6.6 Interactive Worksheets"
+    href: tools-and-resources/6-6-interactive-worksheets.md
+  - name: "6.7 Outreach Material"
+    href: tools-and-resources/6-7-outreach-material.md
+  - name: "6.8 Questions and Answers"
+    href: tools-and-resources/6-8-questions-and-answers.md
+    items:
+    - name: "6.8.1 What Should I Include in My Cover Letter?"
+      href: tools-and-resources/6-8-1-what-should-i-include-in-my-cover-letter.md
+  - name: "6.9 Resources for Specific Audiences"
+    href: tools-and-resources/6-9-resources-for-specific-audiences.md
+  - name: "6.10 Videos"
+    href: tools-and-resources/6-10-videos.md
