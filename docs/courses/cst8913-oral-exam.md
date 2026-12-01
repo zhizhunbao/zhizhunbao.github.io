@@ -22,16 +22,6 @@ ms.date: 2026-11-30
 >
 > The Board has approved a 3-year digital transformation program with a major component being migration from on-premises infrastructure to a public cloud provider (e.g., Azure or AWS).
 
-MapleCare 医疗网络（MCHN）是一家位于安大略省的中型医疗机构，运营着：
-
-- 总部（渥太华），有一个小型本地数据中心
-- 18 家门诊诊所，分布在安大略省各地
-- 约 900 名员工，包括医生、护士、行政人员和 IT 人员
-
-MapleCare 靠收购扩张。每家诊所以前各用各的 IT 方案；中央 IT 团队试过统一，但环境仍然碎片化。
-
-董事会批准了一个 3 年的数字化转型计划，主要组成部分是从本地基础设施迁到公有云服务商（例如 Azure 或 AWS）。
-
 | Category | Keyword | Description | 中文翻译 | 缩写 |
 |---|---|---|---|---|
 | **Organization** | **Company** | MapleCare Health Network (MCHN) is a **mid-sized healthcare organization** based in **Ontario** | MapleCare 医疗网络（MCHN）是一家位于**安大略省**的**中型医疗机构**。 | MCHN 即 MapleCare Health Network，MapleCare 医疗网络。 |
@@ -57,21 +47,6 @@ MapleCare 靠收购扩张。每家诊所以前各用各的 IT 方案；中央 IT
 >     - corp.maplecare.local (main)
 >     - legacy.clinic.local (from an acquisition)
 >   - Some SaaS apps use Azure AD / Entra ID for SSO, but many users still have separate local accounts in legacy apps.
-
-- 数据中心和基础设施
-  - 总部只有一个数据中心：
-    - 8 台 VMware ESXi 主机，一个共享 SAN
-    - 约 120 台虚拟机（Windows 和 Linux）
-    - 备份用磁带，加上每晚磁盘到磁盘的备份
-  - 网络：
-    - 中心辐射型 MPLS 广域网，把所有诊所连到总部
-    - 总部只有一个互联网出口
-    - 没有 SD-WAN
-  - 身份：
-    - 一个 Active Directory 林，下面两个域：
-    - corp.maplecare.local（主域）
-    - legacy.clinic.local（来自一次收购）
-  - 一些 SaaS 应用用 Azure AD 或 Entra ID 做单点登录，但很多用户在老旧应用里仍然有各自的本地账号。
 
 #### 1.2.1 Data Center & Infrastructure
 
@@ -112,29 +87,6 @@ MapleCare 靠收购扩张。每家诊所以前各用各的 IT 方案；中央 IT
 >    - Thick client installed on PCs in clinics.
 >    - Client talks to an on-prem application server and SQL database.
 >    - Vendor roadmap suggests SaaS version in 12–18 months.
-
-1. 电子病历（EMR）系统
-   - 厂商提供，部署在本地：
-     - 4 台 Windows 应用服务器（IIS 加 .NET）
-     - 2 个 SQL Server 集群节点
-   - 所有诊所都在用；全天候关键。
-   - 和化验系统以及计费系统集成。
-   - 要求 RPO 小于 1 小时，RTO 小于 2 小时。
-2. PACS（影像系统）
-   - 存放 X 光、超声和其他影像。
-   - 存储量很大（约 120 TB，还在增长）。
-   - 主要在工作时间访问；旧影像很少被访问。
-3. 内网和协作
-   - 老旧的 SharePoint 2013 服务器场（部署在本地）。
-   - 文件服务器，每个部门一个共享盘。
-4. 公共网站和患者门户
-   - 目前托管在外部的网站托管商。
-   - 患者门户是 8 年前建的（PHP 加 MySQL），跑在一台虚拟机上。
-   - 高峰时段（晚上和周末）有性能问题。
-5. 诊所排班和计费系统
-   - 胖客户端装在诊所的电脑上。
-   - 客户端连接本地的应用服务器和 SQL 数据库。
-   - 厂商的路线图显示 12 到 18 个月后会有 SaaS 版本。
 
 #### 1.3.1 Electronic Medical Record (EMR) System
 
@@ -190,16 +142,6 @@ MapleCare 靠收购扩张。每家诊所以前各用各的 IT 方案；中央 IT
 >   - Limited network segmentation inside the data center.
 >   - Manual user provisioning & deprovisioning.
 
-- 受 PHIPA（安大略省的健康信息隐私法）约束，类似美国的 HIPAA。
-- 要求：
-  - 所有病人数据必须留在加拿大。
-  - 严格的访问控制和审计。
-  - 每年一次第三方安全审计。
-- 现存问题：
-  - 服务器补丁不一致。
-  - 数据中心内部网络分段不够。
-  - 手工开通和注销用户账号。
-
 | Category | Keyword | Description | 中文翻译 | 缩写 |
 |---|---|---|---|---|
 | **PHIPA** |  | Subject to **PHIPA** (Ontario health information privacy), **similar to HIPAA**. | 受 **PHIPA**（安大略省的健康信息隐私法）约束，**类似美国的 HIPAA**。 | PHIPA 即 Personal Health Information Protection Act，个人健康信息保护法。<br>HIPAA 即 Health Insurance Portability and Accountability Act，美国的健康保险流通与责任法案。 |
@@ -219,14 +161,6 @@ MapleCare 靠收购扩张。每家诊所以前各用各的 IT 方案；中央 IT
 >   - 2 application support specialists
 > - Monitoring tools are fragmented: separate tools for servers, network, and application logs.
 > - Most processes are manual (e.g., DR tests, patch cycles, backup verification).
-
-- IT 团队共 8 人：
-  - 3 名基础设施管理员（VMware、存储、备份）
-  - 2 名网络工程师
-  - 1 名安全分析员
-  - 2 名应用支持专员
-- 监控工具分散：服务器、网络和应用日志各用各的工具。
-- 大部分流程靠手工（例如灾备演练、打补丁、备份验证）。
 
 | Category | Keyword | Description | 中文翻译 | 缩写 |
 |---|---|---|---|---|
@@ -257,23 +191,6 @@ MapleCare 靠收购扩张。每家诊所以前各用各的 IT 方案；中央 IT
 >    - Move towards Infrastructure as Code and automated deployments.
 >    - Align with “cloud-first” strategy for new projects.
 
-管理层希望：
-
-1. 降低数据中心的风险和成本
-   - 现有的 SAN 快到使用寿命了。
-   - 续签硬件和支持合同的费用很高。
-   - 数据中心的电费和制冷费在上涨。
-2. 提高可用性和韧性
-   - 只有一个数据中心，就是单点故障。
-   - 灾备方案有限：备份存放在异地，但没有可以故障转移的备用站点。
-3. 推动创新
-   - 探索用数据分析改善患者的治疗结果。
-   - 为患者开发手机应用（预约提醒、远程医疗）。
-4. 让 IT 标准化、简单化
-   - 减少技术种类和自定义脚本。
-   - 转向基础设施即代码和自动化部署。
-   - 新项目遵循“云优先”策略。
-
 | Category | Keyword | Description | 中文翻译 | 缩写 |
 |---|---|---|---|---|
 | **Executive team** |  | The **Executive team** wants to: | **管理层**希望： |  |
@@ -298,14 +215,6 @@ MapleCare 靠收购扩张。每家诊所以前各用各的 IT 方案；中央 IT
 > - Introduce centralized logging, monitoring, and security controls in the cloud.
 > - Implement a robust backup and DR strategy in the cloud (across regions if possible, still within Canada).
 
-董事会批准了一个计划：在 24 到 30 个月内把大部分工作负载迁到云上，目标如下：
-
-- 计划结束时关闭本地数据中心（必要时保留最小规模）。
-- EMR 和患者门户实现高可用。
-- 把患者门户现代化，改成可扩展的云原生架构。
-- 在云上建立集中的日志、监控和安全控制。
-- 在云上实施可靠的备份和灾备方案（尽量跨区域，但仍在加拿大境内）。
-
 | Category | Keyword | Description | 中文翻译 | 缩写 |
 |---|---|---|---|---|
 | **Plan** |  | The Board approves a plan to move **most workloads** to the cloud over **24–30 months**, with the following goals: | 董事会批准了一个计划：在 **24 到 30 个月**内把**大部分工作负载**迁到云上，目标如下： |  |
@@ -327,17 +236,6 @@ MapleCare 靠收购扩张。每家诊所以前各用各的 IT 方案；中央 IT
 > - Potentially Out-of-Scope / Later Phases
 >   - Non-critical internal tools and legacy apps that might be retired.
 >   - Very old archive data that could stay offline but accessible on request.
-
-- 在迁移范围内
-  - EMR 应用和数据库（非常关键）。
-  - PACS（至少要迁它的存储和归档）。
-  - 内网（迁到云上或换成 SaaS）。
-  - 文件服务器（考虑云存储）。
-  - 患者门户（重新托管或重构）。
-  - 排班和计费数据库（但要注意即将推出的 SaaS 版）。
-- 可能不在范围内或放到后期
-  - 非关键的内部工具和老旧应用，可能直接退役。
-  - 很老的归档数据可以保持离线，需要时再调取。
 
 | Category | Keyword | Description | 中文翻译 | 缩写 |
 |---|---|---|---|---|
@@ -369,24 +267,6 @@ MapleCare 靠收购扩张。每家诊所以前各用各的 IT 方案；中央 IT
 > - Compliance & Audit:
 >   - Migration plan must be approved by the privacy officer.
 >   - Detailed logging/auditing needed for all access to patient data.
-
-- 数据驻留：病人数据必须留在加拿大的区域。
-- 停机限制：
-  - EMR：切换时计划停机最多 2 小时。
-  - 患者门户：可以接受更长的维护窗口（夜间或周末）。
-- 第三方 EMR 厂商：
-  - 官方支持把 EMR 跑在本地，或者云上的 IaaS 虚拟机里。
-  - 目前还没有完整的 SaaS 版本。
-  - 厂商必须参与迁移和性能测试；他们收咨询费。
-- 网络连接：
-  - 诊所必须保持快速、可靠地访问 EMR。
-  - 考虑用 VPN、ExpressRoute 或 Direct Connect 实现混合连接。
-- 技能缺口：
-  - IT 团队的云经验有限。
-  - 需要培训基础设施即代码、自动化和云安全。
-- 合规和审计：
-  - 迁移计划必须经隐私官批准。
-  - 所有对病人数据的访问都需要详细的日志和审计。
 
 | Category | Keyword | Description | 中文翻译 | 缩写 |
 |---|---|---|---|---|
@@ -447,49 +327,6 @@ MapleCare 靠收购扩张。每家诊所以前各用各的 IT 方案；中央 IT
 >      - App infrastructure deployments.
 >    - Automated pipelines for application updates.
 >    - Automated patching, scaling, and monitoring alerts.
-
-管理层期望方案遵循：
-
-1. 着陆区方式
-   - 集中、标准化的云环境，包含：
-     - 多个订阅或账户做隔离（例如生产和非生产分开）。
-     - 中心辐射型，或者 VNet 或 VPC 对等互连模型。
-     - 集中的安全、身份和日志。
-2. 身份和访问
-   - 用云身份（例如 Entra ID，原名 Azure AD）作为主要的身份提供方。
-   - 一段时间内和本地 AD 集成（混合身份）。
-   - 对管理员和应用实施基于角色的访问控制（RBAC）。
-3. 网络
-   - 诊所到云的混合连接：
-     - 用站点到站点 VPN，或者私有专线。
-   - 云上的防火墙和网络安全组。
-   - 各层之间分段隔离（Web 层、应用层、数据层）。
-4. 应用策略（6 或 7 个 R）
-   - EMR：
-     - 一开始大概率重新托管（直接搬迁），改动最少。
-     - 以后可能把部分功能（例如报表）重构到 PaaS。
-   - 患者门户：
-     - 很适合重构或重建成云原生 Web 应用，配托管数据库。
-   - 文件服务器和内网：
-     - 考虑换平台到云文件服务或 SharePoint Online。
-   - 老旧、低价值的应用：
-     - 有些可能直接退役，不迁移。
-5. 数据、备份和灾备
-   - 用云原生的备份和快照方案。
-   - 用异地冗余存储（跨加拿大的区域）做灾备。
-   - 为每个工作负载定义 RPO 和 RTO，并据此设计。
-6. 安全和治理
-   - 集中策略，覆盖：
-     - 静态加密和传输加密。
-     - 密钥管理（KMS 或 Key Vault）。
-     - 日志、接入 SIEM 和告警。
-   - 资源部署的护栏（命名、标签、允许的区域）。
-7. 运维和自动化
-   - 用基础设施即代码（例如 Bicep、Terraform 或 CloudFormation）管理：
-     - 网络、资源组、安全策略。
-     - 应用基础设施的部署。
-   - 用自动化管道做应用更新。
-   - 自动打补丁、自动扩缩和监控告警。
 
 | Category | Keyword | Description | 中文翻译 | 缩写 |
 |---|---|---|---|---|
@@ -576,25 +413,6 @@ MapleCare 靠收购扩张。每家诊所以前各用各的 IT 方案；中央 IT
 >    - Right-size resources, enable autoscaling where appropriate.
 >    - Evaluate cost optimization opportunities.
 >    - Decommission on-prem workloads and hardware.
-
-1. 评估和发现
-   - 盘点所有工作负载、依赖关系和数据流。
-   - 给应用分类（6 或 7 个 R）。
-   - 找出技术风险和业务风险。
-2. 着陆区和基础
-   - 建好身份、网络、安全基线和订阅或账户。
-   - 建立诊所到云的连接。
-3. 试点迁移
-   - 先迁非关键应用（例如 EMR 的测试环境、小型内部工具）。
-   - 验证性能、监控和备份。
-4. 核心工作负载迁移
-   - 迁移 EMR 和数据库，切换要精心规划。
-   - 迁移 PACS 的存储和归档。
-   - 现代化并迁移患者门户。
-5. 优化和关闭
-   - 调整资源规格，合适的地方开自动扩缩。
-   - 评估成本优化的机会。
-   - 淘汰本地的工作负载和硬件。
 
 #### 1.11.1 Assessment & Discovery
 
