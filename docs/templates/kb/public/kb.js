@@ -333,8 +333,9 @@ function outline() {
   outlineMark = null
   document.getElementById('kb-outline').replaceChildren()
   document.getElementById('side-doc-outline').hidden = true
-  // H2 and H3, unlike Learn (H2 only): this site's long review pages need the sub-topics in the rail
-  const heads = [...document.querySelectorAll('.content h2[id], .content h3[id]')]
+  // H2 and H3, unlike Learn (H2 only): this site's long review pages need the sub-topics in the rail;
+  // H4 only inside a numbered tree (<div class="kb-numbered">), whose numbered items are H4s
+  const heads = [...document.querySelectorAll('.content h2[id], .content h3[id], .content .kb-numbered h4[id]')]
   if (!heads.length) return
   const lists = [['side-doc-outline', 'kb-outline'], ['center-doc-outline', 'kb-center-outline']]
   const rows = []
@@ -342,7 +343,7 @@ function outline() {
     const ol = document.getElementById(listId)
     for (const h of heads) {
       const a = el('a', { class: 'color-text-subtle', href: `#${h.id}`, text: h.textContent.trim() })
-      const li = el('li', { class: `border-left-md padding-left-xxs border-color-transparent${h.tagName === 'H3' ? ' kb-outline-h3' : ''}` }, a)
+      const li = el('li', { class: `border-left-md padding-left-xxs border-color-transparent${h.tagName === 'H3' ? ' kb-outline-h3' : h.tagName === 'H4' ? ' kb-outline-h3 kb-outline-h4' : ''}` }, a)
       ol.append(li)
       if (listId === 'kb-outline') rows.push([h, li, a])
     }
