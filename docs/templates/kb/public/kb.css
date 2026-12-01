@@ -337,7 +337,13 @@ body.layout-body { min-height: 100vh; min-height: 100dvh; }
   display: inline-flex; align-items: center; gap: 6px; font-size: 14px; line-height: 1; font-weight: 600;
   border: 1px solid #d1d1d1; border-radius: 4px; background: var(--theme-body-background, #fff); color: inherit; cursor: pointer; }
 .content .kb-speak-toolbar > .kb-speak-zh input, .content .kb-speak-toolbar > .kb-speak-loop input { width: 16px; height: 16px; margin: 0; cursor: pointer; }
-.content blockquote.kb-speaking, .content .kb-zh-block.kb-speaking, .content .kb-qa.kb-speaking { outline: 2px solid #0078d4; outline-offset: 4px; }
+.content blockquote.kb-speaking, .content .kb-zh-block.kb-speaking, .content .kb-qa.kb-speaking, .content .kb-numbered.kb-speaking { outline: 2px solid #0078d4; outline-offset: 4px; }
+/* toolbar (since 2026-12-01): the loop switch shows when it is on */
+.content .kb-speak-toolbar > button.kb-speak-loop { font-weight: 400; }
+.content .kb-speak-toolbar > button.kb-speak-loop[aria-pressed="true"] { background: #ebf3fc; color: #0f6cbd; border-color: #0f6cbd; font-weight: 600; }
+/* what to memorize (since 2026-12-01): the bold words of a numbered tree and of each one-sentence answer get a full
+   highlighter background, a deeper yellow than the line being read */
+.content .kb-numbered strong, .content .kb-qa p > strong:not(:first-child) { background: #ffe066; padding: 0 2px; border-radius: 2px; }
 .content tr.kb-line-reading > td { background: #fff3b0; }
 /* the reading controls: two round icon buttons fixed at the bottom right (speak.js); while reading, the page gets room
    at its end so the last lines can scroll above them */

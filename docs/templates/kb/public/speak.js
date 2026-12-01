@@ -30,14 +30,11 @@
 // the heading right before it, and it reads the tree's own h3 and h4 headings and every list line, in page order.
 
 const LABEL = '🔊 Read aloud'
-const ALL = '▶︎ Play all'
-const ALL_STEPS = '▶︎ Play all steps'
-const BY_PRIORITY = '★ Play by importance'
-const QUESTIONS = '▶︎ Play questions'
 const ICON = {
   pause: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>',
   play: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',
   speaker: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
+  loop: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M17 2l3 3-3 3M20 5H8a4 4 0 0 0-4 4v1M7 22l-3-3 3-3M4 19h12a4 4 0 0 0 4-4v-1" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   stop: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1" fill="currentColor"/></svg>',
 }
 const STOP = '■ Stop'
@@ -434,21 +431,6 @@ export async function readAloud(body) {
     const b = makeButton(LABEL, 'kb-speak', () => start(b, LABEL, [t]))
     place(b, t)
   }
-  const h1 = body.querySelector('h1')
-  // the page-wide controls sit in one row under the title, all the same height
-  let bar_ = null
-  const toolbar = () => {
-    if (!bar_) {
-      bar_ = document.createElement('div')
-      bar_.className = 'kb-speak-toolbar'
-      h1 ? h1.after(bar_) : body.prepend(bar_)
-    }
-    return bar_
-  }
-  if (playableTables.length > 1) {
-    const all = makeButton(ALL_STEPS, 'kb-speak kb-speak-all', () => start(all, ALL_STEPS, playableTables))
-    toolbar().append(all)
-  }
   for (const q of quotes) {
     const files = rec?.sections[sectionOf(q)]
     if (Array.isArray(files)) q._audio = files.map((f) => new URL(f, rec.base).href)
@@ -459,27 +441,40 @@ export async function readAloud(body) {
     const b = makeButton(LABEL, 'kb-speak', () => start(b, LABEL, [quote]))
     place(b, quote)
   }
-  if (playable.length > 1) {
-    // a numbered tree keeps its own button only; "Play all" reads the page's sections
-    const all = makeButton(ALL, 'kb-speak kb-speak-all', () => start(all, ALL, playable.filter((q) => !q.classList.contains('kb-numbered'))))
-    toolbar().append(all)
-    // audio.json "priority": section numbers, most important first; the button plays those sections in that order
-    const order = (rec?.priority || []).map((n) => playable.find((q) => sectionOf(q) === n)).filter(Boolean)
-    if (order.length > 1) {
-      const pri = makeButton(BY_PRIORITY, 'kb-speak kb-speak-all', () => start(pri, BY_PRIORITY, order))
-      pri.title = `Order: ${rec.priority.join(', ')}`
-      toolbar().append(pri)
-    }
-    const qa = playable.filter((q) => q.classList.contains('kb-qa'))
-    if (qa.length > 1) {
-      const qb = makeButton(QUESTIONS, 'kb-speak kb-speak-all', () => start(qb, QUESTIONS, qa))
-      toolbar().append(qb)
-    }
-    // English then Chinese, line by line, when the page has the Chinese recordings ("zh" in audio.json)
-    for (const q of playable) {
-      const files = rec?.zh?.[sectionOf(q)]
-      if (Array.isArray(files)) q._zh = files.map((f) => new URL(f, rec.base).href)
-    }
+  // English then Chinese, line by line, when the page has the Chinese recordings ("zh" in audio.json)
+  for (const q of playable) {
+    const files = rec?.zh?.[sectionOf(q)]
+    if (Array.isArray(files)) q._zh = files.map((f) => new URL(f, rec.base).href)
+  }
+  if (!playable.length && !playableTables.length) return
+
+  // What the toolbar can play: the page's sections ("All"), the same in importance order (audio.json "priority"),
+  // the question units only, the step tables, the numbered trees. A numbered tree is left out of "All".
+  const sections = playable.filter((q) => !q.classList.contains('kb-numbered'))
+  const order = (rec?.priority || []).map((n) => sections.find((q) => sectionOf(q) === n)).filter(Boolean)
+  const qa = sections.filter((q) => q.classList.contains('kb-qa'))
+  const trees = playable.filter((q) => q.classList.contains('kb-numbered'))
+  const modes = []
+  if (sections.length > 1) modes.push({ icon: '▶︎', label: 'Play all', units: sections })
+  if (order.length > 1) modes.push({ icon: '★', label: 'By importance', units: order, title: `Order: ${rec.priority.join(', ')}` })
+  if (qa.length > 1) modes.push({ icon: '▶︎', label: 'Questions', units: qa })
+  if (playableTables.length > 1) modes.push({ icon: '▶︎', label: 'All steps', units: playableTables })
+  if (trees.length && modes.length) {
+    const name = trees.length === 1 ? trees[0]._heading?.text.replace(/^\d+(?:\.\d+)*\.?\s*/, '') : ''
+    modes.push({ icon: '▶︎', label: name || 'Trees', units: trees })
+  }
+
+  // The toolbar under the title (since 2026-12-01): one button per thing it can play, the 中英对照 box when the page has
+  // Chinese recordings, and a loop switch.
+  const bar_ = document.createElement('div')
+  bar_.className = 'kb-speak-toolbar'
+  const h1 = body.querySelector('h1')
+  h1 ? h1.after(bar_) : body.prepend(bar_)
+  for (const m of modes) {
+    const label = `${m.icon} ${m.label}`
+    const b = makeButton(label, 'kb-speak kb-speak-all', () => start(b, label, m.units))
+    if (m.title) b.title = m.title
+    bar_.append(b)
   }
   if ([...playable, ...playableTables].some((x) => x._zh)) {
     const box = document.createElement('label')
@@ -489,16 +484,19 @@ export async function readAloud(body) {
     zhToggle.checked = localStorage.getItem(ZH_KEY) !== '0'
     zhToggle.addEventListener('change', () => localStorage.setItem(ZH_KEY, zhToggle.checked ? '1' : '0'))
     box.append(zhToggle, document.createTextNode(' 中英对照'))
-    toolbar().append(box)
+    bar_.append(box)
   }
-  if (playable.length || playableTables.length) {
-    const box = document.createElement('label')
-    box.className = 'kb-speak-loop'
-    loopToggle = document.createElement('input')
-    loopToggle.type = 'checkbox'
-    loopToggle.checked = localStorage.getItem(LOOP_KEY) === '1'
-    loopToggle.addEventListener('change', () => localStorage.setItem(LOOP_KEY, loopToggle.checked ? '1' : '0'))
-    box.append(loopToggle, document.createTextNode(' 循环'))
-    toolbar().append(box)
-  }
+  const loop = document.createElement('button')
+  loop.type = 'button'
+  loop.className = 'kb-speak-loop'
+  loop.innerHTML = `${ICON.loop}<span>循环</span>`
+  loop.title = 'Loop: start again at the end'
+  loopToggle = { checked: localStorage.getItem(LOOP_KEY) === '1' }
+  loop.setAttribute('aria-pressed', String(loopToggle.checked))
+  loop.addEventListener('click', () => {
+    loopToggle.checked = !loopToggle.checked
+    localStorage.setItem(LOOP_KEY, loopToggle.checked ? '1' : '0')
+    loop.setAttribute('aria-pressed', String(loopToggle.checked))
+  })
+  bar_.append(loop)
 }
