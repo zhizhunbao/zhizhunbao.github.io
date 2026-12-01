@@ -20,7 +20,7 @@ ms.date: 2026-12-01
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
-| SAN near end of life<br>Single data center<br>No secondary site<br>Tape and nightly backups | Migrate, then back up and replicate across Canadian regions | Azure Backup<br>Geo-redundant storage<br>Azure Site Recovery | No SAN refresh<br>Two regions, no single point of failure<br>Automated backups instead of tape |
+| <ul><li>SAN near end of life</li><li>Single data center</li><li>No secondary site</li><li>Tape and nightly backups</li></ul> | <ul><li>Migrate, then back up and replicate across Canadian regions</li></ul> | <ul><li>Azure Backup</li><li>Geo-redundant storage</li><li>Azure Site Recovery</li></ul> | <ul><li>No SAN refresh</li><li>Two regions, no single point of failure</li><li>Automated backups instead of tape</li></ul> |
 
 ### 1.2 Identity
 
@@ -34,7 +34,7 @@ ms.date: 2026-12-01
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
-| Two AD domains<br>Local accounts in legacy apps<br>Manual provisioning and deprovisioning | Hybrid identity | Microsoft Entra ID<br>Microsoft Entra Connect<br>Azure RBAC | One identity, single sign-on<br>Disable one account, access gone everywhere<br>Role-based access for admins and apps |
+| <ul><li>Two AD domains</li><li>Local accounts in legacy apps</li><li>Manual provisioning and deprovisioning</li></ul> | <ul><li>Hybrid identity</li></ul> | <ul><li>Microsoft Entra ID</li><li>Microsoft Entra Connect</li><li>Azure RBAC</li></ul> | <ul><li>One identity, single sign-on</li><li>Disable one account, access gone everywhere</li><li>Role-based access for admins and apps</li></ul> |
 
 ## 2. Key Applications
 
@@ -50,7 +50,7 @@ ms.date: 2026-12-01
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
-| Vendor supports on-prem or IaaS VMs only<br>Critical 24x7, used by all clinics<br>RPO under 1 hour, RTO under 2 hours<br>At most 2 hours of downtime for cutover | Rehost<br>Later, Refactor reporting to PaaS | Azure Migrate<br>Azure Virtual Machines<br>SQL Server on Azure VMs<br>Azure Site Recovery | No code change, so the vendor still supports it<br>Continuous replication keeps the cutover short<br>Replica in Canada East meets RPO and RTO |
+| <ul><li>Vendor supports on-prem or IaaS VMs only</li><li>Critical 24x7, used by all clinics</li><li>RPO under 1 hour, RTO under 2 hours</li><li>At most 2 hours of downtime for cutover</li></ul> | <ul><li>Rehost</li><li>Later, Refactor reporting to PaaS</li></ul> | <ul><li>Azure Migrate</li><li>Azure Virtual Machines</li><li>SQL Server on Azure VMs</li><li>Azure Site Recovery</li></ul> | <ul><li>No code change, so the vendor still supports it</li><li>Continuous replication keeps the cutover short</li><li>Replica in Canada East meets RPO and RTO</li></ul> |
 
 ### 2.2 PACS
 
@@ -64,7 +64,7 @@ ms.date: 2026-12-01
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
-| About 120 TB and growing<br>Older images rarely accessed<br>SAN near end of life | Replatform the storage and archive | Azure Blob Storage<br>Hot, Cool and Archive tiers<br>Lifecycle management<br>Azure Data Box | Grows without buying a SAN<br>Old images on cheaper tiers<br>120 TB too large to copy over the network quickly |
+| <ul><li>About 120 TB and growing</li><li>Older images rarely accessed</li><li>SAN near end of life</li></ul> | <ul><li>Replatform the storage and archive</li></ul> | <ul><li>Azure Blob Storage</li><li>Hot, Cool and Archive tiers</li><li>Lifecycle management</li><li>Azure Data Box</li></ul> | <ul><li>Grows without buying a SAN</li><li>Old images on cheaper tiers</li><li>120 TB too large to copy over the network quickly</li></ul> |
 
 ### 2.3 Intranet and file servers
 
@@ -78,7 +78,7 @@ ms.date: 2026-12-01
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
-| Legacy SharePoint 2013 farm<br>File servers with shared drives | Replatform | SharePoint Online<br>Azure Files<br>Azure File Sync | No servers to patch<br>Access from every clinic |
+| <ul><li>Legacy SharePoint 2013 farm</li><li>File servers with shared drives</li></ul> | <ul><li>Replatform</li></ul> | <ul><li>SharePoint Online</li><li>Azure Files</li><li>Azure File Sync</li></ul> | <ul><li>No servers to patch</li><li>Access from every clinic</li></ul> |
 
 ### 2.4 Patient portal
 
@@ -92,7 +92,7 @@ ms.date: 2026-12-01
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
-| Single VM, single point of failure<br>Slow at peak times, evenings and weekends<br>Needs to become scalable and cloud-native | Refactor | Azure App Service<br>Autoscale<br>Azure Database for MySQL | Scales out at peak, scales in after<br>Managed PaaS, no OS to patch<br>Longer maintenance windows allowed, overnight or weekend |
+| <ul><li>Single VM, single point of failure</li><li>Slow at peak times, evenings and weekends</li><li>Needs to become scalable and cloud-native</li></ul> | <ul><li>Refactor</li></ul> | <ul><li>Azure App Service</li><li>Autoscale</li><li>Azure Database for MySQL</li></ul> | <ul><li>Scales out at peak, scales in after</li><li>Managed PaaS, no OS to patch</li><li>Longer maintenance windows allowed, overnight or weekend</li></ul> |
 
 ### 2.5 Scheduling and billing
 
@@ -106,7 +106,7 @@ ms.date: 2026-12-01
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
-| Thick client on clinic PCs<br>Vendor SaaS in 12 to 18 months | Retain, then Replace<br>Rehost the database only if needed | Vendor SaaS | Avoid migrating twice<br>No big investment in a system about to be replaced |
+| <ul><li>Thick client on clinic PCs</li><li>Vendor SaaS in 12 to 18 months</li></ul> | <ul><li>Retain, then Replace</li><li>Rehost the database only if needed</li></ul> | <ul><li>Vendor SaaS</li></ul> | <ul><li>Avoid migrating twice</li><li>No big investment in a system about to be replaced</li></ul> |
 
 ## 3. Security & Compliance
 
@@ -122,7 +122,7 @@ ms.date: 2026-12-01
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
-| Patient data must stay in Canada<br>Strong access controls and auditing<br>Logging of all access to patient data<br>Yearly third-party security audit | Governance guardrails before migration | Azure Policy<br>Azure RBAC<br>Log Analytics workspace<br>Microsoft Sentinel | Other regions are denied<br>Least privilege<br>One audit trail as evidence |
+| <ul><li>Patient data must stay in Canada</li><li>Strong access controls and auditing</li><li>Logging of all access to patient data</li><li>Yearly third-party security audit</li></ul> | <ul><li>Governance guardrails before migration</li></ul> | <ul><li>Azure Policy</li><li>Azure RBAC</li><li>Log Analytics workspace</li><li>Microsoft Sentinel</li></ul> | <ul><li>Other regions are denied</li><li>Least privilege</li><li>One audit trail as evidence</li></ul> |
 
 ### 3.2 Patching and segmentation
 
@@ -136,7 +136,7 @@ ms.date: 2026-12-01
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
-| Inconsistent patching<br>Limited network segmentation | Security baseline | Azure Update Manager<br>Network security groups<br>Azure Firewall | Automated, consistent patching<br>Each tier only reaches the next one |
+| <ul><li>Inconsistent patching</li><li>Limited network segmentation</li></ul> | <ul><li>Security baseline</li></ul> | <ul><li>Azure Update Manager</li><li>Network security groups</li><li>Azure Firewall</li></ul> | <ul><li>Automated, consistent patching</li><li>Each tier only reaches the next one</li></ul> |
 
 ## 4. Operations & Monitoring
 
@@ -152,7 +152,7 @@ ms.date: 2026-12-01
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
-| Separate tools for servers, network and application logs<br>Manual DR tests, patch cycles, backup verification | Central monitoring and automation | Azure Monitor<br>Log Analytics workspace<br>Bicep<br>Azure Pipelines | One view, one set of alerts<br>Repeatable deployments<br>Fewer custom scripts |
+| <ul><li>Separate tools for servers, network and application logs</li><li>Manual DR tests, patch cycles, backup verification</li></ul> | <ul><li>Central monitoring and automation</li></ul> | <ul><li>Azure Monitor</li><li>Log Analytics workspace</li><li>Bicep</li><li>Azure Pipelines</li></ul> | <ul><li>One view, one set of alerts</li><li>Repeatable deployments</li><li>Fewer custom scripts</li></ul> |
 
 ## 5. Constraints & Challenges
 
@@ -168,7 +168,7 @@ ms.date: 2026-12-01
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
-| EMR critical 24x7 for all clinics<br>Hub-and-spoke MPLS WAN, single internet breakout | Hybrid connectivity | Azure ExpressRoute<br>Azure VPN Gateway, site-to-site VPN | Private, stable latency, SLA<br>VPN cheap, quick, backup |
+| <ul><li>EMR critical 24x7 for all clinics</li><li>Hub-and-spoke MPLS WAN, single internet breakout</li></ul> | <ul><li>Hybrid connectivity</li></ul> | <ul><li>Azure ExpressRoute</li><li>Azure VPN Gateway, site-to-site VPN</li></ul> | <ul><li>Private, stable latency, SLA</li><li>VPN cheap, quick, backup</li></ul> |
 
 ### 5.2 Skill gaps
 
@@ -182,7 +182,7 @@ ms.date: 2026-12-01
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
-| Limited cloud experience<br>Need IaC, automation, cloud security | Training and pilot first | Microsoft Learn<br>Azure landing zone accelerator | Learn on non-critical apps<br>Accelerator gives a tested baseline |
+| <ul><li>Limited cloud experience</li><li>Need IaC, automation, cloud security</li></ul> | <ul><li>Training and pilot first</li></ul> | <ul><li>Microsoft Learn</li><li>Azure landing zone accelerator</li></ul> | <ul><li>Learn on non-critical apps</li><li>Accelerator gives a tested baseline</li></ul> |
 
 ## 6. Target Cloud Architecture (High-Level Vision)
 
@@ -198,7 +198,7 @@ ms.date: 2026-12-01
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
-| Fragmented environment from acquisitions<br>No central security, identity or logging | Landing zone, Phase 2 | Azure landing zone accelerator<br>Management groups<br>Prod and Non-prod subscriptions<br>Hub-and-spoke virtual networks | Guardrails before workloads<br>Repeatable through code<br>Platform landing zone shared, application landing zones per workload |
+| <ul><li>Fragmented environment from acquisitions</li><li>No central security, identity or logging</li></ul> | <ul><li>Landing zone, Phase 2</li></ul> | <ul><li>Azure landing zone accelerator</li><li>Management groups</li><li>Prod and Non-prod subscriptions</li><li>Hub-and-spoke virtual networks</li></ul> | <ul><li>Guardrails before workloads</li><li>Repeatable through code</li><li>Platform landing zone shared, application landing zones per workload</li></ul> |
 
 ## 7. Migration Phases
 
@@ -214,7 +214,7 @@ ms.date: 2026-12-01
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
-| About 120 VMs, fragmented from acquisitions<br>Dependencies unknown | Discover and assess, Phase 1 | Azure Migrate appliance<br>Assessment<br>Dependency analysis | Readiness for Azure<br>Right size and monthly cost<br>Dependent servers move in the same wave |
+| <ul><li>About 120 VMs, fragmented from acquisitions</li><li>Dependencies unknown</li></ul> | <ul><li>Discover and assess, Phase 1</li></ul> | <ul><li>Azure Migrate appliance</li><li>Assessment</li><li>Dependency analysis</li></ul> | <ul><li>Readiness for Azure</li><li>Right size and monthly cost</li><li>Dependent servers move in the same wave</li></ul> |
 
 ### 7.2 Cost after migration
 
@@ -228,4 +228,66 @@ ms.date: 2026-12-01
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
-| Resources sized for on-prem peaks<br>Cloud spending can grow unnoticed | Optimize, Phase 5 | Azure Advisor<br>Azure Reservations<br>Azure Hybrid Benefit<br>Microsoft Cost Management budgets | Size from real usage<br>Discounts for steady workloads, reuse licenses<br>Budgets and tags show who spends what |
+| <ul><li>Resources sized for on-prem peaks</li><li>Cloud spending can grow unnoticed</li></ul> | <ul><li>Optimize, Phase 5</li></ul> | <ul><li>Azure Advisor</li><li>Azure Reservations</li><li>Azure Hybrid Benefit</li><li>Microsoft Cost Management budgets</li></ul> | <ul><li>Size from real usage</li><li>Discounts for steady workloads, reuse licenses</li><li>Budgets and tags show who spends what</li></ul> |
+
+## 8. All Answers
+
+**1.1 SAN and the single data center**
+
+I would move the workloads to Azure instead of **renewing the SAN**, replace tape with **Azure Backup** on **geo-redundant storage**, and replicate critical systems to a **second Canadian region** with **Azure Site Recovery**, which removes the **single point of failure**.
+
+**1.2 Identity**
+
+I would make **Microsoft Entra ID** the primary identity provider, sync on-prem AD to it with **Microsoft Entra Connect** for **hybrid identity**, move apps to **single sign-on**, and give admins and apps access through **RBAC**.
+
+**2.1 EMR**
+
+Because the vendor supports **IaaS VMs only**, I would **Rehost** the EMR to **Azure VMs** with **Azure Migrate continuous replication**, a test migration and a rollback plan to fit the **2-hour cutover**, and protect it with **Azure Site Recovery** to Canada East to meet the **RPO and RTO**.
+
+**2.2 PACS**
+
+I would **Replatform** the PACS storage and archive to **Azure Blob Storage**, use **lifecycle management** to move older images to the **Cool and Archive tiers**, and copy the first 120 TB with **Azure Data Box**, so storage grows **without a SAN** and old images cost less.
+
+**2.3 Intranet and file servers**
+
+Following the case, I would **Replatform** the intranet to **SharePoint Online** and the shared drives to **Azure Files**, so the team stops running **SharePoint and file servers** and the clinics reach them from anywhere.
+
+**2.4 Patient portal**
+
+I would **Refactor** the portal to **Azure App Service** with **autoscale** and move its database to **Azure Database for MySQL**, so it **scales out at peak times**, has no single VM to fail, and the team no longer patches servers.
+
+**2.5 Scheduling and billing**
+
+I would **Retain** it, or **Rehost** only the database if the data center closes first, and **Replace** it with the vendor's **SaaS version** when it arrives in 12 to 18 months, so we **do not migrate it twice**.
+
+**3.1 PHIPA and patient data**
+
+I would assign **Azure Policy allowed locations** so resources can only go to **Canada Central and Canada East**, give access through **Azure RBAC**, and send all logs to a **Log Analytics workspace** with **Microsoft Sentinel**, which gives the privacy officer and the yearly audit their **evidence**.
+
+**3.2 Patching and segmentation**
+
+I would patch on a schedule with **Azure Update Manager** and separate the **web, app and data tiers** into their own subnets with **network security groups**, behind **Azure Firewall** in the hub.
+
+**4.1 Monitoring and manual processes**
+
+I would bring servers, network and application logs into **Azure Monitor** and one **Log Analytics workspace**, and deploy everything with **Infrastructure as Code** such as **Bicep** through **automated pipelines**, so monitoring is in one place and changes are repeatable.
+
+**5.1 Clinics and the network**
+
+I would connect the clinics to Azure with **ExpressRoute** through the **existing MPLS provider** as the primary link, because it is **private with stable latency**, and keep a **site-to-site VPN** as the **cheaper backup** and for small clinics.
+
+**5.2 Skill gaps**
+
+I would train the team on **Microsoft Learn** paths, start from the **Azure landing zone accelerator** instead of building from scratch, and let them practise on the **pilot migrations** in Phase 3 before the **core workloads**.
+
+**6.1 Before any workload moves**
+
+I would build the **landing zone** first, in Phase 2, through code with the **Azure landing zone accelerator**: **management groups** with **Prod and Non-prod subscriptions**, a **hub-and-spoke network**, Microsoft Entra ID and Azure Policy, so every workload lands in a place that is **already secured and governed**.
+
+**7.1 Assessment**
+
+I would deploy the **Azure Migrate appliance** to discover the 120 VMs, run an **assessment** for **readiness, right size and cost**, and use **dependency analysis** to group servers into **migration waves**, starting with a pilot.
+
+**7.2 Cost after migration**
+
+I would **right-size** VMs with **Azure Advisor**, use **Azure Reservations** and **Azure Hybrid Benefit** for the steady workloads like the EMR, and set **budgets** with **tags** in **Microsoft Cost Management** to keep spending visible.
