@@ -18,23 +18,21 @@ ms.date: 2026-11-30
   - Ottawa, with a small on-premises data center
 - Clinics
   - **18 outpatient clinics** across Ontario
-- Staff
-  - **~900 employees**
-    - Doctors
-    - Nurses
-    - Admin staff
-    - IT
+- **~900 staff**
+  - Doctors
+  - Nurses
+  - Admin staff
+  - IT
 - Acquisitions
   - **Grown via acquisitions**
   - Each clinic had its own IT
 
 #### 1.2 Infrastructure
 
-- Data center
-  - One data center at head office
-    - 8 VMware ESXi hosts
-    - One shared SAN
-    - **~120 VMs**
+- One data center at head office
+  - 8 VMware ESXi hosts
+  - One shared SAN
+  - **~120 VMs**
 - Network
   - Hub-and-spoke MPLS WAN from every clinic to HQ
   - **No SD-WAN**
@@ -77,22 +75,19 @@ ms.date: 2026-11-30
 
 #### 1.5 Operations
 
-- IT team
-  - **8 people**
-    - 3 infrastructure admins
-    - 2 network engineers
-    - 1 security analyst
-    - 2 application support
-- Monitoring
-  - Separate tools for
-    - Servers
-    - Network
-    - Application logs
-- Processes
-  - **Done by hand**
-    - DR tests
-    - Patch cycles
-    - Backup verification
+- **8-person** IT team
+  - 3 infrastructure admins
+  - 2 network engineers
+  - 1 security analyst
+  - 2 application support
+- Separate monitoring tools for
+  - Servers
+  - Network
+  - Application logs
+- Processes **done by hand**
+  - DR tests
+  - Patch cycles
+  - Backup verification
 
 ### 2 Business Drivers and Goals
 
@@ -269,12 +264,11 @@ ms.date: 2026-11-30
     - Tagging
     - Allowed regions
 - Operations and automation
-  - IaC
-    - Bicep, Terraform or CloudFormation
-      - Network
-      - Resource groups
-      - Policies
-      - App infrastructure
+  - IaC with Bicep, Terraform or CloudFormation
+    - Network
+    - Resource groups
+    - Policies
+    - App infrastructure
   - Pipelines
     - Automated application updates
   - Automation
@@ -320,10 +314,9 @@ ms.date: 2026-11-30
 - Risks
   - Technical risks
   - Business risks
-- Decides
-  - Scope
-    - What moves now
-    - What later or retired
+- Decides the scope
+  - What moves now
+  - What later or retired
 
 #### 5.2 Landing zone and foundation
 
@@ -334,8 +327,8 @@ ms.date: 2026-11-30
   - Subscriptions
 - Connectivity
   - From the clinics to the cloud
-- Builds
-  - The platform landing zone, with allowed regions limited to Canada
+- Builds the landing zone
+  - Allowed regions limited to Canada
 
 #### 5.3 Pilot migrations
 
@@ -346,9 +339,8 @@ ms.date: 2026-11-30
   - Performance
   - Monitoring
   - Backup
-- Handles
-  - Skill gaps
-    - The team learns on low-risk apps first
+- Handles skill gaps
+  - The team learns on low-risk apps first
 
 #### 5.4 Core workload migrations
 
