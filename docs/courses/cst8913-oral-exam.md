@@ -12,60 +12,64 @@ ms.date: 2026-11-30
 
 - **1 Current State**
   - 1.1 Organization
-    - Ottawa HQ
-    - 18 clinics
-    - ~900 staff
-    - Acquisitions
+    - Head office in Ottawa with a small on-premises data center
+    - 18 outpatient clinics across Ontario
+    - ~900 employees
+    - Grown via acquisitions, IT still fragmented
   - 1.2 Infrastructure
-    - Data center
-    - Network
-    - Backup
+    - Single data center: 8 ESXi hosts, one shared SAN, ~120 VMs
+    - Hub-and-spoke MPLS WAN, single internet breakout at HQ
+    - Tape plus nightly disk-to-disk backup
   - 1.3 Identity
-    - Two AD domains
-    - Partial SSO
+    - One AD forest with two domains, one from an acquisition
+    - SSO only for some SaaS apps, local accounts in legacy apps
   - 1.4 Applications
-    - EMR
-    - PACS
-    - Intranet
-    - Patient portal
-    - Scheduling and billing
+    - EMR: vendor-provided, critical 24x7, RPO < 1 hour, RTO < 2 hours
+    - PACS: ~120 TB imaging, older images rarely accessed
+    - Intranet: SharePoint 2013 farm and file servers
+    - Patient portal: PHP + MySQL on a single VM, slow at peak
+    - Scheduling and billing: thick client, SaaS version in 12–18 months
   - 1.5 Security issues
-    - Patching
-    - Segmentation
-    - Manual provisioning
+    - Inconsistent patching of servers
+    - Limited network segmentation inside the data center
+    - Manual user provisioning and deprovisioning
   - 1.6 Operations
     - 8-person IT team
-    - Fragmented monitoring
-    - Manual processes
+    - Fragmented monitoring tools
+    - Manual DR tests, patch cycles and backup verification
 - **2 Business Drivers and Goals**
-  - 2.1 Cost and data center risk
-    - Decommission the data center
-  - 2.2 Availability and resilience
-    - High availability
-    - Backup and DR
-  - 2.3 Innovation
-    - Analytics
-    - Mobile apps
-    - Modern patient portal
-  - 2.4 Standardize and simplify
-    - IaC
-    - Centralized logging and security
+  - 2.1 Reduce data center risk and cost
+    - SAN near end-of-life, expensive contracts, rising power and cooling
+    - Goal: decommission the on-premises data center
+  - 2.2 Improve availability and resilience
+    - Single data center is a single point of failure, no failover site
+    - Goal: high availability for EMR and patient portal, backup and DR within Canada
+  - 2.3 Enable innovation
+    - Analytics for patient outcomes, mobile apps for patients
+    - Goal: modernize the patient portal to cloud-native
+  - 2.4 Standardize and simplify IT
+    - Fewer technologies, Infrastructure as Code, cloud-first
+    - Goal: centralized logging, monitoring and security controls
 - **3 Constraints and Challenges**
   - 3.1 Data residency and compliance
-    - PHIPA
-    - Privacy officer
-    - Audit logging
-  - 3.2 Downtime
-    - EMR cutover at most 2 hours
-  - 3.3 EMR vendor
-    - On-prem or IaaS VMs only
-  - 3.4 Clinic connectivity
-    - Fast and reliable EMR access
+    - Patient data must stay in Canadian regions (PHIPA)
+    - Migration plan approved by the privacy officer
+    - Logging and auditing of all access to patient data
+  - 3.2 Downtime limits
+    - EMR: at most 2 hours planned downtime for cutover
+    - Patient portal: overnight or weekend windows are fine
+  - 3.3 Third-party EMR vendor
+    - Supports on-premises or IaaS VMs only, no SaaS yet
+    - Must be involved in migration and testing, charges consulting fees
+  - 3.4 Network connectivity
+    - Clinics need fast and reliable access to EMR
+    - VPN or ExpressRoute for hybrid connectivity
   - 3.5 Skill gaps
     - Limited cloud experience
+    - Training needed on IaC, automation and cloud security
   - 3.6 Scope
-    - What moves now
-    - What later or retired
+    - In scope: EMR, PACS, intranet, file servers, patient portal, scheduling and billing
+    - Later or retired: non-critical legacy tools, very old archive data
 - **4 Target Cloud Architecture**
   - 4.1 Landing zone approach
     - Prod and non-prod subscriptions
