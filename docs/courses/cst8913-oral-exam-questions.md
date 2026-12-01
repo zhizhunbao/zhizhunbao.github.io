@@ -1,6 +1,6 @@
 ---
 title: "CST8913 Oral Exam: MapleCare Questions"
-description: "Practice questions for the CST8913 final oral exam, one problem from the professor's MapleCare case each, grouped by his case sections in his order; each answer is one sentence to say and a table of Problem, Recommend, Azure and Why. Local review page, not for publishing."
+description: "Practice questions for the CST8913 final oral exam, one problem from the professor's MapleCare case each, grouped by his case sections in his order; each with a table of Problem, Recommend, Azure and Why, and all answers in three short lines at the end for reading aloud. Local review page, not for publishing."
 ms.date: 2026-12-01
 ---
 
@@ -62,7 +62,7 @@ ms.date: 2026-12-01
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
-| <ul><li>Thick client on clinic PCs</li><li>Vendor SaaS in 12 to 18 months</li></ul> | <ul><li>Retain, then Replace</li><li>Rehost the database only if needed</li></ul> | <ul><li>Vendor SaaS</li></ul> | <ul><li>Avoid migrating twice</li><li>No big investment in a system about to be replaced</li></ul> |
+| <ul><li>Thick client on clinic PCs</li><li>On-prem application server and SQL database</li><li>Database in scope for migration</li><li>Vendor SaaS in 12 to 18 months</li></ul> | <ul><li>Rehost the application server and database</li><li>Replace with the vendor SaaS later</li></ul> | <ul><li>Azure Virtual Machines</li><li>SQL Server on Azure VMs</li><li>Vendor SaaS</li></ul> | <ul><li>In scope, minimal change</li><li>No big investment in a system about to be replaced</li><li>Server and database stay together, low latency</li></ul> |
 
 ### 1.8 PHIPA and patient data
 
@@ -192,9 +192,9 @@ ms.date: 2026-12-01
 
 **1.7 Scheduling and billing**
 
-- **Retain, then Replace**
-- Vendor SaaS in 12 to 18 months
-- Avoid migrating twice
+- **Rehost, then Replace**
+- Azure VMs, SQL Server on Azure VMs, then vendor SaaS
+- In scope, minimal change, SaaS in 12 to 18 months
 
 **1.8 PHIPA and patient data**
 
