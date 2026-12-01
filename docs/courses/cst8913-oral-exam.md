@@ -31,7 +31,8 @@ ms.date: 2026-11-30
 
 - Data center and infrastructure
   - **Single data center** at head office
-  - 8 VMware ESXi hosts, one shared SAN
+  - 8 VMware ESXi hosts
+  - One shared SAN
   - **~120 VMs**, Windows and Linux
   - Backup via tape plus nightly disk-to-disk
 - Network
@@ -47,8 +48,11 @@ ms.date: 2026-11-30
 
 - EMR
   - Vendor-provided, hosted on-premises
-  - 4 Windows app servers and 2 SQL Server cluster nodes
-  - Used by all clinics, **critical 24x7**
+  - 4 Windows app servers
+  - 2 SQL Server cluster nodes
+  - Integrated with lab systems and billing
+  - Used by all clinics
+  - **Critical 24x7**
   - <mark class="kb-memorize">**RPO < 1 hour** and **RTO < 2 hours**</mark>
 - PACS
   - X-rays, ultrasounds and other imaging
@@ -58,8 +62,9 @@ ms.date: 2026-11-30
   - Legacy SharePoint 2013 farm
   - File servers with shared drives for each department
 - Public website and patient portal
-  - Website hosted by an external provider
-  - Portal in PHP and MySQL on a **single VM**, built 8 years ago
+  - Hosted by an external web hosting provider
+  - Portal in PHP and MySQL on a **single VM**
+  - Built 8 years ago
   - **Performance issues** at peak, evenings and weekends
 - Scheduling and billing
   - Thick client on clinic PCs
@@ -86,6 +91,9 @@ ms.date: 2026-11-30
   - 1 security analyst
   - 2 application support specialists
 - **Fragmented monitoring** tools
+  - Servers
+  - Network
+  - Application logs
 - Most processes are **manual**
   - DR tests
   - Patch cycles
@@ -101,10 +109,13 @@ ms.date: 2026-11-30
   - Rising power and cooling costs
 - Improve availability and resilience
   - Single data center is a **single point of failure**
-  - Limited DR, **no secondary site** for failover
+  - Limited DR
+  - **No secondary site** for failover
 - Enable innovation
   - Analytics for patient outcomes
   - Mobile apps for patients
+    - Appointment reminders
+    - Telehealth
 - Standardize and simplify IT
   - Fewer technologies and custom scripts
   - Infrastructure as Code and automated deployments
@@ -116,7 +127,10 @@ ms.date: 2026-11-30
 - **Decommission** the on-premises data center
 - **High availability** for EMR and the patient portal
 - Modernize the patient portal to cloud-native
-- Centralized logging, monitoring and security controls
+- Centralized
+  - Logging
+  - Monitoring
+  - Security controls
 - Backup and DR across regions, **still within Canada**
 
 #### 2.3 Scope
@@ -142,7 +156,8 @@ ms.date: 2026-11-30
 - Third-party EMR vendor
   - Supports EMR on-premises or on **IaaS VMs only**
   - No SaaS option yet
-  - Must be involved in migration and testing, charges fees
+  - Must be involved in migration and performance testing
+  - Charges consulting fees
 - Network connectivity
   - Clinics need **fast and reliable** access to EMR
   - VPN or ExpressRoute for hybrid connectivity
@@ -158,8 +173,11 @@ ms.date: 2026-11-30
 #### 4.1 Landing zone approach
 
 - Multiple subscriptions, **Prod** and **Non-prod**
-- <mark class="kb-memorize">**Hub-and-spoke** network</mark>
-- Centralized security, identity and logging
+- <mark class="kb-memorize">**Hub-and-spoke** or VNet peering model</mark>
+- Centralized
+  - Security
+  - Identity
+  - Logging
 
 #### 4.2 Identity and access
 
@@ -211,7 +229,9 @@ ms.date: 2026-11-30
 
 - Encryption at rest and in transit
 - Key management with **Key Vault**
-- Logging, **SIEM** and alerting
+- Logging
+- **SIEM** integration
+- Alerting
 - Guardrails
   - Naming
   - Tagging
@@ -221,7 +241,10 @@ ms.date: 2026-11-30
 
 - **Infrastructure as Code**, Bicep or Terraform
 - Automated pipelines for application updates
-- Automated patching, scaling and monitoring alerts
+- Automated
+  - Patching
+  - Scaling
+  - Monitoring alerts
 
 ### 5 Migration Phases
 
@@ -236,7 +259,7 @@ ms.date: 2026-11-30
 
 #### 5.2 Landing zone and foundation
 
-- Foundation
+- Build
   - Identity
   - Networking
   - Security baseline
