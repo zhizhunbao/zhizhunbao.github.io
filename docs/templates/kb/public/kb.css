@@ -359,3 +359,4 @@ html.kb-reading body { padding-bottom: 50vh; }
 /* numbered lists without bullets: wrap the list in <div class="kb-numbered"> when each item already starts with its own number (since 2026-12-01) */
 .content .kb-numbered ul { list-style: none; padding-inline-start: 0; }
 .content .kb-numbered ul ul { padding-inline-start: 1.5em; }
+.content .kb-numbered ul ul ul { list-style: disc; padding-inline-start: 2.5em; }

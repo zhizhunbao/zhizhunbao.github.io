@@ -14,110 +14,110 @@ ms.date: 2026-11-30
 
 - **1 Current State**
   - 1.1 Organization
-    - 1.1.1 Ottawa HQ
-    - 1.1.2 18 clinics
-    - 1.1.3 ~900 staff
-    - 1.1.4 Acquisitions
+    - Ottawa HQ
+    - 18 clinics
+    - ~900 staff
+    - Acquisitions
   - 1.2 Infrastructure
-    - 1.2.1 Data center
-    - 1.2.2 Network
-    - 1.2.3 Backup
+    - Data center
+    - Network
+    - Backup
   - 1.3 Identity
-    - 1.3.1 Two AD domains
-    - 1.3.2 Partial SSO
+    - Two AD domains
+    - Partial SSO
   - 1.4 Applications
-    - 1.4.1 EMR
-    - 1.4.2 PACS
-    - 1.4.3 Intranet
-    - 1.4.4 Patient portal
-    - 1.4.5 Scheduling and billing
+    - EMR
+    - PACS
+    - Intranet
+    - Patient portal
+    - Scheduling and billing
   - 1.5 Security issues
-    - 1.5.1 Patching
-    - 1.5.2 Segmentation
-    - 1.5.3 Manual provisioning
+    - Patching
+    - Segmentation
+    - Manual provisioning
   - 1.6 Operations
-    - 1.6.1 8-person IT team
-    - 1.6.2 Fragmented monitoring
-    - 1.6.3 Manual processes
+    - 8-person IT team
+    - Fragmented monitoring
+    - Manual processes
 - **2 Business Drivers and Goals**
   - 2.1 Cost and data center risk
-    - 2.1.1 Decommission the data center
+    - Decommission the data center
   - 2.2 Availability and resilience
-    - 2.2.1 High availability
-    - 2.2.2 Backup and DR
+    - High availability
+    - Backup and DR
   - 2.3 Innovation
-    - 2.3.1 Analytics
-    - 2.3.2 Mobile apps
-    - 2.3.3 Modern patient portal
+    - Analytics
+    - Mobile apps
+    - Modern patient portal
   - 2.4 Standardize and simplify
-    - 2.4.1 IaC
-    - 2.4.2 Centralized logging and security
+    - IaC
+    - Centralized logging and security
 - **3 Constraints and Challenges**
   - 3.1 Data residency and compliance
-    - 3.1.1 PHIPA
-    - 3.1.2 Privacy officer
-    - 3.1.3 Audit logging
+    - PHIPA
+    - Privacy officer
+    - Audit logging
   - 3.2 Downtime
-    - 3.2.1 EMR cutover at most 2 hours
+    - EMR cutover at most 2 hours
   - 3.3 EMR vendor
-    - 3.3.1 On-prem or IaaS VMs only
+    - On-prem or IaaS VMs only
   - 3.4 Clinic connectivity
-    - 3.4.1 Fast and reliable EMR access
+    - Fast and reliable EMR access
   - 3.5 Skill gaps
-    - 3.5.1 Limited cloud experience
+    - Limited cloud experience
   - 3.6 Scope
-    - 3.6.1 What moves now
-    - 3.6.2 What later or retired
+    - What moves now
+    - What later or retired
 - **4 Target Cloud Architecture**
   - 4.1 Landing zone approach
-    - 4.1.1 Prod and non-prod subscriptions
-    - 4.1.2 Hub-and-spoke or peering
-    - 4.1.3 Centralized security, identity and logging
+    - Prod and non-prod subscriptions
+    - Hub-and-spoke or peering
+    - Centralized security, identity and logging
   - 4.2 Identity and access
-    - 4.2.1 Entra ID as primary identity provider
-    - 4.2.2 Hybrid identity with on-prem AD
-    - 4.2.3 RBAC for admins and apps
+    - Entra ID as primary identity provider
+    - Hybrid identity with on-prem AD
+    - RBAC for admins and apps
   - 4.3 Networking
-    - 4.3.1 Site-to-site VPN or private dedicated connectivity
-    - 4.3.2 Firewalls and NSGs
-    - 4.3.3 Segmentation between web, app and data tiers
+    - Site-to-site VPN or private dedicated connectivity
+    - Firewalls and NSGs
+    - Segmentation between web, app and data tiers
   - 4.4 Application strategies (6/7 Rs)
-    - 4.4.1 EMR: Rehost, later Refactor reporting
-    - 4.4.2 Patient portal: Refactor or Rebuild
-    - 4.4.3 File servers and intranet: Replatform
-    - 4.4.4 Legacy low-value apps: Retire
+    - EMR: Rehost, later Refactor reporting
+    - Patient portal: Refactor or Rebuild
+    - File servers and intranet: Replatform
+    - Legacy low-value apps: Retire
   - 4.5 Data, backup and DR
-    - 4.5.1 Cloud-native backup and snapshots
-    - 4.5.2 Geo-redundant storage across Canadian regions
-    - 4.5.3 RPO and RTO per workload
+    - Cloud-native backup and snapshots
+    - Geo-redundant storage across Canadian regions
+    - RPO and RTO per workload
   - 4.6 Security and governance
-    - 4.6.1 Encryption at rest and in transit
-    - 4.6.2 Key Vault
-    - 4.6.3 Logging, SIEM and alerting
-    - 4.6.4 Guardrails: naming, tagging, allowed regions
+    - Encryption at rest and in transit
+    - Key Vault
+    - Logging, SIEM and alerting
+    - Guardrails: naming, tagging, allowed regions
   - 4.7 Operations and automation
-    - 4.7.1 IaC: Bicep or Terraform
-    - 4.7.2 Automated pipelines for app updates
-    - 4.7.3 Automated patching, scaling and alerts
+    - IaC: Bicep or Terraform
+    - Automated pipelines for app updates
+    - Automated patching, scaling and alerts
 - **5 Migration Phases**
   - 5.1 Assessment and discovery
-    - 5.1.1 Inventory workloads, dependencies and data flows
-    - 5.1.2 Classify apps (6/7 Rs)
-    - 5.1.3 Identify technical and business risks
+    - Inventory workloads, dependencies and data flows
+    - Classify apps (6/7 Rs)
+    - Identify technical and business risks
   - 5.2 Landing zone and foundation
-    - 5.2.1 Identity, networking, security baseline, subscriptions
-    - 5.2.2 Clinic-to-cloud connectivity
+    - Identity, networking, security baseline, subscriptions
+    - Clinic-to-cloud connectivity
   - 5.3 Pilot migrations
-    - 5.3.1 Non-critical apps first
-    - 5.3.2 Validate performance, monitoring and backup
+    - Non-critical apps first
+    - Validate performance, monitoring and backup
   - 5.4 Core workload migrations
-    - 5.4.1 EMR and database with planned cutover
-    - 5.4.2 PACS storage and archive
-    - 5.4.3 Patient portal modernized
+    - EMR and database with planned cutover
+    - PACS storage and archive
+    - Patient portal modernized
   - 5.5 Optimization and decommission
-    - 5.5.1 Right-size and autoscale
-    - 5.5.2 Cost optimization
-    - 5.5.3 Decommission on-prem workloads and hardware
+    - Right-size and autoscale
+    - Cost optimization
+    - Decommission on-prem workloads and hardware
 
 </div>
 
