@@ -120,45 +120,64 @@ ms.date: 2026-11-30
 
 - Availability
   - Single data center is a single point of failure
+    - Fix: high availability for EMR and the patient portal, DR to a second Canadian region
   - Backups offsite, but no secondary site for failover
+    - Fix: cloud-native backup, geo-redundant storage across Canadian regions
 - Security
   - Inconsistent patching of servers
+    - Fix: automated patching
   - Limited network segmentation inside the data center
+    - Fix: separate web, app and data tiers with firewalls and NSGs
   - Manual user provisioning and deprovisioning
+    - Fix: Entra ID with RBAC
 - Cost
   - SAN near end-of-life
+    - Fix: move the data to cloud storage instead of buying a new SAN
   - Expensive hardware and support contract renewals
+    - Fix: decommission the on-premises data center
   - Rising power and cooling costs
+    - Fix: decommission the data center, right-size and autoscale in the cloud
 - Operations
   - Fragmented monitoring tools
+    - Fix: centralized logging, monitoring and SIEM in the landing zone
   - Manual DR tests, patch cycles and backup verification
+    - Fix: Infrastructure as Code, pipelines and automated alerts
   - Environment still fragmented after acquisitions
+    - Fix: one landing zone with guardrails for naming, tagging and regions
 - Identity
   - Many users still have separate local accounts in legacy apps
+    - Fix: Entra ID as the primary identity provider, hybrid with on-premises AD
 - Performance
   - Patient portal on a single VM is slow at peak, evenings and weekends
+    - Fix: refactor or rebuild as a cloud-native web app with a managed database
 
 #### 3.2 Constraints
 
 - Data residency and compliance
   - All patient data must remain in Canada (PHIPA)
+    - Meet: Canadian regions only, enforced by the allowed-regions guardrail
   - The privacy officer must approve the migration plan
+    - Meet: sign-off in Phase 1, before any patient data moves
   - Detailed logging of all access to patient data, yearly third-party security audit
+    - Meet: central logging and SIEM, encryption, Key Vault
 - Downtime limits
   - EMR: at most 2 hours planned downtime for cutover
+    - Meet: continuous replication, a test migration first, an off-hours cutover with a rollback plan
   - Patient portal: longer windows are fine, overnight or weekend
 - Third-party EMR vendor
   - Supports only on-premises or IaaS VMs, no SaaS option yet
+    - Meet: rehost EMR on IaaS VMs first
   - Must take part in migration and performance testing, charges consulting fees
+    - Meet: book the vendor for the pilot and the cutover tests
 
 #### 3.3 Challenges
 
 - Network connectivity
   - Clinics need fast and reliable access to EMR
-  - Options: VPN, ExpressRoute or Direct Connect
+    - Fix: site-to-site VPN or ExpressRoute from the clinics into the hub
 - Skill gaps
   - IT team has limited cloud experience
-  - Training needed on Infrastructure as Code, automation and cloud security
+    - Fix: training on Infrastructure as Code, automation and cloud security, then learn on pilot migrations
 
 ### 4 Target Cloud Architecture
 
@@ -171,11 +190,9 @@ ms.date: 2026-11-30
     - Hub-and-spoke or VNet peering
   - Central controls
     - Security, identity and logging in one place
-    - Solves: fragmented environment and monitoring
 - Identity and access
   - Cloud identity
     - Entra ID as the primary identity provider
-    - Solves: separate local accounts in legacy apps
   - Hybrid identity
     - Integrate with on-premises AD for a while
   - RBAC
@@ -187,7 +204,6 @@ ms.date: 2026-11-30
     - Filter traffic in the cloud
   - Tier segmentation
     - Separate web, app and data tiers
-    - Solves: limited network segmentation
 - Security and governance
   - Encryption
     - At rest and in transit
@@ -197,7 +213,6 @@ ms.date: 2026-11-30
     - SIEM integration and alerting
   - Guardrails
     - Naming, tagging, allowed regions
-    - Meets: patient data must stay in Canada
 - Operations and automation
   - IaC
     - Bicep, Terraform or CloudFormation for network, resource groups, policies and app infrastructure
@@ -205,31 +220,25 @@ ms.date: 2026-11-30
     - Automated application updates
   - Automation
     - Patching, scaling and monitoring alerts
-    - Solves: inconsistent patching and manual processes
 
 #### 4.2 Workloads
 
 - Application strategies (6/7 Rs)
   - EMR
     - Rehost first, later refactor parts such as reporting to PaaS
-    - Meets: the vendor supports only on-premises or IaaS VMs
   - Patient portal
     - Refactor or Rebuild as a cloud-native web app with a managed database
-    - Solves: slow at peak on a single VM
   - File servers and intranet
     - Replatform to cloud file services or SharePoint Online
   - Legacy low-value apps
     - Retire instead of migrating
-    - Supports: fewer technologies to run
 - Data, backup and DR
   - Backup
     - Cloud-native backup and snapshots
   - Geo-redundancy
     - Storage across Canadian regions for DR
-    - Solves: no secondary site for failover
   - RPO and RTO
     - Defined per workload, design follows them
-    - Meets: EMR needs RPO < 1 hour and RTO < 2 hours
 
 ### 5 Migration Phases
 
