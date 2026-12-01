@@ -30,7 +30,7 @@ ms.date: 2026-12-01
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
-| <ul><li>Vendor supports on-prem or IaaS VMs only</li><li>Critical 24x7, used by all clinics</li><li>RPO under 1 hour, RTO under 2 hours</li><li>At most 2 hours of downtime for cutover</li></ul> | <ul><li>Rehost</li><li>Later, Refactor reporting to PaaS</li></ul> | <ul><li>Azure Migrate</li><li>Azure Virtual Machines</li><li>SQL Server on Azure VMs</li><li>Azure Site Recovery</li></ul> | <ul><li>No code change, so the vendor still supports it</li><li>Continuous replication keeps the cutover short</li><li>Replica in Canada East meets RPO and RTO</li></ul> |
+| <ul><li>Critical 24x7, used by all clinics</li><li>RPO under 1 hour, RTO under 2 hours</li><li>At most 2 hours of downtime for cutover</li><li>Vendor supports on-prem or IaaS VMs only</li><li>Vendor in migration and performance testing, consulting fees</li></ul> | <ul><li>Rehost</li><li>Later, Refactor reporting to PaaS</li></ul> | <ul><li>Azure Migrate</li><li>Azure Virtual Machines</li><li>SQL Server on Azure VMs</li><li>Availability zones</li><li>Azure Load Balancer</li><li>Azure Site Recovery</li></ul> | <ul><li>No code change, so the vendor still supports it</li><li>Continuous replication keeps the cutover short</li><li>Availability zones and load balancer keep it highly available</li><li>Replica in Canada East meets RPO and RTO</li><li>RPO = maximum data loss, RTO = maximum time to restore</li></ul> |
 
 ### 1.4 PACS
 
@@ -54,7 +54,7 @@ ms.date: 2026-12-01
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
-| <ul><li>Single VM, single point of failure</li><li>Slow at peak times, evenings and weekends</li><li>Needs to become scalable and cloud-native</li></ul> | <ul><li>Refactor</li></ul> | <ul><li>Azure App Service</li><li>Autoscale</li><li>Azure Database for MySQL</li></ul> | <ul><li>Scales out at peak, scales in after</li><li>Managed PaaS, no OS to patch</li><li>Longer maintenance windows allowed, overnight or weekend</li></ul> |
+| <ul><li>Single VM, single point of failure</li><li>Slow at peak times, evenings and weekends</li><li>Needs to become scalable and cloud-native</li></ul> | <ul><li>Refactor</li></ul> | <ul><li>Azure App Service</li><li>Autoscale</li><li>Azure Database for MySQL</li></ul> | <ul><li>Scales out at peak, scales in after</li><li>No single VM, high availability</li><li>Managed PaaS, no OS to patch</li><li>Longer maintenance windows allowed, overnight or weekend</li></ul> |
 
 ### 1.7 Scheduling and billing
 
@@ -70,7 +70,7 @@ ms.date: 2026-12-01
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
-| <ul><li>Patient data must stay in Canada</li><li>Strong access controls and auditing</li><li>Logging of all access to patient data</li><li>Yearly third-party security audit</li></ul> | <ul><li>Governance guardrails before migration</li></ul> | <ul><li>Azure Policy</li><li>Azure RBAC</li><li>Log Analytics workspace</li><li>Microsoft Sentinel</li></ul> | <ul><li>Other regions are denied</li><li>Least privilege</li><li>One audit trail as evidence</li></ul> |
+| <ul><li>Patient data must stay in Canada</li><li>Strong access controls and auditing</li><li>Yearly third-party security audit</li><li>Migration plan approved by the privacy officer</li><li>Logging of all access to patient data</li></ul> | <ul><li>Governance guardrails before migration</li></ul> | <ul><li>Azure RBAC</li><li>Azure Key Vault</li><li>Log Analytics workspace</li><li>Microsoft Sentinel</li><li>Azure Policy for allowed regions, tags and naming</li></ul> | <ul><li>Least privilege</li><li>Encryption at rest and in transit</li><li>One audit trail as evidence</li><li>Other regions are denied</li><li>Evidence for the privacy officer</li></ul> |
 
 ### 1.9 Patching and segmentation
 
@@ -136,6 +136,14 @@ ms.date: 2026-12-01
 
 ## 5. Migration Phases
 
+The five phases, in order:
+
+1. Assessment & Discovery
+2. Landing Zone & Foundation
+3. Pilot Migrations
+4. Core Workload Migrations
+5. Optimization & Decommission
+
 ### 5.1 Assessment
 
 **Question:** How would you **assess the 120 VMs** before migrating?
@@ -170,10 +178,10 @@ ms.date: 2026-12-01
 
 **1.3 EMR**
 
-- Vendor supports on-prem or IaaS VMs only; Critical 24x7, used by all clinics; RPO under 1 hour, RTO under 2 hours; At most 2 hours of downtime for cutover
+- Critical 24x7, used by all clinics; RPO under 1 hour, RTO under 2 hours; At most 2 hours of downtime for cutover; Vendor supports on-prem or IaaS VMs only; Vendor in migration and performance testing, consulting fees
 - **Rehost; Later, Refactor reporting to PaaS**
-- Azure Migrate; Azure Virtual Machines; SQL Server on Azure VMs; Azure Site Recovery
-- No code change, so the vendor still supports it; Continuous replication keeps the cutover short; Replica in Canada East meets RPO and RTO
+- Azure Migrate; Azure Virtual Machines; SQL Server on Azure VMs; Availability zones; Azure Load Balancer; Azure Site Recovery
+- No code change, so the vendor still supports it; Continuous replication keeps the cutover short; Availability zones and load balancer keep it highly available; Replica in Canada East meets RPO and RTO; RPO = maximum data loss, RTO = maximum time to restore
 
 **1.4 PACS**
 
@@ -194,7 +202,7 @@ ms.date: 2026-12-01
 - Single VM, single point of failure; Slow at peak times, evenings and weekends; Needs to become scalable and cloud-native
 - **Refactor**
 - Azure App Service; Autoscale; Azure Database for MySQL
-- Scales out at peak, scales in after; Managed PaaS, no OS to patch; Longer maintenance windows allowed, overnight or weekend
+- Scales out at peak, scales in after; No single VM, high availability; Managed PaaS, no OS to patch; Longer maintenance windows allowed, overnight or weekend
 
 **1.7 Scheduling and billing**
 
@@ -205,10 +213,10 @@ ms.date: 2026-12-01
 
 **1.8 PHIPA and patient data**
 
-- Patient data must stay in Canada; Strong access controls and auditing; Logging of all access to patient data; Yearly third-party security audit
+- Patient data must stay in Canada; Strong access controls and auditing; Yearly third-party security audit; Migration plan approved by the privacy officer; Logging of all access to patient data
 - **Governance guardrails before migration**
-- Azure Policy; Azure RBAC; Log Analytics workspace; Microsoft Sentinel
-- Other regions are denied; Least privilege; One audit trail as evidence
+- Azure RBAC; Azure Key Vault; Log Analytics workspace; Microsoft Sentinel; Azure Policy for allowed regions, tags and naming
+- Least privilege; Encryption at rest and in transit; One audit trail as evidence; Other regions are denied; Evidence for the privacy officer
 
 **1.9 Patching and segmentation**
 
@@ -258,6 +266,14 @@ ms.date: 2026-12-01
 - **Landing zone**
 - Azure landing zone accelerator; Management groups; Prod and Non-prod subscriptions; Hub-and-spoke virtual networks
 - Guardrails before workloads; Repeatable through code; Platform landing zone shared, application landing zones per workload
+
+**Migration phases**
+
+1. Assessment & Discovery
+2. Landing Zone & Foundation
+3. Pilot Migrations
+4. Core Workload Migrations
+5. Optimization & Decommission
 
 **5.1 Assessment**
 
