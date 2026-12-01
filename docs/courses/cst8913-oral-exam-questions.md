@@ -10,7 +10,7 @@ ms.date: 2026-12-01
 
 ### 1.1 SAN and the single data center
 
-**Question:** The SAN is near end of life, and the single data center has no secondary site. What would you recommend?
+**Question:** The **SAN is near end of life**, and the single data center has **no secondary site**. What would you recommend?
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -18,7 +18,7 @@ ms.date: 2026-12-01
 
 ### 1.2 Identity
 
-**Question:** MapleCare has two AD domains, local accounts in legacy apps, and manual provisioning. What would you recommend?
+**Question:** MapleCare has **two AD domains**, **local accounts** in legacy apps, and **manual provisioning**. What would you recommend?
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -26,7 +26,7 @@ ms.date: 2026-12-01
 
 ### 1.3 EMR
 
-**Question:** The EMR vendor supports IaaS VMs only, and the EMR needs RPO under 1 hour and RTO under 2 hours. What would you recommend?
+**Question:** The EMR vendor supports **IaaS VMs only**, and the EMR needs **RPO under 1 hour** and **RTO under 2 hours**. What would you recommend?
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -34,7 +34,7 @@ ms.date: 2026-12-01
 
 ### 1.4 PACS
 
-**Question:** PACS holds about 120 TB of images, and older images are rarely accessed. What would you recommend?
+**Question:** PACS holds about **120 TB** of images, and older images are **rarely accessed**. What would you recommend?
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -42,7 +42,7 @@ ms.date: 2026-12-01
 
 ### 1.5 Intranet and file servers
 
-**Question:** The intranet is SharePoint 2013, and departments use file servers. What would you recommend?
+**Question:** The intranet is **SharePoint 2013**, and departments use **file servers**. What would you recommend?
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -50,7 +50,7 @@ ms.date: 2026-12-01
 
 ### 1.6 Patient portal
 
-**Question:** The patient portal runs on a single VM and is slow at peak times. What would you recommend?
+**Question:** The patient portal runs on a **single VM** and is **slow at peak times**. What would you recommend?
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -58,7 +58,7 @@ ms.date: 2026-12-01
 
 ### 1.7 Scheduling and billing
 
-**Question:** The scheduling and billing vendor will offer SaaS in 12 to 18 months. What would you recommend?
+**Question:** The scheduling and billing vendor will offer **SaaS in 12 to 18 months**. What would you recommend?
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -66,7 +66,7 @@ ms.date: 2026-12-01
 
 ### 1.8 PHIPA and patient data
 
-**Question:** Under PHIPA, patient data must stay in Canada and every access must be logged. What would you recommend?
+**Question:** Under **PHIPA**, patient data must **stay in Canada** and every access must be **logged**. What would you recommend?
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -74,7 +74,7 @@ ms.date: 2026-12-01
 
 ### 1.9 Patching and segmentation
 
-**Question:** Patching is inconsistent, and the network has little segmentation. What would you recommend?
+**Question:** **Patching is inconsistent**, and the network has **little segmentation**. What would you recommend?
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -82,7 +82,7 @@ ms.date: 2026-12-01
 
 ### 1.10 Monitoring and manual processes
 
-**Question:** Monitoring tools are fragmented, and most processes are manual. What would you recommend?
+**Question:** **Monitoring tools are fragmented**, and most processes are **manual**. What would you recommend?
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -92,7 +92,7 @@ ms.date: 2026-12-01
 
 ### 2.1 Business drivers
 
-**Question:** Why does MapleCare want to move to the cloud?
+**Question:** Why does MapleCare want to **move to the cloud**?
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -100,7 +100,7 @@ ms.date: 2026-12-01
 
 ### 2.2 Scope
 
-**Question:** Why not move everything at once, and what stays out of scope?
+**Question:** Why not move **everything at once**, and what stays **out of scope**?
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -110,7 +110,7 @@ ms.date: 2026-12-01
 
 ### 3.1 Clinics and the network
 
-**Question:** The 18 clinics need fast, reliable access to the EMR. What would you recommend?
+**Question:** The **18 clinics** need **fast, reliable access** to the EMR. What would you recommend?
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -118,7 +118,7 @@ ms.date: 2026-12-01
 
 ### 3.2 Skill gaps
 
-**Question:** The IT team has limited cloud skills. What would you recommend?
+**Question:** The IT team has **limited cloud skills**. What would you recommend?
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -128,7 +128,7 @@ ms.date: 2026-12-01
 
 ### 4.1 Before any workload moves
 
-**Question:** What would you build before migrating any workload?
+**Question:** What would you build **before migrating any workload**?
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -138,7 +138,7 @@ ms.date: 2026-12-01
 
 ### 5.1 Assessment
 
-**Question:** How would you assess the 120 VMs before migrating?
+**Question:** How would you **assess the 120 VMs** before migrating?
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -146,7 +146,7 @@ ms.date: 2026-12-01
 
 ### 5.2 Cost after migration
 
-**Question:** How would you control cost after migration?
+**Question:** How would you **control cost** after migration?
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
