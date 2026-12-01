@@ -26,6 +26,8 @@
 // question and each answer item), skipping the "Answer:" label and every line with Chinese in it. audio.json's
 // "sections" maps its section number to one MP3 per line read. A page with two or more of them gets a "Play questions"
 // button beside "Play all" that reads only these units, in page order (since 2026-12-01).
+// Numbered trees (since 2026-12-01, CST8913 Case Tree): a <div class="kb-numbered"> is one unit; its button sits beside
+// the heading right before it, and it reads the tree's own h3 and h4 headings and every list line, in page order.
 
 const LABEL = '🔊 Read aloud'
 const ALL = '▶︎ Play all'
@@ -126,6 +128,15 @@ function voice() {
 function linesOf(quote) {
   if (quote._lines) return quote._lines
   if (quote.tagName === 'TABLE') return (quote._lines = [...quote.tBodies[0].rows])
+  if (quote.classList.contains('kb-numbered')) {
+    const out = []
+    for (const c of quote.children) {
+      const h = c.matches('h3, h4') ? c : c.querySelector(':scope > h3, :scope > h4')
+      if (h) out.push(h)
+      else if (/^(UL|OL)$/.test(c.tagName)) out.push(...linesIn([{ children: [c] }]))
+    }
+    return (quote._lines = out)
+  }
   if (quote.classList.contains('kb-qa')) return (quote._lines = linesIn([quote]).filter((l) => { const t = textOf(l); return t && t !== 'Answer:' && !CJK.test(t) }))
   return (quote._lines = linesIn([quote]))
 }
@@ -369,6 +380,15 @@ function headingOf(el) {
 }
 const sectionOf = (el) => headingOf(el)?.number || null
 
+// a numbered tree's title: the heading right before it, numbered or not (e.g. "0. Case Tree"), read by the browser
+function treeTitle(tree) {
+  for (let n = tree.previousElementSibling; n; n = n.previousElementSibling) {
+    const h = n.matches('h2, h3') ? n : n.querySelector('h2, h3')
+    if (h) return { el: h, src: null, text: h.textContent.trim() }
+  }
+  return null
+}
+
 // the section title as a reading step: its recording (audio.json "headings", by section number) or its English text
 function titleStep(unit, rec) {
   const h = headingOf(unit)
@@ -395,7 +415,7 @@ export async function readAloud(body) {
   loopToggle = null
   const hasSpeech = 'speechSynthesis' in window
   if (hasSpeech) speechSynthesis.getVoices() // starts loading the voice list before the first click
-  const quotes = [...[...body.querySelectorAll('blockquote')].filter((q) => isEnglish(q.innerText)), ...qaUnits(body)]
+  const quotes = [...[...body.querySelectorAll('blockquote')].filter((q) => isEnglish(q.innerText)), ...qaUnits(body), ...body.querySelectorAll('.kb-numbered')]
     .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
   const tables = [...body.querySelectorAll('table')].filter((t) => (isStepTable(t) || isIssueTable(t)) && t.tBodies[0]?.rows.length)
   if (!quotes.length && !tables.length) return
@@ -433,14 +453,15 @@ export async function readAloud(body) {
     const files = rec?.sections[sectionOf(q)]
     if (Array.isArray(files)) q._audio = files.map((f) => new URL(f, rec.base).href)
   }
-  for (const q of quotes) q._heading = titleStep(q, rec)
+  for (const q of quotes) q._heading = q.classList.contains('kb-numbered') ? treeTitle(q) : titleStep(q, rec)
   const playable = quotes.filter((q) => q._audio || hasSpeech)
   for (const quote of playable) {
     const b = makeButton(LABEL, 'kb-speak', () => start(b, LABEL, [quote]))
     place(b, quote)
   }
   if (playable.length > 1) {
-    const all = makeButton(ALL, 'kb-speak kb-speak-all', () => start(all, ALL, playable))
+    // a numbered tree keeps its own button only; "Play all" reads the page's sections
+    const all = makeButton(ALL, 'kb-speak kb-speak-all', () => start(all, ALL, playable.filter((q) => !q.classList.contains('kb-numbered'))))
     toolbar().append(all)
     // audio.json "priority": section numbers, most important first; the button plays those sections in that order
     const order = (rec?.priority || []).map((n) => playable.find((q) => sectionOf(q) === n)).filter(Boolean)
