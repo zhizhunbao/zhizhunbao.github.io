@@ -289,8 +289,10 @@ ms.date: 2026-11-30
     - **Rehost** first, later refactor parts such as reporting to PaaS
   - PACS
     - **Replatform** the storage and archive to **Blob Storage** with **Hot, Cool and Archive tiers**
-  - File servers and intranet
-    - **Replatform** to cloud file services or **SharePoint Online**
+  - File servers
+    - **Replatform** to Azure Files
+  - Intranet
+    - **Replace** with **SharePoint Online**, a SaaS
   - Patient portal
     - **Refactor or Rebuild** as a cloud-native web app with a managed database
   - Scheduling and billing
@@ -830,7 +832,8 @@ ms.date: 2026-11-30
     - Hot, Cool, Archive tiers
     - Lifecycle management
   - Why: 120 TB and growing, old images rarely accessed
-- **Intranet**: SharePoint Online
+- **Intranet**: Replace
+  - SharePoint Online, a SaaS
 - **File servers**: Replatform
   - Azure Files
 - **Patient Portal**: Refactor / Rebuild
