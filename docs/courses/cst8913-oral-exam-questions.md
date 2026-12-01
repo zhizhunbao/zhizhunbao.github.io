@@ -144,15 +144,15 @@ ms.date: 2026-12-01
 
 ## 5. Migration Phases
 
-The five phases, in order:
+### 5.1 Migration phases
 
-1. Assessment & Discovery
-2. Landing Zone & Foundation
-3. Pilot Migrations
-4. Core Workload Migrations
-5. Optimization & Decommission
+**Question:** Walk me through the **migration phases**.
 
-### 5.1 Assessment
+| Problem | Recommend | Azure | Why |
+|---|---|---|---|
+| <ul><li>Most workloads move over 24 to 30 months</li><li>Not everything moves at once</li></ul> | <ul><li>Assessment & Discovery</li><li>Landing Zone & Foundation</li><li>Pilot Migrations</li><li>Core Workload Migrations</li><li>Optimization & Decommission</li></ul> | <ul><li>Azure Migrate assessment</li><li>Azure landing zone accelerator</li><li>Azure Migrate test migration</li><li>Azure Migrate replication and cutover</li><li>Azure Advisor</li></ul> | <ul><li>Know what you have</li><li>Guardrails first</li><li>Learn on non-critical apps</li><li>Careful cutover for EMR, PACS, portal</li><li>Right-size, then shut down on-prem</li></ul> |
+
+### 5.2 Assessment
 
 **Question:** How would you **assess the 120 VMs** before migrating?
 
@@ -160,7 +160,7 @@ The five phases, in order:
 |---|---|---|---|
 | <ul><li>About 120 VMs, fragmented from acquisitions</li><li>Dependencies unknown</li></ul> | <ul><li>Discover and assess</li></ul> | <ul><li>Azure Migrate appliance</li><li>Assessment</li><li>Dependency analysis</li></ul> | <ul><li>Readiness for Azure</li><li>Right size and monthly cost</li><li>Dependent servers move in the same wave</li></ul> |
 
-### 5.2 Cost after migration
+### 5.3 Cost after migration
 
 **Question:** How would you **control cost** after migration?
 
@@ -292,22 +292,21 @@ The five phases, in order:
 
 ### 5. Migration Phases
 
-**Migration phases**
+**5.1 Migration phases**
 
-1. Assessment & Discovery
-2. Landing Zone & Foundation
-3. Pilot Migrations
-4. Core Workload Migrations
-5. Optimization & Decommission
+- Most workloads move over 24 to 30 months; Not everything moves at once
+- **Assessment & Discovery; Landing Zone & Foundation; Pilot Migrations; Core Workload Migrations; Optimization & Decommission**
+- Azure Migrate assessment; Azure landing zone accelerator; Azure Migrate test migration; Azure Migrate replication and cutover; Azure Advisor
+- Know what you have; Guardrails first; Learn on non-critical apps; Careful cutover for EMR, PACS, portal; Right-size, then shut down on-prem
 
-**5.1 Assessment**
+**5.2 Assessment**
 
 - About 120 VMs, fragmented from acquisitions; Dependencies unknown
 - **Discover and assess**
 - Azure Migrate appliance; Assessment; Dependency analysis
 - Readiness for Azure; Right size and monthly cost; Dependent servers move in the same wave
 
-**5.2 Cost after migration**
+**5.3 Cost after migration**
 
 - Resources sized for on-prem peaks; Cloud spending can grow unnoticed
 - **Optimize**
