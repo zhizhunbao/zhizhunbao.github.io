@@ -135,7 +135,7 @@ ms.date: 2026-11-30
   - Non-critical internal tools and legacy apps
   - Very old archive data
 
-### 3 Problems, Constraints, Challenges and Solutions
+### 3 Problems, Constraints and Challenges
 
 #### 3.1 Problems
 
@@ -185,72 +185,6 @@ ms.date: 2026-11-30
 - Skill gaps
   - IT team has **limited cloud experience**
 
-#### 3.4 Solves
-
-- <mark class="kb-memorize">Single data center is a single point of failure</mark>
-  - <mark class="kb-memorize">**Availability zones** and Azure Load Balancer</mark>
-  - <mark class="kb-memorize">**Azure Site Recovery** to Canada East</mark>
-- No secondary site for failover
-  - **Azure Backup** to a Recovery Services vault in Canada
-  - **Geo-redundant storage**, both paired regions in Canada
-- <mark class="kb-memorize">All clinic traffic through HQ, no SD-WAN</mark>
-  - <mark class="kb-memorize">**ExpressRoute** joined to the MPLS WAN, so clinics reach Azure without passing through HQ</mark>
-  - **Site-to-site VPN** as backup
-- Inconsistent patching
-  - **Automated patching**
-- Limited network segmentation
-  - Separate web, app and data tiers
-  - **Azure Firewall** in the hub, **NSGs** on the subnets
-- Manual user provisioning
-  - **Microsoft Entra ID** with RBAC
-- SAN near end-of-life
-  - PACS data moves to **Blob Storage** instead of a new SAN
-- Expensive hardware and support contract renewals
-  - **Decommission** the on-premises data center
-- Rising power and cooling costs
-  - **Decommission** the data center
-  - Right-size and autoscale in the cloud
-- Fragmented monitoring tools
-  - **Log Analytics** and **Microsoft Sentinel** in the landing zone
-- Manual DR tests, patch cycles and backup verification
-  - **Infrastructure as Code**, pipelines and automation
-- Environment still fragmented after acquisitions
-  - One landing zone with **Azure Policy** for tags and regions
-- Separate local accounts in legacy apps
-  - **Microsoft Entra ID** as the primary identity provider, hybrid with on-premises AD
-- Patient portal slow at peak
-  - **Refactor or Rebuild** as a cloud-native web app with a managed database
-- <mark class="kb-memorize">Patient data must remain in Canada</mark>
-  - <mark class="kb-memorize">**Azure Policy** allowed locations, Canada Central and Canada East</mark>
-  - Assigned at the management group, **denies** other regions
-- Privacy officer approval
-  - Policy compliance report as evidence
-- Logging of all access to patient data
-  - **Log Analytics** and **Microsoft Sentinel**
-  - Encryption at rest and in transit, **Azure Key Vault**
-- Critical 24x7
-  - Two or more VMs per tier across **availability zones**
-  - **Azure Load Balancer** in front
-  - SQL Server **Always On availability groups**
-- <mark class="kb-memorize">RPO < 1 hour</mark>
-  - <mark class="kb-memorize">**Azure Site Recovery** replicates continuously to Canada East</mark>
-- <mark class="kb-memorize">RTO < 2 hours</mark>
-  - <mark class="kb-memorize">Site Recovery **recovery plan** for a one-click failover</mark>
-  - Regular **test failover** drills
-- <mark class="kb-memorize">EMR cutover at most 2 hours</mark>
-  - <mark class="kb-memorize">**Continuous replication** with Azure Migrate</mark>
-  - <mark class="kb-memorize">**A test migration first**</mark>
-  - <mark class="kb-memorize">Off-hours cutover with a **rollback plan**</mark>
-- <mark class="kb-memorize">EMR vendor supports only IaaS VMs</mark>
-  - <mark class="kb-memorize">**Rehost** EMR on IaaS VMs</mark>
-  - The vendor takes part in the pilot and the cutover tests
-- Fast and reliable clinic access to EMR
-  - **ExpressRoute** through the existing MPLS provider, primary
-  - **Site-to-site VPN** as backup and for small clinics
-- Limited cloud experience
-  - Training on **Infrastructure as Code**, automation and cloud security
-  - Learn on **pilot migrations** first
-
 ### 4 Target Cloud Architecture
 
 #### 4.1 Landing zone
@@ -277,7 +211,7 @@ ms.date: 2026-11-30
     - Role-based access control for admins and apps
 - Networking
   - Hybrid connectivity
-    - **ExpressRoute** through the existing MPLS provider, primary
+    - <mark class="kb-memorize">**ExpressRoute** through the existing MPLS provider, primary</mark>
     - **Site-to-site VPN** as backup and for small clinics
   - Firewalls and NSGs
     - Azure Firewall in the hub
@@ -293,7 +227,7 @@ ms.date: 2026-11-30
     - **Log Analytics** workspace
     - **Microsoft Sentinel** as the SIEM
   - Guardrails with **Azure Policy**
-    - Allowed locations, Canada Central and Canada East
+    - <mark class="kb-memorize">Allowed locations, Canada Central and Canada East</mark>
     - Required tags
 - Operations and automation
   - IaC with Bicep or Terraform
@@ -315,7 +249,7 @@ ms.date: 2026-11-30
 - Geo-redundancy
   - **Geo-redundant storage**, both paired regions in Canada
 - DR
-  - **Azure Site Recovery** to Canada East
+  - <mark class="kb-memorize">**Azure Site Recovery** to Canada East</mark>
   - **Recovery plan** for a one-click failover
   - Regular **test failover** drills
   - SQL Server **Always On availability groups**
@@ -372,7 +306,7 @@ ms.date: 2026-11-30
 #### 5.4 Core workload migrations
 
 - EMR
-  - **Rehost** on IaaS VMs, later refactor reporting to PaaS
+  - <mark class="kb-memorize">**Rehost** on IaaS VMs, later refactor reporting to PaaS</mark>
 - PACS
   - **Replatform** the storage and archive to **Blob Storage** with **Hot, Cool and Archive tiers**
 - Patient portal
