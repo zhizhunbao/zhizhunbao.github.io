@@ -99,7 +99,7 @@ ms.date: 2026-11-30
   - Patch cycles
   - Backup verification
 
-### 2 Why and What Moves
+### 2 Drivers, Goals and Scope
 
 #### 2.1 Business drivers
 
