@@ -1,5 +1,5 @@
 {
- "voice": "en-US-AriaNeural",
+ "voice": "en-GB-SoniaNeural",
  "rate": "-10%",
  "sections": {
   "1.1": [
@@ -626,5 +626,6 @@
    "cst8913/audio/zh/1-11-18.mp3"
   ]
  },
- "zhVoice": "zh-CN-XiaoxiaoNeural"
+ "zhVoice": "zh-CN-XiaoxiaoNeural",
+ "questionVoice": "en-GB-RyanNeural"
 }
