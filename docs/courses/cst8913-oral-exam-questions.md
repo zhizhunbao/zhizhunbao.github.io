@@ -14,7 +14,7 @@ ms.date: 2026-12-01
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
-| <ul><li>SAN near end of life</li><li>Single data center</li><li>No secondary site</li><li>Tape and nightly backups</li></ul> | <ul><li>Migrate, then back up and replicate across Canadian regions</li></ul> | <ul><li>Azure Backup</li><li>Geo-redundant storage</li><li>Azure Site Recovery</li></ul> | <ul><li>No SAN refresh</li><li>Two regions, no single point of failure</li><li>Automated backups instead of tape</li></ul> |
+| <ul><li>SAN near end of life</li><li>Single data center</li><li>No secondary site</li><li>Tape and nightly backups</li></ul> | <ul><li>Migrate, then back up and replicate across Canadian regions</li></ul> | <ul><li>Azure Backup and snapshots</li><li>Geo-redundant storage</li><li>Azure Site Recovery</li></ul> | <ul><li>No SAN refresh</li><li>Two regions, no single point of failure</li><li>Automated backups instead of tape</li></ul> |
 
 ### 1.2 Identity
 
@@ -30,7 +30,7 @@ ms.date: 2026-12-01
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
-| <ul><li>Critical 24x7, used by all clinics</li><li>RPO under 1 hour, RTO under 2 hours</li><li>At most 2 hours of downtime for cutover</li><li>Vendor supports on-prem or IaaS VMs only</li><li>Vendor in migration and performance testing, consulting fees</li></ul> | <ul><li>Rehost</li><li>Later, Refactor reporting to PaaS</li></ul> | <ul><li>Azure Migrate</li><li>Azure Virtual Machines</li><li>SQL Server on Azure VMs</li><li>Availability zones</li><li>Azure Load Balancer</li><li>Azure Site Recovery</li></ul> | <ul><li>No code change, so the vendor still supports it</li><li>Continuous replication keeps the cutover short</li><li>Availability zones and load balancer keep it highly available</li><li>Replica in Canada East meets RPO and RTO</li><li>RPO = maximum data loss, RTO = maximum time to restore</li></ul> |
+| <ul><li>Critical 24x7, used by all clinics</li><li>Integrated with lab systems and billing</li><li>RPO under 1 hour, RTO under 2 hours</li><li>At most 2 hours of downtime for cutover</li><li>Vendor supports on-prem or IaaS VMs only</li><li>Vendor in migration and performance testing, consulting fees</li></ul> | <ul><li>Rehost</li><li>Later, Refactor reporting to PaaS</li></ul> | <ul><li>Azure Migrate</li><li>Azure Virtual Machines</li><li>SQL Server on Azure VMs</li><li>Availability zones</li><li>Azure Load Balancer</li><li>Azure Site Recovery</li></ul> | <ul><li>No code change, so the vendor still supports it</li><li>Continuous replication keeps the cutover short</li><li>Availability zones and load balancer keep it highly available</li><li>Replica in Canada East meets RPO and RTO</li><li>RPO = maximum data loss, RTO = maximum time to restore</li></ul> |
 
 ### 1.4 PACS
 
@@ -54,7 +54,7 @@ ms.date: 2026-12-01
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
-| <ul><li>Single VM, single point of failure</li><li>Slow at peak times, evenings and weekends</li><li>Needs to become scalable and cloud-native</li></ul> | <ul><li>Refactor</li></ul> | <ul><li>Azure App Service</li><li>Autoscale</li><li>Azure Database for MySQL</li></ul> | <ul><li>Scales out at peak, scales in after</li><li>No single VM, high availability</li><li>Managed PaaS, no OS to patch</li><li>Longer maintenance windows allowed, overnight or weekend</li></ul> |
+| <ul><li>Public website hosted by an external provider</li><li>Single VM, single point of failure</li><li>Slow at peak times, evenings and weekends</li><li>Needs to become scalable and cloud-native</li></ul> | <ul><li>Refactor</li></ul> | <ul><li>Azure App Service</li><li>Autoscale</li><li>Azure Database for MySQL</li></ul> | <ul><li>Scales out at peak, scales in after</li><li>No single VM, high availability</li><li>Managed PaaS, no OS to patch</li><li>Longer maintenance windows allowed, overnight or weekend</li></ul> |
 
 ### 1.7 Scheduling and billing
 
@@ -96,7 +96,7 @@ ms.date: 2026-12-01
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
-| <ul><li>SAN near end of life</li><li>Rising power and cooling costs</li><li>Single data center, single point of failure</li><li>Fragmented IT, custom scripts</li></ul> | <ul><li>Move most workloads to the cloud in 24 to 30 months</li><li>Decommission the data center</li></ul> | <ul><li>Azure VMs and PaaS services</li><li>Two Canadian regions</li><li>Bicep</li></ul> | <ul><li>Reduce Data Center Risk & Cost</li><li>Improve Availability & Resilience</li><li>Enable Innovation</li><li>Standardize & Simplify IT</li></ul> |
+| <ul><li>Mid-sized healthcare organization, Ontario, 18 clinics, about 900 employees</li><li>SAN near end of life</li><li>Rising power and cooling costs</li><li>Single data center, single point of failure</li><li>Fragmented IT, custom scripts</li></ul> | <ul><li>Move most workloads to the cloud in 24 to 30 months</li><li>Decommission the data center</li></ul> | <ul><li>Azure VMs and PaaS services</li><li>Two Canadian regions</li><li>Bicep</li></ul> | <ul><li>Reduce Data Center Risk & Cost</li><li>CapEx to OpEx, pay for what you use</li><li>Improve Availability & Resilience</li><li>Enable Innovation</li><li>Standardize & Simplify IT</li></ul> |
 
 ### 2.2 Scope
 
@@ -142,6 +142,14 @@ ms.date: 2026-12-01
 |---|---|---|---|
 | <ul><li>Hub-and-spoke MPLS WAN</li><li>Single internet breakout</li><li>Limited network segmentation</li></ul> | <ul><li>Hub-and-spoke network</li><li>Hybrid connectivity</li><li>Segmentation between tiers</li></ul> | <ul><li>Hub-and-spoke virtual networks</li><li>Azure ExpressRoute</li><li>Site-to-site VPN</li><li>Azure Firewall</li><li>Network security groups</li></ul> | <ul><li>Central control in the hub</li><li>Private, stable link for clinics</li><li>Each tier only reaches the next one</li></ul> |
 
+### 4.3 Application strategies
+
+**Question:** What are the **6/7 Rs**, and which one fits each **application**?
+
+| Problem | Recommend | Azure | Why |
+|---|---|---|---|
+| <ul><li>Every application needs a migration strategy</li><li>Classify apps by the 6/7 Rs</li></ul> | <ul><li>Rehost, move as is</li><li>Replatform, small changes to use cloud services</li><li>Refactor, change code to fit PaaS</li><li>Rebuild, new cloud-native code</li><li>Replace, switch to SaaS</li><li>Retire, switch off</li><li>Retain, keep for now</li></ul> | <ul><li>Azure Migrate</li><li>Azure Files, Azure Blob Storage</li><li>Azure App Service</li><li>Azure Database for MySQL</li><li>SharePoint Online, vendor SaaS</li></ul> | <ul><li>Rehost the EMR, vendor supports IaaS only</li><li>Replatform file servers and PACS storage</li><li>Refactor or Rebuild the patient portal</li><li>Replace scheduling and billing with vendor SaaS</li><li>Retire low-value legacy apps</li><li>Retain very old archive data offline</li></ul> |
+
 ## 5. Migration Phases
 
 ### 5.1 Migration phases
@@ -150,7 +158,7 @@ ms.date: 2026-12-01
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
-| <ul><li>Most workloads move over 24 to 30 months</li><li>Not everything moves at once</li></ul> | <ul><li>Assessment & Discovery</li><li>Landing Zone & Foundation</li><li>Pilot Migrations</li><li>Core Workload Migrations</li><li>Optimization & Decommission</li></ul> | <ul><li>Azure Migrate assessment</li><li>Azure landing zone accelerator</li><li>Azure Migrate test migration</li><li>Azure Migrate replication and cutover</li><li>Azure Advisor</li></ul> | <ul><li>Know what you have</li><li>Guardrails first</li><li>Learn on non-critical apps</li><li>Careful cutover for EMR, PACS, portal</li><li>Right-size, then shut down on-prem</li></ul> |
+| <ul><li>Most workloads move over 24 to 30 months</li><li>Not everything moves at once</li></ul> | <ul><li>Assessment & Discovery</li><li>Landing Zone & Foundation</li><li>Pilot Migrations</li><li>Core Workload Migrations</li><li>Optimization & Decommission</li></ul> | <ul><li>Azure Migrate assessment</li><li>Azure landing zone accelerator</li><li>Azure Migrate test migration</li><li>Azure Migrate replication and cutover</li><li>Azure Advisor</li></ul> | <ul><li>Know what you have</li><li>Guardrails first</li><li>Learn on non-critical apps, validate performance, monitoring and backup</li><li>Careful cutover for EMR, PACS, portal</li><li>Right-size, then shut down on-prem</li></ul> |
 
 ### 5.2 Assessment
 
@@ -158,7 +166,7 @@ ms.date: 2026-12-01
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
-| <ul><li>About 120 VMs, fragmented from acquisitions</li><li>Dependencies unknown</li></ul> | <ul><li>Discover and assess</li></ul> | <ul><li>Azure Migrate appliance</li><li>Assessment</li><li>Dependency analysis</li></ul> | <ul><li>Readiness for Azure</li><li>Right size and monthly cost</li><li>Dependent servers move in the same wave</li></ul> |
+| <ul><li>About 120 VMs, fragmented from acquisitions</li><li>Dependencies unknown</li></ul> | <ul><li>Discover and assess</li><li>Classify each app by the 6/7 Rs</li><li>Identify technical and business risks</li></ul> | <ul><li>Azure Migrate appliance</li><li>Assessment</li><li>Dependency analysis</li></ul> | <ul><li>Readiness for Azure</li><li>Right size and monthly cost</li><li>Dependent servers move in the same wave</li><li>Each app gets its R</li><li>Risks known before migration</li></ul> |
 
 ### 5.3 Cost after migration
 
@@ -176,7 +184,7 @@ ms.date: 2026-12-01
 
 - SAN near end of life; Single data center; No secondary site; Tape and nightly backups
 - **Migrate, then back up and replicate across Canadian regions**
-- Azure Backup; Geo-redundant storage; Azure Site Recovery
+- Azure Backup and snapshots; Geo-redundant storage; Azure Site Recovery
 - No SAN refresh; Two regions, no single point of failure; Automated backups instead of tape
 
 **1.2 Identity**
@@ -188,7 +196,7 @@ ms.date: 2026-12-01
 
 **1.3 EMR**
 
-- Critical 24x7, used by all clinics; RPO under 1 hour, RTO under 2 hours; At most 2 hours of downtime for cutover; Vendor supports on-prem or IaaS VMs only; Vendor in migration and performance testing, consulting fees
+- Critical 24x7, used by all clinics; Integrated with lab systems and billing; RPO under 1 hour, RTO under 2 hours; At most 2 hours of downtime for cutover; Vendor supports on-prem or IaaS VMs only; Vendor in migration and performance testing, consulting fees
 - **Rehost; Later, Refactor reporting to PaaS**
 - Azure Migrate; Azure Virtual Machines; SQL Server on Azure VMs; Availability zones; Azure Load Balancer; Azure Site Recovery
 - No code change, so the vendor still supports it; Continuous replication keeps the cutover short; Availability zones and load balancer keep it highly available; Replica in Canada East meets RPO and RTO; RPO = maximum data loss, RTO = maximum time to restore
@@ -209,7 +217,7 @@ ms.date: 2026-12-01
 
 **1.6 Patient portal**
 
-- Single VM, single point of failure; Slow at peak times, evenings and weekends; Needs to become scalable and cloud-native
+- Public website hosted by an external provider; Single VM, single point of failure; Slow at peak times, evenings and weekends; Needs to become scalable and cloud-native
 - **Refactor**
 - Azure App Service; Autoscale; Azure Database for MySQL
 - Scales out at peak, scales in after; No single VM, high availability; Managed PaaS, no OS to patch; Longer maintenance windows allowed, overnight or weekend
@@ -246,10 +254,10 @@ ms.date: 2026-12-01
 
 **2.1 Business drivers**
 
-- SAN near end of life; Rising power and cooling costs; Single data center, single point of failure; Fragmented IT, custom scripts
+- Mid-sized healthcare organization, Ontario, 18 clinics, about 900 employees; SAN near end of life; Rising power and cooling costs; Single data center, single point of failure; Fragmented IT, custom scripts
 - **Move most workloads to the cloud in 24 to 30 months; Decommission the data center**
 - Azure VMs and PaaS services; Two Canadian regions; Bicep
-- Reduce Data Center Risk & Cost; Improve Availability & Resilience; Enable Innovation; Standardize & Simplify IT
+- Reduce Data Center Risk & Cost; CapEx to OpEx, pay for what you use; Improve Availability & Resilience; Enable Innovation; Standardize & Simplify IT
 
 **2.2 Scope**
 
@@ -290,6 +298,13 @@ ms.date: 2026-12-01
 - Hub-and-spoke virtual networks; Azure ExpressRoute; Site-to-site VPN; Azure Firewall; Network security groups
 - Central control in the hub; Private, stable link for clinics; Each tier only reaches the next one
 
+**4.3 Application strategies**
+
+- Every application needs a migration strategy; Classify apps by the 6/7 Rs
+- **Rehost, move as is; Replatform, small changes to use cloud services; Refactor, change code to fit PaaS; Rebuild, new cloud-native code; Replace, switch to SaaS; Retire, switch off; Retain, keep for now**
+- Azure Migrate; Azure Files, Azure Blob Storage; Azure App Service; Azure Database for MySQL; SharePoint Online, vendor SaaS
+- Rehost the EMR, vendor supports IaaS only; Replatform file servers and PACS storage; Refactor or Rebuild the patient portal; Replace scheduling and billing with vendor SaaS; Retire low-value legacy apps; Retain very old archive data offline
+
 ### 5. Migration Phases
 
 **5.1 Migration phases**
@@ -297,14 +312,14 @@ ms.date: 2026-12-01
 - Most workloads move over 24 to 30 months; Not everything moves at once
 - **Assessment & Discovery; Landing Zone & Foundation; Pilot Migrations; Core Workload Migrations; Optimization & Decommission**
 - Azure Migrate assessment; Azure landing zone accelerator; Azure Migrate test migration; Azure Migrate replication and cutover; Azure Advisor
-- Know what you have; Guardrails first; Learn on non-critical apps; Careful cutover for EMR, PACS, portal; Right-size, then shut down on-prem
+- Know what you have; Guardrails first; Learn on non-critical apps, validate performance, monitoring and backup; Careful cutover for EMR, PACS, portal; Right-size, then shut down on-prem
 
 **5.2 Assessment**
 
 - About 120 VMs, fragmented from acquisitions; Dependencies unknown
-- **Discover and assess**
+- **Discover and assess; Classify each app by the 6/7 Rs; Identify technical and business risks**
 - Azure Migrate appliance; Assessment; Dependency analysis
-- Readiness for Azure; Right size and monthly cost; Dependent servers move in the same wave
+- Readiness for Azure; Right size and monthly cost; Dependent servers move in the same wave; Each app gets its R; Risks known before migration
 
 **5.3 Cost after migration**
 
