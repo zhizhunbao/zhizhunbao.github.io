@@ -8,6 +8,42 @@ ms.date: 2026-11-30
 
 ![The MapleCare case on one page: its 11 sections as dashed groups, read left to right, from the current state (organization, IT landscape, key applications, security and compliance, operations), to why and what moves (business drivers, goals and scope, what moves at once, constraints), to how (target cloud architecture, migration phases).](media/cst8913/maplecare-case.png)
 
+## 0. Case Tree
+
+- **1 Current State**
+  - 1.1 Organization: Ottawa HQ, 18 clinics, ~900 staff, acquisitions
+  - 1.2 Data center, network, backup
+  - 1.3 Identity: two AD domains, partial SSO
+  - 1.4 Applications: EMR, PACS, intranet, patient portal, scheduling and billing
+  - 1.5 Security issues: patching, segmentation, manual provisioning
+  - 1.6 Operations: 8-person IT team, fragmented monitoring, manual processes
+- **2 Business Drivers and Goals**
+  - 2.1 Cost and data center risk: decommission the data center
+  - 2.2 Availability and resilience: high availability, backup and DR
+  - 2.3 Innovation: analytics, mobile apps, modern patient portal
+  - 2.4 Standardize and simplify: IaC, centralized logging and security
+- **3 Constraints and Challenges**
+  - 3.1 Data residency and compliance: PHIPA, privacy officer, audit logging
+  - 3.2 Downtime: EMR cutover at most 2 hours
+  - 3.3 EMR vendor: on-prem or IaaS VMs only
+  - 3.4 Clinic connectivity: fast and reliable EMR access
+  - 3.5 Skill gaps: limited cloud experience
+  - 3.6 Scope: what moves now, what later or retired
+- **4 Target Cloud Architecture**
+  - 4.1 Landing zone approach
+  - 4.2 Identity and access
+  - 4.3 Networking
+  - 4.4 Application strategies (6/7 Rs)
+  - 4.5 Data, backup and DR
+  - 4.6 Security and governance
+  - 4.7 Operations and automation
+- **5 Migration Phases**
+  - 5.1 Assessment and discovery
+  - 5.2 Landing zone and foundation
+  - 5.3 Pilot migrations
+  - 5.4 Core workload migrations
+  - 5.5 Optimization and decommission
+
 ## 1. MapleCare Health Network Cloud Migration Case Study
 
 ### 1.1 Organization overview
@@ -519,42 +555,3 @@ ms.date: 2026-11-30
 - RTO 即 recovery time objective，恢复时间目标。
 - DR 即 disaster recovery，灾难恢复。
 - EMR 即 Electronic Medical Record，电子病历。
-
-## 3. Case Tree（案例总树）
-
-```text
-MapleCare Cloud Migration（按主题去重；[ ] 里是原文出处）
-├─ 现状 Current state
-│   ├─ Organization: Ottawa HQ, 18 clinics, ~900 staff, acquisitions [1.1]
-│   ├─ Data center, network, backup [1.2]
-│   ├─ Identity: two AD domains, partial SSO [1.2]
-│   ├─ Applications: EMR, PACS, intranet, patient portal, scheduling and billing [1.3]
-│   ├─ Security issues: patching, segmentation, manual provisioning [1.4]
-│   └─ Operations: 8-person IT team, fragmented monitoring, manual processes [1.5]
-├─ 为什么 Why (drivers and goals)
-│   ├─ Cost and data center risk → decommission the data center [1.6, 1.7]
-│   ├─ Availability and resilience → high availability, backup and DR [1.6, 1.7]
-│   ├─ Innovation → analytics, mobile apps, modern patient portal [1.6, 1.7]
-│   └─ Standardize and simplify → IaC, centralized logging and security [1.6, 1.7]
-├─ 约束 Constraints
-│   ├─ Data residency and compliance: PHIPA, privacy officer, audit logging [1.4, 1.9]
-│   ├─ Downtime: EMR cutover at most 2 hours [1.9]
-│   ├─ EMR vendor: on-prem or IaaS VMs only [1.9]
-│   ├─ Clinic connectivity: fast and reliable EMR access [1.9]
-│   ├─ Skill gaps: limited cloud experience [1.9]
-│   └─ Scope: what moves now, what later or retired [1.8]
-├─ 目标架构 Target (what)
-│   ├─ Landing zone and governance [1.10]
-│   ├─ Identity and access [1.10]
-│   ├─ Networking and hybrid connectivity [1.10]
-│   ├─ Security and governance [1.10]
-│   ├─ Application strategies (6/7 Rs) [1.8, 1.10]
-│   ├─ Data, backup and DR [1.10]
-│   └─ Operations and automation [1.10]
-└─ 迁移步骤 Phases (when)
-    ├─ Phase 1: Assessment and discovery [1.11]
-    ├─ Phase 2: Landing zone and foundation [1.11]
-    ├─ Phase 3: Pilot migrations [1.11]
-    ├─ Phase 4: Core workload migrations [1.11]
-    └─ Phase 5: Optimization and decommission [1.11]
-```
