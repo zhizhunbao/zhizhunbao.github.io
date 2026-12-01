@@ -25,7 +25,8 @@ ms.date: 2026-11-30
     - Admin staff
     - IT
 - Acquisitions
-  - **Grown via acquisitions**, each clinic had its own IT
+  - **Grown via acquisitions**
+  - Each clinic had its own IT
 
 #### 1.2 Infrastructure
 
@@ -35,7 +36,8 @@ ms.date: 2026-11-30
     - One shared SAN
     - **~120 VMs**
 - Network
-  - Hub-and-spoke MPLS WAN from every clinic to HQ, **no SD-WAN**
+  - Hub-and-spoke MPLS WAN from every clinic to HQ
+  - **No SD-WAN**
   - **Single internet breakout** at HQ
 - Backup
   - **Tape** plus nightly disk-to-disk backup, stored offsite
@@ -43,7 +45,8 @@ ms.date: 2026-11-30
 #### 1.3 Identity
 
 - Active Directory
-  - One forest with **two domains**, one of them from an acquisition
+  - One forest with **two domains**
+  - One domain came from an acquisition
 - SSO
   - Entra ID SSO **only for some SaaS apps**
 
@@ -53,16 +56,23 @@ ms.date: 2026-11-30
   - Vendor-provided
     - 4 IIS app servers
     - 2-node SQL Server cluster
-  - Used by all clinics, **critical 24x7**, **RPO < 1 hour**, **RTO < 2 hours**
+  - Used by all clinics
+  - **Critical 24x7**
+  - **RPO < 1 hour**
+  - **RTO < 2 hours**
 - PACS
-  - X-rays and ultrasounds, **~120 TB** and growing
+  - X-rays and ultrasounds
+  - **~120 TB** and growing
   - Older images are **rarely accessed**
 - Intranet
-  - **Legacy SharePoint 2013** farm and departmental file servers
+  - **Legacy SharePoint 2013** farm
+  - Departmental file servers
 - Patient portal
-  - PHP + MySQL on a **single VM**, built **8 years ago**
+  - PHP + MySQL on a **single VM**
+  - Built **8 years ago**
 - Scheduling and billing
-  - **Thick client** on clinic PCs, on-premises app server and SQL database
+  - **Thick client** on clinic PCs
+  - On-premises app server and SQL database
   - Vendor SaaS version expected in **12–18 months**
 
 #### 1.5 Operations
@@ -74,16 +84,23 @@ ms.date: 2026-11-30
     - 1 security analyst
     - 2 application support
 - Monitoring
-  - Separate tools for servers, network and application logs
+  - Separate tools for
+    - Servers
+    - Network
+    - Application logs
 - Processes
-  - DR tests, patch cycles and backup verification **done by hand**
+  - **Done by hand**
+    - DR tests
+    - Patch cycles
+    - Backup verification
 
 ### 2 Business Drivers and Goals
 
 #### 2.1 Improve availability and resilience
 
 - Single point of failure
-  - One data center, backups offsite but **no secondary site for failover**
+  - One data center
+  - Backups offsite but **no secondary site for failover**
 - High availability
   - For EMR and the patient portal
 - Backup and DR
@@ -109,7 +126,9 @@ ms.date: 2026-11-30
 - Cloud-first
   - New projects start in the cloud
 - Centralized controls
-  - Centralized logging, monitoring and security controls
+  - Centralized logging
+  - Centralized monitoring
+  - Centralized security controls
 
 #### 2.4 Enable innovation
 
@@ -123,9 +142,15 @@ ms.date: 2026-11-30
 #### 2.5 Scope
 
 - In scope
-  - EMR, PACS storage and archive, intranet, file servers, patient portal, scheduling and billing database
+  - EMR
+  - PACS storage and archive
+  - Intranet
+  - File servers
+  - Patient portal
+  - Scheduling and billing database
 - Later or retired
-  - Non-critical internal tools and legacy apps, very old archive data
+  - Non-critical internal tools and legacy apps
+  - Very old archive data
 
 ### 3 Problems, Constraints and Challenges
 
@@ -191,7 +216,8 @@ ms.date: 2026-11-30
 - Third-party EMR vendor
   - Supports only on-premises or **IaaS VMs**, **no SaaS option yet**
     - → **Rehost** EMR on **IaaS VMs** first
-  - Must take part in migration and performance testing, **charges consulting fees**
+  - Must take part in migration and performance testing
+  - **Charges consulting fees**
 
 #### 3.3 Challenges
 
@@ -213,7 +239,9 @@ ms.date: 2026-11-30
   - Network model
     - Hub-and-spoke or VNet peering
   - Central controls
-    - Security, identity and logging in one place
+    - Security
+    - Identity
+    - Logging
 - Identity and access
   - Cloud identity
     - Entra ID as the primary identity provider
@@ -234,16 +262,25 @@ ms.date: 2026-11-30
   - Key management
     - Key Vault or KMS
   - Logging
-    - SIEM integration and alerting
+    - SIEM integration
+    - Alerting
   - Guardrails
-    - Naming, tagging, allowed regions
+    - Naming
+    - Tagging
+    - Allowed regions
 - Operations and automation
   - IaC
-    - Bicep, Terraform or CloudFormation for network, resource groups, policies and app infrastructure
+    - Bicep, Terraform or CloudFormation
+      - Network
+      - Resource groups
+      - Policies
+      - App infrastructure
   - Pipelines
     - Automated application updates
   - Automation
-    - Patching, scaling and monitoring alerts
+    - Patching
+    - Scaling
+    - Monitoring alerts
 
 #### 4.2 Workloads
 
@@ -273,11 +310,14 @@ ms.date: 2026-11-30
 #### 5.1 Assessment and discovery
 
 - Inventory
-  - All workloads, dependencies and data flows, about 120 VMs
+  - All workloads, about 120 VMs
+  - Dependencies
+  - Data flows
 - Classify
   - Choose one of the 6/7 Rs for each app
 - Risks
-  - Technical and business risks
+  - Technical risks
+  - Business risks
 - Decides
   - Scope
     - What moves now
@@ -286,7 +326,10 @@ ms.date: 2026-11-30
 #### 5.2 Landing zone and foundation
 
 - Baseline
-  - Identity, networking, security baseline, subscriptions
+  - Identity
+  - Networking
+  - Security baseline
+  - Subscriptions
 - Connectivity
   - From the clinics to the cloud
 - Builds
@@ -295,9 +338,12 @@ ms.date: 2026-11-30
 #### 5.3 Pilot migrations
 
 - Non-critical first
-  - EMR test environment, small internal tools
+  - EMR test environment
+  - Small internal tools
 - Validate
-  - Performance, monitoring and backup
+  - Performance
+  - Monitoring
+  - Backup
 - Handles
   - Skill gaps
     - The team learns on low-risk apps first
@@ -311,7 +357,8 @@ ms.date: 2026-11-30
 - Patient portal
   - Modernize and migrate
 - Meets
-  - EMR downtime **at most 2 hours**, vendor takes part in testing
+  - EMR downtime **at most 2 hours**
+  - Vendor takes part in testing
 
 #### 5.5 Optimization and decommission
 
@@ -322,7 +369,8 @@ ms.date: 2026-11-30
 - **Decommission**
   - Shut down on-premises workloads and hardware
 - Achieves
-  - The data center closes, cost and data center risk go down
+  - The data center closes
+  - Cost and data center risk go down
 
 </div>
 
