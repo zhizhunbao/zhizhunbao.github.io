@@ -639,5 +639,6 @@
   ]
  },
  "zhVoice": "zh-CN-XiaoxiaoNeural",
- "questionVoice": "en-GB-RyanNeural"
+ "questionVoice": "en-GB-RyanNeural",
+ "headingVoice": "en-GB-RyanNeural"
 }
