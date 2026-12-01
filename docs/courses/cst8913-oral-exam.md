@@ -54,26 +54,6 @@ ms.date: 2026-11-30
       - Separate tools for servers, network and application logs
     - Processes
       - DR tests, patch cycles and backup verification done by hand
-  - 1.6 Problems
-    - Availability
-      - Single data center is a single point of failure
-      - Backups offsite, but no secondary site for failover
-    - Security
-      - Inconsistent patching of servers
-      - Limited network segmentation inside the data center
-      - Manual user provisioning and deprovisioning
-    - Cost
-      - SAN near end-of-life
-      - Expensive hardware and support contract renewals
-      - Rising power and cooling costs
-    - Operations
-      - Fragmented monitoring tools
-      - Manual DR tests, patch cycles and backup verification
-      - Environment still fragmented after acquisitions
-    - Identity
-      - Many users still have separate local accounts in legacy apps
-    - Performance
-      - Patient portal on a single VM is slow at peak, evenings and weekends
 - **2 Business Drivers and Goals**
   - 2.1 Improve availability and resilience
     - Single point of failure
@@ -112,8 +92,28 @@ ms.date: 2026-11-30
       - EMR, PACS storage and archive, intranet, file servers, patient portal, scheduling and billing database
     - Later or retired
       - Non-critical internal tools and legacy apps, very old archive data
-- **3 Constraints and Challenges**
-  - 3.1 Constraints
+- **3 Problems, Constraints and Challenges**
+  - 3.1 Problems
+    - Availability
+      - Single data center is a single point of failure
+      - Backups offsite, but no secondary site for failover
+    - Security
+      - Inconsistent patching of servers
+      - Limited network segmentation inside the data center
+      - Manual user provisioning and deprovisioning
+    - Cost
+      - SAN near end-of-life
+      - Expensive hardware and support contract renewals
+      - Rising power and cooling costs
+    - Operations
+      - Fragmented monitoring tools
+      - Manual DR tests, patch cycles and backup verification
+      - Environment still fragmented after acquisitions
+    - Identity
+      - Many users still have separate local accounts in legacy apps
+    - Performance
+      - Patient portal on a single VM is slow at peak, evenings and weekends
+  - 3.2 Constraints
     - Data residency and compliance
       - All patient data must remain in Canada (PHIPA)
       - The privacy officer must approve the migration plan
@@ -124,7 +124,7 @@ ms.date: 2026-11-30
     - Third-party EMR vendor
       - Supports only on-premises or IaaS VMs, no SaaS option yet
       - Must take part in migration and performance testing, charges consulting fees
-  - 3.2 Challenges
+  - 3.3 Challenges
     - Network connectivity
       - Clinics need fast and reliable access to EMR
       - Options: VPN, ExpressRoute or Direct Connect
