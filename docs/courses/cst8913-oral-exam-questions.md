@@ -14,7 +14,7 @@ ms.date: 2026-12-01
 
 问题：SAN 快到使用寿命，更换硬件很贵；只有一个数据中心，是单点故障；备份存在异地，但没有第二个站点可以切换。你会推荐什么？
 
-**Answer:** <mark class="kb-memorize">I would move the workloads to Azure instead of **renewing the SAN**, replace tape with **Azure Backup** on **geo-redundant storage**, and replicate critical systems to a **second Canadian region** with **Azure Site Recovery**, which removes the **single point of failure**.</mark>
+**Answer:** I would move the workloads to Azure instead of **renewing the SAN**, replace tape with **Azure Backup** on **geo-redundant storage**, and replicate critical systems to a **second Canadian region** with **Azure Site Recovery**, which removes the **single point of failure**.
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -26,7 +26,7 @@ ms.date: 2026-12-01
 
 问题：MapleCare 有一个 AD 林、两个域，很多用户在旧应用里还有单独的本地账户，账户的开通和停用都靠手工。你会推荐什么？
 
-**Answer:** <mark class="kb-memorize">I would make **Microsoft Entra ID** the primary identity provider, sync on-prem AD to it with **Microsoft Entra Connect** for **hybrid identity**, move apps to **single sign-on**, and give admins and apps access through **RBAC**.</mark>
+**Answer:** I would make **Microsoft Entra ID** the primary identity provider, sync on-prem AD to it with **Microsoft Entra Connect** for **hybrid identity**, move apps to **single sign-on**, and give admins and apps access through **RBAC**.
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -40,7 +40,7 @@ ms.date: 2026-12-01
 
 问题：EMR 厂商只支持本地或 IaaS 虚拟机，还没有 SaaS 版本。EMR 要求 RPO 小于 1 小时、RTO 小于 2 小时，切换时计划停机最多 2 小时。你会推荐什么？
 
-**Answer:** <mark class="kb-memorize">Because the vendor supports **IaaS VMs only**, I would **Rehost** the EMR to **Azure VMs** with **Azure Migrate continuous replication**, a test migration and a rollback plan to fit the **2-hour cutover**, and protect it with **Azure Site Recovery** to Canada East to meet the **RPO and RTO**.</mark>
+**Answer:** Because the vendor supports **IaaS VMs only**, I would **Rehost** the EMR to **Azure VMs** with **Azure Migrate continuous replication**, a test migration and a rollback plan to fit the **2-hour cutover**, and protect it with **Azure Site Recovery** to Canada East to meet the **RPO and RTO**.
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -52,7 +52,7 @@ ms.date: 2026-12-01
 
 问题：PACS 存放 X 光和超声影像，约 120 TB 而且还在增长。主要在工作时间访问，旧影像很少访问。你会推荐什么？
 
-**Answer:** <mark class="kb-memorize">I would **Replatform** the PACS storage and archive to **Azure Blob Storage**, use **lifecycle management** to move older images to the **Cool and Archive tiers**, and copy the first 120 TB with **Azure Data Box**, so storage grows **without a SAN** and old images cost less.</mark>
+**Answer:** I would **Replatform** the PACS storage and archive to **Azure Blob Storage**, use **lifecycle management** to move older images to the **Cool and Archive tiers**, and copy the first 120 TB with **Azure Data Box**, so storage grows **without a SAN** and old images cost less.
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -64,7 +64,7 @@ ms.date: 2026-12-01
 
 问题：内网是一套旧的 SharePoint 2013，各部门的共享盘放在文件服务器上。你会推荐什么？
 
-**Answer:** <mark class="kb-memorize">Following the case, I would **Replatform** the intranet to **SharePoint Online** and the shared drives to **Azure Files**, so the team stops running **SharePoint and file servers** and the clinics reach them from anywhere.</mark>
+**Answer:** Following the case, I would **Replatform** the intranet to **SharePoint Online** and the shared drives to **Azure Files**, so the team stops running **SharePoint and file servers** and the clinics reach them from anywhere.
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -76,7 +76,7 @@ ms.date: 2026-12-01
 
 问题：患者门户是 8 年前用 PHP 和 MySQL 做的，跑在一台虚拟机上，晚上和周末高峰时段有性能问题。你会推荐什么？
 
-**Answer:** <mark class="kb-memorize">I would **Refactor** the portal to **Azure App Service** with **autoscale** and move its database to **Azure Database for MySQL**, so it **scales out at peak times**, has no single VM to fail, and the team no longer patches servers.</mark>
+**Answer:** I would **Refactor** the portal to **Azure App Service** with **autoscale** and move its database to **Azure Database for MySQL**, so it **scales out at peak times**, has no single VM to fail, and the team no longer patches servers.
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -88,7 +88,7 @@ ms.date: 2026-12-01
 
 问题：排班和计费系统是装在诊所电脑上的胖客户端，连本地的应用服务器和 SQL 数据库。厂商路线图显示 12 到 18 个月后会有 SaaS 版本。你会推荐什么？
 
-**Answer:** <mark class="kb-memorize">I would **Retain** it, or **Rehost** only the database if the data center closes first, and **Replace** it with the vendor's **SaaS version** when it arrives in 12 to 18 months, so we **do not migrate it twice**.</mark>
+**Answer:** I would **Retain** it, or **Rehost** only the database if the data center closes first, and **Replace** it with the vendor's **SaaS version** when it arrives in 12 to 18 months, so we **do not migrate it twice**.
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -102,7 +102,7 @@ ms.date: 2026-12-01
 
 问题：MapleCare 受 PHIPA 约束。所有病人数据必须留在加拿大，要有严格的访问控制和审计，对病人数据的每次访问都要详细记录。你会推荐什么？
 
-**Answer:** <mark class="kb-memorize">I would assign **Azure Policy allowed locations** so resources can only go to **Canada Central and Canada East**, give access through **Azure RBAC**, and send all logs to a **Log Analytics workspace** with **Microsoft Sentinel**, which gives the privacy officer and the yearly audit their **evidence**.</mark>
+**Answer:** I would assign **Azure Policy allowed locations** so resources can only go to **Canada Central and Canada East**, give access through **Azure RBAC**, and send all logs to a **Log Analytics workspace** with **Microsoft Sentinel**, which gives the privacy officer and the yearly audit their **evidence**.
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -114,7 +114,7 @@ ms.date: 2026-12-01
 
 问题：服务器补丁打得不一致，数据中心内部网络分段不够。你会推荐什么？
 
-**Answer:** <mark class="kb-memorize">I would patch on a schedule with **Azure Update Manager** and separate the **web, app and data tiers** into their own subnets with **network security groups**, behind **Azure Firewall** in the hub.</mark>
+**Answer:** I would patch on a schedule with **Azure Update Manager** and separate the **web, app and data tiers** into their own subnets with **network security groups**, behind **Azure Firewall** in the hub.
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -128,7 +128,7 @@ ms.date: 2026-12-01
 
 问题：监控工具分散，大部分流程靠手工，比如灾备演练、补丁周期和备份验证。你会推荐什么？
 
-**Answer:** <mark class="kb-memorize">I would bring servers, network and application logs into **Azure Monitor** and one **Log Analytics workspace**, and deploy everything with **Infrastructure as Code** such as **Bicep** through **automated pipelines**, so monitoring is in one place and changes are repeatable.</mark>
+**Answer:** I would bring servers, network and application logs into **Azure Monitor** and one **Log Analytics workspace**, and deploy everything with **Infrastructure as Code** such as **Bicep** through **automated pipelines**, so monitoring is in one place and changes are repeatable.
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -142,7 +142,7 @@ ms.date: 2026-12-01
 
 问题：诊所必须能快速、稳定地访问 EMR。现在 18 家诊所都通过 MPLS 广域网连到总部。你会推荐什么？
 
-**Answer:** <mark class="kb-memorize">I would connect the clinics to Azure with **ExpressRoute** through the **existing MPLS provider** as the primary link, because it is **private with stable latency**, and keep a **site-to-site VPN** as the **cheaper backup** and for small clinics.</mark>
+**Answer:** I would connect the clinics to Azure with **ExpressRoute** through the **existing MPLS provider** as the primary link, because it is **private with stable latency**, and keep a **site-to-site VPN** as the **cheaper backup** and for small clinics.
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -154,7 +154,7 @@ ms.date: 2026-12-01
 
 问题：IT 团队云经验不足，需要学习基础设施即代码、自动化和云安全。你会推荐什么？
 
-**Answer:** <mark class="kb-memorize">I would train the team on **Microsoft Learn** paths, start from the **Azure landing zone accelerator** instead of building from scratch, and let them practise on the **pilot migrations** in Phase 3 before the **core workloads**.</mark>
+**Answer:** I would train the team on **Microsoft Learn** paths, start from the **Azure landing zone accelerator** instead of building from scratch, and let them practise on the **pilot migrations** in Phase 3 before the **core workloads**.
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -168,7 +168,7 @@ ms.date: 2026-12-01
 
 问题：管理层要求采用 landing zone：一个集中、标准化的云环境，有生产和非生产订阅、中心辐射型网络，以及集中的安全、身份和日志。迁移任何工作负载之前，你会先建什么？
 
-**Answer:** <mark class="kb-memorize">I would build the **landing zone** first, in Phase 2, through code with the **Azure landing zone accelerator**: **management groups** with **Prod and Non-prod subscriptions**, a **hub-and-spoke network**, Microsoft Entra ID and Azure Policy, so every workload lands in a place that is **already secured and governed**.</mark>
+**Answer:** I would build the **landing zone** first, in Phase 2, through code with the **Azure landing zone accelerator**: **management groups** with **Prod and Non-prod subscriptions**, a **hub-and-spoke network**, Microsoft Entra ID and Azure Policy, so every workload lands in a place that is **already secured and governed**.
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -182,7 +182,7 @@ ms.date: 2026-12-01
 
 问题：MapleCare 有约 120 台来自多次收购的虚拟机。第 1 阶段要求清点所有工作负载、依赖关系和数据流。你会推荐什么？
 
-**Answer:** <mark class="kb-memorize">I would deploy the **Azure Migrate appliance** to discover the 120 VMs, run an **assessment** for **readiness, right size and cost**, and use **dependency analysis** to group servers into **migration waves**, starting with a pilot.</mark>
+**Answer:** I would deploy the **Azure Migrate appliance** to discover the 120 VMs, run an **assessment** for **readiness, right size and cost**, and use **dependency analysis** to group servers into **migration waves**, starting with a pilot.
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
@@ -194,7 +194,7 @@ ms.date: 2026-12-01
 
 问题：第 5 阶段要求调整资源规格、开启自动扩缩、评估成本优化机会。你会推荐什么？
 
-**Answer:** <mark class="kb-memorize">I would **right-size** VMs with **Azure Advisor**, use **Azure Reservations** and **Azure Hybrid Benefit** for the steady workloads like the EMR, and set **budgets** with **tags** in **Microsoft Cost Management** to keep spending visible.</mark>
+**Answer:** I would **right-size** VMs with **Azure Advisor**, use **Azure Reservations** and **Azure Hybrid Benefit** for the steady workloads like the EMR, and set **budgets** with **tags** in **Microsoft Cost Management** to keep spending visible.
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
