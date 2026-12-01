@@ -337,7 +337,7 @@ body.layout-body { min-height: 100vh; min-height: 100dvh; }
   display: inline-flex; align-items: center; gap: 6px; font-size: 14px; line-height: 1; font-weight: 600;
   border: 1px solid #d1d1d1; border-radius: 4px; background: var(--theme-body-background, #fff); color: inherit; cursor: pointer; }
 .content .kb-speak-toolbar > .kb-speak-zh input { width: 16px; height: 16px; margin: 0; cursor: pointer; }
-.content blockquote.kb-speaking, .content .kb-zh-block.kb-speaking { outline: 2px solid #0078d4; outline-offset: 4px; }
+.content blockquote.kb-speaking, .content .kb-zh-block.kb-speaking, .content .kb-qa.kb-speaking { outline: 2px solid #0078d4; outline-offset: 4px; }
 .content tr.kb-line-reading > td { background: #fff3b0; }
 /* the reading controls: two round icon buttons fixed at the bottom right (speak.js); while reading, the page gets room
    at its end so the last lines can scroll above them */

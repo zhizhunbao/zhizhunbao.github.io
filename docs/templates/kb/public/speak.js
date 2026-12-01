@@ -21,6 +21,10 @@
 // audio.json's "tables" lists, per step table in page order, one MP3 per row.
 // Issue tables (since 2026-11-28, CST8914 oral exam practice): a table whose header starts "Action | Issue" is read
 // the same way, row by row, but only its Action, Issue and Affected users cells (the code and screenshots are skipped).
+// Question and answer units (since 2026-12-01, CST8913 oral exam practice): a paragraph that starts with a bold
+// "Question:" begins a unit that runs to the next heading; it is read like a quote, but only its English lines (the
+// question and each answer item), skipping the "Answer:" label and every line with Chinese in it. audio.json's
+// "sections" maps its section number to one MP3 per line read.
 
 const LABEL = '🔊 Read aloud'
 const ALL = '▶︎ Play all'
@@ -78,6 +82,26 @@ function togglePause() {
   }
 }
 
+const CJK = /[㐀-鿿＀-￯]/
+
+// wraps each question and answer unit (from its bold "Question:" paragraph to the next heading) in a div.kb-qa
+function qaUnits(body) {
+  const units = []
+  for (const p of body.querySelectorAll('p')) {
+    if (p.firstElementChild?.tagName !== 'STRONG' || !/^Question:/.test(p.textContent.trim()) || p.closest('.kb-qa, blockquote, table')) continue
+    const box = document.createElement('div')
+    box.className = 'kb-qa'
+    p.before(box)
+    for (let n = p; n && !n.matches('.heading-wrapper, h1, h2, h3, h4, h5');) {
+      const next = n.nextElementSibling
+      box.append(n)
+      n = next
+    }
+    units.push(box)
+  }
+  return units
+}
+
 const isEnglish = (text) => {
   const letters = text.replace(/\s/g, '')
   return letters.length > 0 && (letters.match(/[A-Za-z]/g) || []).length > letters.length * 0.5
@@ -100,6 +124,7 @@ function voice() {
 function linesOf(quote) {
   if (quote._lines) return quote._lines
   if (quote.tagName === 'TABLE') return (quote._lines = [...quote.tBodies[0].rows])
+  if (quote.classList.contains('kb-qa')) return (quote._lines = linesIn([quote]).filter((l) => { const t = textOf(l); return t && t !== 'Answer:' && !CJK.test(t) }))
   return (quote._lines = linesIn([quote]))
 }
 
@@ -354,7 +379,8 @@ export async function readAloud(body) {
   zhToggle = null
   const hasSpeech = 'speechSynthesis' in window
   if (hasSpeech) speechSynthesis.getVoices() // starts loading the voice list before the first click
-  const quotes = [...body.querySelectorAll('blockquote')].filter((q) => isEnglish(q.innerText))
+  const quotes = [...[...body.querySelectorAll('blockquote')].filter((q) => isEnglish(q.innerText)), ...qaUnits(body)]
+    .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
   const tables = [...body.querySelectorAll('table')].filter((t) => (isStepTable(t) || isIssueTable(t)) && t.tBodies[0]?.rows.length)
   if (!quotes.length && !tables.length) return
   const rec = await recordings()
