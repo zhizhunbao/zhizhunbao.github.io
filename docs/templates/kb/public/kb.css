@@ -342,8 +342,8 @@ body.layout-body { min-height: 100vh; min-height: 100dvh; }
 .content .kb-speak-toolbar > button.kb-speak-loop { font-weight: 400; }
 .content .kb-speak-toolbar > button.kb-speak-loop[aria-pressed="true"] { background: #ebf3fc; color: #0f6cbd; border-color: #0f6cbd; font-weight: 600; }
 /* what to memorize (since 2026-12-01): the bold words of a numbered tree and of each one-sentence answer get a full
-   highlighter background, a deeper yellow than the line being read */
-.content .kb-numbered strong, .content .kb-qa p > strong:not(:first-child) { background: #ffe066; padding: 0 2px; border-radius: 2px; }
+   green highlighter background, so they differ from the yellow of the line being read */
+.content .kb-numbered strong, .content .kb-qa p > strong:not(:first-child) { background: #b7ebc0; padding: 0 2px; border-radius: 2px; }
 .content tr.kb-line-reading > td { background: #fff3b0; }
 /* the reading controls: two round icon buttons fixed at the bottom right (speak.js); while reading, the page gets room
    at its end so the last lines can scroll above them */

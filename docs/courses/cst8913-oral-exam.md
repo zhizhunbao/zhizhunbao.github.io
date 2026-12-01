@@ -158,6 +158,9 @@ ms.date: 2026-11-30
   - Backups offsite, but **no secondary site for failover**
     - **Azure Backup** to a Recovery Services vault in Canada
     - **Geo-redundant storage**, both paired regions in Canada
+  - All clinic traffic goes through HQ, **no SD-WAN**
+    - **ExpressRoute** joined to the MPLS WAN, so clinics reach Azure without passing through HQ
+    - **Site-to-site VPN** as backup
 - Security
   - **Inconsistent patching** of servers
     - **Automated patching**
