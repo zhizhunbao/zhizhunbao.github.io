@@ -312,8 +312,6 @@ ms.date: 2026-11-30
 
 ## 2. Oral Exam Practice
 
-题目按 slides 讲得多少排序：评估、landing zone、迁移策略，然后是案例里的 EMR、数据驻留和网络连接。每题先给一句话答案（关键词加粗），下面是关键词清单，用来应付追问。
-
 ### 2.1 Discover and assess the 120 VMs
 
 **Question:** Before migrating, how would you discover and assess MapleCare's 120 VMs? What does Azure Migrate tell you?
@@ -521,3 +519,169 @@ ms.date: 2026-11-30
 - SLA 即 service level agreement，服务等级协议。
 - MPLS 即 Multiprotocol Label Switching，多协议标签交换。
 - EMR 即 Electronic Medical Record，电子病历。
+
+## 3. Cheat Sheet
+
+按第 2 部分的 6 道题分 6 类，每类列关键字、关键组件、关键问题（MapleCare 案例里的现状和要求）和关键技术（Azure 服务）。可单独打印：[一页 A4 PDF](media/cst8913/maplecare-cheat-sheet.pdf)。
+
+### 3.1 Assessment and Discovery（评估与发现）
+
+- **关键字**
+  - digital estate
+  - discovery
+  - assessment
+  - readiness
+  - right-sizing
+  - dependencies
+  - migration waves
+  - pilot
+- **关键组件**
+  - Azure Migrate appliance (agentless VMware discovery)
+  - assessment (readiness, sizing, cost)
+  - dependency analysis
+  - wave plan
+- **关键问题**
+  - 120 VMs on 8 VMware ESXi hosts
+  - EMR = 4 app servers + 2 SQL Server nodes, moved together
+  - fragmented environment from acquisitions
+- **关键技术**
+  - Azure Migrate
+
+### 3.2 Landing Zone and Governance（着陆区与治理）
+
+- **关键字**
+  - landing zone
+  - Infrastructure as Code
+  - platform and application landing zones
+  - hub-and-spoke
+  - guardrails
+- **关键组件**
+  - management groups
+  - Prod and Non-prod subscriptions
+  - hub (Azure Firewall, VPN Gateway, Bastion)
+  - one spoke VNet per workload
+  - identity and RBAC
+  - policies
+  - central logging
+- **关键问题**
+  - two AD domains from an acquisition
+  - manual user provisioning
+  - fragmented monitoring tools
+  - limited cloud skills
+- **关键技术**
+  - Bicep / Terraform
+  - Azure landing zone accelerator
+  - Microsoft Entra ID
+  - Azure Policy
+  - Log Analytics
+  - Microsoft Sentinel
+
+### 3.3 Migration Strategy（迁移策略，6/7 Rs）
+
+- **关键字**
+  - Rehost
+  - Replatform
+  - Refactor
+  - Rebuild
+  - Replace
+  - Retain
+  - Retire
+- **关键组件**
+  - EMR: Rehost
+  - PACS: Replatform
+  - file servers: Replatform
+  - intranet: SharePoint Online
+  - patient portal: Refactor
+  - scheduling and billing: Retain, then Replace
+  - legacy apps: Retire
+- **关键问题**
+  - EMR vendor supports IaaS VMs only
+  - PACS 120 TB and growing, old images rarely accessed
+  - portal on a single VM, slow at peak
+  - billing SaaS due in 12 to 18 months
+- **关键技术**
+  - Azure VMs
+  - Azure Blob Storage (Hot, Cool, Archive tiers)
+  - Azure Files
+  - SharePoint Online
+  - Azure App Service + Autoscale
+  - Azure Database for MySQL
+
+### 3.4 Business Continuity（业务连续性：RPO、RTO、切换）
+
+- **关键字**
+  - RPO
+  - RTO
+  - cutover
+  - continuous replication
+  - test migration
+  - rollback
+  - failover
+  - high availability
+- **关键组件**
+  - replication to Azure
+  - test migration
+  - off-hours window
+  - rollback plan
+  - DR region Canada East
+  - availability zones
+- **关键问题**
+  - EMR RPO under 1 hour, RTO under 2 hours
+  - cutover at most 2 hours of downtime
+  - single data center = single point of failure
+  - no secondary site for failover
+- **关键技术**
+  - Azure Migrate replication
+  - Azure Site Recovery
+  - SQL Server Always On availability groups
+  - Azure Load Balancer
+
+### 3.5 Security and Compliance（安全与合规：数据留在加拿大）
+
+- **关键字**
+  - PHIPA
+  - data residency
+  - allowed locations
+  - deny
+  - auditing
+  - compliance evidence
+- **关键组件**
+  - policy at the management group
+  - allowed locations Canada Central and Canada East
+  - geo-redundant storage in Canada
+  - Site Recovery target and Recovery Services vault in Canada
+  - policy compliance report
+- **关键问题**
+  - all patient data must remain in Canada
+  - strong access controls and auditing
+  - yearly third-party audit
+  - inconsistent patching
+  - limited network segmentation
+- **关键技术**
+  - Azure Policy
+  - Microsoft Entra ID + RBAC
+  - Key Vault
+  - Microsoft Sentinel
+
+### 3.6 Connectivity（网络连接）
+
+- **关键字**
+  - hybrid connectivity
+  - site-to-site VPN
+  - ExpressRoute
+  - private connection
+  - latency
+  - SLA
+- **关键组件**
+  - ExpressRoute through the existing MPLS provider (primary)
+  - site-to-site VPN (backup and small clinics)
+  - Azure Bastion for admins
+- **关键问题**
+  - 18 clinics need fast and reliable EMR access 24x7
+  - hub-and-spoke MPLS WAN
+  - single internet breakout at HQ
+  - no SD-WAN
+- **关键技术**
+  - Azure ExpressRoute
+  - Azure VPN Gateway
+  - Azure Bastion
