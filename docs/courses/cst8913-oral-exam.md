@@ -20,24 +20,19 @@ ms.date: 2026-11-30
       - ~900 employees: doctors, nurses, admin staff, IT
     - Acquisitions
       - Grown via acquisitions, each clinic had its own IT
-      - Problem: the environment is still fragmented
   - 1.2 Infrastructure
     - Data center
       - One data center at head office: 8 VMware ESXi hosts, one shared SAN, ~120 VMs
-      - Problem: single point of failure, SAN near end-of-life
     - Network
       - Hub-and-spoke MPLS WAN from every clinic to HQ, no SD-WAN
       - Single internet breakout at HQ
-      - Problem: every clinic depends on the HQ link
     - Backup
       - Tape plus nightly disk-to-disk backup, stored offsite
-      - Problem: no secondary site for failover
   - 1.3 Identity
     - Active Directory
       - One forest with two domains, one of them from an acquisition
     - SSO
       - Entra ID SSO only for some SaaS apps
-      - Problem: many users still have separate local accounts in legacy apps
   - 1.4 Applications
     - EMR
       - Vendor-provided: 4 IIS app servers and a 2-node SQL Server cluster
@@ -49,24 +44,36 @@ ms.date: 2026-11-30
       - Legacy SharePoint 2013 farm and departmental file servers
     - Patient portal
       - PHP + MySQL on a single VM, built 8 years ago
-      - Problem: performance issues at peak, evenings and weekends
     - Scheduling and billing
       - Thick client on clinic PCs, on-premises app server and SQL database
       - Vendor SaaS version expected in 12–18 months
-  - 1.5 Security issues
-    - Patching
-      - Problem: servers are patched inconsistently
-    - Segmentation
-      - Problem: limited network segmentation inside the data center
-    - Provisioning
-      - Problem: users are provisioned and deprovisioned by hand
-  - 1.6 Operations
+  - 1.5 Operations
     - IT team
       - 8 people: 3 infrastructure admins, 2 network engineers, 1 security analyst, 2 application support
     - Monitoring
-      - Problem: separate tools for servers, network and application logs
+      - Separate tools for servers, network and application logs
     - Processes
-      - Problem: DR tests, patch cycles and backup verification are manual
+      - DR tests, patch cycles and backup verification done by hand
+  - 1.6 Problems
+    - Security
+      - Inconsistent patching of servers
+      - Limited network segmentation inside the data center
+      - Manual user provisioning and deprovisioning
+    - Availability
+      - Single data center is a single point of failure
+      - Backups offsite, but no secondary site for failover
+    - Cost
+      - SAN near end-of-life
+      - Expensive hardware and support contract renewals
+      - Rising power and cooling costs
+    - Operations
+      - Fragmented monitoring tools
+      - Manual DR tests, patch cycles and backup verification
+      - Environment still fragmented after acquisitions
+    - Identity
+      - Many users still have separate local accounts in legacy apps
+    - Performance
+      - Patient portal on a single VM is slow at peak, evenings and weekends
 - **2 Business Drivers and Goals**
   - 2.1 Reduce data center risk and cost
     - SAN near end-of-life, expensive hardware and support renewals, rising power and cooling
