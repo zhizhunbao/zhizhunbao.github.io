@@ -776,71 +776,7 @@ MapleCare 靠收购扩张。每家诊所以前各用各的 IT 方案；中央 IT
 
 缩写：RPO 即 recovery point objective，恢复点目标；RTO 即 recovery time objective，恢复时间目标；DR 即 disaster recovery，灾难恢复；EMR 即 Electronic Medical Record，电子病历。
 
-### 2.5 Why backup alone is not enough
-
-**Question:** Why can't backup alone meet the EMR's RPO and RTO?
-
-问题：为什么只靠备份满足不了 EMR 的 RPO 和 RTO？
-
-**Answer:** Nightly **backup** can lose up to **24 hours** of data and a **restore is slow**, while **continuous replication** loses only **seconds to minutes** and keeps a **standby in Canada East** ready to fail over, so replication meets the RPO and RTO and backup stays for **accidental deletion, ransomware and long-term retention**.
-
-- **Backup**
-  - Nightly: up to 24 hours of data loss
-  - Restore is slow: rebuild VMs, restore the database
-  - Still needed: accidental deletion, ransomware, long-term retention
-- **Replication**
-  - Continuous: seconds to minutes
-  - Standby ready in Canada East: fail over
-  - Meets RPO under 1 hour and RTO under 2 hours
-
-例子：凌晨 1 点备份完成，晚上 11 点数据库坏了，就只能恢复到凌晨 1 点，22 小时的看诊记录全部丢失。复制会把误删也同步过去，所以备份仍然要保留。
-
-缩写：RPO 即 recovery point objective，恢复点目标；RTO 即 recovery time objective，恢复时间目标；VM 即 virtual machine，虚拟机；EMR 即 Electronic Medical Record，电子病历。
-
-### 2.6 Database replication and the application servers
-
-**Question:** SQL Server already has replication. Isn't that enough for the EMR?
-
-问题：SQL Server 自己就带复制功能，这对 EMR 还不够吗？
-
-**Answer:** No, because **Always On availability groups** protect only the **database layer**, while the **4 IIS app servers** also need **Azure Site Recovery**; if the database comes back but the app servers are down, the **EMR is still unusable**.
-
-- **Database layer**
-  - SQL Server Always On availability groups
-  - Configure yourself on VMs: replicas, sync or async, which region
-- **Application layer**
-  - 4 IIS app servers
-  - Azure Site Recovery (AWS Elastic Disaster Recovery)
-- **Why both**
-  - Database back, app servers down: EMR still unusable
-- **PaaS database**
-  - Azure SQL Managed Instance (Amazon RDS): platform replicates for you
-  - Not allowed here: vendor supports IaaS VMs only
-
-缩写：IIS 即 Internet Information Services，微软的 Web 服务器；VM 即 virtual machine，虚拟机；PaaS 即 Platform as a Service，平台即服务；IaaS 即 Infrastructure as a Service，基础设施即服务；EMR 即 Electronic Medical Record，电子病历。
-
-### 2.7 SQL Server clustering
-
-**Question:** SQL Server can be installed as a cluster. Which kind of cluster gives the EMR disaster recovery?
-
-问题：SQL Server 可以装成集群。哪种集群能给 EMR 做灾备？
-
-**Answer:** A **Failover Cluster Instance** shares **one copy of the data**, so it survives a server failure but not a storage or site failure, while **Always On availability groups** keep **a copy on each node** and can place a **replica in Canada East**, so they give the EMR **cross-region DR**.
-
-- **Failover Cluster Instance**
-  - Shared storage: one copy of data
-  - Survives a server failure
-  - Not a storage or site failure: single point of failure
-- **Always On availability groups**
-  - Own copy of data per node: replication
-  - Survives server, storage and region failures
-  - Cross-region DR: replica in Canada East
-- **Both**
-  - Built on Windows Server Failover Clustering
-
-缩写：DR 即 disaster recovery，灾难恢复；EMR 即 Electronic Medical Record，电子病历。
-
-### 2.8 Patient data stays in Canada
+### 2.5 Patient data stays in Canada
 
 **Question:** All patient data must remain in Canada under PHIPA. How do you guarantee that in the cloud, including backups and DR?
 
@@ -864,7 +800,7 @@ MapleCare 靠收购扩张。每家诊所以前各用各的 IT 方案；中央 IT
 
 缩写：PHIPA 即 Personal Health Information Protection Act，安大略省个人健康信息保护法；DR 即 disaster recovery，灾难恢复；SCP 即 service control policy，服务控制策略；AWS 即 Amazon Web Services，亚马逊云服务。
 
-### 2.9 Connecting the clinics: VPN or ExpressRoute
+### 2.6 Connecting the clinics: VPN or ExpressRoute
 
 **Question:** The 18 clinics must keep fast and reliable access to the EMR after it moves to the cloud. How would you connect the clinics and head office to the cloud? Compare VPN and ExpressRoute.
 
@@ -889,68 +825,3 @@ MapleCare 靠收购扩张。每家诊所以前各用各的 IT 方案；中央 IT
   - Expensive link only for the critical path: EMR 24x7
 
 缩写：VPN 即 virtual private network，虚拟专用网络；IPsec 即 Internet Protocol Security，IP 安全协议；SLA 即 service level agreement，服务等级协议；MPLS 即 Multiprotocol Label Switching，多协议标签交换；EMR 即 Electronic Medical Record，电子病历。
-
-### 2.10 What "private" means
-
-**Question:** ExpressRoute is a private connection. Does the provider lay a separate cable for each company?
-
-问题：ExpressRoute 是专线。运营商会给每家公司单独拉一根线吗？
-
-**Answer:** No, **private** means the traffic stays **off the public internet** and is **logically isolated** with MPLS labels and VLANs on **shared physical fiber**, and only **ExpressRoute Direct** gives a **dedicated port** of 10 or 100 Gbps.
-
-- **Private**
-  - Not over the public internet
-  - Logically isolated: MPLS labels, VLANs
-  - Shared physical fiber
-  - Guaranteed bandwidth
-- **Last mile**
-  - Building to the provider's nearest node
-  - Usually already in the building: connect and configure
-- **Dedicated port**
-  - Only with ExpressRoute Direct: 10 or 100 Gbps
-
-缩写：MPLS 即 Multiprotocol Label Switching，多协议标签交换；VLAN 即 virtual local area network，虚拟局域网；Gbps 即 gigabits per second，千兆比特每秒。
-
-### 2.11 Cost of ExpressRoute
-
-**Question:** ExpressRoute costs more than VPN. Why is it worth it for MapleCare?
-
-问题：ExpressRoute 比 VPN 贵。为什么对 MapleCare 值得？
-
-**Answer:** It adds a **monthly circuit fee** to Microsoft and to the provider, but the **EMR runs 24x7** and a lost link stops the clinics, and MapleCare's **existing MPLS provider** only has to add a connection, so I would keep the cost low with **ExpressRoute for the critical path** and **VPN for backup**.
-
-- **Cost**
-  - Microsoft: monthly circuit fee by bandwidth
-  - Provider: circuit fee
-- **Why worth it**
-  - EMR 24x7: a lost link stops the clinics
-  - Existing MPLS provider: add a connection, not start from zero
-- **Keep it low**
-  - ExpressRoute for the critical path
-  - VPN for backup and small clinics
-
-缩写：MPLS 即 Multiprotocol Label Switching，多协议标签交换；EMR 即 Electronic Medical Record，电子病历；VPN 即 virtual private network，虚拟专用网络。
-
-### 2.12 After the migration
-
-**Question:** Is ExpressRoute only needed during the migration? How do staff reach the servers afterwards?
-
-问题：ExpressRoute 只在迁移时用吗？迁完以后员工怎样访问服务器？
-
-**Answer:** No, after the data center closes the **18 clinics** still use the EMR every day, so **hybrid connectivity stays**: a **site-to-site VPN** for each clinic network, a **point-to-site VPN** for a single laptop from home, and **Azure Bastion** for admins to sign in from the browser.
-
-- **During migration**
-  - Links on-premises and cloud networks
-  - Carries replication traffic
-- **After migration**
-  - Data center closed, 18 clinics remain
-  - Daily EMR access: hybrid connectivity stays
-- **Site-to-site VPN**
-  - Whole clinic network
-  - Nothing to do for staff
-- **Point-to-site VPN**
-  - Single laptop from home
-- **Admins**
-  - Azure Bastion: sign in from the browser
-
-缩写：VPN 即 virtual private network，虚拟专用网络；EMR 即 Electronic Medical Record，电子病历。
