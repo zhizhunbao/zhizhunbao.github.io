@@ -370,3 +370,6 @@ html.kb-reading body { padding-bottom: 50vh; }
 .doc-outline li.kb-outline-h4 { margin-inline-start: 32px !important; margin-block: 2px; font-size: 12px; }
 /* sentences to memorize (since 2026-12-01): wrap them in <mark class="kb-memorize">; light green, not the yellow of the line being read */
 .content mark.kb-memorize { background: #d3f9d8; color: inherit; padding: 1px 2px; border-radius: 2px; }
+/* key words (since 2026-12-02, CST8915 Quiz 4): inside <div class="kb-keys"> the bold words of lists and questions get a light
+   blue background; a paragraph's first bold word is its label (Question:, Answer:) and stays plain, as do the tables */
+.content .kb-keys li strong, .content .kb-keys p > strong:not(:first-child) { background: #cfe4fa; color: #0f548c; padding: 0 3px; border-radius: 3px; }

@@ -1,0 +1,157 @@
+{
+ "voice": "en-GB-SoniaNeural",
+ "questionVoice": "en-GB-RyanNeural",
+ "headingVoice": "en-GB-RyanNeural",
+ "rate": "-10%",
+ "sections": {
+  "1.1": [
+   "cst8915/audio/quiz-4/6d8e25e3836c.mp3",
+   "cst8915/audio/quiz-4/6faa8cc4b676.mp3",
+   "cst8915/audio/quiz-4/134ed3454cd8.mp3"
+  ],
+  "1.2": [
+   "cst8915/audio/quiz-4/29c437d01b5e.mp3",
+   "cst8915/audio/quiz-4/5e700f817afd.mp3",
+   "cst8915/audio/quiz-4/10b1f61a0cfa.mp3",
+   "cst8915/audio/quiz-4/a601f1a07c47.mp3",
+   "cst8915/audio/quiz-4/6ac3f8a4823d.mp3"
+  ],
+  "1.3": [
+   "cst8915/audio/quiz-4/92d39e67f626.mp3",
+   "cst8915/audio/quiz-4/6ac3f8a4823d.mp3"
+  ],
+  "1.4": [
+   "cst8915/audio/quiz-4/2a4bc282753e.mp3",
+   "cst8915/audio/quiz-4/84bf9a0b7475.mp3",
+   "cst8915/audio/quiz-4/bc30465a97d2.mp3"
+  ],
+  "1.5": [
+   "cst8915/audio/quiz-4/c2ad30f3ea12.mp3",
+   "cst8915/audio/quiz-4/3854db3dde79.mp3",
+   "cst8915/audio/quiz-4/5ff3f2606638.mp3"
+  ],
+  "2.1": [
+   "cst8915/audio/quiz-4/ede4765649ed.mp3",
+   "cst8915/audio/quiz-4/0b0e8a033812.mp3",
+   "cst8915/audio/quiz-4/c4abcf31c5e8.mp3"
+  ],
+  "2.2": [
+   "cst8915/audio/quiz-4/f70bf4a7f4db.mp3",
+   "cst8915/audio/quiz-4/69fb70a64805.mp3"
+  ],
+  "2.3": [
+   "cst8915/audio/quiz-4/fe8ac00de58e.mp3",
+   "cst8915/audio/quiz-4/14f3729b3648.mp3"
+  ],
+  "2.4": [
+   "cst8915/audio/quiz-4/67b067c380ed.mp3",
+   "cst8915/audio/quiz-4/6323c73d4073.mp3",
+   "cst8915/audio/quiz-4/1c512fd91a02.mp3"
+  ],
+  "2.5": [
+   "cst8915/audio/quiz-4/e24a6091d2ea.mp3",
+   "cst8915/audio/quiz-4/14f3729b3648.mp3",
+   "cst8915/audio/quiz-4/18c05b3c34df.mp3"
+  ],
+  "3.1": [
+   "cst8915/audio/quiz-4/23aff1ad5740.mp3",
+   "cst8915/audio/quiz-4/38928bc2518b.mp3",
+   "cst8915/audio/quiz-4/6619f2b17e6a.mp3"
+  ],
+  "3.2": [
+   "cst8915/audio/quiz-4/409a36901a33.mp3",
+   "cst8915/audio/quiz-4/d3bdfea07ffe.mp3",
+   "cst8915/audio/quiz-4/42a6f3ef06e6.mp3"
+  ],
+  "3.3": [
+   "cst8915/audio/quiz-4/5175e8c8becd.mp3",
+   "cst8915/audio/quiz-4/f48c6ad3b91d.mp3",
+   "cst8915/audio/quiz-4/63364f1c5eaa.mp3"
+  ],
+  "4.1": [
+   "cst8915/audio/quiz-4/d6cd0fc0b77a.mp3",
+   "cst8915/audio/quiz-4/c90d5ded2f1c.mp3"
+  ],
+  "4.2": [
+   "cst8915/audio/quiz-4/f63faa7dd769.mp3",
+   "cst8915/audio/quiz-4/f7e626164729.mp3"
+  ],
+  "4.3": [
+   "cst8915/audio/quiz-4/ba73f09f2a7f.mp3",
+   "cst8915/audio/quiz-4/9bb2de227615.mp3",
+   "cst8915/audio/quiz-4/8dbdaf1efd69.mp3"
+  ],
+  "4.4": [
+   "cst8915/audio/quiz-4/7cb9dc538b24.mp3",
+   "cst8915/audio/quiz-4/9f460a34bff5.mp3"
+  ],
+  "4.5": [
+   "cst8915/audio/quiz-4/778439c1444f.mp3",
+   "cst8915/audio/quiz-4/530f67fae9da.mp3"
+  ],
+  "4.6": [
+   "cst8915/audio/quiz-4/959feec846e1.mp3",
+   "cst8915/audio/quiz-4/b92f0fc60c4d.mp3",
+   "cst8915/audio/quiz-4/6136f307ff3f.mp3"
+  ],
+  "4.7": [
+   "cst8915/audio/quiz-4/d9074bd853c4.mp3",
+   "cst8915/audio/quiz-4/96cab17aed24.mp3",
+   "cst8915/audio/quiz-4/af6dac3c2a74.mp3"
+  ],
+  "4.8": [
+   "cst8915/audio/quiz-4/695807b33c4d.mp3",
+   "cst8915/audio/quiz-4/e550bb812314.mp3",
+   "cst8915/audio/quiz-4/527173288437.mp3"
+  ],
+  "4.9": [
+   "cst8915/audio/quiz-4/957752d7b60f.mp3",
+   "cst8915/audio/quiz-4/5b2185c61d61.mp3",
+   "cst8915/audio/quiz-4/c06dd0d8065a.mp3"
+  ],
+  "5.1": [
+   "cst8915/audio/quiz-4/2ec7bace5553.mp3",
+   "cst8915/audio/quiz-4/f7ecfacb76a3.mp3",
+   "cst8915/audio/quiz-4/906717bfd1d7.mp3",
+   "cst8915/audio/quiz-4/4919c090be22.mp3",
+   "cst8915/audio/quiz-4/0ff1bd1ffd8c.mp3",
+   "cst8915/audio/quiz-4/3dbbf509c855.mp3",
+   "cst8915/audio/quiz-4/050a780e0ff4.mp3"
+  ],
+  "5.2": [
+   "cst8915/audio/quiz-4/aae9b6ed2b05.mp3",
+   "cst8915/audio/quiz-4/95b767b8e91c.mp3",
+   "cst8915/audio/quiz-4/d735e2e852ab.mp3",
+   "cst8915/audio/quiz-4/f09945e1328d.mp3",
+   "cst8915/audio/quiz-4/6a104494aeb0.mp3",
+   "cst8915/audio/quiz-4/ebf4484af4fa.mp3"
+  ],
+  "5.3": [
+   "cst8915/audio/quiz-4/d722a2716049.mp3",
+   "cst8915/audio/quiz-4/d2060e794268.mp3",
+   "cst8915/audio/quiz-4/a8c05e703fa1.mp3",
+   "cst8915/audio/quiz-4/68ec45339904.mp3"
+  ],
+  "5.4": [
+   "cst8915/audio/quiz-4/1512fc7aca79.mp3",
+   "cst8915/audio/quiz-4/2822f5ede65c.mp3",
+   "cst8915/audio/quiz-4/a2c3e0166eb1.mp3"
+  ],
+  "5.5": [
+   "cst8915/audio/quiz-4/870d56670a7c.mp3",
+   "cst8915/audio/quiz-4/da7068186643.mp3",
+   "cst8915/audio/quiz-4/ea61820070aa.mp3"
+  ],
+  "5.6": [
+   "cst8915/audio/quiz-4/8208eb24f934.mp3",
+   "cst8915/audio/quiz-4/20427dc226f6.mp3",
+   "cst8915/audio/quiz-4/080807fbd04a.mp3"
+  ],
+  "6.1": [
+   "cst8915/audio/quiz-4/f3f9a3d89465.mp3",
+   "cst8915/audio/quiz-4/1834ff054607.mp3",
+   "cst8915/audio/quiz-4/e440e2dae799.mp3"
+  ]
+ },
+ "headings": false
+}

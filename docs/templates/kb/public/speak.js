@@ -8,7 +8,8 @@
 // reads it line by line, with the most natural English voice the browser has (Edge's "Natural" voices, then Google's,
 // before the robotic Windows desktop voices).
 // Section titles: a reading starts with the numbered heading above its quote or table, highlighted while read;
-// audio.json's "headings" maps a section number to its recording.
+// audio.json's "headings" maps a section number to its recording; "headings": false shows the titles but does not read
+// them, a numbered tree's own h3 and h4 included (since 2026-12-02, the CST8915 Quiz 4 pages).
 // English and Chinese ("中英对照"): audio.json's "zh" maps a section number to one MP3 per line of the Chinese translation
 // that follows the quote; with the 中英对照 box checked, a reading takes the whole English quote, then the whole Chinese
 // translation, line by line.
@@ -27,7 +28,8 @@
 // "sections" maps its section number to one MP3 per line read. A page with two or more of them gets a "Play questions"
 // button beside "Play all" that reads only these units, in page order (since 2026-12-01).
 // Numbered trees (since 2026-12-01, CST8913 Case Tree): a <div class="kb-numbered"> is one unit; its button sits beside
-// the heading right before it, and it reads the tree's own h3 and h4 headings and every list line, in page order;
+// the heading right before it, and it reads the tree's own h3 and h4 headings, every paragraph that starts with a bold
+// "Question:" (since 2026-12-02, CST8915 Quiz 4) and every list line, in page order;
 // audio.json "trees" gives, per tree in page order, { title, lines } recordings (title and headings in the heading voice).
 
 const LABEL = '🔊 Read aloud'
@@ -86,11 +88,14 @@ function togglePause() {
 
 const CJK = /[㐀-鿿＀-￯]/
 
-// wraps each question and answer unit (from its bold "Question:" paragraph to the next heading) in a div.kb-qa
+const isQuestion = (p) => p.firstElementChild?.tagName === 'STRONG' && /^Question:/.test(p.textContent.trim())
+
+// wraps each question and answer unit (from its bold "Question:" paragraph to the next heading) in a div.kb-qa; a
+// question inside a numbered tree stays a line of the tree
 function qaUnits(body) {
   const units = []
   for (const p of body.querySelectorAll('p')) {
-    if (p.firstElementChild?.tagName !== 'STRONG' || !/^Question:/.test(p.textContent.trim()) || p.closest('.kb-qa, blockquote, table')) continue
+    if (!isQuestion(p) || p.closest('.kb-qa, .kb-numbered, blockquote, table')) continue
     const box = document.createElement('div')
     box.className = 'kb-qa'
     p.before(box)
@@ -130,7 +135,8 @@ function linesOf(quote) {
     const out = []
     for (const c of quote.children) {
       const h = c.matches('h3, h4') ? c : c.querySelector(':scope > h3, :scope > h4')
-      if (h) out.push(h)
+      if (h && !quote._silentHeadings) out.push(h)
+      else if (c.tagName === 'P' && isQuestion(c)) out.push(c)
       else if (/^(UL|OL)$/.test(c.tagName)) out.push(...linesIn([{ children: [c] }]))
     }
     return (quote._lines = out)
@@ -273,7 +279,7 @@ function nextQuote(run) {
 // English and Chinese: the whole English quote first, then the whole Chinese translation below it, each line highlighted
 // and the reading frame moved to the part being read.
 function stepsOf(quote, mode) {
-  const steps = quote._heading ? [{ el: quote._heading.el, src: quote._heading.src, text: quote._heading.text, title: true, box: quote }] : []
+  const steps = quote._heading && !quote._heading.silent ? [{ el: quote._heading.el, src: quote._heading.src, text: quote._heading.text, title: true, box: quote }] : []
   linesOf(quote).forEach((line, i) => steps.push({ el: line, src: quote._audio?.[i], text: textOf(line), box: quote }))
   if (mode === 'both' && quote._zh) {
     const block = zhBlockOf(quote)
@@ -392,7 +398,7 @@ function titleStep(unit, rec) {
   const h = headingOf(unit)
   if (!h) return null
   const file = rec?.headings?.[h.number]
-  return { el: h.el, src: file ? new URL(file, rec.base).href : null, text: h.text }
+  return { el: h.el, src: file ? new URL(file, rec.base).href : null, text: h.text, silent: rec?.silentHeadings }
 }
 
 async function recordings() {
@@ -401,7 +407,7 @@ async function recordings() {
     const r = await fetch(new URL(`media/${slug}.audio.json`, location.href), { cache: 'no-store' })
     if (!r.ok) return null
     const data = await r.json()
-    return { sections: data.sections || {}, tables: data.tables || [], headings: data.headings || {}, zhTables: data.zhTables || [], priority: data.priority || [], zh: data.zh || {}, trees: data.trees || [], base: new URL('media/', location.href) }
+    return { sections: data.sections || {}, tables: data.tables || [], headings: data.headings || {}, silentHeadings: data.headings === false, zhTables: data.zhTables || [], priority: data.priority || [], zh: data.zh || {}, trees: data.trees || [], base: new URL('media/', location.href) }
   } catch {
     return null
   }
@@ -440,6 +446,8 @@ export async function readAloud(body) {
   // audio.json "trees": per numbered tree in page order, its title clip and one clip per line read
   quotes.filter((q) => q.classList.contains('kb-numbered')).forEach((t, i) => {
     const r = rec?.trees?.[i]
+    t._silentHeadings = rec?.silentHeadings
+    if (t._heading) t._heading.silent = rec?.silentHeadings
     if (Array.isArray(r?.lines) && r.lines.length === linesOf(t).length) t._audio = r.lines.map((f) => new URL(f, rec.base).href)
     if (r?.title && t._heading) t._heading.src = new URL(r.title, rec.base).href
   })
@@ -466,7 +474,7 @@ export async function readAloud(body) {
   if (order.length > 1) modes.push({ icon: '★', label: 'By importance', units: order, title: `Order: ${rec.priority.join(', ')}` })
   if (qa.length > 1) modes.push({ icon: '▶︎', label: 'Questions', units: qa })
   if (playableTables.length > 1) modes.push({ icon: '▶︎', label: 'All steps', units: playableTables })
-  if (trees.length && modes.length) {
+  if (trees.length) {
     const name = trees.length === 1 ? trees[0]._heading?.text.replace(/^\d+(?:\.\d+)*\.?\s*/, '') : ''
     modes.push({ icon: '▶︎', label: name || 'Trees', units: trees })
   }
