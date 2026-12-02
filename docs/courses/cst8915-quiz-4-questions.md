@@ -6,8 +6,6 @@ ms.date: 2026-12-02
 
 # CST8915 Quiz 4: Questions
 
-<div class="kb-keys">
-
 ## 1. What Backing Services Are
 
 ### 1.1 Definition
@@ -464,5 +462,3 @@ ms.date: 2026-12-02
 | **order-database** | MongoDB in this app | 这个应用里的 MongoDB |
 | **Secret** | holds sensitive values, such as API keys | 存放敏感信息，如 API 密钥 |
 | **ConfigMap** | holds non-sensitive settings | 存放非敏感的设置 |
-
-</div>

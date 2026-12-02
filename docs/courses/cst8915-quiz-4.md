@@ -8,7 +8,7 @@ ms.date: 2026-12-02
 
 ## Quiz Tree
 
-<div class="kb-numbered kb-keys">
+<div class="kb-numbered">
 
 ### 1 What Backing Services Are
 
