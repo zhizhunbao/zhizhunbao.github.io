@@ -22,7 +22,7 @@ ms.date: 2026-12-01
 
 | Problem | Recommend | Azure | Why |
 |---|---|---|---|
-| <ul><li>Two AD domains</li><li>Local accounts in legacy apps</li><li>Manual provisioning and deprovisioning</li></ul> | <ul><li>Hybrid identity</li></ul> | <ul><li>Microsoft Entra ID</li><li>Microsoft Entra Connect</li><li>Azure RBAC</li></ul> | <ul><li>One identity, single sign-on</li><li>Disable one account, access gone everywhere</li><li>Role-based access for admins and apps</li></ul> |
+| <ul><li>Two AD domains</li><li>Local accounts in legacy apps</li><li>Manual provisioning and deprovisioning</li></ul> | <ul><li>Hybrid identity</li></ul> | <ul><li>Microsoft Entra ID</li><li>Integrate with on-prem AD</li><li>Azure RBAC</li></ul> | <ul><li>One identity, single sign-on</li><li>Disable one account, access gone everywhere</li><li>Role-based access for admins and apps</li></ul> |
 
 ### 1.3 EMR
 
@@ -191,7 +191,7 @@ ms.date: 2026-12-01
 
 - Two AD domains; Local accounts in legacy apps; Manual provisioning and deprovisioning
 - **Hybrid identity**
-- Microsoft Entra ID; Microsoft Entra Connect; Azure RBAC
+- Microsoft Entra ID; Integrate with on-prem AD; Azure RBAC
 - One identity, single sign-on; Disable one account, access gone everywhere; Role-based access for admins and apps
 
 **1.3 EMR**
