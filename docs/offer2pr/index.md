@@ -37,6 +37,25 @@ ms.date: 2026-12-03
 | 验收标准 | 同一个人同一天，信里的岗和先后与今日推荐页逐条相同；信里每个岗的职位名后有推荐指数、薪资后有比中位，字与页面一致；周报旧取岗与会员匹配信旧引擎的代码、只测它们的测试删掉之后，全套自动测试照过<br>怎么验：先写测试（不发信），信与页面回包逐条比；先红后绿 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 未完成 |
 | 验收标准 | 用户同一时刻打开提醒信与「我的求职」页，两边的岗与先后逐条对得上，桌面与手机（375）、中英文都一样<br>怎么验：测试号渲一封信，与同一时刻的页面并排截图 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
 
+### 311 发信额度用完以后，用户点「发送投递」会报失败、退回草稿，要等第二天自己再点
+
+| 部分 | 内容 | 来源 | 状态 |
+|---|---|---|---|
+| 问题 | 发信额度用完以后，用户点「发送投递」会报失败、退回草稿，要等第二天自己再点；12-03 下午 Resend 免费档每天 100 封已用满，下一位投递的人就会撞上<br>提出：Frank 12-03「现在所有人都是投递失败吗」「就是发信的时候 自动加入 队列 如果有额度 就直接发送，如果没有额度 就第二天有 额度在在相同的时间给用户发送。不要给用户显示发送不了」「你先把 问题记录下，下一批做」；主会话查：今天真人发出 4 封，最后一封 10:32，之后没人点发送，所以还没有人真的失败；24 小时里 22 条发信失败全是提醒信一轮发得太快（每秒 10 封的限速），没有额度报错。现在发送失败只退回草稿、报错。12-03 下午再查代码与库：queued 是 10-08「今日待投」留下的状态，代码里十几处把它当可以改的草稿用，不能拿来表示「已点发送、等着发」，库里现在 0 行；全站当天额度满时，开投递框就写「今天的发信名额用完了，明天再来」，连发送钮都点不了；提醒信那一轮由数据容器每小时触发一次，另有一个每 5 分钟报一次的运维节拍 | | 处理中 |
+| 功能 | 点「发送投递」一律收下：有额度当场发；全站当天的投递额度已满，或发信服务回「当天额度用完」时，不报错、不退回草稿，这一封进入待发送，定在点下去的时刻加 24 小时发出。开框时不再因为全站额度拦人；每人每天上限、免费额度这些按人的限制照旧，排队的那一封算进本人当天的投递数 | [Azure Architecture Center, Cloud Design Patterns: Queue-Based Load Leveling](../cloud/azure/architecture-center/cloud-design-patterns.md)；发信服务「当天额度用完」的回包长什么样，知识库的 Resend 页还是空的，开工前先补 | 未做（方案等 Frank 点头） |
+| 功能 | 待发送的这一封冻结点下去那一刻的简历、求职信、邮件正文与雇主邮箱；用一个新状态表示，不用旧的 queued。每 5 分钟看一次到点的：有额度就发，先点的先发；额度还是满的留到下一轮。运维页「投递待发」列得出每一封和预计时刻 | [Azure Architecture Center, Cloud Design Patterns: Queue-Based Load Leveling](../cloud/azure/architecture-center/cloud-design-patterns.md) | 未做（方案等 Frank 点头） |
+| 功能 | 临时性的发信失败（网络出错、每秒限速）也不退回草稿：10 分钟后重试，最多 3 次；第 3 次仍失败才退回草稿，并在「我的求职」那一行写明原因 | [Azure Architecture Center, Cloud Design Patterns: Retry](../cloud/azure/architecture-center/cloud-design-patterns.md); [HAX Toolkit, G11: Make clear why the system did what it did](../ui-ux/hax-toolkit/guidelines-for-human-ai-interaction/when-wrong/1-3-5-make-clear-why-the-system-did-what-it-did.md) | 未做（方案等 Frank 点头） |
+| 功能 | 到点时职位已下架、或雇主邮箱已在退信名单里的不发：退回草稿，「我的求职」那一行写明原因 | [HAX Toolkit, G11: Make clear why the system did what it did](../ui-ux/hax-toolkit/guidelines-for-human-ai-interaction/when-wrong/1-3-5-make-clear-why-the-system-did-what-it-did.md) | 未做（方案等 Frank 点头） |
+| 功能 | 用户看得到这一封在排队：开框时全站额度已满，框里一行说明「这一封会在明天这个时间发出」；点完发送，右上提示写明预计发出的时刻；「我的求职」那一行后面跟一枚「待发送」胶囊与预计时刻，发出后变成已投；排队期间可以取消发送，回到草稿 | [Fluent 2, Message Bar: Info; Container-level](../ui-ux/fluent-2/components-react/6-25-message-bar.md); [Fluent 2, Toast: Confirmation toast](../ui-ux/fluent-2/components-react/6-44-toast.md); [Fluent 2, Badge: Badge; Placement](../ui-ux/fluent-2/components-react/6-4-badge.md) | 未做（方案等 Frank 点头） |
+| 故事点 | 13 |  |  |
+| 验收标准 | 全站当天投递额度已满时，用户点「发送投递」：不报错，这一封变成待发送，预计发出时刻是点击时刻加 24 小时，库里存着点击时的简历、求职信、正文与雇主邮箱；发信服务回「当天额度用完」时结果相同<br>怎么验：先写测试（不发信，模拟额度已满与那个回包）；先红后绿 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 未完成 |
+| 验收标准 | 到了预计时刻且有额度：下一轮把它发出，状态变成已投，发出的内容与点击时冻结的逐字相同；额度仍满的留在队里，两封都到点时先点的先发<br>怎么验：先写测试，先红后绿 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 未完成 |
+| 验收标准 | 发信临时失败时这一封不退回草稿，10 分钟后重试；第 3 次仍失败才退回草稿，这一行写着原因<br>怎么验：先写测试，先红后绿 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 未完成 |
+| 验收标准 | 到点时职位已下架或雇主邮箱已在退信名单里：不发，退回草稿，这一行写着原因<br>怎么验：先写测试，先红后绿 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 未完成 |
+| 验收标准 | 免费用户排了一封之后再点别的岗，照本人当天的上限拦；排队的那一封不记改写额度，发出时才记<br>怎么验：先写测试，先红后绿 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 未完成 |
+| 验收标准 | 用户在桌面与手机（375）、中英文界面上：开框时额度已满看到那一行说明；点发送后右上提示写着预计发出的时刻；「我的求职」那一行跟着「待发送」胶囊；点取消发送回到草稿，能再改再发<br>怎么验：测试号真点一遍，每步截图（连正式库，信发到测试收件箱） | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 验收标准 | 运维页「投递待发」列出每一封待发送的信和预计时刻<br>怎么验：测试号排一封后打开运维页截图 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+
 ## 排队
 
 按对「有人真的掏钱」的影响排。用户从想投一个岗到付费，按消费者购买决策过程的五个阶段看；「在本站是哪一步」是本站自己的对应，「现在的情况」前四行是 11-28 查库记下的数，第 5 行是 12-03 的。
@@ -110,7 +129,6 @@ ms.date: 2026-12-03
 
 | # | 问题 | 提出 | 状态 |
 |---|---|---|---|
-| 311 | 发信额度用完以后，用户点「发送投递」会报失败、退回草稿，要等第二天自己再点；12-03 下午 Resend 免费档每天 100 封已用满，下一位投递的人就会撞上 | Frank 12-03「现在所有人都是投递失败吗」「就是发信的时候 自动加入 队列 如果有额度 就直接发送，如果没有额度 就第二天有 额度在在相同的时间给用户发送。不要给用户显示发送不了」「你先把 问题记录下，下一批做」；主会话查：今天真人发出 4 封，最后一封 10:32，之后没人点发送，所以还没有人真的失败；24 小时里 22 条发信失败全是提醒信一轮发得太快（每秒 10 封的限速），没有额度报错。现在发送失败只退回草稿、报错，库里已有 queued 状态（10-08 今日待投留下的）和运维页的「投递待发」可以接着用。来源：[Microsoft, Cloud design patterns: Queue-Based Load Leveling; Retry](../cloud/azure/architecture-center/cloud-design-patterns.md) | 下一批（Frank 12-03「下一批做」）；功能与测试未写 |
 | 306 | 今天唯一走到付费门的人（1282，档案想做工地主管、在阿省），弹升级框的那一岗是新斯科舍省的鱼厂工人：和他的档案完全不沾，改写预览出来点发送，升级框 5 秒内关掉两次，选「跳过」，那封没发；之后又开了一个工地主管岗，没发就走了 | Frank 12-03「看一下 今天为什么没人付费」；主会话只读查库：10:12 用基础简历投了工地主管（从今日推荐进），10:12 点「下一个职位」第 1 条，10:13 开了一个职位弹框，10:14 在鱼厂工人岗点了改写（锁定态的预览）；这份投递没记入口，「接着投」的 SQL 只取同职业同省，出不了这一岗，从哪里点进去的还没查清 | 只记了问题，功能未写（入口还没查清） |
 | 276 | 进了 Stripe 付款页用浏览器后退回来的人，不会被问「没有付款的原因」，原因只在点付款页自己的返回链接时才问 | Frank 12-02「查一下问题」；主会话查当天真人（1504：01:16:54 点去付款，49 秒后回到站内，没有进过账户页，原因表里没有记录；3 小时后同一个人换了一个登录邮箱再注册，传完简历就没再动） | 功能已写，来源未补 |
 | 308 | 发信确认框点「修改」开的「修改邮件正文」侧栏有三处毛病：① 侧栏里只有开头和署名，确认框里看得到的筛选题答案、联系方式两段不在里面；② 侧栏开着再点一次「修改」，侧栏不关，而且把没存的改动冲回原样；③ 点侧栏的「取消」「保存」，先关掉的是后面的确认框 | Frank 12-03 截图「这个点修改点一次 弹出，内容不全啊。而且点两次修改应该 sidebar 先关啊」「点sidebar 的取消 和 确定 怎么先把 弹框给关了。应该先关 sidebar 啊」；主会话读代码：① 侧栏只改本人写的那段正文，筛选题答案与联系方式是发信时程序接在后面的（reviewconfirm 的 screenBodyOf）；② 「修改」每次都重新填草稿（review/hooks 的 openMail），没有「开着就关」；③ 原因没查到，本地服务没开，没复现；基础简历那条路的确认框没看 | 功能、来源已写，可排批（第 ① 条要先问 Frank） |
@@ -240,7 +258,8 @@ ms.date: 2026-12-03
 
 | 批 | 功能 | 故事点 |
 |---|---|---|
-| 9 | #311、#300、#301，都是发信。#311 是 Frank 12-03「下一批做」，功能与测试还没写；#300、#301 已在「正在处理」。三条并成一批是主会话 12-03 拟的，Frank 还没点头 | #300 是 8，#301 是 5，#311 没估 |
+| 9 | #311（投递信排队）。Frank 12-03「下一批做」；功能与验收标准 12-03 写进「正在处理」，方案等 Frank 点头 | 13 |
+| 10 | #300、#301（提醒信改每周、与今日推荐同一份）。原先拟的是与 #311 并成一批，#311 估出 13 点后拆开；先后是主会话拟的，Frank 还没点头 | 13 |
 | 7 | #274、#280、#207、#208（#280 还在等 Frank 点头） | 10 |
 
 ### 批次的变动
