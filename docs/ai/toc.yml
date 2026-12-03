@@ -31,6 +31,8 @@ items:
     href: nltk/index.md
   - name: spaCy
     href: spacy/index.md
+  - name: Resume Matcher
+    href: resume-matcher/index.md
 - name: Agents and Cognitive Systems
   items:
   - name: LlamaIndex

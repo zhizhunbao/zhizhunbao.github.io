@@ -1,19 +1,20 @@
 ---
 title: "27.3 Cloud Design Patterns"
-description: "Microsoft Azure, 27.3 Cloud design patterns: Cache-Aside, Circuit Breaker, Competing Consumers, Event Sourcing, Gateway Aggregation, Gateway Offloading, Gateway Routing, Health Endpoint Monitoring, Publisher-Subscriber, Queue-Based Load Leveling, Retry, Sharding, Strangler Fig."
-ms.date: 2026-10-27
+description: "Microsoft Azure, 27.3 Cloud design patterns: Bulkhead, Cache-Aside, Circuit Breaker, Competing Consumers, Event Sourcing, Gateway Aggregation, Gateway Offloading, Gateway Routing, Health Endpoint Monitoring, Publisher-Subscriber, Queue-Based Load Leveling, Retry, Sharding, Strangler Fig."
+ms.date: 2026-12-02
 ---
 
 # 27.3 Cloud Design Patterns
 
 ## Classification
 
-![Cloud design patterns, 13 terms from Cloud design patterns, in its order: Cache-Aside, Circuit Breaker, Competing Consumers, Event Sourcing, Gateway Aggregation, Gateway Offloading, Gateway Routing, Health Endpoint Monitoring, Publisher-Subscriber, Queue-Based Load Leveling, Retry, Sharding, Strangler Fig.](media/cloud-design-patterns.png)
+![Cloud design patterns, 14 terms from Cloud design patterns, in its order: Bulkhead, Cache-Aside, Circuit Breaker, Competing Consumers, Event Sourcing, Gateway Aggregation, Gateway Offloading, Gateway Routing, Health Endpoint Monitoring, Publisher-Subscriber, Queue-Based Load Leveling, Retry, Sharding, Strangler Fig.](media/cloud-design-patterns.png)
 
 ## Glossary
 
 | Term | Definition | 中文翻译 | Source |
 |---|---|---|---|
+| **Bulkhead**<br>舱壁 | "**Isolate elements of an application into pools** so that if one fails, the **others continue to function**." | **把应用程序的各个组成部分隔离成若干池**，这样其中一个出故障时，**其余的仍能继续运行**。 | [Microsoft, 2026, "Catalog of patterns" table, "Bulkhead" row](https://learn.microsoft.com/en-us/azure/architecture/patterns/#:~:text=Isolate%20elements%20of%20an%20application%20into%20pools) |
 | **Cache-Aside**<br>缓存端 | "**Load data on demand** into a **cache** from a **data store**." | **按需加载数据**到**缓存**中，数据来自**数据存储**。 | [Microsoft, 2026, "Catalog of patterns" table, "Cache-Aside" row](https://learn.microsoft.com/en-us/azure/architecture/patterns/#:~:text=Load%20data%20on%20demand%20into%20a%20cache%20from%20a%20data%20store) |
 | **Circuit Breaker**<br>断路器 | "Handle **faults that might take a variable amount of time to fix** when an application **connects to a remote service or resource**." | 处理**修复所需时间可能不确定的故障**，这类故障发生在应用程序**连接到远程服务或资源**时。 | [Microsoft, 2026, "Catalog of patterns" table, "Circuit Breaker" row](https://learn.microsoft.com/en-us/azure/architecture/patterns/#:~:text=Handle%20faults%20that%20might%20take%20a%20variable%20amount%20of%20time%20to%20fix) |
 | **Competing Consumers**<br>竞争使用者 | "Enable **multiple concurrent consumers** to **process messages** that they receive on the **same messaging channel**." | 让**多个并发使用者**能够**处理消息**，这些消息来自**同一个消息通道**。 | [Microsoft, 2026, "Catalog of patterns" table, "Competing Consumers" row](https://learn.microsoft.com/en-us/azure/architecture/patterns/#:~:text=Enable%20multiple%20concurrent%20consumers%20to%20process%20messages) |

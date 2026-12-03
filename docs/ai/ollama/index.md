@@ -1,7 +1,7 @@
 ---
 title: "Ollama"
 description: "Ollama: Ollama documentation, its 3 navigation groups and 21 pages; one definition per page."
-ms.date: 2026-11-08
+ms.date: 2026-12-02
 ---
 
 # Ollama
@@ -20,6 +20,7 @@ Official source: [Ollama documentation](https://docs.ollama.com/), Ollama.
 | **[1. Guide](guide/index.md)**<br>指南 | (No definition) | （无定义） | [Ollama, n.d., "Guide"](https://docs.ollama.com/) |
 | **[2. Integrations](2-integrations.md)**<br>集成 | "Use **Ollama models** in **your apps and tools**." | 使用 **Ollama 模型**，用于**你的应用和工具**。 | [Ollama, n.d., "Integrations", para. 1](https://docs.ollama.com/integrations) |
 | **[3. API Reference](api-reference/index.md)**<br>API 参考 | "Use **Ollama’s API** to **build applications with cloud or local models**." | 使用 **Ollama 的 API** 来**构建使用云端或本地模型的应用**。 | [Ollama, n.d., "Introduction", para. 1](https://docs.ollama.com/api/introduction) |
+| **[4. Model Library](4-model-library.md)**<br>模型库 | (No definition) | （无定义） | [Ollama, n.d., "Ollama library"](https://ollama.com/library) |
 
 ## References
 

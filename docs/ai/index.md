@@ -8,7 +8,7 @@ ms.date: 2026-10-25
 
 ## Classification
 
-![AI sorted into eleven groups: the curriculum CS2023 AI with its 12 knowledge units, then the products under the CS2023 names, AI Platforms and Model Evaluation: Machine Learning (scikit-learn), Deep Learning (PyTorch), Reinforcement Learning (Gymnasium, Stable-Baselines3), Computer Vision (OpenCV, Ultralytics YOLO), Natural Language Processing (NLTK, spaCy), Agents and Cognitive Systems (LlamaIndex, Model Context Protocol), AI Platforms (Claude, Hugging Face, Microsoft Foundry, Ollama, OpenAI), Model Evaluation (LLM Evaluation), Robotics (MuJoCo, ROS 2), Applications and Societal Impact (NIST AI Risk Management Framework).](media/ai.png)
+![AI sorted into eleven groups: the curriculum CS2023 AI with its 12 knowledge units, then the products under the CS2023 names, AI Platforms and Model Evaluation: Machine Learning (scikit-learn), Deep Learning (PyTorch), Reinforcement Learning (Gymnasium, Stable-Baselines3), Computer Vision (OpenCV, Ultralytics YOLO), Natural Language Processing (NLTK, spaCy, Resume Matcher), Agents and Cognitive Systems (LlamaIndex, Model Context Protocol), AI Platforms (Claude, Hugging Face, Microsoft Foundry, Ollama, OpenAI), Model Evaluation (LLM Evaluation), Robotics (MuJoCo, ROS 2), Applications and Societal Impact (NIST AI Risk Management Framework).](media/ai.png)
 
 ## Glossary
 

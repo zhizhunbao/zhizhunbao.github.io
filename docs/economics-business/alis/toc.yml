@@ -85,6 +85,45 @@ items:
     href: look-for-work/3-8-networking.md
   - name: "3.9 Resumés and References"
     href: look-for-work/3-9-resumes-and-references.md
+    items:
+    - name: "3.9.1 How to Write a Great Resumé"
+      href: look-for-work/3-9-1-how-to-write-a-great-resume.md
+    - name: "3.9.2 Avoid Making Common Mistakes on Your Resumé"
+      href: look-for-work/3-9-2-avoid-making-common-mistakes-on-your-resume.md
+    - name: "3.9.3 Which Resumé Type Fits You Best?"
+      href: look-for-work/3-9-3-which-resume-type-fits-you-best.md
+    - name: "3.9.4 Choose Power Words to Make Your Resumé Stand Out"
+      href: look-for-work/3-9-4-choose-power-words-to-make-your-resume-stand-out.md
+    - name: "3.9.5 The Pros and Cons of Using AI to Write Your Cover Letter and Resumé"
+      href: look-for-work/3-9-5-the-pros-and-cons-of-using-ai-to-write-your-cover-letter-and-resume.md
+    - name: "3.9.6 The Functional Resumé: Focus on What You Can Do"
+      href: look-for-work/3-9-6-the-functional-resume-focus-on-what-you-can-do.md
+    - name: "3.9.7 Functional Resumé Outline"
+      href: look-for-work/3-9-7-functional-resume-outline.md
+    - name: "3.9.8 Chronological Resumé Outline"
+      href: look-for-work/3-9-8-chronological-resume-outline.md
+    - name: "3.9.9 Combination Resumé Outline"
+      href: look-for-work/3-9-9-combination-resume-outline.md
+    - name: "3.9.10 Applying for Jobs in the Age of AI Resumés"
+      href: look-for-work/3-9-10-applying-for-jobs-in-the-age-of-ai-resumes.md
+    - name: "3.9.11 Resumé Checklists"
+      href: look-for-work/3-9-11-resume-checklists.md
+    - name: "3.9.12 Sample ASCII or Plain Text Resumé"
+      href: look-for-work/3-9-12-sample-ascii-or-plain-text-resume.md
+    - name: "3.9.13 How to Choose the Best Job References"
+      href: look-for-work/3-9-13-how-to-choose-the-best-job-references.md
+    - name: "3.9.14 Unavailable or Problem References? What You Can Do"
+      href: look-for-work/3-9-14-unavailable-or-problem-references-what-you-can-do.md
+    - name: "3.9.15 How to Give a Reference"
+      href: look-for-work/3-9-15-how-to-give-a-reference.md
+    - name: "3.9.16 Sample Character Reference Letter"
+      href: look-for-work/3-9-16-sample-character-reference-letter.md
+    - name: "3.9.17 Sample Employment Reference Letter"
+      href: look-for-work/3-9-17-sample-employment-reference-letter.md
+    - name: "3.9.18 How to Address Gaps in Your Career"
+      href: look-for-work/3-9-18-how-to-address-gaps-in-your-career.md
+    - name: "3.9.19 How to Build a Job Portfolio"
+      href: look-for-work/3-9-19-how-to-build-a-job-portfolio.md
   - name: "3.10 Self-Employment"
     href: look-for-work/3-10-self-employment.md
   - name: "3.11 Work Options"

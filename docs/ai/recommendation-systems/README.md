@@ -27,19 +27,26 @@ Not in this course: how to evaluate recommendations (precision at k, recall at k
 | Page | Read |
 |---|---|
 | Introduction | yes (entry row) |
-| 1.1 Large-Scale Recommendation Systems | page row only |
+| 1.1 Large-Scale Recommendation Systems | yes (2026-12-02) |
 | 1.2 Terminology | yes (all 3 terms) |
 | 1.3 Recommendation Systems Overview | yes (the 3 stages) |
 | Check your understanding | no (quiz) |
-| 2.1 Candidate Generation Overview | page row only (not yet: embedding space, similarity measures, cosine, dot product, Euclidean distance) |
-| 3.1 Basics | page row only |
-| 3.2 Advantages & Disadvantages | page row only (4 items) |
-| 4.1 Basics | page row only (not yet: explicit and implicit feedback) |
-| 4.2 Matrix Factorization | page row only (not yet: SVD, Weighted Matrix Factorization, SGD, WALS) |
-| 4.3 Advantages & Disadvantages | page row only (not yet: serendipity, cold-start problem, side features) |
-| 5.1 Softmax Model | page row only |
-| 5.2 Softmax Training | page row only (not yet: negative sampling, folding) |
-| 6.1 Retrieval | page row only |
-| 6.2 Scoring | page row only (not yet: objective function, positional bias) |
-| 6.3 Re-Ranking | page row only (not yet: freshness, diversity, fairness) |
+| 2.1 Candidate Generation Overview | yes (2026-12-02) |
+| 3.1 Basics | yes (2026-12-02) |
+| 3.2 Advantages & Disadvantages | yes (2026-12-02) |
+| 4.1 Basics | yes (2026-12-02) |
+| 4.2 Matrix Factorization | yes (2026-12-02) |
+| 4.3 Advantages & Disadvantages | yes (2026-12-02) |
+| 5.1 Softmax Model | yes (2026-12-02) |
+| 5.2 Softmax Training | yes (2026-12-02) |
+| 6.1 Retrieval | yes (2026-12-02) |
+| 6.2 Scoring | yes (2026-12-02) |
+| 6.3 Re-Ranking | yes (2026-12-02) |
 | Summary | no |
+
+Third level added 2026-12-02 at Frank's request (「应该把这部分知识库补全吧」, source for the design of Offer2PR's recommendation system): 55 rows on the 12 pages that had only their page row, plus 7. Evaluation Metrics. This replaces the notes above that say the third level is only on 1.2 and 1.3, that the other items of 3.2 and 4.3 are not rows, and that the glossary's metrics are not in this entry.
+
+- Row names are the page's own headings or words. Named here from the sentence, because the page gives no name: Explicitly provided features and Implicit features (3.1), the three rows of 3.2, Offline exhaustive scoring (6.1), Common pool of candidates and Choice of scoring function (6.2), Filters, Score transformation and Document age (6.3).
+- Every quote was checked by script against the cached page (only `**` added; links dropped and their text kept; the source's own bold and italics dropped; `\\(...\\)` written as `$...$`).
+- Left out: formulas of the dot product and the Euclidean distance that contain a vertical bar (it would break the table; those two rows quote another sentence, marked (context)), the worked examples and quizzes, the movie table and the 1D and 2D embedding examples of 4.1, the SGD and WALS pros and cons of 4.2, the comparison table of 5.2, Increase Diversity and Maximize Session Watch Time of 6.2, and the solutions under Diversity and Fairness of 6.3.
+- 7. Evaluation Metrics is not part of the course's navigation: the course does not cover evaluation. Its 4 rows come from Google's Machine Learning Glossary (cached 2026-10-30, page last updated 2026-04-10, same CC BY 4.0 footer), which the page names as its source; it stands last, after the course's 6 groups.

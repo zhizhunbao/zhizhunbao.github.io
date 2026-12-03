@@ -58,3 +58,5 @@ items:
     href: api-reference/3-5-openai-compatibility.md
   - name: "3.6 Anthropic Compatibility"
     href: api-reference/3-6-anthropic-compatibility.md
+- name: "4. Model Library"
+  href: 4-model-library.md

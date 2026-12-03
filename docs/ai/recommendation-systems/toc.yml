@@ -47,3 +47,5 @@ items:
     href: 6-2-scoring.md
   - name: "6.3 Re-Ranking"
     href: 6-3-re-ranking.md
+- name: "7. Evaluation Metrics"
+  href: 7-evaluation-metrics.md
