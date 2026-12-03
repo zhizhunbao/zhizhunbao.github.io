@@ -6,11 +6,11 @@ ms.date: 2026-12-03
 
 # Offer2PR Development Diary
 
-[Offer2PR](../projects/offer2pr.md) 的开发日记。这一页是现在正在处理的内容；做完的移到当天的页面，那是历史记录。每个问题一个编号，回应它的功能用同一个编号，测试的编号以它开头。来源一列是这个知识库里的页面。
+[Offer2PR](../projects/offer2pr.md) 的开发日记。这一页是现在正在处理的内容；做完的移到当天的页面，那是历史记录。每个问题一个编号，回应它的功能用同一个编号，验收标准的编号以它开头。来源一列是这个知识库里的页面。
 
 ## 正在处理
 
-每个问题一块，含问题、功能、测试三部分。
+每个问题一块，含问题、功能、验收标准三部分。
 
 ### 300 推荐信每天发，量到的回访接近零，还占掉一半发信额度；周报挤在同一天发，改成每周后同样会撞每天 100 封的上限
 
@@ -22,9 +22,9 @@ ms.date: 2026-12-03
 | 功能 | 提醒类的信（推荐、周报、会员匹配信）合起来每天设总额，给投递信留出余量，超出的顺延到第二天 | [Azure Architecture Center, Cloud Design Patterns: Bulkhead](../cloud/azure/architecture-center/cloud-design-patterns.md) | 未做 |
 | 功能 | 会员不在推荐信名单里时照收「新职位匹配信」（现在设了每天推荐的会员两样都收不到，见 #299） | [Azure Architecture Center, Cloud Design Patterns: Bulkhead](../cloud/azure/architecture-center/cloud-design-patterns.md) | 未做 |
 | 故事点 | 8 |  |  |
-| 测试 | 先写测试（不调模型、不发信）：连跑七天，名单里每人恰好收一封、每天人数差不超过一；提醒信当天到总额就停、剩下的第二天发；没投过的、会员、测试号、选了不发的不在名单；会员照收匹配信；先红后绿，故意改坏能抓出来 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 未完成 |
-| 测试 | 连正式库只读排一遍接下来七天：每天各发几封、合计不超过总额；转档前后各档人数，去掉的都是该去掉的 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 测试 | 测试号渲一封每周推荐信，桌面与 375、中英文截图；信里退订链接照旧能用 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 验收标准 | 先写测试（不调模型、不发信）：连跑七天，名单里每人恰好收一封、每天人数差不超过一；提醒信当天到总额就停、剩下的第二天发；没投过的、会员、测试号、选了不发的不在名单；会员照收匹配信；先红后绿，故意改坏能抓出来 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 未完成 |
+| 验收标准 | 连正式库只读排一遍接下来七天：每天各发几封、合计不超过总额；转档前后各档人数，去掉的都是该去掉的 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 验收标准 | 测试号渲一封每周推荐信，桌面与 375、中英文截图；信里退订链接照旧能用 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
 
 ### 301 三种提醒信三套取岗：只有每日推荐用新推荐系统，周报和会员匹配信还用旧的，信里的先后和页面对不上，也看不出哪个岗好
 
@@ -34,8 +34,8 @@ ms.date: 2026-12-03
 | 功能 | 每周的信只有一种，内容就是今日推荐那一份：同一个函数、同一组岗、同样的先后（#295 的按推荐指数排）；周报的旧取岗、会员匹配信的旧引擎撤掉，删干净不留第二来源 | [Google, Recommendation Systems, 6.2 Scoring: Common pool of candidates](../ai/recommendation-systems/6-2-scoring.md); [Google, Recommendation Systems, 1.3 Recommendation Systems Overview: Scoring](../ai/recommendation-systems/1-3-recommendation-systems-overview.md) | 未做 |
 | 功能 | 信里每个岗照页面带两枚胶囊，跟在它说明的东西后面：职位名后推荐指数（High、Mid），薪资后比中位（+20% vs median）；颜色与页面同一套，字写出来，不只靠颜色 | [WCAG 2.2, Distinguishable: 1.4.1 Use of Color](../ui-ux/wcag-2-2/perceivable/distinguishable.md); [Fluent 2, Tag](../ui-ux/fluent-2/components-react/6-40-tag.md) | 未做 |
 | 故事点 | 5 |  |  |
-| 测试 | 先写测试（不发信）：同一个人同一天，信里的岗与先后和页面回包逐条相同；信里每岗有推荐指数与比中位两枚，字和页面一致；旧取岗的代码与它只测它的测试删掉后全套照过；先红后绿 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 未完成 |
-| 测试 | 测试号渲一封信与同一时刻的「我的求职」页并排截图，桌面与 375、中英文，先后逐条对上 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 验收标准 | 先写测试（不发信）：同一个人同一天，信里的岗与先后和页面回包逐条相同；信里每岗有推荐指数与比中位两枚，字和页面一致；旧取岗的代码与它只测它的测试删掉后全套照过；先红后绿 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 未完成 |
+| 验收标准 | 测试号渲一封信与同一时刻的「我的求职」页并排截图，桌面与 375、中英文，先后逐条对上 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
 
 ## 排队
 
@@ -172,11 +172,11 @@ ms.date: 2026-12-03
 | 289 | 付费页的测试补上那张表；步骤卡先对官方原文定哪边对，再改代码或改测试 | 1 | [SWEBOK, Test Levels: 2.2.5 Regression Testing](../programming/swebok/software-testing/2-test-levels.md) | 未做 |
 | 196 | 派工一张表：做什么、测试、埋点、来源；逻辑改动先写会失败的测试（是否写进 CLAUDE.md） | 1 | [SWEBOK, Practical Considerations: Requirements Tracing](../programming/swebok/software-requirements/7-practical-considerations.md); [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 等 Frank 定 |
 
-### 测试
+### 验收标准
 
-测试的编号以功能的编号开头。
+验收标准的编号以功能的编号开头。
 
-| # | 测试 | 来源 | 状态 |
+| # | 验收标准 | 来源 | 状态 |
 |---|---|---|---|
 | 302.1 | 先在线上库只读重放：每日推荐档的真人里挑几位，权重改前改后的清单并排给 Frank 看，点头再改 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
 | 302.2 | 先写测试：别的都一样时，比中位高得多的排在前面；匹配差很多的不会只因薪资高就排到前面；先红后绿 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 未完成 |
@@ -256,19 +256,19 @@ ms.date: 2026-12-03
 
 ## 规矩
 
-1. 「完成」只用在跑过的测试上。没跑的测试留在表里，标未完成。
-2. 推送按功能算。提交说明写编号；没有测试跑过的功能不进提交。
-3. 新问题先在这一页编号，不丢下手上的去做新的；Frank 说插队才换。没有日志不许开发（Frank 12-02）：一个编号的问题、功能、测试三部分都写齐、挪进「正在处理」之后才动代码，插队的和顺手看到的也一样。
-4. 一个问题和它的功能、测试只在一页：处理中在这一页，上线或关闭后整组移到当天的页面。
-5. 「提出」写 Frank 的原话、查库的数或会话交接。「来源」写知识库里的页面；知识库里还没有的如实写明。没有来源的也不许开发（Frank 12-02）：功能一行的来源要指到知识库里的页面，知识库里还没有的先补知识库，补好才开工；修缺陷、Frank 直接定了做法的也一样。测试一行的来源同此。此前写的「修明确的缺陷可以先上线，来源事后补」作废。
-6. 每一批是一次上线，至少 8 个故事点，不到 8 点不准提交，严重的线上缺陷除外（Frank 12-02；此前的「不超过 8 点」作废，按排队的先后装到 8 点就收）；单个功能超过 8 点的先拆开。只有整个上线才有用的功能不拆，单独成一批（#234「补充经历」对话式，Frank「这个不能一次性修完吗」）。11-29 当天的三次上线是 18、9、5 点，大小不稳，从下一批起照这条来。8 是起步的数，不是定论：每批记下故事点、从开工到上线的用时、没跑的测试数、上线后 Frank 又指出的问题数，做满五批后按实际的数调。
+1. 「完成」只用在验过的验收标准上。没验的留在表里，标未完成。每条验收标准的第一句写做完时应当成立的事，要能实测；怎么验的、结果如何写在后面的「结果」里。这一栏 12-03 以前叫「测试」（Frank 12-03「全部改名」），推送闸认的也是新名字。
+2. 推送按功能算。提交说明写编号；没有验收标准验过的功能不进提交。
+3. 新问题先在这一页编号，不丢下手上的去做新的；Frank 说插队才换。没有日志不许开发（Frank 12-02）：一个编号的问题、功能、验收标准三部分都写齐、挪进「正在处理」之后才动代码，插队的和顺手看到的也一样。
+4. 一个问题和它的功能、验收标准只在一页：处理中在这一页，上线或关闭后整组移到当天的页面。
+5. 「提出」写 Frank 的原话、查库的数或会话交接。「来源」写知识库里的页面；知识库里还没有的如实写明。没有来源的也不许开发（Frank 12-02）：功能一行的来源要指到知识库里的页面，知识库里还没有的先补知识库，补好才开工；修缺陷、Frank 直接定了做法的也一样。验收标准一行的来源同此。此前写的「修明确的缺陷可以先上线，来源事后补」作废。
+6. 每一批是一次上线，至少 8 个故事点，不到 8 点不准提交，严重的线上缺陷除外（Frank 12-02；此前的「不超过 8 点」作废，按排队的先后装到 8 点就收）；单个功能超过 8 点的先拆开。只有整个上线才有用的功能不拆，单独成一批（#234「补充经历」对话式，Frank「这个不能一次性修完吗」）。11-29 当天的三次上线是 18、9、5 点，大小不稳，从下一批起照这条来。8 是起步的数，不是定论：每批记下故事点、从开工到上线的用时、没验的验收标准数、上线后 Frank 又指出的问题数，做满五批后按实际的数调。
 7. 本站是公开的：不写真实用户的姓名、邮箱、电话和简历内容；测试号只写编号。#193 及以前在更早的一张表里，不在本站；那张表所在的目录 11-29 已放进回收站。
 
 ## 按天记录
 
 | 日期 | 记录 |
 |---|---|
-| [2026-12-03](2026-12-03.md) | #214、#278、#283、#287、#295 |
+| [2026-12-03](2026-12-03.md) | #315、#214、#278、#283、#287、#295 |
 | [2026-12-02](2026-12-02.md) | #279、#282、#286、#195、#205、#273、#275、#277、#263、#266、#267、#268、#269、#270、#271 |
 | [2026-12-01](2026-12-01.md) | #229、#253、#257、#260、#237、#261 |
 | [2026-11-30](2026-11-30.md) | #215、#248、#249、#206、#251、#252、#250、#228 |
