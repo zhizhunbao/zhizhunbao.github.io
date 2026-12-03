@@ -43,7 +43,7 @@ ms.date: 2026-12-03
 |---|---|---|---|
 | 问题 | 发信额度用完以后，用户点「发送投递」会报失败、退回草稿，要等第二天自己再点；12-03 下午 Resend 免费档每天 100 封已用满，下一位投递的人就会撞上<br>提出：Frank 12-03「现在所有人都是投递失败吗」「就是发信的时候 自动加入 队列 如果有额度 就直接发送，如果没有额度 就第二天有 额度在在相同的时间给用户发送。不要给用户显示发送不了」「你先把 问题记录下，下一批做」；主会话查：今天真人发出 4 封，最后一封 10:32，之后没人点发送，所以还没有人真的失败；24 小时里 22 条发信失败全是提醒信一轮发得太快（每秒 10 封的限速），没有额度报错。现在发送失败只退回草稿、报错。12-03 下午再查代码与库：queued 是 10-08「今日待投」留下的状态，代码里十几处把它当可以改的草稿用，不能拿来表示「已点发送、等着发」，库里现在 0 行；全站当天额度满时，开投递框就写「今天的发信名额用完了，明天再来」，连发送钮都点不了；提醒信那一轮由数据容器每小时触发一次，另有一个每 5 分钟报一次的运维节拍 | | 处理中 |
 | 功能 | 点「发送投递」一律收下：有额度当场发；全站当天的投递额度已满，或发信服务回「当天额度用完」时，不报错、不退回草稿，这一封进入待发送，定在点下去的时刻加 24 小时发出。开框时不再因为全站额度拦人；每人每天上限、免费额度这些按人的限制照旧，排队的那一封算进本人当天的投递数 | [Azure Architecture Center, Cloud Design Patterns: Queue-Based Load Leveling](../cloud/azure/architecture-center/cloud-design-patterns.md)；发信服务「当天额度用完」的回包长什么样，知识库的 Resend 页还是空的，开工前先补 | 未做（方案等 Frank 点头） |
-| 功能 | 待发送的这一封冻结点下去那一刻的简历、求职信、邮件正文与雇主邮箱；用一个新状态表示，不用旧的 queued。每 5 分钟看一次到点的：有额度就发，先点的先发；额度还是满的留到下一轮。运维页「投递待发」列得出每一封和预计时刻 | [Azure Architecture Center, Cloud Design Patterns: Queue-Based Load Leveling](../cloud/azure/architecture-center/cloud-design-patterns.md) | 未做（方案等 Frank 点头） |
+| 功能 | 待发送的这一封冻结点下去那一刻的简历、求职信、邮件正文与雇主邮箱；用一个新状态表示，不用旧的 queued。每 5 分钟看一次到点的（要在数据层新开一个定时单元；现成的提醒信那一轮每小时才触发一次，用它会晚最多一小时）：有额度就发，先点的先发；额度还是满的留到下一轮。运维页「投递待发」列得出每一封和预计时刻 | [Azure Architecture Center, Cloud Design Patterns: Queue-Based Load Leveling](../cloud/azure/architecture-center/cloud-design-patterns.md) | 未做（方案等 Frank 点头） |
 | 功能 | 临时性的发信失败（网络出错、每秒限速）也不退回草稿：10 分钟后重试，最多 3 次；第 3 次仍失败才退回草稿，并在「我的求职」那一行写明原因 | [Azure Architecture Center, Cloud Design Patterns: Retry](../cloud/azure/architecture-center/cloud-design-patterns.md); [HAX Toolkit, G11: Make clear why the system did what it did](../ui-ux/hax-toolkit/guidelines-for-human-ai-interaction/when-wrong/1-3-5-make-clear-why-the-system-did-what-it-did.md) | 未做（方案等 Frank 点头） |
 | 功能 | 到点时职位已下架、或雇主邮箱已在退信名单里的不发：退回草稿，「我的求职」那一行写明原因 | [HAX Toolkit, G11: Make clear why the system did what it did](../ui-ux/hax-toolkit/guidelines-for-human-ai-interaction/when-wrong/1-3-5-make-clear-why-the-system-did-what-it-did.md) | 未做（方案等 Frank 点头） |
 | 功能 | 用户看得到这一封在排队：开框时全站额度已满，框里一行说明「这一封会在明天这个时间发出」；点完发送，右上提示写明预计发出的时刻；「我的求职」那一行后面跟一枚「待发送」胶囊与预计时刻，发出后变成已投；排队期间可以取消发送，回到草稿 | [Fluent 2, Message Bar: Info; Container-level](../ui-ux/fluent-2/components-react/6-25-message-bar.md); [Fluent 2, Toast: Confirmation toast](../ui-ux/fluent-2/components-react/6-44-toast.md); [Fluent 2, Badge: Badge; Placement](../ui-ux/fluent-2/components-react/6-4-badge.md) | 未做（方案等 Frank 点头） |
@@ -272,6 +272,7 @@ ms.date: 2026-12-03
 - 12-02 晚：主会话拟的先后（Frank 还没点头）：推荐排到第 6、7 批，#234 往后；#281 等 Frank 定，先不排。
 - 12-02：Frank「没有来源的也不许开发」：功能还没有来源的 #234、#276、#213、#209、#211 退出批次，先补知识库再排。
 - 12-03：Frank「你先盘点一下项目状态，然后都接手，然后全部 push」：已改已测的 #295、#283 与 #278 的去空字符没等第 7 批凑满，当天连同数据、文档一起推了。
+- 12-03：#311 的功能写出来估了 13 点，单独成第 9 批；#300、#301 合计 13 点，顺延成第 10 批。原先拟的「三条都是发信，并成一批」作废。先后是主会话拟的，Frank 还没点头；#311 的方案 12-03 下午交给 Frank，等点头，代码没动。
 
 ## 规矩
 
