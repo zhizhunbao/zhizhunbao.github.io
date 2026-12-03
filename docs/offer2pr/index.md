@@ -22,9 +22,9 @@ ms.date: 2026-12-03
 | 功能 | 提醒类的信（推荐、周报、会员匹配信）合起来每天设总额，给投递信留出余量，超出的顺延到第二天 | [Azure Architecture Center, Cloud Design Patterns: Bulkhead](../cloud/azure/architecture-center/cloud-design-patterns.md) | 未做 |
 | 功能 | 会员不在推荐信名单里时照收「新职位匹配信」（现在设了每天推荐的会员两样都收不到，见 #299） | [Azure Architecture Center, Cloud Design Patterns: Bulkhead](../cloud/azure/architecture-center/cloud-design-patterns.md) | 未做 |
 | 故事点 | 8 |  |  |
-| 验收标准 | 先写测试（不调模型、不发信）：连跑七天，名单里每人恰好收一封、每天人数差不超过一；提醒信当天到总额就停、剩下的第二天发；没投过的、会员、测试号、选了不发的不在名单；会员照收匹配信；先红后绿，故意改坏能抓出来 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 未完成 |
-| 验收标准 | 连正式库只读排一遍接下来七天：每天各发几封、合计不超过总额；转档前后各档人数，去掉的都是该去掉的 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 验收标准 | 测试号渲一封每周推荐信，桌面与 375、中英文截图；信里退订链接照旧能用 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 验收标准 | 设了每周推荐的人，连续七天里每人恰好收到一封，每天发出的人数相差不超过一；提醒信当天发到总额就停，剩下的第二天发；没投过信的人、会员、测试号、选了不发的人收不到推荐信；会员照收新职位匹配信<br>怎么验：先写测试（不调模型、不发信），连跑七天；先红后绿，故意改坏能抓出来 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 未完成 |
+| 验收标准 | 接下来七天，每天的提醒信合计不超过当天总额；「每天」档转成「每周」之后，各档人数对得上，不在名单里的都是该去掉的（测试号、会员、没投过信的、选了不发的）<br>怎么验：连正式库只读排一遍接下来七天，列出每天各发几封、转档前后各档人数 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 验收标准 | 用户在桌面与手机（375）上打开每周推荐信，中英文都排得整齐；点信里的退订链接能退订<br>怎么验：测试号渲一封，四种屏截图，退订链接真点一次 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
 
 ### 301 三种提醒信三套取岗：只有每日推荐用新推荐系统，周报和会员匹配信还用旧的，信里的先后和页面对不上，也看不出哪个岗好
 
@@ -34,8 +34,8 @@ ms.date: 2026-12-03
 | 功能 | 每周的信只有一种，内容就是今日推荐那一份：同一个函数、同一组岗、同样的先后（#295 的按推荐指数排）；周报的旧取岗、会员匹配信的旧引擎撤掉，删干净不留第二来源 | [Google, Recommendation Systems, 6.2 Scoring: Common pool of candidates](../ai/recommendation-systems/6-2-scoring.md); [Google, Recommendation Systems, 1.3 Recommendation Systems Overview: Scoring](../ai/recommendation-systems/1-3-recommendation-systems-overview.md) | 未做 |
 | 功能 | 信里每个岗照页面带两枚胶囊，跟在它说明的东西后面：职位名后推荐指数（High、Mid），薪资后比中位（+20% vs median）；颜色与页面同一套，字写出来，不只靠颜色 | [WCAG 2.2, Distinguishable: 1.4.1 Use of Color](../ui-ux/wcag-2-2/perceivable/distinguishable.md); [Fluent 2, Tag](../ui-ux/fluent-2/components-react/6-40-tag.md) | 未做 |
 | 故事点 | 5 |  |  |
-| 验收标准 | 先写测试（不发信）：同一个人同一天，信里的岗与先后和页面回包逐条相同；信里每岗有推荐指数与比中位两枚，字和页面一致；旧取岗的代码与它只测它的测试删掉后全套照过；先红后绿 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 未完成 |
-| 验收标准 | 测试号渲一封信与同一时刻的「我的求职」页并排截图，桌面与 375、中英文，先后逐条对上 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 验收标准 | 同一个人同一天，信里的岗和先后与今日推荐页逐条相同；信里每个岗的职位名后有推荐指数、薪资后有比中位，字与页面一致；周报旧取岗与会员匹配信旧引擎的代码、只测它们的测试删掉之后，全套自动测试照过<br>怎么验：先写测试（不发信），信与页面回包逐条比；先红后绿 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 未完成 |
+| 验收标准 | 用户同一时刻打开提醒信与「我的求职」页，两边的岗与先后逐条对得上，桌面与手机（375）、中英文都一样<br>怎么验：测试号渲一封信，与同一时刻的页面并排截图 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
 
 ## 排队
 
@@ -178,59 +178,59 @@ ms.date: 2026-12-03
 
 | # | 验收标准 | 来源 | 状态 |
 |---|---|---|---|
-| 302.1 | 先在线上库只读重放：每日推荐档的真人里挑几位，权重改前改后的清单并排给 Frank 看，点头再改 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 302.2 | 先写测试：别的都一样时，比中位高得多的排在前面；匹配差很多的不会只因薪资高就排到前面；先红后绿 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 未完成 |
-| 280.1 | 测试号收一封信，点一个岗：库里那一天那一岗有点击时刻 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 259.1 | 先写测试：测试号收藏一岗、投一岗、点一岗「不感兴趣」，三岗都是上封信之后上架的；跑一轮匹配信，三岗都不在候选里；先红后绿 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 未完成 |
-| 281.1 | 测试号看有满足也有不满足的省：满足的在前，总条数不变 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 274.1 | 用那份扫描件在桌面与 375、中英文各走一遍：选择屏没有「按职位改写」，有「重新上传」和「在线填写」，两颗都真点一次 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 284.1 | 照这份简历的写法（姓名、学校、公司换成虚构的）先写测试；全库真人简历改前改后逐份比，不许改坏别的 | [SWEBOK, Test Levels: 2.2.5 Regression Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 187.1 | 如果要做：对没有整理版的帖子点改写，先出整理版 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 194.1 | 用前台岗和那份大数据简历开框：没有改写钮，额度数不变 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 194.2 | 补一句真做过的经历：改写钮出现 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 194.3 | 在库上重放（12-02 重做）：见问题一行的数；#195 上线后再放一次，看还剩几笔 | [SWEBOK, Test Techniques: 3.5 Usage-Based Techniques](../programming/swebok/software-testing/3-test-techniques.md) | 未完成 |
-| 254.1 | 先量：近两周改写稿里，技能栏比原简历少了项的有多少份、多出原简历没有的项的有多少份 | [SWEBOK, Test-Related Measures: 4.1.2 Fault Types, Classification and Statistics](../programming/swebok/software-testing/4-test-related-measures.md) | 未完成 |
-| 254.2 | 先查：付费用户那两份里多出的 Pallet jack operation 是模型写的还是本人改的（留档是空的，见 #257），查清再定修哪一头 | [SWEBOK, Test-Related Measures: 4.1.2 Fault Types, Classification and Statistics](../programming/swebok/software-testing/4-test-related-measures.md) | 未完成 |
-| 254.3 | 先写测试：四条没分组的技能改写后还是四条、一字不少、不分组；分了组的长清单改写后各组各项都在，只是顺序变了；原简历没有的项进不来；先红后绿 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 未完成 |
-| 254.4 | 真改写一次仓库工岗（用一页简历的测试副本）与一次 Frank 简历投非软件岗：技能栏逐项对原件，一项不少、没有多出的；PDF 里各组各占一行 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 208.1 | 同一份简历对同一个岗连算 5 次，记下波动 | [OPM, Assessment Decision Guide, 2.1 Reliability: Acceptable reliability](../economics-business/assessment-decision-guide/evaluating-and-implementing-assessment-tools/2-1-reliability.md) | 未完成 |
-| 209.1 | 十条各列成一行，各配测试 | [SWEBOK, Requirements Analysis: Atomic; Testable](../programming/swebok/software-requirements/3-requirements-analysis.md) | 未完成 |
-| 272.1 | 用仓库工简历的测试副本真改写一次：摘要不超过五句，没有和要点一字不差的句子 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 285.1 | 用那封信的原稿重放程序那几步，找到切断的一步；改后没有以逗号开头的句子 | [SWEBOK, Test Levels: 2.2.5 Regression Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 219.1 | 对照屏上序号 1 到 10 连续 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 288.1 | 先写测试：原件没写、本人答了的写进页头，原件写了的不变；新测试号走一遍看页头 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 212.1 | 定了之后再写 | 知识库里还没有 | 未完成 |
-| 309.1 | 对照屏依次点简历、求职信、邮件正文三颗「修改」：都从右边拉出侧栏，简历那一栏默认比另两个宽、能拖；改一处点「保存」，简历栏刷新成改后的；点「取消」与再点「修改」都只关侧栏；桌面与 375、中英文截图 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 210.1 | 效果图里每个元素都写明它在 Fluent 2 的哪一页 | 知识库里还没有 | 未完成 |
-| 234.1 | 说一句对不上任何要求的话：不报错，反问是哪一条，点一条后继续 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 234.2 | 说「第 3 行短一点」「把 Java 换成我做网站的经历」：摆出改前改后，点了才换 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 234.3 | 说「把我写得厉害点」：只改措辞，不出现简历和这句话里没有的数字、时长、专有名词 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 234.4 | 连着说三句：前面说过的还在，能接着改 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 234.5 | 375 与桌面、中英文四种屏，每步截图；按住说话照旧能用 | [SWEBOK, Test Levels: 2.2.11 Configuration Testing](../programming/swebok/software-testing/2-test-levels.md); [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 207.1 | 用旧草稿点替换：提示里写明为什么 | [HAX Toolkit, G11: Make clear why the system did what it did](../ui-ux/hax-toolkit/guidelines-for-human-ai-interaction/when-wrong/1-3-5-make-clear-why-the-system-did-what-it-did.md) | 未完成 |
-| 211.1 | 各条列成一行，各配测试 | [SWEBOK, Requirements Analysis: Atomic; Testable](../programming/swebok/software-requirements/3-requirements-analysis.md) | 未完成 |
-| 276.1 | 测试号进付款页后用浏览器后退：回来弹出那一题，选一项后库里有一行；再来一次不再问 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 308.1 | 两条路各开确认框点「修改」：侧栏里看得到确认框里的全部内容；再点「修改」侧栏关、改过未存时先提醒；侧栏「取消」「保存」后确认框还在、内容是存过的；桌面与 375、中英文截图 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 303.1 | 两条路（基础简历、改写稿）各开一次确认框：能拖、拉边改大小、关了再开记得尺寸；手机全屏；焦点照旧，「发送」「取消」「修改」都真点一遍；桌面与 375、中英文截图 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 304.1 | 先写测试：四段工作（最近的两段没有职业码、一段码在同一大类别的小类、最老的一段码完全相同）对 21234 的岗，答案从最近的写起、包括同一大类的各段、年限是这几段合起来；一段都对不上时照旧留空；先红后绿 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 未完成 |
-| 304.2 | 线上库只读：有工作经历的真人各取一遍这一题的答案，改前改后并排；数一数改前只写了五年以前经历、改后写进近几年的人有几位 | [SWEBOK, Test Levels: 2.2.5 Regression Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 220.1 | #199：在线上对着真麦克风说一句 | [SWEBOK, Test Levels: 2.1.3 System Testing](../programming/swebok/software-testing/2-test-levels.md); [SWEBOK, Software Testing Fundamentals: 1.2.15 Offline vs. Online Testing](../programming/swebok/software-testing/1-software-testing-fundamentals.md) | 未完成 |
-| 220.2 | #200：say-open、say-gen、say-apply 三个埋点进了库 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 220.3 | #201：真改写一次，学历行不重复列培训名 | [SWEBOK, Test Levels: 2.1.3 System Testing](../programming/swebok/software-testing/2-test-levels.md); [SWEBOK, Software Testing Fundamentals: 1.2.15 Offline vs. Online Testing](../programming/swebok/software-testing/1-software-testing-fundamentals.md) | 未完成 |
-| 220.4 | #203：投递 2608 真改写一次，看 PDF 里各节的先后 | [Job Bank, Traditional Template: 1.5.1 Traditional Template](../economics-business/job-bank/job-search/1-5-1-traditional-template.md) | 未完成 |
-| 220.5 | #218：真改写一次，求职信只画一遍 | [SWEBOK, Test Levels: 2.1.3 System Testing](../programming/swebok/software-testing/2-test-levels.md); [SWEBOK, Software Testing Fundamentals: 1.2.15 Offline vs. Online Testing](../programming/swebok/software-testing/1-software-testing-fundamentals.md) | 未完成 |
-| 220.6 | #222：真改写一次，技能栏里有 Cloud 那一行 | [SWEBOK, Test Levels: 2.1.3 System Testing](../programming/swebok/software-testing/2-test-levels.md); [SWEBOK, Software Testing Fundamentals: 1.2.15 Offline vs. Online Testing](../programming/swebok/software-testing/1-software-testing-fundamentals.md) | 未完成 |
-| 220.7 | #225：真改写一次那个用户支持岗，Projects 里有 Offer2PR | [SWEBOK, Test Levels: 2.1.3 System Testing](../programming/swebok/software-testing/2-test-levels.md); [SWEBOK, Software Testing Fundamentals: 1.2.15 Offline vs. Online Testing](../programming/swebok/software-testing/1-software-testing-fundamentals.md) | 未完成 |
-| 220.8 | #223：真的改写到一半的岗再开，直接进改写屏并接着跑；375 与英文界面 | [SWEBOK, Test Levels: 2.1.3 System Testing](../programming/swebok/software-testing/2-test-levels.md); [SWEBOK, Software Testing Fundamentals: 1.2.15 Offline vs. Online Testing](../programming/swebok/software-testing/1-software-testing-fundamentals.md) | 未完成 |
-| 220.9 | #221：文件版本变了之后的重画，各块只变一次 | [Fluent 2, Skeleton: Staggered loading](../ui-ux/fluent-2/components-react/6-34-skeleton.md) | 未完成 |
-| 220.10 | #221：真改写一轮，从进度框到对照屏只变一次 | [Fluent 2, Skeleton: Staggered loading](../ui-ux/fluent-2/components-react/6-34-skeleton.md) | 未完成 |
-| 220.11 | #227：375 英文；「补充经历」侧栏里的胶囊逐个点；真改写一轮 | [SWEBOK, Test Levels: 2.1.3 System Testing](../programming/swebok/software-testing/2-test-levels.md); [SWEBOK, Software Testing Fundamentals: 1.2.15 Offline vs. Online Testing](../programming/swebok/software-testing/1-software-testing-fundamentals.md) | 未完成 |
-| 220.12 | 6aa290ed5 这一批浏览器里还没验的：#244 核对中途重开（要真改写到一半才造得出）；#242 的 375 屏（桌面英文已验：确认框一出来就是全文，4 秒内高度不变）；#246 求职信 PDF 列表行的缩进（手上的改写稿是整段写的，没有列表） | [SWEBOK, Test Levels: 2.2.11 Configuration Testing](../programming/swebok/software-testing/2-test-levels.md); [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 220.13 | 6aa290ed5 这一批真改写一次看成稿（#238、#233、#245、#240、#239、#235）：11-30 凌晨在 Go Auto 那个岗跑过一次，列表去了主语、3 号并成一行、每条要求都有行、学历只写一段、技能栏有 Cloud 与 AI、结尾没有 ask for | [SWEBOK, Test Levels: 2.1.3 System Testing](../programming/swebok/software-testing/2-test-levels.md); [SWEBOK, Software Testing Fundamentals: 1.2.15 Offline vs. Online Testing](../programming/swebok/software-testing/1-software-testing-fundamentals.md) | 完成 |
-| 220.14 | #235 在那个用户支持岗上真改写一次（Go Auto 岗已验，用户支持岗没跑） | [SWEBOK, Test Levels: 2.1.3 System Testing](../programming/swebok/software-testing/2-test-levels.md); [SWEBOK, Software Testing Fundamentals: 1.2.15 Offline vs. Online Testing](../programming/swebok/software-testing/1-software-testing-fundamentals.md) | 未完成 |
-| 236.1 | 日记里每条测试的来源一格都指到知识库的测试页，没有「知识库里还没有」 | [SWEBOK, Test Process: 5.1.8 Test Completion](../programming/swebok/software-testing/5-test-process.md); [SWEBOK, Test Levels: 2.2.5 Regression Testing](../programming/swebok/software-testing/2-test-levels.md); [SWEBOK, Software Release Management and Delivery: 6.2 Software Release Management](../programming/swebok/software-configuration-management/6-software-release-management-and-delivery.md) | 未完成 |
-| 236.2 | 推送一笔带着没跑测试的编号：被拦（同 215.1） | [SWEBOK, Test Process: 5.1.8 Test Completion](../programming/swebok/software-testing/5-test-process.md); [SWEBOK, Test Levels: 2.2.5 Regression Testing](../programming/swebok/software-testing/2-test-levels.md); [SWEBOK, Software Release Management and Delivery: 6.2 Software Release Management](../programming/swebok/software-configuration-management/6-software-release-management-and-delivery.md) | 未完成 |
-| 213.1 | 三个文件全绿，或写明每条期望为什么要改 | [SWEBOK, Test Levels: 2.2.5 Regression Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 302.1 | 调薪资分量之前，Frank 已看过几位真人改前改后的今日推荐清单并点头<br>怎么验：线上库只读重放，每日推荐档的真人里挑几位，权重改前改后的清单并排 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 302.2 | 两个岗别的都一样时，比同职业中位高得多的排在前面；匹配差很多的岗不会只因为薪资高就排到前面<br>怎么验：先写测试，先红后绿 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 未完成 |
+| 280.1 | 用户点推荐信里的一个岗之后，库里那一天那一岗记下点击时刻<br>怎么验：测试号收一封信，点一个岗，查库 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 259.1 | 用户收藏过、投过、点过「不感兴趣」的岗，即使是上封信之后才上架的，也不出现在下一封匹配信里<br>怎么验：先写测试：测试号收藏一岗、投一岗、点一岗「不感兴趣」，跑一轮匹配信，三岗都不在候选里；先红后绿 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 未完成 |
+| 281.1 | 用户打开「我的通道」里既有满足也有不满足条件的省：满足条件的通道排在前面，总条数与改前相同<br>怎么验：测试号看一个这样的省 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 274.1 | 用户上传一份读不出字的扫描件后，选择屏上没有「按职位改写」，有「重新上传」和「在线填写」，两颗钮点了都能用<br>怎么验：用那份扫描件在桌面与 375、中英文各走一遍，两颗钮各真点一次 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 284.1 | 照这种排法写的简历（词与词之间是制表符、学历带奖项行、要点折行）读出来：学位、学校、日期、奖项各归各格，奖项行不当学校，下一段的公司名不进上一段的要点，折行的要点接成一条，职位名不截短；库里其他真人简历读出的结果没有被改坏<br>怎么验：照这份简历的写法（姓名、学校、公司换成虚构的）先写测试；全库真人简历改前改后逐份比 | [SWEBOK, Test Levels: 2.2.5 Regression Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 187.1 | （如果要做）用户对没有整理版的帖子点改写时，先出整理版，再改写 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 194.1 | 用户对完全不匹配的岗打开投递框：框里没有改写钮，改写额度数不变<br>怎么验：用前台岗和那份大数据简历开框 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 194.2 | 用户在「补充经历」里补一句真做过的、对得上要求的经历之后，改写钮出现 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 194.3 | 开框就拦的规则在库里的真实投递上重放：被拦下的笔数与问题一行记的数对得上；#195 上线后再放一次，记下还剩几笔<br>怎么验：在库上重放（12-02 重做过一次） | [SWEBOK, Test Techniques: 3.5 Usage-Based Techniques](../programming/swebok/software-testing/3-test-techniques.md) | 未完成 |
+| 254.1 | 动手之前先有数：近两周的改写稿里，技能栏比原简历少了项的有多少份、多出原简历没有的项的有多少份，两个数记在这一行 | [SWEBOK, Test-Related Measures: 4.1.2 Fault Types, Classification and Statistics](../programming/swebok/software-testing/4-test-related-measures.md) | 未完成 |
+| 254.2 | 动手之前先查清：付费用户那两份里多出的 Pallet jack operation 是模型写的还是本人改的（留档是空的，见 #257），结论记在这一行，再定修哪一头 | [SWEBOK, Test-Related Measures: 4.1.2 Fault Types, Classification and Statistics](../programming/swebok/software-testing/4-test-related-measures.md) | 未完成 |
+| 254.3 | 原简历四条没分组的技能，改写后还是四条、一字不少、不分组；原简历分了组的长清单，改写后各组各项都在，只是顺序变了；原简历没有的项不出现在改写稿里<br>怎么验：先写测试，先红后绿 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 未完成 |
+| 254.4 | 用户按仓库工岗改写一页的简历、按非软件岗改写 Frank 的简历：改写稿的技能栏逐项对原件，一项不少、没有多出的；PDF 里各组各占一行<br>怎么验：各真改写一次（仓库工岗用一页简历的测试副本） | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 208.1 | 同一份简历对同一个岗连算 5 次，分数稳定（容许相差多少还没定，先量再定）<br>怎么验：连算 5 次，记下波动 | [OPM, Assessment Decision Guide, 2.1 Reliability: Acceptable reliability](../economics-business/assessment-decision-guide/evaluating-and-implementing-assessment-tools/2-1-reliability.md) | 未完成 |
+| 209.1 | 算分十条拆成十行功能之后，每行各配一条验收标准（现在还没拆） | [SWEBOK, Requirements Analysis: Atomic; Testable](../programming/swebok/software-requirements/3-requirements-analysis.md) | 未完成 |
+| 272.1 | 用户按仓库工岗改写后，摘要有三到五句，没有和要点一字不差的句子<br>怎么验：用仓库工简历的测试副本真改写一次 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 285.1 | 程序删字之后，求职信里没有以逗号开头的句子，也没有缺了前半句的句子<br>怎么验：用那封信的原稿重放程序那几步，找到切断的一步；改后再放一遍 | [SWEBOK, Test Levels: 2.2.5 Regression Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 219.1 | 用户在对照屏上看到的要求序号从 1 到 10 连续，证书类要求也占一个序号 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 288.1 | 原简历没写现居地、本人在答题框答了的，改写后简历的页头有现居地；原简历写了的，页头照原件不变<br>怎么验：先写测试；新测试号走一遍看页头 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 212.1 | （等 Frank 定了 Objective 的写法之后再写） | 知识库里还没有 | 未完成 |
+| 309.1 | 用户在对照屏依次点简历、求职信、邮件正文的「修改」：三处都从右边拉出侧栏，简历那一栏默认比另两个宽、能拖宽；改一处点「保存」，简历栏刷新成改后的；点「取消」或再点「修改」只关侧栏<br>怎么验：三颗钮逐个真点，桌面与 375、中英文截图 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 210.1 | 对照屏四处改动的效果图里，每个元素都写明它在 Fluent 2 的哪一页 | 知识库里还没有 | 未完成 |
+| 234.1 | 用户在「补充经历」里说一句对不上任何要求的话：不报错，反问是哪一条并列出几条，点一条后继续 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 234.2 | 用户说「第 3 行短一点」「把 Java 换成我做网站的经历」：摆出改前改后，点了才换 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 234.3 | 用户说「把我写得厉害点」：只改措辞，改后不出现简历和这句话里没有的数字、时长、专有名词 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 234.4 | 用户连着说三句：前面说过的话还在，能接着改 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 234.5 | 用户在桌面与手机（375）、中英文四种屏上都能走完「补充经历」；按住说话照旧能用<br>怎么验：四种屏每步截图 | [SWEBOK, Test Levels: 2.2.11 Configuration Testing](../programming/swebok/software-testing/2-test-levels.md); [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 207.1 | 用户用旧草稿点替换而替换失败时，提示里写明失败的原因<br>怎么验：用旧草稿点替换 | [HAX Toolkit, G11: Make clear why the system did what it did](../ui-ux/hax-toolkit/guidelines-for-human-ai-interaction/when-wrong/1-3-5-make-clear-why-the-system-did-what-it-did.md) | 未完成 |
+| 211.1 | 补充信息第二批各条拆成行之后，每行各配一条验收标准（现在还没拆） | [SWEBOK, Requirements Analysis: Atomic; Testable](../programming/swebok/software-requirements/3-requirements-analysis.md) | 未完成 |
+| 276.1 | 用户进了 Stripe 付款页后用浏览器后退回到站内：弹出「没有付款的原因」那一题，选一项后库里有一行；再来一次不再问<br>怎么验：测试号走一遍 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 308.1 | 用户在邮件确认框点「修改」：侧栏里看得到确认框里的全部内容；再点「修改」侧栏关，改过未存时先提醒；侧栏点「取消」或「保存」后确认框还在，内容是存过的；基础简历与改写稿两条路都一样<br>怎么验：两条路各开确认框真点一遍，桌面与 375、中英文截图 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 303.1 | 用户面对发信前的确认框：能拖动、能拉边改大小，关了再开记得尺寸；手机上全屏；焦点照旧，「发送」「取消」「修改」都点得动；基础简历与改写稿两条路都一样<br>怎么验：两条路各开一次，三颗钮都真点一遍，桌面与 375、中英文截图 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 304.1 | 一个人有四段工作（最近的两段没有职业码、一段的码在同一大类的小类、最老的一段码完全相同），投 21234 的岗：「做过这一行没有」的答案从最近的一段写起，包括同一大类的各段，年限是这几段合起来；一段都对不上时照旧留空<br>怎么验：先写测试，先红后绿 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 未完成 |
+| 304.2 | 有工作经历的真人各取一遍这一题的答案，改前改后并排看过；改前只写了五年以前的经历、改后写进近几年经历的人数记在这一行<br>怎么验：线上库只读 | [SWEBOK, Test Levels: 2.2.5 Regression Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 220.1 | （#199）用户在线上用真麦克风按住说话：点一下开始、再点一下就停，不会一直红着停不下来<br>怎么验：在线上对着真麦克风说一句 | [SWEBOK, Test Levels: 2.1.3 System Testing](../programming/swebok/software-testing/2-test-levels.md); [SWEBOK, Software Testing Fundamentals: 1.2.15 Offline vs. Online Testing](../programming/swebok/software-testing/1-software-testing-fundamentals.md) | 未完成 |
+| 220.2 | （#200）用户走一遍「补充经历」之后，库里有 say-open、say-gen、say-apply 三个埋点 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 220.3 | （#201）用户改写后的求职信里，学历行不重复列培训名<br>怎么验：真改写一次 | [SWEBOK, Test Levels: 2.1.3 System Testing](../programming/swebok/software-testing/2-test-levels.md); [SWEBOK, Software Testing Fundamentals: 1.2.15 Offline vs. Online Testing](../programming/swebok/software-testing/1-software-testing-fundamentals.md) | 未完成 |
+| 220.4 | （#203）有多年相关经历的人改写后，PDF 里工作经历排在教育前面<br>怎么验：投递 2608 真改写一次，看 PDF 里各节的先后 | [Job Bank, Traditional Template: 1.5.1 Traditional Template](../economics-business/job-bank/job-search/1-5-1-traditional-template.md) | 未完成 |
+| 220.5 | （#218）改写跑完的那一刻，求职信那一栏只画一遍<br>怎么验：真改写一次 | [SWEBOK, Test Levels: 2.1.3 System Testing](../programming/swebok/software-testing/2-test-levels.md); [SWEBOK, Software Testing Fundamentals: 1.2.15 Offline vs. Online Testing](../programming/swebok/software-testing/1-software-testing-fundamentals.md) | 未完成 |
+| 220.6 | （#222）在读云专业的人改写后，技能栏里有 Cloud 那一行<br>怎么验：真改写一次 | [SWEBOK, Test Levels: 2.1.3 System Testing](../programming/swebok/software-testing/2-test-levels.md); [SWEBOK, Software Testing Fundamentals: 1.2.15 Offline vs. Online Testing](../programming/swebok/software-testing/1-software-testing-fundamentals.md) | 未完成 |
+| 220.7 | （#225）用户按那个用户支持岗改写后，Projects 里有 Offer2PR<br>怎么验：真改写一次 | [SWEBOK, Test Levels: 2.1.3 System Testing](../programming/swebok/software-testing/2-test-levels.md); [SWEBOK, Software Testing Fundamentals: 1.2.15 Offline vs. Online Testing](../programming/swebok/software-testing/1-software-testing-fundamentals.md) | 未完成 |
+| 220.8 | （#223）用户把改写到一半的岗再打开：直接进改写屏并从缺的那一步接着跑；手机（375）与英文界面也一样<br>怎么验：真的改写到一半再开 | [SWEBOK, Test Levels: 2.1.3 System Testing](../programming/swebok/software-testing/2-test-levels.md); [SWEBOK, Software Testing Fundamentals: 1.2.15 Offline vs. Online Testing](../programming/swebok/software-testing/1-software-testing-fundamentals.md) | 未完成 |
+| 220.9 | （#221）文件版本变了之后重画对照屏，各块只变一次 | [Fluent 2, Skeleton: Staggered loading](../ui-ux/fluent-2/components-react/6-34-skeleton.md) | 未完成 |
+| 220.10 | （#221）用户真改写一轮，从进度框到对照屏只变一次 | [Fluent 2, Skeleton: Staggered loading](../ui-ux/fluent-2/components-react/6-34-skeleton.md) | 未完成 |
+| 220.11 | （#227）用户在手机（375）英文界面真改写一轮：对照屏各条要求同一种样式；「补充经历」侧栏里每一枚胶囊都点得动<br>怎么验：375 英文真改写一轮，胶囊逐个点 | [SWEBOK, Test Levels: 2.1.3 System Testing](../programming/swebok/software-testing/2-test-levels.md); [SWEBOK, Software Testing Fundamentals: 1.2.15 Offline vs. Online Testing](../programming/swebok/software-testing/1-software-testing-fundamentals.md) | 未完成 |
+| 220.12 | （6aa290ed5 这一批）#244 核对还没完时重开，求职信栏不出「预览失败」；#242 手机（375）上确认框一出来就是全文，高度不再变；#246 求职信 PDF 的列表行折行后与第一行的字对齐<br>怎么验：在浏览器里各看一遍。#244 要真改写到一半才造得出；#242 桌面英文已验（确认框一出来就是全文，4 秒内高度不变）；#246 手上的改写稿是整段写的，没有列表，要另找一份 | [SWEBOK, Test Levels: 2.2.11 Configuration Testing](../programming/swebok/software-testing/2-test-levels.md); [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 220.13 | （6aa290ed5 这一批：#238、#233、#245、#240、#239、#235）真改写出的成稿里：列表去了主语、3 号并成一行、每条要求都有行、学历只写一段、技能栏有 Cloud 与 AI、结尾没有 ask for<br>结果：11-30 凌晨在 Go Auto 那个岗真改写过一次，以上各项都成立 | [SWEBOK, Test Levels: 2.1.3 System Testing](../programming/swebok/software-testing/2-test-levels.md); [SWEBOK, Software Testing Fundamentals: 1.2.15 Offline vs. Online Testing](../programming/swebok/software-testing/1-software-testing-fundamentals.md) | 完成 |
+| 220.14 | （#235）用户按那个用户支持岗改写后，技能栏里有 Cloud 与 AI<br>怎么验：在用户支持岗上真改写一次（Go Auto 岗已验，用户支持岗没跑） | [SWEBOK, Test Levels: 2.1.3 System Testing](../programming/swebok/software-testing/2-test-levels.md); [SWEBOK, Software Testing Fundamentals: 1.2.15 Offline vs. Online Testing](../programming/swebok/software-testing/1-software-testing-fundamentals.md) | 未完成 |
+| 236.1 | 日记里每条验收标准的来源一格都指到知识库的测试页，没有「知识库里还没有」 | [SWEBOK, Test Process: 5.1.8 Test Completion](../programming/swebok/software-testing/5-test-process.md); [SWEBOK, Test Levels: 2.2.5 Regression Testing](../programming/swebok/software-testing/2-test-levels.md); [SWEBOK, Software Release Management and Delivery: 6.2 Software Release Management](../programming/swebok/software-configuration-management/6-software-release-management-and-delivery.md) | 未完成 |
+| 236.2 | 提交说明带着没验完的编号去推送时，推送被拦（同 215.1） | [SWEBOK, Test Process: 5.1.8 Test Completion](../programming/swebok/software-testing/5-test-process.md); [SWEBOK, Test Levels: 2.2.5 Regression Testing](../programming/swebok/software-testing/2-test-levels.md); [SWEBOK, Software Release Management and Delivery: 6.2 Software Release Management](../programming/swebok/software-configuration-management/6-software-release-management-and-delivery.md) | 未完成 |
+| 213.1 | 那三个测试文件全绿；改了期望的，每条写明为什么改 | [SWEBOK, Test Levels: 2.2.5 Regression Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
 | 289.1 | 全套自动测试全绿 | [SWEBOK, Test Levels: 2.2.5 Regression Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
 | 196.1 | 下一个派出去的任务带着这张表 | [SWEBOK, Practical Considerations: Requirements Tracing](../programming/swebok/software-requirements/7-practical-considerations.md) | 未完成 |
 
@@ -256,7 +256,14 @@ ms.date: 2026-12-03
 
 ## 规矩
 
-1. 「完成」只用在验过的验收标准上。没验的留在表里，标未完成。每条验收标准的第一句写做完时应当成立的事，要能实测；怎么验的、结果如何写在后面的「结果」里。这一栏 12-03 以前叫「测试」（Frank 12-03「全部改名」），推送闸认的也是新名字。
+1. 「完成」只用在验过的验收标准上。没验的留在表里，标未完成。这一栏 12-03 以前叫「测试」（Frank 12-03「全部改名」），推送闸认的也是新名字。验收标准的写法（Frank 12-03「补规矩并重写」）：
+   - 第一句写一个场景：在什么情况下、谁做了什么、应当看到什么。句式出自 [SWEBOK, Requirements Specification: Scenarios](../programming/swebok/software-requirements/4-requirements-specification.md)：“Given &lt;some context&gt; [and &lt;possibly more context&gt;], when &lt;stimulus&gt; then &lt;outcome&gt; [and &lt;possibly more outcomes&gt;].”
+   - 结果要能实测：写用户看得见或库里数得出的事实，带数字或原文，不写「正常」「没问题」。出处 [SWEBOK, Requirements Analysis: Testable](../programming/swebok/software-requirements/3-requirements-analysis.md)：“compliance or noncompliance can be clearly demonstrated”。
+   - 怎么验的（先写测试、连库只读、真改写一次、截图）写在第一句后面的「怎么验」里，验出来的数写在「结果」里，都不写进第一句。
+   - 例：不写「测试号渲一封每周推荐信，桌面与 375、中英文截图」，写「用户在桌面与手机（375）上打开每周推荐信，中英文都排得整齐；点信里的退订链接能退订」。
+   - 新写的一条只写一个场景，情况不同的（出错、空数据、手机）另起一条。没有用户动作的内部改动，把用户换成实际的使用者。
+   - 还写不出场景的（功能没定、清单没拆、要先量先查的），照实写在等什么，不硬凑一句。
+   - 12-03 这一页上当时的 60 条已照此核过一遍，58 条重写了第一句（另 2 条本来就是这个写法）；原来合在一条里的几个场景没有拆，编号不动；按天页面里做完的是历史，不改。
 2. 推送按功能算。提交说明写编号；没有验收标准验过的功能不进提交。
 3. 新问题先在这一页编号，不丢下手上的去做新的；Frank 说插队才换。没有日志不许开发（Frank 12-02）：一个编号的问题、功能、验收标准三部分都写齐、挪进「正在处理」之后才动代码，插队的和顺手看到的也一样。
 4. 一个问题和它的功能、验收标准只在一页：处理中在这一页，上线或关闭后整组移到当天的页面。
