@@ -37,25 +37,6 @@ ms.date: 2026-12-03
 | 验收标准 | 同一个人同一天，信里的岗和先后与今日推荐页逐条相同；信里每个岗的职位名后有推荐指数、薪资后有比中位，字与页面一致；周报旧取岗与会员匹配信旧引擎的代码、只测它们的测试删掉之后，全套自动测试照过<br>怎么验：先写测试（不发信），信与页面回包逐条比；先红后绿 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 未完成 |
 | 验收标准 | 用户同一时刻打开提醒信与「我的求职」页，两边的岗与先后逐条对得上，桌面与手机（375）、中英文都一样<br>怎么验：测试号渲一封信，与同一时刻的页面并排截图 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
 
-### 311 发信额度用完以后，用户点「发送投递」会报失败、退回草稿，要等第二天自己再点
-
-| 部分 | 内容 | 来源 | 状态 |
-|---|---|---|---|
-| 问题 | 发信额度用完以后，用户点「发送投递」会报失败、退回草稿，要等第二天自己再点；12-03 下午 Resend 免费档每天 100 封已用满，下一位投递的人就会撞上<br>提出：Frank 12-03「现在所有人都是投递失败吗」「就是发信的时候 自动加入 队列 如果有额度 就直接发送，如果没有额度 就第二天有 额度在在相同的时间给用户发送。不要给用户显示发送不了」「你先把 问题记录下，下一批做」；主会话查：今天真人发出 4 封，最后一封 10:32，之后没人点发送，所以还没有人真的失败；24 小时里 22 条发信失败全是提醒信一轮发得太快（每秒 10 封的限速），没有额度报错。现在发送失败只退回草稿、报错。12-03 下午再查代码与库：queued 是 10-08「今日待投」留下的状态，代码里十几处把它当可以改的草稿用，不能拿来表示「已点发送、等着发」，库里现在 0 行；全站当天额度满时，开投递框就写「今天的发信名额用完了，明天再来」，连发送钮都点不了；提醒信那一轮由数据容器每小时触发一次，另有一个每 5 分钟报一次的运维节拍 | | 处理中 |
-| 功能 | 点「发送投递」一律收下：有额度当场发；全站当天的投递额度已满，或发信服务回「当天额度用完」（回 429，错误类型 daily_quota_exceeded）时，不报错、不退回草稿，这一封进入待发送，定在点下去的时刻加 24 小时发出。开框时不再因为全站额度拦人；每人每天上限、免费额度这些按人的限制照旧，排队的那一封算进本人当天的投递数 | [Azure Architecture Center, Cloud Design Patterns: Queue-Based Load Leveling](../cloud/azure/architecture-center/cloud-design-patterns.md); [Resend, Glossary: daily_quota_exceeded](../cloud/resend/index.md)（12-03 补的；同一页官方写明：免费档的当天额度按 UTC 自然日算，UTC 0 点清零，不是滚动的 24 小时，额度满时发信服务不替你排队也不重发。所以点击时刻加 24 小时那一刻，额度一定已经清零过一次） | 未做（方案 Frank 12-03「可以，按方案做」） |
-| 功能 | 待发送的这一封冻结点下去那一刻的简历、求职信、邮件正文与雇主邮箱；用一个新状态表示，不用旧的 queued。每 5 分钟看一次到点的（要在数据层新开一个定时单元；现成的提醒信那一轮每小时才触发一次，用它会晚最多一小时）：有额度就发，先点的先发；额度还是满的留到下一轮。运维页「投递待发」列得出每一封和预计时刻 | [Azure Architecture Center, Cloud Design Patterns: Queue-Based Load Leveling](../cloud/azure/architecture-center/cloud-design-patterns.md) | 未做（方案 Frank 12-03「可以，按方案做」） |
-| 功能 | 临时性的发信失败（网络出错、每秒限速）也不退回草稿：10 分钟后重试，最多 3 次；第 3 次仍失败才退回草稿，并在「我的求职」那一行写明原因 | [Azure Architecture Center, Cloud Design Patterns: Retry](../cloud/azure/architecture-center/cloud-design-patterns.md); [HAX Toolkit, G11: Make clear why the system did what it did](../ui-ux/hax-toolkit/guidelines-for-human-ai-interaction/when-wrong/1-3-5-make-clear-why-the-system-did-what-it-did.md) | 未做（方案 Frank 12-03「可以，按方案做」） |
-| 功能 | 到点时职位已下架、或雇主邮箱已在退信名单里的不发：退回草稿，「我的求职」那一行写明原因 | [HAX Toolkit, G11: Make clear why the system did what it did](../ui-ux/hax-toolkit/guidelines-for-human-ai-interaction/when-wrong/1-3-5-make-clear-why-the-system-did-what-it-did.md) | 未做（方案 Frank 12-03「可以，按方案做」） |
-| 功能 | 用户看得到这一封在排队：开框时全站额度已满，框里一行说明「这一封会在明天这个时间发出」；点完发送，右上提示写明预计发出的时刻；「我的求职」那一行后面跟一枚「待发送」胶囊与预计时刻，发出后变成已投；排队期间可以取消发送，回到草稿 | [Fluent 2, Message Bar: Info; Container-level](../ui-ux/fluent-2/components-react/6-25-message-bar.md); [Fluent 2, Toast: Confirmation toast](../ui-ux/fluent-2/components-react/6-44-toast.md); [Fluent 2, Badge: Badge; Placement](../ui-ux/fluent-2/components-react/6-4-badge.md) | 未做（方案 Frank 12-03「可以，按方案做」） |
-| 故事点 | 13 |  |  |
-| 验收标准 | 全站当天投递额度已满时，用户点「发送投递」：不报错，这一封变成待发送，预计发出时刻是点击时刻加 24 小时，库里存着点击时的简历、求职信、正文与雇主邮箱；发信服务回「当天额度用完」时结果相同<br>怎么验：先写测试（不发信，模拟额度已满与那个回包）；先红后绿 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 未完成 |
-| 验收标准 | 到了预计时刻且有额度：下一轮把它发出，状态变成已投，发出的内容与点击时冻结的逐字相同；额度仍满的留在队里，两封都到点时先点的先发<br>怎么验：先写测试，先红后绿 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 未完成 |
-| 验收标准 | 发信临时失败时这一封不退回草稿，10 分钟后重试；第 3 次仍失败才退回草稿，这一行写着原因<br>怎么验：先写测试，先红后绿 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 未完成 |
-| 验收标准 | 到点时职位已下架或雇主邮箱已在退信名单里：不发，退回草稿，这一行写着原因<br>怎么验：先写测试，先红后绿 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 未完成 |
-| 验收标准 | 免费用户排了一封之后再点别的岗，照本人当天的上限拦；排队的那一封不记改写额度，发出时才记<br>怎么验：先写测试，先红后绿 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 未完成 |
-| 验收标准 | 用户在桌面与手机（375）、中英文界面上：开框时额度已满看到那一行说明；点发送后右上提示写着预计发出的时刻；「我的求职」那一行跟着「待发送」胶囊；点取消发送回到草稿，能再改再发<br>怎么验：测试号真点一遍，每步截图（连正式库，信发到测试收件箱） | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 验收标准 | 运维页「投递待发」列出每一封待发送的信和预计时刻<br>怎么验：测试号排一封后打开运维页截图 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-
 ## 排队
 
 按对「有人真的掏钱」的影响排。用户从想投一个岗到付费，按消费者购买决策过程的五个阶段看；「在本站是哪一步」是本站自己的对应，「现在的情况」前四行是 11-28 查库记下的数，第 5 行是 12-03 的。
@@ -99,7 +80,7 @@ ms.date: 2026-12-03
 | 292 | 成稿抬头的本人声明：原件把一句话折成两行时，抬头只剩后半句（「relocate.」）；整行是地址加声明的，街道地址也进了抬头 | 主会话 12-03 测 #287 投递框时看到；全库 159 份里 3 份（506、668、1122 号）；取声明是逐行切的，#287 没动这一段，之前就有 | 只记了问题，功能未写 |
 | 255 | 帖子短的时候要求读错：仓库工的帖子只读出 4 条设备名（手推车、叉车等），唯一的职责「装卸、搬运货物」没算进去，用户的经历正好对得上这一条，匹配分给了 0（与 #195 相近：那一条是装备、证件被列成技能） | 主会话 11-30 查当天付费用户的两份投递（2667、2668）；Frank 11-30「怎么这么多问题」「先加到问题吧」 | 只记了问题，功能未写 |
 | 187 | 有些帖子没有整理版，用户改写时用的是原帖 | Frank 11-29「如果某个职位没整理，是不是可以先整理」 | 等 Frank 定（建议不加） |
-| 194 | 经验完全不匹配的人被引去改写，花掉一个额度，得到一封硬凑的信 | Frank 11-29「这种经验完全不匹配的怎么弄」「我觉得这种不应该让用户来改写」「在点击改写之前就拦截」「完全不相关是不是 改写也不让改写」；主会话 12-02 用现在的数据重放：11-23 起真人投递有分可查的 68 笔里，6 笔除学历外一条都没对上（5 笔改写过）；其中 2 笔是同一个岗、要求清单全是安全鞋、手套这类装备（#195），2 笔的清单只有两条证书类要求，2 笔是真不相干；真不相干的一笔（投递 2717）本人 12-02 点到了付款页，没付成；12-03 又一例（投递 2786）：焊工投鱼厂工人，匹配分 0，免费额度早已用完，10:14 点了「按职位改写」看到的是预览，信里给帖子的 6 条职责各配了一句工地经历（「拆龙虾肉」配的是「绑钢筋」），成稿把焊接工艺从技能栏拿掉、却留着「目标职位」一节（三个焊工职位）；本人没发起结账 | 等 Frank 定拦不拦 |
+| 194 | 经验完全不匹配的人被引去改写，花掉一个额度，得到一封硬凑的信 | Frank 11-29「这种经验完全不匹配的怎么弄」「我觉得这种不应该让用户来改写」「在点击改写之前就拦截」「完全不相关是不是 改写也不让改写」；主会话 12-02 用现在的数据重放：11-23 起真人投递有分可查的 68 笔里，6 笔除学历外一条都没对上（5 笔改写过）；其中 2 笔是同一个岗、要求清单全是安全鞋、手套这类装备（#195），2 笔的清单只有两条证书类要求，2 笔是真不相干；真不相干的一笔（投递 2717）本人 12-02 点到了付款页，没付成；12-03 又一例（投递 2786）：焊工投鱼厂工人，匹配分 0，免费额度早已用完，10:14 点了「按职位改写」看到的是预览，信里给帖子的 6 条职责各配了一句工地经历（「拆龙虾肉」配的是「绑钢筋」），成稿把焊接工艺从技能栏拿掉、却留着「目标职位」一节（三个焊工职位）；本人没发起结账；Frank 12-03 晚拿自己的简历（软件类）对着一个药房助理岗说「想我这种简历完全是不能匹配这种岗位，根本就应该禁止直接投递和改写」 | Frank 12-03 定：拦，直接投递和改写都禁止；排在 #311 之后，与 #195 同批 |
 | 316 | 原件里单独成节的经历说明（「Relevant production experience」下三条，各说一类生产规模与年数）被读成三段工作：没有起止时间，单位一格填的是规模描述；成稿里在真实的那一段工作后面多出三段不带日期的「工作」（投递 2778，没发出） | 主会话 12-03 核当天三份真人改写稿时看到（Frank「改写质量怎么样」） | 12-03 新记，没排 |
 | 317 | 原件一条内容折成两行时，成稿把后半行当成另一条：一句工作许可说明的最后两个词单独成了一条（投递 2778）；与 #292 同一类，都是按行切 | 主会话 12-03 核当天三份真人改写稿时看到（Frank「改写质量怎么样」） | 12-03 新记，没排 |
 
@@ -128,10 +109,12 @@ ms.date: 2026-12-03
 | 211 | 补充信息的第二批还没做 | 11-29 功能清单第 7、8、10、11、12 条 | 功能已写，来源未补 |
 | 318 | 改写稿删掉了原件里的事实：证书一节少了一张食品安全证书，技能栏少了「Vital signs monitoring」，投的正是养老院护理岗（投递 2780，已发出） | 主会话 12-03 核当天三份真人改写稿时看到（Frank「改写质量怎么样」） | 12-03 新记，没排 |
 | 319 | 求职信的要求列表照抄原件的全大写与标点：学历一行的学位、学校与地名全是大写，逗号前后的空格也照抄，「Worked as PERSONAL SUPPORT WORKER (2025 to 2026)」；列表后面一段又把学历与证书重说一遍（投递 2780，已发出）。另一封的学历一行括号套括号（投递 2778） | 主会话 12-03 核当天三份真人改写稿时看到（Frank「改写质量怎么样」） | 12-03 新记，没排 |
+| 320 | 岗位与本人做过的事不相关时，改写稿硬凑：求职信给帖子的每条职责各配一句不相干的经历（投递 2786，焊工投鱼厂工人，「拆龙虾肉」配的是「绑钢筋」）。#194 定了体力岗跨行放行，放行之后这类稿子照样会写出来；11-29 定的「简历没写的要求也写一行最接近的真事」在不相关的岗上正好产出这种句子，两条要一起重定 | Frank 12-03「这种 改写稿 如果不相关 硬凑 肯定是不行的」；主会话 12-03 核当天改写稿时看到 | 12-03 新记，没排；与 #194 同批看 |
 
 #### 4 购买决定：发送与付费
 
 | # | 问题 | 提出 | 状态 |
+| 322 | 手机上点完「发送投递」，框里只剩「下一个职位」，没有任何「已发出」的字样（「已发给某公司」只走右上提示，手机按规定不弹） | 主会话 12-03 实测 #311 的手机截图看到，提交前的版本就是这样 | 12-03 新记，没排 |
 |---|---|---|---|
 | 306 | 今天唯一走到付费门的人（1282，档案想做工地主管、在阿省），弹升级框的那一岗是新斯科舍省的鱼厂工人：和他的档案完全不沾，改写预览出来点发送，升级框 5 秒内关掉两次，选「跳过」，那封没发；之后又开了一个工地主管岗，没发就走了 | Frank 12-03「看一下 今天为什么没人付费」；主会话只读查库：10:12 用基础简历投了工地主管（从今日推荐进），10:12 点「下一个职位」第 1 条，10:13 开了一个职位弹框，10:14 在鱼厂工人岗点了改写（锁定态的预览）；这份投递没记入口，「接着投」的 SQL 只取同职业同省，出不了这一岗，从哪里点进去的还没查清 | 只记了问题，功能未写（入口还没查清） |
 | 276 | 进了 Stripe 付款页用浏览器后退回来的人，不会被问「没有付款的原因」，原因只在点付款页自己的返回链接时才问 | Frank 12-02「查一下问题」；主会话查当天真人（1504：01:16:54 点去付款，49 秒后回到站内，没有进过账户页，原因表里没有记录；3 小时后同一个人换了一个登录邮箱再注册，传完简历就没再动） | 功能已写，来源未补 |
@@ -142,6 +125,7 @@ ms.date: 2026-12-03
 #### 5 购后评价：投完之后的「我的求职」
 
 | # | 问题 | 提出 | 状态 |
+| 321 | 站上有几处把时刻直接取成 UTC 那一天：简历上传日、订阅的额度重置日与付款日、职位下架日、匹配存档日，晚上 7 点（多伦多）后显示成第二天；「投递于」「收藏于」与导出求职记录的日期 #311 已改成当地那一天 | 主会话 12-03 实测 #311 时看到，提交前的版本就是这样；只读查库：真人发出的 234 封里 47 封的「投递于」曾显示成第二天 | 12-03 新记，没排 |
 |---|---|---|---|
 | 297 | 「我的求职」三张表点行末「⋯」，表只有一两行时，弹出的菜单被表格外框裁掉，外框多出一条竖滚动条，「删除」看不全 | Frank 12-03 截图「这个点删除怎么出来一个滚轮了」；主会话查：菜单是挂在按钮下面的绝对定位，通用表格外框是 overflow: auto | 只记了问题，功能未写 |
 | 305 | 每次进「我的投递」，职位一列都会刷一下 | Frank 12-03 截图「每次点过来，为什么这一列会刷一下」；主会话读代码：清单每次进页都重新取，职位名的中文灰字由懒翻表（useLazyTitles）进页后再取，取回来灰字出现、格子变高；只是猜测，还没在页面上复现确认 | 只记了问题，功能未写（还没复现） |
@@ -170,7 +154,7 @@ ms.date: 2026-12-03
 | 274 | 上传的文件读不出字时，选择屏不给「按职位改写」，当场给「重新上传」和「在线填写」 | 2 | [HAX Toolkit, G1: Make clear what the system can do](../ui-ux/hax-toolkit/guidelines-for-human-ai-interaction/initially/1-1-1-make-clear-what-the-system-can-do.md); [WCAG 2.2, Input Assistance: 3.3.1 Error Identification](../ui-ux/wcag-2-2/understandable/input-assistance.md) | 未做 |
 | 284 | 词与词之间的制表符当空格；学历按「学位、学校、日期、奖项」成组读，奖项行不当学校；下一段的公司名不进上一段的要点；折行的要点接回；职位名不截短；拿不准的进答题框问本人 | 5 | [alis, Chronological Resumé Outline: Work Entry](../economics-business/alis/look-for-work/3-9-8-chronological-resume-outline.md) | 未做 |
 | 187 | 没整理的帖子先整理再改写（建议不加：批量整理修好后，在招没有整理版的已从 243 条降到 77 条） | 3 | 知识库里还没有 | 等 Frank 定 |
-| 194 | 完全不匹配的岗开框就拦：改写钮不出、不扣额度；只留「补充经历」和原帖链接；补充后对上了才放开（建议：除学历外一条都没对上） | 5 | [OPM, Assessment Decision Guide, 3.12 Training and Experience (T & E) Evaluations: Minimum proficiency levels](../economics-business/assessment-decision-guide/overview-of-assessment-methods/3-12-training-and-experience-t-e-evaluations.md); [OPM, Assessment Decision Guide, 2.6 Designing a Selection Process: Multiple hurdle approach](../economics-business/assessment-decision-guide/evaluating-and-implementing-assessment-tools/2-6-designing-a-selection-process.md) | 等 Frank 定拦不拦；#195 先做 |
+| 194 | 完全不匹配的岗开框就拦：改写钮不出、不扣额度；只留「补充经历」和原帖链接；补充后对上了才放开。判定口径 Frank 12-03 晚定：「拦截 应该看 岗位是否相关吧。不应该是 看分数吧」，按这个岗的职业与本人做过的职业相不相关来判，不按匹配分、也不按对上几条要求（原先的建议「除学历外一条都没对上」作废）；什么算相关还没定，动手前先查知识库里职业相关性的权威说法、量库里的数，出一张表给 Frank。12-03 先量了一遍（真人发出的 234 封，职业码第 1 位是大类）：与本人做过的职业同一个职业 72 封、同一子大类（前 3 位）12 封、只有大类相同 46 封、大类都不同 27 封（其中 23 封投的是 TEER 0 到 3 的岗）、档案里没有做过的职业 77 封（判不了）；有投递的 140 人里 26 人至少有一封大类都不同。雇主回复过的只有 6 封，每一档各一两封，看不出跨行有没有戏。Frank 同日「很少有人是夸行的吧」「跨行基本上是没戏的我觉得」；看完这些数后定：「那就是 体力劳动 允许 跨行呗 需要证书 和 专业 的 不允许跨行呗」。主会话的落法（Frank 没反对就照做）：岗位按 NOC 的 TEER 分，TEER 4、5（不要求专业培训或证书）不按职业拦，TEER 0 到 3 且职业不相关的才拦；按这条，12-03 那例焊工投鱼厂工人（TEER 5）不拦，它的问题是改写稿硬凑，归改写那几条；TEER 的官方定义排到这一批时先补进知识库再引用。Frank 接着说「比如高中学历的 就允许跨行 大学必须某个学历的 就不允许跨行呗」，即按帖子写的学历要求划线；主会话指出：他举的药房助理那个帖子写的是高中学历加 1 到 2 年经验，只按学历划线它会放行，与他要拦的例子相反，已问他要不要把「帖子要求有经验」也算进不允许跨行（主会话建议算）；他没答、接着说了 #320，按建议做，做之前出表时再让他看一眼 | 5 | [OPM, Assessment Decision Guide, 3.12 Training and Experience (T & E) Evaluations: Minimum proficiency levels](../economics-business/assessment-decision-guide/overview-of-assessment-methods/3-12-training-and-experience-t-e-evaluations.md); [OPM, Assessment Decision Guide, 2.6 Designing a Selection Process: Multiple hurdle approach](../economics-business/assessment-decision-guide/evaluating-and-implementing-assessment-tools/2-6-designing-a-selection-process.md) | 未做（Frank 12-03 定拦；直接投递与改写都禁止）；#195 先做 |
 | 254 | 改写后的技能栏一项不删，只把和这个岗位相关的排到前面；原件没分组的不分组、不拆项，原件分了组的保留原来的组与组名；不加原简历没有的项；各组之间换行 | 3 | Frank 11-30 定「岗位无关的也别删掉了。毕竟是用户自己填的信息，给删了 不对」「全留,只调顺序」（推翻 11-27 的「技能栏按本岗归纳、无关的整组去掉」） | 未做 |
 | 208 | 同一份材料分数稳定 | 5 | [OPM, Assessment Decision Guide, 2.1 Reliability: Acceptable reliability](../economics-business/assessment-decision-guide/evaluating-and-implementing-assessment-tools/2-1-reliability.md) | 未做 |
 | 209 | 算分十条 | 8 | 知识库里还没有 | 未做 |
@@ -262,7 +246,6 @@ ms.date: 2026-12-03
 
 | 批 | 功能 | 故事点 |
 |---|---|---|
-| 9 | #311（投递信排队）。Frank 12-03「下一批做」；功能与验收标准 12-03 写进「正在处理」，方案 Frank 12-03「可以，按方案做」，同日开工 | 13 |
 | 10 | #300、#301（提醒信改每周、与今日推荐同一份）。原先拟的是与 #311 并成一批，#311 估出 13 点后拆开；先后是主会话拟的，Frank 还没点头 | 13 |
 | 7 | #274、#280、#207、#208（#280 还在等 Frank 点头） | 10 |
 
