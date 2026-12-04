@@ -17,7 +17,7 @@ ms.date: 2026-12-04
 **Question:** What is **streaming data**?
 
 - Real-time applications often process streaming data
-- <mark class="kb-memorize">Data **continuously generated** and transmitted in **near real-time**</mark>
+- Data **continuously generated** and transmitted in **near real-time**
 - Often from various data sources
 - Processed and consumed in real-time or near real-time
 
@@ -66,7 +66,7 @@ ms.date: 2026-12-04
   - Telemetry collection
   - Log aggregation
   - Live analytics pipelines
-- <mark class="kb-memorize">The **front door** for an event pipeline</mark>
+- The **front door** for an event pipeline
 - Sits between **event producers** and **event consumers**
   - Producers: sensors, apps, services
   - Consumers: analytics, storage, processing
@@ -145,7 +145,7 @@ ms.date: 2026-12-04
 
 **Question:** What is **real-time analytics**, and how is it different from **batch processing**?
 
-- <mark class="kb-memorize">Analyzing data **as soon as it is generated**</mark>
+- Analyzing data **as soon as it is generated**
 - Also called stream analytics
 - **Batch processing**: data collected first, analyzed later
 - Real-time analytics: processed immediately, so businesses act on insights instantly
@@ -195,7 +195,7 @@ ms.date: 2026-12-04
 
 **Question:** What is **Azure Stream Analytics**, and where does it sit?
 
-- <mark class="kb-memorize">A **fully managed, real-time analytics** service that processes streaming data **on the fly**</mark>
+- A **fully managed, real-time analytics** service that processes streaming data **on the fly**
 - A familiar **SQL-like query language** to filter, aggregate, join and transform data
 - Sits between a **streaming input** and an **output**
   - Input: Event Hubs, IoT Hub
@@ -215,7 +215,7 @@ ms.date: 2026-12-04
 
 ![Ingest, Analyze, Deliver with Stream Analytics (Week 11, slide 14)](media/cst8916/w11-14.png)
 
-- <mark class="kb-memorize">**Input → Query → Output**</mark>
+- **Input → Query → Output**
 - **Input**
   - Streaming data source: Event Hub, IoT Hub
   - Or reference data: Blob Storage
@@ -252,7 +252,7 @@ ms.date: 2026-12-04
     - Azure IoT Hub
     - Azure Blob Storage, for streaming files
 - **Reference Input**
-  - <mark class="kb-memorize">**Static or slowly changing** data used to **enrich** streaming data</mark>
+  - **Static or slowly changing** data used to **enrich** streaming data
   - Sources
     - Azure Blob Storage
     - Azure SQL Database
@@ -279,7 +279,7 @@ ms.date: 2026-12-04
 - **Built-In Machine Learning**
   - Azure Machine Learning models score streaming data, such as anomaly detection
 - **Guaranteed Event Processing**
-  - <mark class="kb-memorize">**Exactly-once** delivery and built-in **fault tolerance**</mark>
+  - **Exactly-once** delivery and built-in **fault tolerance**
   - No events lost or duplicated
 - **Auto-Scaling**
   - Handles varying data volumes without manual intervention
@@ -337,7 +337,7 @@ ms.date: 2026-12-04
 
 **Question:** What is **SAQL**, and what is its basic syntax?
 
-- <mark class="kb-memorize">A **SQL-like** language designed for **querying data streams**</mark>
+- A **SQL-like** language designed for **querying data streams**
 - If you know SQL, you already know most of SAQL
 - Basic syntax
   - `SELECT column1, column2, ...`
@@ -358,7 +358,7 @@ ms.date: 2026-12-04
   - SAQL: streaming inputs
 - **Execution**
   - SQL: runs once, returns results
-  - SAQL: <mark class="kb-memorize">**runs continuously**</mark>
+  - SAQL: **runs continuously**
 - **Time**
   - SQL: optional
   - SAQL: central concept, every event has a **timestamp**
@@ -399,7 +399,7 @@ ms.date: 2026-12-04
   - Complex analytics, **ML on streams**
   - Seconds to minutes
   - High complexity, managed Spark clusters
-- <mark class="kb-memorize">Rule of thumb: logic expressible in **SQL** → Stream Analytics; **custom code** or complex logic → Azure Functions or Databricks</mark>
+- Rule of thumb: logic expressible in **SQL** → Stream Analytics; **custom code** or complex logic → Azure Functions or Databricks
 
 | Term | Meaning | 中文 |
 |---|---|---|
@@ -412,7 +412,7 @@ ms.date: 2026-12-04
 
 **Question:** What is **Azure Databricks**?
 
-- <mark class="kb-memorize">A **managed Apache Spark** platform for big data analytics and machine learning</mark>
+- A **managed Apache Spark** platform for big data analytics and machine learning
 - Apache Spark
   - Open-source, **distributed** processing engine for large-scale data
   - Processes data across a cluster of machines in parallel
@@ -443,7 +443,7 @@ ms.date: 2026-12-04
   - Databricks: higher, Spark, Python or Scala
 - **Stream + Batch**
   - Stream Analytics: stream only
-  - Databricks: <mark class="kb-memorize">both in **one platform**</mark>
+  - Databricks: both in **one platform**
 - **Machine Learning**
   - Stream Analytics: not fully supported
   - Databricks: built-in, MLflow and Spark ML
@@ -517,7 +517,7 @@ ms.date: 2026-12-04
 
 **Question:** How is Azure Stream Analytics **priced**?
 
-- <mark class="kb-memorize">**Streaming Units (SUs)**: the compute and memory allocated to the job</mark>
+- **Streaming Units (SUs)**: the compute and memory allocated to the job
 - Pay **per SU per hour** while the job runs
 - Start small, scale up from monitoring metrics
 - **Serverless option**: auto-scales, charges **per event processed**
