@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>Offer2PR Development Diary | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="The working log of offer2pr.com: what is being worked on now, each issue with its feature and its tests; one page per day keeps the record.">
+      <link rel="icon" href="../favicon.svg">
+      <link rel="stylesheet" href="../public/atlas.min.css">
+      <link rel="stylesheet" href="../public/kb.css">
+      <meta name="kb:rel" content="../">
+      <meta name="kb:navrel" content="../toc.html">
+      <meta name="kb:tocrel" content="toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../index.html" aria-label="Peng Wang">
+          <img src="../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="offer2pr-development-diary">Offer2PR Development Diary</h1>
+
+<p><a href="../projects/offer2pr.html">Offer2PR</a> 的开发日记。这一页是现在正在处理的内容；做完的移到当天的页面，那是历史记录。每个问题一个编号，回应它的功能用同一个编号，验收标准的编号以它开头。来源一列是这个知识库里的页面。</p>
+<h2 id="正在处理">正在处理</h2>
+<p>每个问题一块，含问题、功能、验收标准三部分。</p>
+<h3 id="300-推荐信每天发量到的回访接近零还占掉一半发信额度周报挤在同一天发改成每周后同样会撞每天-100-封的上限">300 推荐信每天发，量到的回访接近零，还占掉一半发信额度；周报挤在同一天发，改成每周后同样会撞每天 100 封的上限</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>推荐信每天发，量到的回访接近零，还占掉一半发信额度；周报挤在同一天发，改成每周后同样会撞每天 100 封的上限<br>提出：Frank 12-03「每日推荐邮件 你觉得有必要吗」「只给之前投过简历的 费会员 发呢」「每周一封 一会触发 每日上线啊」「我觉得每周推，比每天推河里一些」；主会话只读查库（剔测试号与 2、11、320）：11-12 起 22 天给 51 位真人推了 2166 条，记到点击 1 次，但随后查代码：推荐记录的点击只由「我的求职」页上的推荐列表报，信里的链接点了不记（#280），所以信的点击是量不出，不是零；11-26 起真人投递从今日推荐进的 2 封；近 30 天投过的 108 人里换一天再投的 6 人；今天收推荐信的 50 位里 41 位投过；周报发法是「上次超过 7 天的都发」、一轮上限 200，今天恢复后的 30 封同一天发出；全站一天 80 封的闸只数投递信</td>
+<td></td>
+<td>处理中</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>推荐信改成每周一封，只发投过信的非会员（测试号、会员、选了不发的都不发）；现在「每天」档的人转成「每周」，新注册默认每周</td>
+<td><a href="../ui-ux/gmail/email-sender-guidelines.html">Gmail, Email Sender Guidelines: Increase Sending Volume Slowly</a></td>
+<td>未做</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>每周的信按人分散到七天：每人固定在一周里的一天收（按用户号定），每天约七分之一</td>
+<td><a href="../cloud/azure/architecture-center/cloud-design-patterns.html">Azure Architecture Center, Cloud Design Patterns: Queue-Based Load Leveling</a>; <a href="../ui-ux/gmail/email-sender-guidelines.html">Gmail, Email Sender Guidelines: Increase Sending Volume Slowly</a></td>
+<td>未做</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>提醒类的信（推荐、周报、会员匹配信）合起来每天设总额，给投递信留出余量，超出的顺延到第二天</td>
+<td><a href="../cloud/azure/architecture-center/cloud-design-patterns.html">Azure Architecture Center, Cloud Design Patterns: Bulkhead</a></td>
+<td>未做</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>会员不在推荐信名单里时照收「新职位匹配信」（现在设了每天推荐的会员两样都收不到，见 #299）</td>
+<td><a href="../cloud/azure/architecture-center/cloud-design-patterns.html">Azure Architecture Center, Cloud Design Patterns: Bulkhead</a></td>
+<td>未做</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>8</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>设了每周推荐的人，连续七天里每人恰好收到一封，每天发出的人数相差不超过一；提醒信当天发到总额就停，剩下的第二天发；没投过信的人、会员、测试号、选了不发的人收不到推荐信；会员照收新职位匹配信<br>怎么验：先写测试（不调模型、不发信），连跑七天；先红后绿，故意改坏能抓出来</td>
+<td><a href="../programming/swebok/software-requirements/4-requirements-specification.html">SWEBOK, Requirements Specification: Test Driven Development (TDD)</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>接下来七天，每天的提醒信合计不超过当天总额；「每天」档转成「每周」之后，各档人数对得上，不在名单里的都是该去掉的（测试号、会员、没投过信的、选了不发的）<br>怎么验：连正式库只读排一遍接下来七天，列出每天各发几封、转档前后各档人数</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>用户在桌面与手机（375）上打开每周推荐信，中英文都排得整齐；点信里的退订链接能退订<br>怎么验：测试号渲一封，四种屏截图，退订链接真点一次</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>未完成</td>
+</tr>
+</tbody>
+</table>
+<h3 id="301-三种提醒信三套取岗只有每日推荐用新推荐系统周报和会员匹配信还用旧的信里的先后和页面对不上也看不出哪个岗好">301 三种提醒信三套取岗：只有每日推荐用新推荐系统，周报和会员匹配信还用旧的，信里的先后和页面对不上，也看不出哪个岗好</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>三种提醒信三套取岗：只有每日推荐用新推荐系统，周报和会员匹配信还用旧的，信里的先后和页面对不上，也看不出哪个岗好<br>提出：Frank 12-03「提醒信 现在发出去是什么样子的 排名科学吗？我昨天刚改了 推荐系统」「薪职低中高 颜色是不是要加一下」「推荐顺序要保持一致啊」；主会话查代码：每日推荐走 getPicks（与页面同一函数）；周报按档案职业码与收藏用一句 SQL 抽 3 个样例；会员匹配信用旧匹配引擎、只把目标省排前；信里每个岗只写职位、公司、地点、薪资，推荐指数与比中位都不出</td>
+<td></td>
+<td>处理中</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>每周的信只有一种，内容就是今日推荐那一份：同一个函数、同一组岗、同样的先后（#295 的按推荐指数排）；周报的旧取岗、会员匹配信的旧引擎撤掉，删干净不留第二来源</td>
+<td><a href="../ai/recommendation-systems/6-2-scoring.html">Google, Recommendation Systems, 6.2 Scoring: Common pool of candidates</a>; <a href="../ai/recommendation-systems/1-3-recommendation-systems-overview.html">Google, Recommendation Systems, 1.3 Recommendation Systems Overview: Scoring</a></td>
+<td>未做</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>信里每个岗照页面带两枚胶囊，跟在它说明的东西后面：职位名后推荐指数（High、Mid），薪资后比中位（+20% vs median）；颜色与页面同一套，字写出来，不只靠颜色</td>
+<td><a href="../ui-ux/wcag-2-2/perceivable/distinguishable.html">WCAG 2.2, Distinguishable: 1.4.1 Use of Color</a>; <a href="../ui-ux/fluent-2/components-react/6-40-tag.html">Fluent 2, Tag</a></td>
+<td>未做</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>5</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>同一个人同一天，信里的岗和先后与今日推荐页逐条相同；信里每个岗的职位名后有推荐指数、薪资后有比中位，字与页面一致；周报旧取岗与会员匹配信旧引擎的代码、只测它们的测试删掉之后，全套自动测试照过<br>怎么验：先写测试（不发信），信与页面回包逐条比；先红后绿</td>
+<td><a href="../programming/swebok/software-requirements/4-requirements-specification.html">SWEBOK, Requirements Specification: Test Driven Development (TDD)</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>用户同一时刻打开提醒信与「我的求职」页，两边的岗与先后逐条对得上，桌面与手机（375）、中英文都一样<br>怎么验：测试号渲一封信，与同一时刻的页面并排截图</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>未完成</td>
+</tr>
+</tbody>
+</table>
+<h2 id="排队">排队</h2>
+<p>按对「有人真的掏钱」的影响排。用户从想投一个岗到付费，按消费者购买决策过程的五个阶段看；「在本站是哪一步」是本站自己的对应，「现在的情况」前四行是 11-28 查库记下的数，第 5 行是 12-03 的。</p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>在本站是哪一步</th>
+<th>现在的情况</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 需求确认</td>
+<td>看到一个想投的岗</td>
+<td>访客七成来自 ChatGPT，落在职位页</td>
+<td><a href="../economics-business/mba/marketing/consumer-markets-and-purchasing-behavior/3-3-the-consumer-purchasing-decision-process.html">OpenStax, Principles of Marketing 3.3: Stage 1: Need Recognition</a></td>
+</tr>
+<tr>
+<td>2 信息搜索</td>
+<td>开投递框，看有哪几种投法</td>
+<td>注册框 7 天打开 237 次，完成 31 次</td>
+<td><a href="../economics-business/mba/marketing/consumer-markets-and-purchasing-behavior/3-3-the-consumer-purchasing-decision-process.html">OpenStax, Principles of Marketing 3.3: Stage 2: Information Search</a></td>
+</tr>
+<tr>
+<td>3 评估备选方案</td>
+<td>用掉免费的那一次改写，和直接投自己的简历比</td>
+<td>用掉免费改写的 28 人里，20 人之后没再开任何岗</td>
+<td><a href="../economics-business/mba/marketing/consumer-markets-and-purchasing-behavior/3-3-the-consumer-purchasing-decision-process.html">OpenStax, Principles of Marketing 3.3: Stage 3: Evaluation of Alternatives</a></td>
+</tr>
+<tr>
+<td>4 购买决定</td>
+<td>第二个岗点发送时弹出的升级框</td>
+<td>走到锁定选择屏的 9 人里没有人点到发送，升级框弹出 0 次</td>
+<td><a href="../economics-business/mba/marketing/consumer-markets-and-purchasing-behavior/3-3-the-consumer-purchasing-decision-process.html">OpenStax, Principles of Marketing 3.3: Stage 4: Purchase Decision</a></td>
+</tr>
+<tr>
+<td>5 购后评价</td>
+<td>付费之后继续用、续不续</td>
+<td>真实付费 2 人，付费后都没有再留下动作（见 #299）</td>
+<td><a href="../economics-business/mba/marketing/consumer-markets-and-purchasing-behavior/3-3-the-consumer-purchasing-decision-process.html">OpenStax, Principles of Marketing 3.3: Stage 5: Post-Purchase Evaluation</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="问题">问题</h3>
+<p>按付费路径的五个阶段分组，组内对付费影响大的在前。状态一列写这一条现在卡在哪：可排批、来源未补（没有来源不许开发）、只记了问题、等 Frank 定。</p>
+<h4 id="1-需求确认今日推荐提醒信我的通道">1 需求确认：今日推荐、提醒信、我的通道</h4>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>问题</th>
+<th>提出</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>298</td>
+<td>今日推荐不到 10 条，而且全是前两天推过的：新帖轮完了，「推过的不再推」等于没生效</td>
+<td>主会话 12-03 查 #295 时看到：user 11 今天 7 条，每条在 11-30 到 12-02 都推过（最近一次是 12-01 的 2 条、12-02 的 5 条）；原因没查（候选池按什么条件取、为什么只剩这几条），也没数别的真人是不是一样</td>
+<td>只记了问题，功能未写（原因没查）</td>
+</tr>
+<tr>
+<td>299</td>
+<td>两位付费会员付费后一封推荐信都没收到：每日推荐取出来是 0 条就不发，而设了每天推荐的会员又被跳过「新职位匹配信」，等于什么都不发</td>
+<td>Frank 12-03「所以老会员 基本没回来点是么」；主会话只读查库：586（11-20 付费）投递 30 封都在 11-20 到 11-22，之后没有任何记录；1475（11-30 付费）只有付费当天的 2 封投递；两人推送都是「每天」，last_daily_at 都是空，推荐记录里没有一条是信发的。586 的目标是拿 PR，档案缺语言和工作年限，推荐直接回空；1475 找工作、不缺档案项，候选也是 0 条（同 #298，原因没查）。发信那一轮里，在「每天」名单里的会员只记抽选行、不发匹配信（留给每日推荐带），每日推荐又因为 0 条跳过。页面访问没有按人记，只能说没有留下动作</td>
+<td>由 #300 的第 4 条功能回应</td>
+</tr>
+<tr>
+<td>302</td>
+<td>薪资给得高的岗排不到前面：推荐指数里薪资只占 10 分（找工作：匹配 50、地点 20、新鲜度 20、薪资 10；拿 PR：匹配 40、雇主信号 20、新鲜度 20、薪资 10、地点 10），12-02 #279 加新鲜度时从 25 降到 10</td>
+<td>Frank 12-03「薪职高的要往前排吧」「先加入到 开发日志里」；主会话建议调权重、不按绝对薪资排（按绝对数经理岗霸榜），没动代码</td>
+<td>等 Frank 看重放</td>
+</tr>
+<tr>
+<td>294</td>
+<td>每天的发信额度快用完：Resend 免费档每天 100 封，12-03 上午已用八成，满了以后投递信发不出去</td>
+<td>Frank 12-03 转来 Resend 的提醒邮件；主会话查库：到中午约 89 封，每日推荐 51、周报 30、投递 8。#278 修好后以前漏发的人都收到了。全站一天 80 封的闸只数投递信，不数推荐信和周报；新注册的人默认每天推荐，量会继续涨<br>12-03 下午额度用满（Resend 来信 100%），Frank「我觉得我现在扛不住 给所有人发 每日推荐 和 周报」「停掉提醒信」：主会话在 Render 给 pnp-cms 加了两个环境变量 ALERT_QUIET_START=0、ALERT_QUIET_END=24（13:02 保存，13:03 上线，没有改代码），整天都算静默时段，会员匹配信、每日推荐、周报三种一起停，投递信不受影响；要恢复删掉这两个变量。往后怎么发还没定：每天封顶、只发近期活跃的人、或升级付费档</td>
+<td>已止血：12-03 起提醒信整天停着；往后怎么发见 #300、#311</td>
+</tr>
+<tr>
+<td>280</td>
+<td>推荐信里的链接有没有人点，看不出来：库里 1784 条推荐信记录，点击是 0，还没核实信里的链接会不会记点击</td>
+<td>主会话 12-02 查库</td>
+<td>等 Frank 点头</td>
+</tr>
+<tr>
+<td>259</td>
+<td>会员的「新职位匹配」信会推本人投过、收藏过的岗：上封信之后上架、下封信之前已被本人收藏或投了的岗，信里照样出现（今日推荐、每日推送信、投完后的「接着投」都已排除投过的）</td>
+<td>Frank 12-01「人家投出去 保存的 不会再推荐一遍吧」「加到问题里」；主会话查代码：匹配信的取岗只按上架时间，没看本人投过、收藏过什么</td>
+<td>功能已写，来源未补；#301 撤掉旧取岗后这条不再存在</td>
+</tr>
+<tr>
+<td>312</td>
+<td>推荐信、周报、会员匹配信里，公司名和地点挤在一行（「Atlantic Private Protection Service, South Brookfield, NS」），要分两行</td>
+<td>Frank 12-03 看推荐信截图「这个地址和公司名要换行吧」；三种信共用一个职位块，公司与地点用逗号连成一行</td>
+<td>只记了问题，功能未写</td>
+</tr>
+<tr>
+<td>313</td>
+<td>薪资上下限一样时写成区间：推荐信里出现「$38–$38/hr」</td>
+<td>主会话 12-03 渲染推荐信截图时看到（Kitchen Manager 一岗）；信只照登 salary_text，这串是数据层拼的，几岗这样没查</td>
+<td>只记了问题，功能未写</td>
+</tr>
+<tr>
+<td>281</td>
+<td>我的通道把一省的通道全列出来，满足条件的和不满足的混在一起，没有先后</td>
+<td>Frank 12-02「今日推荐那部分，还是 我的通道 这些都是推荐的」；主会话当天读代码：分组后照官方分类的先后列</td>
+<td>等 Frank 点头</td>
+</tr>
+</tbody>
+</table>
+<h4 id="2-信息搜索开投递框传简历读简历读帖子">2 信息搜索：开投递框、传简历、读简历、读帖子</h4>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>问题</th>
+<th>提出</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>274</td>
+<td>扫描件简历一个字都读不出来，仍让人选「按职位改写」，答完 4 题才报「生成失败」；改走基础简历，雇主要求求职信的岗发送钮是灰的</td>
+<td>Frank 12-02「查一下问题」；主会话查当天真人（1512：传了扫描件，两条路都在答题中途关掉，没投出去），用那份文件在桌面与 375 复现；近 30 天 152 份上传里 2 份这样</td>
+<td>功能、来源已写，可排批（第 7 批）</td>
+</tr>
+<tr>
+<td>293</td>
+<td>简历正文里没有姓名的人，成稿与求职信写的是系统从邮箱猜的姓名；本人在答题框里答了姓名也不用</td>
+<td>主会话 12-03 测 #287 投递框时看到：506 号，测试号在答题框填了姓名，成稿和信的署名却是从邮箱猜的那个。读简历把姓名留空，是对的；猜的那个由传简历后的后台填档案写进投递署名（没有逐词核对原文），答题框答的只留在页面上，点发送才存，改写先用了库里的。全库 159 份里 3 份正文没有姓名（88、309、506 号），后果是把写错姓名的简历发给雇主</td>
+<td>只记了问题，功能未写</td>
+</tr>
+<tr>
+<td>284</td>
+<td>一份真人简历读错：学历一节里学位与学校错开一行（第二个学位配上了第三个学位的名字，第二个学位的学校成了奖学金那一行），下一家公司的名字成了上一段工作的要点，一条要点从中间断成两条，姓名少了姓，职位名残缺（「… &amp; Research Analyst」只剩「Analyst」）；改写稿与信照错的写，等于写了假学历</td>
+<td>主会话 12-02 做 #283 的真改写时看到（921 号的简历）；用现在的读取程序重读一遍（不调模型），仍这样错；原因一：这份 PDF 取出的字每个词之间夹着制表符，程序当成分栏，换成空格后姓名与三个职位名读对；学历错行、公司名进要点、要点断开是另外的原因，没查；83 份有读取结果的真人简历里只有这 1 份这样；本人当时投的是基础简历，错的没有发给雇主；答题框会问几处（9 题），没核实会不会问到学历这几处；12-02 #286 换读法后重读这一类排法：591 号的学历、姓名、公司名、职位名都对了；本条自己的测试还没跑</td>
+<td>功能、来源已写，可排批</td>
+</tr>
+<tr>
+<td>265</td>
+<td>读简历认「职位」靠自己凑的职位词表，碰到职位词打头的公司名（Baker Hughes）、词表里没有的职位就读反或读空：12-01 粗量 71 位真人里 24 位至少一段工作的职位或雇主读错或读空（275 段里 48 段）</td>
+<td>Frank 12-01「这种小问题是不是多了去了」「分两步走」：#261 先按职位词收尾止血，改用 NOC 官方职位名索引另做</td>
+<td>只记了问题，功能未写</td>
+</tr>
+<tr>
+<td>256</td>
+<td>上传的文件里带求职信没认出来：PDF 第 1 页是用户自己写给第一家的求职信，第 2 页才是简历，两页都被当成简历读；两封信都照抄了那一封，没有用站上的列表格式，第二封只换了公司名；信里他原话的一句态度句被标成「没有依据」</td>
+<td>主会话 11-30 查当天付费用户的两份投递（2667、2668）；Frank 11-30「怎么这么多问题」「先加到问题吧」</td>
+<td>只记了问题，功能未写</td>
+</tr>
+<tr>
+<td>290</td>
+<td>原件的一段工作只写「Current」、没有起始时间的，改写稿不写在职；职位名原件没写的那一段，成稿里职位名是空的，答题框也不问</td>
+<td>主会话 12-03 测 #287 投递框时看到：17 号第一段原件就一行单位名加「Current」；日期规整那一步把「Current」收成空，和没写日期分不开，线上代码同样</td>
+<td>只记了问题，功能未写</td>
+</tr>
+<tr>
+<td>292</td>
+<td>成稿抬头的本人声明：原件把一句话折成两行时，抬头只剩后半句（「relocate.」）；整行是地址加声明的，街道地址也进了抬头</td>
+<td>主会话 12-03 测 #287 投递框时看到；全库 159 份里 3 份（506、668、1122 号）；取声明是逐行切的，#287 没动这一段，之前就有</td>
+<td>只记了问题，功能未写</td>
+</tr>
+<tr>
+<td>255</td>
+<td>帖子短的时候要求读错：仓库工的帖子只读出 4 条设备名（手推车、叉车等），唯一的职责「装卸、搬运货物」没算进去，用户的经历正好对得上这一条，匹配分给了 0（与 #195 相近：那一条是装备、证件被列成技能）</td>
+<td>主会话 11-30 查当天付费用户的两份投递（2667、2668）；Frank 11-30「怎么这么多问题」「先加到问题吧」</td>
+<td>只记了问题，功能未写</td>
+</tr>
+<tr>
+<td>187</td>
+<td>有些帖子没有整理版，用户改写时用的是原帖</td>
+<td>Frank 11-29「如果某个职位没整理，是不是可以先整理」</td>
+<td>等 Frank 定（建议不加）</td>
+</tr>
+<tr>
+<td>194</td>
+<td>经验完全不匹配的人被引去改写，花掉一个额度，得到一封硬凑的信</td>
+<td>Frank 11-29「这种经验完全不匹配的怎么弄」「我觉得这种不应该让用户来改写」「在点击改写之前就拦截」「完全不相关是不是 改写也不让改写」；主会话 12-02 用现在的数据重放：11-23 起真人投递有分可查的 68 笔里，6 笔除学历外一条都没对上（5 笔改写过）；其中 2 笔是同一个岗、要求清单全是安全鞋、手套这类装备（#195），2 笔的清单只有两条证书类要求，2 笔是真不相干；真不相干的一笔（投递 2717）本人 12-02 点到了付款页，没付成；12-03 又一例（投递 2786）：焊工投鱼厂工人，匹配分 0，免费额度早已用完，10:14 点了「按职位改写」看到的是预览，信里给帖子的 6 条职责各配了一句工地经历（「拆龙虾肉」配的是「绑钢筋」），成稿把焊接工艺从技能栏拿掉、却留着「目标职位」一节（三个焊工职位）；本人没发起结账；Frank 12-03 晚拿自己的简历（软件类）对着一个药房助理岗说「想我这种简历完全是不能匹配这种岗位，根本就应该禁止直接投递和改写」</td>
+<td>Frank 12-03 定：拦，直接投递和改写都禁止；排在 #311 之后，与 #195 同批</td>
+</tr>
+<tr>
+<td>316</td>
+<td>原件里单独成节的经历说明（「Relevant production experience」下三条，各说一类生产规模与年数）被读成三段工作：没有起止时间，单位一格填的是规模描述；成稿里在真实的那一段工作后面多出三段不带日期的「工作」（投递 2778，没发出）</td>
+<td>主会话 12-03 核当天三份真人改写稿时看到（Frank「改写质量怎么样」）</td>
+<td>12-03 新记，没排</td>
+</tr>
+<tr>
+<td>317</td>
+<td>原件一条内容折成两行时，成稿把后半行当成另一条：一句工作许可说明的最后两个词单独成了一条（投递 2778）；与 #292 同一类，都是按行切</td>
+<td>主会话 12-03 核当天三份真人改写稿时看到（Frank「改写质量怎么样」）</td>
+<td>12-03 新记，没排</td>
+</tr>
+</tbody>
+</table>
+<h4 id="3-评估备选方案改写稿求职信匹配分对照屏">3 评估备选方案：改写稿、求职信、匹配分、对照屏</h4>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>问题</th>
+<th>提出</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>314</td>
+<td>求职信写得不如本人自己写：同一封信（投递 2793）① 第一句挑了「写个人知识库」，十年工作里最硬的事（大数据平台日处理 10 亿条、上云省 35% 成本）一句没提；「work as full stack developer」少了冠词；② 要求列表 9 行里 Android、iOS 配网页项目、Jira 配等保评估，对不上还硬写一行，懂行的人一眼看穿，比不写更伤；③ 学历、年限两行把简历上的经历原样再抄一遍（年限那行列了四段工作）；④ 一句没提这家公司，换个公司名就能投下一家；⑤ 九行全用同一个句式，读起来像表格不像信</td>
+<td>Frank 12-03 看投递 2793 的对照屏「现在这种东西如果我 自己写 都比你写的好 cover letter」；主会话对照知识库 alis 求职信纲要：中间段「Focus on highlights and leave the facts for your resumé」、篇幅「brief and use simple, direct language」；逐条列要求的形是 Frank 11-28 定的（「求职信要不就一项一项列雇主要求」），这里记的是列表里的内容，不是列表这种形；与 #296（执照配职位板）、#310 同一封信。待 Frank 定的一件：保留逐条列要求只修内容（对不上的不写、学历年限不重抄、开头挑最硬的事、加一句为什么投这家），还是照 alis 纲要改成两三段亮点（要推翻 11-28 的形，对照屏序号对应跟着改）；Frank 12-03「先记录问题吧」，没定</td>
+<td>等 Frank 定：保留逐条列要求只修内容，还是改成两三段亮点</td>
+</tr>
+<tr>
+<td>310</td>
+<td>改写后匹配分反而掉了：user 11 投 BetterPro 的 software developer（职位 109418207，投递 2793），改写前 67、改写后 61。「改写前」按基础简历的匹配档位算，「改写后」凡信里有一行回应的，改按核对逐行判的档位算，两种判法宽严不同，所以改写只会往下掉、不会往上涨</td>
+<td>Frank 12-03 截图「这个分怎么低了」「先记录日志」「先不要开发」；主会话只读查库：9 组里 Android、iOS、Jira 三组信里那行被判对不上（Android、iOS 那行写的是网页项目，Jira 那行写的是等保评估，都和要求不沾，像是硬凑出来的行）；Machine Learning 那行被判「部分」得半分；用 67 与 61 反推，基础简历那组应是满分，改写后少的正是这半分（推算，基础简历的逐条档位没取出来核）；存下的要求表里 JavaScript 一行对到 React.js 那句、React.js 一行对到 TypeScript 那句，信里编号与要求是否错位还没查。与 #208（同一简历同一岗分数不一样）相关，原因不同</td>
+<td>Frank 12-03「先不要开发」</td>
+</tr>
+<tr>
+<td>296</td>
+<td>求职信的要求列表里，「Valid driver's license」那一条（6 号）配的是「做了一个全国的日更职位板」，答非所问；证书、执照类要求排在列表最后</td>
+<td>Frank 12-03 截图「我觉得这个，加拿大的招聘 还是 先看 证书比较多吧」；求职信与改写归另一个会话（Frank 12-02），本会话只记</td>
+<td>只记了问题，功能未写</td>
+</tr>
+<tr>
+<td>254</td>
+<td>改写后简历的技能一格改得随意：加了原简历没有的词（两份都多出 Pallet jack operation，第一封信里还有一句会开托盘车），删了有用的（可全职排班、安全整理与团队协作），第一份两组技能之间少了换行连成一行</td>
+<td>主会话 11-30 查当天付费用户的两份投递（2667、2668）；Frank 11-30「怎么这么多问题」「先加到问题吧」；Frank 11-30 定「岗位无关的也别删掉了。毕竟是用户自己填的信息，给删了 不对」；主会话 12-01 再查：投递 2681 的技能栏删了原件里的 PRO-E 2.0（一种 CAD 软件），而帖子要 CAD；Pallet jack 在原件、答题、帖子里都没有，信里那句被标待核对后本人选了保留，技能栏那一项没被标出来；主会话 12-02 测 #286 时又见：591 号简历的成稿没有原件「Design &amp; GIS Tools」那一组里的 AutoCAD、SketchUp、Rhino 等，而帖子点名要 AutoCAD 与 SketchUp；改读法之前的投递 2746 也一样；很可能是归纳时组名里有不认识的词就把整组连技能一起扔掉（没拿模型回包证实）<br>12-03 又见：591 号有 5 项软件在改写稿里一处都没有，17 号少 4 项</td>
+<td>功能已写，来源未补（现在写的是 Frank 11-30 的原话）</td>
+</tr>
+<tr>
+<td>208</td>
+<td>同一份简历对同一个岗，分数不一样</td>
+<td>交接 11-29：加一句无关的话，分数 31 变 38；另一版提示词下 1/10 变 5/10<br>12-03 又见：591 号同一个岗，对照屏改写后 30（改写前 40），前一天同一份是 50</td>
+<td>功能、来源已写，可排批（第 7 批）</td>
+</tr>
+<tr>
+<td>209</td>
+<td>11-29 列出的十条算分问题，一条都没修</td>
+<td>Frank 11-29「定稿，转给它」；清单在「求职信弱项标记与修改」会话里</td>
+<td>功能已写，来源未补（十条还没拆成行）</td>
+</tr>
+<tr>
+<td>272</td>
+<td>摘要只是把下面要点的原句串起来，三句又长又和要点重复</td>
+<td>主会话 12-01（投递 2667，11-30 付费用户）；12-01 晚量：11-24 起真人改写稿 42 份摘要，19 份至少一句八成五以上的词出自要点，2 份两句以上，但词形一变（move / moves）就量不出，2667 那份本身没被量到，程序判不准</td>
+<td>功能、来源已写，可排批</td>
+</tr>
+<tr>
+<td>285</td>
+<td>信里有一句从逗号开始（「, I used ArcGIS …」），前半句没了</td>
+<td>主会话 12-02 做 #283 的真改写时看到，线上代码写的信；原因没查，猜是删公司名或删前一句时切断的</td>
+<td>功能已写，来源未补</td>
+</tr>
+<tr>
+<td>291</td>
+<td>对照屏上有序号 8（一张证书），求职信里却没有这一条，其余九条都在</td>
+<td>主会话 12-03 测 #287 投递框时看到：原件把证书列在教育一节，这次读进学历，摘要里写了这张证书，信里没写；同一天上一次读进证书栏时信里有这条。同一天 506 号也有一处：信里把 8、9、10 号的要求并成一行，只标了 9 和 10。原因没查</td>
+<td>只记了问题，功能未写</td>
+</tr>
+<tr>
+<td>219</td>
+<td>求职信列表的序号跳过了 3</td>
+<td>主会话看 Frank 11-29 的截图；查库（投递 2613）：3 号是证书 MCTS，当天早些时候定的是证书不写行</td>
+<td>等 Frank 定</td>
+</tr>
+<tr>
+<td>264</td>
+<td>信里单独一段写本人的雇主专属工签（employer-specific work permit），对新雇主等于要换签证，写进信可能减分；要不要提醒用户是产品取舍</td>
+<td>同上（投递 2681）</td>
+<td>只记了问题，功能未写</td>
+</tr>
+<tr>
+<td>288</td>
+<td>答题框必答的「现居地」，本人答了却没写进改写后简历的页头</td>
+<td>主会话 12-02 测 #286 时看到：591 号简历原件没写现居地，测试号答「Toronto, ON」，成稿页头只有邮箱和电话；那一格现在只用在投递资料里（代码里看到的，没逐处核）</td>
+<td>功能、来源已写，可排批（来源动手前再核一次）</td>
+</tr>
+<tr>
+<td>212</td>
+<td>Objective 那一节读起来还是个人简介的写法</td>
+<td>「补充信息与简历排版功能」会话的交接，11-29</td>
+<td>等 Frank 定</td>
+</tr>
+<tr>
+<td>307</td>
+<td>新用户 1569 用掉免费改写后，在对照屏点「修改」两次都没反应（记成无反应点击），那封没发就走了</td>
+<td>同上，主会话只读查库：05:52 改写完成，05:54 两次无反应点击，标签是「修改」；哪一颗「修改」、是真没反应还是判错了，都还没复现。12-03 再查：无反应点击要点完 1.5 秒内页面一处都没变、也没有任何请求才记，误判的可能小；1569 是英文界面，还没点「发送」，所以是对照屏简历栏或求职信栏卡头的「Edit」；简历栏那颗在改写稿数据还没取到时直接返回、不出任何提示（components/apply/review 的 openCv），是最可疑的一处，什么情况下取不到还没查；库里这份草稿的改写稿和信都在。本地服务没开，没复现</td>
+<td>只记了问题，功能未写（还没复现）</td>
+</tr>
+<tr>
+<td>309</td>
+<td>对照屏三颗「修改」开出两种东西：修改求职信、修改邮件正文是右侧栏，修改简历却是可拖的窗口弹框，同一屏里形态不统一</td>
+<td>Frank 12-03 截图「这个修改简历不应该是 sidebar 吗 怎么变成 弹框了」「那不统一 不是问题吗」「改成右侧栏」；主会话读代码：11-26（#26）把修改简历从侧栏改成窗口形，理由是 Fluent 2 Drawer 页「更长的流程用更专注的界面」；Frank 12-03 说「先不要开发」，没动代码</td>
+<td>功能、来源已写；Frank 12-03「先不要开发」</td>
+</tr>
+<tr>
+<td>210</td>
+<td>对照屏上看不出哪些能点、怎么补充经历、颜色是什么意思，预览的字也小</td>
+<td>Frank 11-29 四问：哪些能点、补充经历怎么填、预览字太小、颜色符号看不懂；同晚再截「补充经历」侧栏问「这个怎么补充经历」（他对着话筒说的就是这句，被当成要补的内容，报「请说明是哪一条要求的经历」）</td>
+<td>等 Frank 定</td>
+</tr>
+<tr>
+<td>234</td>
+<td>「补充经历」不知道怎么用：文本框是空的，系统猜不出是哪条要求就报错；用户习惯的是像用 ChatGPT 那样说一句就改</td>
+<td>Frank 11-29 截图「这个怎么补充经历」「现在用户补充经历 方便吗」「但是现在改东西 大家都习惯用 gpt 沟通然后生成啊」「补充经历 这部分做完善」「这个不能一次性修完吗」</td>
+<td>功能已写，来源未补（新界面，要先出效果图）</td>
+</tr>
+<tr>
+<td>207</td>
+<td>旧草稿点替换失败，只说「生成失败」</td>
+<td>「求职信弱项标记与修改」会话的交接，11-29</td>
+<td>功能、来源已写，可排批（第 7 批）</td>
+</tr>
+<tr>
+<td>211</td>
+<td>补充信息的第二批还没做</td>
+<td>11-29 功能清单第 7、8、10、11、12 条</td>
+<td>功能已写，来源未补</td>
+</tr>
+<tr>
+<td>318</td>
+<td>改写稿删掉了原件里的事实：证书一节少了一张食品安全证书，技能栏少了「Vital signs monitoring」，投的正是养老院护理岗（投递 2780，已发出）</td>
+<td>主会话 12-03 核当天三份真人改写稿时看到（Frank「改写质量怎么样」）</td>
+<td>12-03 新记，没排</td>
+</tr>
+<tr>
+<td>319</td>
+<td>求职信的要求列表照抄原件的全大写与标点：学历一行的学位、学校与地名全是大写，逗号前后的空格也照抄，「Worked as PERSONAL SUPPORT WORKER (2025 to 2026)」；列表后面一段又把学历与证书重说一遍（投递 2780，已发出）。另一封的学历一行括号套括号（投递 2778）</td>
+<td>主会话 12-03 核当天三份真人改写稿时看到（Frank「改写质量怎么样」）</td>
+<td>12-03 新记，没排</td>
+</tr>
+<tr>
+<td>320</td>
+<td>岗位与本人做过的事不相关时，改写稿硬凑：求职信给帖子的每条职责各配一句不相干的经历（投递 2786，焊工投鱼厂工人，「拆龙虾肉」配的是「绑钢筋」）。#194 定了体力岗跨行放行，放行之后这类稿子照样会写出来；11-29 定的「简历没写的要求也写一行最接近的真事」在不相关的岗上正好产出这种句子，两条要一起重定</td>
+<td>Frank 12-03「这种 改写稿 如果不相关 硬凑 肯定是不行的」；主会话 12-03 核当天改写稿时看到</td>
+<td>12-03 新记，没排；与 #194 同批看</td>
+</tr>
+</tbody>
+</table>
+<h4 id="4-购买决定发送与付费">4 购买决定：发送与付费</h4>
+<p>| # | 问题 | 提出 | 状态 |
+| 322 | 手机上点完「发送投递」，框里只剩「下一个职位」，没有任何「已发出」的字样（「已发给某公司」只走右上提示，手机按规定不弹） | 主会话 12-03 实测 #311 的手机截图看到，提交前的版本就是这样 | 12-03 新记，没排 |
+|---|---|---|---|
+| 306 | 今天唯一走到付费门的人（1282，档案想做工地主管、在阿省），弹升级框的那一岗是新斯科舍省的鱼厂工人：和他的档案完全不沾，改写预览出来点发送，升级框 5 秒内关掉两次，选「跳过」，那封没发；之后又开了一个工地主管岗，没发就走了 | Frank 12-03「看一下 今天为什么没人付费」；主会话只读查库：10:12 用基础简历投了工地主管（从今日推荐进），10:12 点「下一个职位」第 1 条，10:13 开了一个职位弹框，10:14 在鱼厂工人岗点了改写（锁定态的预览）；这份投递没记入口，「接着投」的 SQL 只取同职业同省，出不了这一岗，从哪里点进去的还没查清 | 只记了问题，功能未写（入口还没查清） |
+| 276 | 进了 Stripe 付款页用浏览器后退回来的人，不会被问「没有付款的原因」，原因只在点付款页自己的返回链接时才问 | Frank 12-02「查一下问题」；主会话查当天真人（1504：01:16:54 点去付款，49 秒后回到站内，没有进过账户页，原因表里没有记录；3 小时后同一个人换了一个登录邮箱再注册，传完简历就没再动） | 功能已写，来源未补 |
+| 308 | 发信确认框点「修改」开的「修改邮件正文」侧栏有三处毛病：① 侧栏里只有开头和署名，确认框里看得到的筛选题答案、联系方式两段不在里面；② 侧栏开着再点一次「修改」，侧栏不关，而且把没存的改动冲回原样；③ 点侧栏的「取消」「保存」，先关掉的是后面的确认框 | Frank 12-03 截图「这个点修改点一次 弹出，内容不全啊。而且点两次修改应该 sidebar 先关啊」「点sidebar 的取消 和 确定 怎么先把 弹框给关了。应该先关 sidebar 啊」；主会话读代码：① 侧栏只改本人写的那段正文，筛选题答案与联系方式是发信时程序接在后面的（reviewconfirm 的 screenBodyOf）；② 「修改」每次都重新填草稿（review/hooks 的 openMail），没有「开着就关」；③ 原因没查到，本地服务没开，没复现；基础简历那条路的确认框没看 | 功能、来源已写，可排批（第 ① 条要先问 Frank） |
+| 303 | 发信前的「发送这封邮件?」确认框不能拖动、不能放大缩小：它整封展示要发的邮件，是查看，却用了只给「两三项里选一项」的选择框 | Frank 12-03 截图「这个框也应该可以拖动放大缩小吧」；主会话查：两条路的确认框（components/apply 的 applybaseconfirm、review 的 reviewconfirm）都用 ChoiceModal 加宽版 | 功能、来源已写，可排批 |
+| 304 | 筛选题「Do you have experience working in this field?」的答案只写了 2012 到 2015 年的 Java Developer，近几年做的大数据、运维架构一段都没写，看起来像只有十年前的经验 | Frank 12-03 截图「这个写 10 年前的工作经验不合适吧」；主会话只读查 user 11 档案：四段工作里两段（2021 到 2022 运维架构、2015 到 2017 大数据开发）没有职业码，2018 到 2020 大数据架构的码是 21211，只有 2012 到 2015 那段是 2123x；答案只收职业码前四位与本岗（21234）相同的段，所以只剩最老那一段。补码的表（codedWorksOf）现在只用来算月数，答案不用它 | 功能、来源已写，可排批 |</p>
+<h4 id="5-购后评价投完之后的我的求职">5 购后评价：投完之后的「我的求职」</h4>
+<p>| # | 问题 | 提出 | 状态 |
+| 321 | 站上有几处把时刻直接取成 UTC 那一天：简历上传日、订阅的额度重置日与付款日、职位下架日、匹配存档日，晚上 7 点（多伦多）后显示成第二天；「投递于」「收藏于」与导出求职记录的日期 #311 已改成当地那一天 | 主会话 12-03 实测 #311 时看到，提交前的版本就是这样；只读查库：真人发出的 234 封里 47 封的「投递于」曾显示成第二天 | 12-03 新记，没排 |
+|---|---|---|---|
+| 297 | 「我的求职」三张表点行末「⋯」，表只有一两行时，弹出的菜单被表格外框裁掉，外框多出一条竖滚动条，「删除」看不全 | Frank 12-03 截图「这个点删除怎么出来一个滚轮了」；主会话查：菜单是挂在按钮下面的绝对定位，通用表格外框是 overflow: auto | 只记了问题，功能未写 |
+| 305 | 每次进「我的投递」，职位一列都会刷一下 | Frank 12-03 截图「每次点过来，为什么这一列会刷一下」；主会话读代码：清单每次进页都重新取，职位名的中文灰字由懒翻表（useLazyTitles）进页后再取，取回来灰字出现、格子变高；只是猜测，还没在页面上复现确认 | 只记了问题，功能未写（还没复现） |</p>
+<h4 id="不在付费路径上测试与流程">不在付费路径上：测试与流程</h4>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>问题</th>
+<th>提出</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>220</td>
+<td>上线时没跑的测试（11-29 五笔）</td>
+<td>日记规矩第 1 条；Frank 11-29「测了吗」</td>
+<td>功能已写，来源未补</td>
+</tr>
+<tr>
+<td>236</td>
+<td>测试没跑的功能也上线了（11-29 四笔共 11 条没跑）；每条测试该怎么测没有来源；推送时没有任何检查会看测试跑没跑</td>
+<td>Frank 11-29 深夜对着「上线」表截图「没跑测试 就能直接上线了吗？这个是不是怎么测试也需要来源吧，并且 push 的时候 是不是要触发检查」；主会话查推送钩子：只跑规范检查、类型检查或构建，不跑测试，也不看日记里的测试状态</td>
+<td>等 Frank 定先后</td>
+</tr>
+<tr>
+<td>213</td>
+<td>有 9 条测试在干净的代码上也是红的</td>
+<td>交接 11-29；主会话在与线上一致的干净目录里跑过，同样红：付费概率 7 条、同类岗 1 条、申请步骤 1 条</td>
+<td>功能已写，来源未补；与 #289 大半是同一件事</td>
+</tr>
+<tr>
+<td>289</td>
+<td>全套自动测试里有两个文件是红的：付费概率页的（7 条）和申请步骤卡的（1 条）</td>
+<td>主会话 12-03 跑 #287 的全套测试时看到；没有 #287 改动的 0299d1f7b 上同样红。付费页那个是测试替身没跟上「点了没反应」那张表；步骤卡那个是阿省机会通道第 2 步显示「0–12 个月」，测试认「12 个月」，哪边对没查</td>
+<td>功能、来源已写，可排批</td>
+</tr>
+<tr>
+<td>258</td>
+<td>测试只用 Frank 的简历和 IT 岗，真实付费的人是另一种情况（一页简历、两段工作、低技能岗、帖子只有一条职责），这种情况没有固定测试</td>
+<td>Frank 11-30「怎么这么多问题」；主会话对比当天付费用户与测试用例</td>
+<td>只记了问题，功能未写</td>
+</tr>
+<tr>
+<td>196</td>
+<td>派出去的任务没有带工作、测试、埋点、来源的表</td>
+<td>Frank 11-29「以后写 prompt 既需要带 source 的工作清单，也需要带 source 的测试清单，还需要 push 的推送清单」「还需要埋点清单吧」</td>
+<td>等 Frank 定</td>
+</tr>
+</tbody>
+</table>
+<h3 id="功能">功能</h3>
+<p>功能的编号与它回应的问题相同。故事点是按工作量和不确定性估的相对大小，只用 1、2、3、5、8 这几个数。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>功能</th>
+<th>故事点</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>302</td>
+<td>推荐指数里调高薪资的分量（量的是比同职业中位高多少，不按绝对薪资）；权重改多少，先重放真人清单给 Frank 看再定。页面与信同一个分数，一起变</td>
+<td>3</td>
+<td><a href="../ai/recommendation-systems/6-2-scoring.html">Google, Recommendation Systems, 6.2 Scoring: Choice of scoring function</a>; <a href="../ai/recommendation-systems/6-3-re-ranking.html">Google, Recommendation Systems, 6.3 Re-Ranking: Score transformation</a></td>
+<td>等 Frank 看重放</td>
+</tr>
+<tr>
+<td>280</td>
+<td>推荐信里的链接记点击，记到那一天那一岗</td>
+<td>2</td>
+<td><a href="../ai/recommendation-systems/7-evaluation-metrics.html">Google, Machine Learning Glossary, 7. Evaluation Metrics: Precision at k</a></td>
+<td>等 Frank 点头</td>
+</tr>
+<tr>
+<td>259</td>
+<td>匹配信的取岗按人去掉本人投过（任何状态）、收藏过、点过「不感兴趣」的岗，口径与今日推荐相同</td>
+<td>1</td>
+<td>知识库里还没有</td>
+<td>未做</td>
+</tr>
+<tr>
+<td>281</td>
+<td>我的通道：满足条件、近期有抽选的排前面；仍全部列出（11-16 定的「全显示」不动）</td>
+<td>3</td>
+<td><a href="../ai/recommendation-systems/6-3-re-ranking.html">Google, Recommendation Systems, 6.3 Re-Ranking: Score transformation</a></td>
+<td>等 Frank 点头</td>
+</tr>
+<tr>
+<td>274</td>
+<td>上传的文件读不出字时，选择屏不给「按职位改写」，当场给「重新上传」和「在线填写」</td>
+<td>2</td>
+<td><a href="../ui-ux/hax-toolkit/guidelines-for-human-ai-interaction/initially/1-1-1-make-clear-what-the-system-can-do.html">HAX Toolkit, G1: Make clear what the system can do</a>; <a href="../ui-ux/wcag-2-2/understandable/input-assistance.html">WCAG 2.2, Input Assistance: 3.3.1 Error Identification</a></td>
+<td>未做</td>
+</tr>
+<tr>
+<td>284</td>
+<td>词与词之间的制表符当空格；学历按「学位、学校、日期、奖项」成组读，奖项行不当学校；下一段的公司名不进上一段的要点；折行的要点接回；职位名不截短；拿不准的进答题框问本人</td>
+<td>5</td>
+<td><a href="../economics-business/alis/look-for-work/3-9-8-chronological-resume-outline.html">alis, Chronological Resumé Outline: Work Entry</a></td>
+<td>未做</td>
+</tr>
+<tr>
+<td>187</td>
+<td>没整理的帖子先整理再改写（建议不加：批量整理修好后，在招没有整理版的已从 243 条降到 77 条）</td>
+<td>3</td>
+<td>知识库里还没有</td>
+<td>等 Frank 定</td>
+</tr>
+<tr>
+<td>194</td>
+<td>完全不匹配的岗开框就拦：改写钮不出、不扣额度；只留「补充经历」和原帖链接；补充后对上了才放开。判定口径 Frank 12-03 晚定：「拦截 应该看 岗位是否相关吧。不应该是 看分数吧」，按这个岗的职业与本人做过的职业相不相关来判，不按匹配分、也不按对上几条要求（原先的建议「除学历外一条都没对上」作废）；什么算相关还没定，动手前先查知识库里职业相关性的权威说法、量库里的数，出一张表给 Frank。12-03 先量了一遍（真人发出的 234 封，职业码第 1 位是大类）：与本人做过的职业同一个职业 72 封、同一子大类（前 3 位）12 封、只有大类相同 46 封、大类都不同 27 封（其中 23 封投的是 TEER 0 到 3 的岗）、档案里没有做过的职业 77 封（判不了）；有投递的 140 人里 26 人至少有一封大类都不同。雇主回复过的只有 6 封，每一档各一两封，看不出跨行有没有戏。Frank 同日「很少有人是夸行的吧」「跨行基本上是没戏的我觉得」；看完这些数后定：「那就是 体力劳动 允许 跨行呗 需要证书 和 专业 的 不允许跨行呗」。主会话的落法（Frank 没反对就照做）：岗位按 NOC 的 TEER 分，TEER 4、5（不要求专业培训或证书）不按职业拦，TEER 0 到 3 且职业不相关的才拦；按这条，12-03 那例焊工投鱼厂工人（TEER 5）不拦，它的问题是改写稿硬凑，归改写那几条；TEER 的官方定义排到这一批时先补进知识库再引用。Frank 接着说「比如高中学历的 就允许跨行 大学必须某个学历的 就不允许跨行呗」，即按帖子写的学历要求划线；主会话指出：他举的药房助理那个帖子写的是高中学历加 1 到 2 年经验，只按学历划线它会放行，与他要拦的例子相反，已问他要不要把「帖子要求有经验」也算进不允许跨行（主会话建议算）；他没答、接着说了 #320，按建议做，做之前出表时再让他看一眼</td>
+<td>5</td>
+<td><a href="../economics-business/assessment-decision-guide/overview-of-assessment-methods/3-12-training-and-experience-t-e-evaluations.html">OPM, Assessment Decision Guide, 3.12 Training and Experience (T &amp; E) Evaluations: Minimum proficiency levels</a>; <a href="../economics-business/assessment-decision-guide/evaluating-and-implementing-assessment-tools/2-6-designing-a-selection-process.html">OPM, Assessment Decision Guide, 2.6 Designing a Selection Process: Multiple hurdle approach</a></td>
+<td>未做（Frank 12-03 定拦；直接投递与改写都禁止）；#195 先做</td>
+</tr>
+<tr>
+<td>254</td>
+<td>改写后的技能栏一项不删，只把和这个岗位相关的排到前面；原件没分组的不分组、不拆项，原件分了组的保留原来的组与组名；不加原简历没有的项；各组之间换行</td>
+<td>3</td>
+<td>Frank 11-30 定「岗位无关的也别删掉了。毕竟是用户自己填的信息，给删了 不对」「全留,只调顺序」（推翻 11-27 的「技能栏按本岗归纳、无关的整组去掉」）</td>
+<td>未做</td>
+</tr>
+<tr>
+<td>208</td>
+<td>同一份材料分数稳定</td>
+<td>5</td>
+<td><a href="../economics-business/assessment-decision-guide/evaluating-and-implementing-assessment-tools/2-1-reliability.html">OPM, Assessment Decision Guide, 2.1 Reliability: Acceptable reliability</a></td>
+<td>未做</td>
+</tr>
+<tr>
+<td>209</td>
+<td>算分十条</td>
+<td>8</td>
+<td>知识库里还没有</td>
+<td>未做</td>
+</tr>
+<tr>
+<td>272</td>
+<td>摘要三到五句，写擅长什么、能给这个岗带来什么，不照抄要点原句</td>
+<td>2</td>
+<td><a href="../economics-business/job-bank/job-search/1-5-1-2-professional-summary.html">Job Bank, Professional Summary: Short and powerful; What you have to offer</a></td>
+<td>未做</td>
+</tr>
+<tr>
+<td>285</td>
+<td>程序删字之后检查每一句：不以逗号开头，缺了前半句的整句重接或删掉</td>
+<td>2</td>
+<td>知识库里还没有</td>
+<td>未做</td>
+</tr>
+<tr>
+<td>219</td>
+<td>证书类要求在对照屏上也占一个序号（建议：屏上留一行占位，不进发出去的信）</td>
+<td>2</td>
+<td>知识库里还没有</td>
+<td>等 Frank 定</td>
+</tr>
+<tr>
+<td>288</td>
+<td>简历没写现居地的，把本人在答题框答的写进改写后简历的页头；原件写了的照原件</td>
+<td>1</td>
+<td><a href="../economics-business/alis/look-for-work/3-9-8-chronological-resume-outline.html">alis, Chronological Resumé Outline: Work Entry</a>（页头该写什么要动手前再核）</td>
+<td>未做</td>
+</tr>
+<tr>
+<td>212</td>
+<td>Objective 标题下的内容照求职目标的写法</td>
+<td>2</td>
+<td><a href="../economics-business/job-bank/job-search/1-5-2-2-objective.html">Job Bank, Objective: Objective</a>; <a href="../economics-business/job-bank/job-search/1-5-1-2-professional-summary.html">Job Bank, Professional Summary: Professional Summary</a></td>
+<td>等 Frank 定</td>
+</tr>
+<tr>
+<td>309</td>
+<td>修改简历改走通用 drawer 桶的右侧栏，与修改求职信、修改邮件正文同形；简历内容多，默认宽度开大（Fluent 2 有 small、medium、large、full 四档宽，先用 large），仍能拖宽，640px 及以下铺满；底栏「取消」「保存」右下，主钮最右；改过未存时关前提醒</td>
+<td>2</td>
+<td><a href="../ui-ux/fluent-2/components-react/6-13-drawer.html">Microsoft, n.d., Fluent 2 Drawer: Size（原文缓存 references/official-docs/cache/md/fluent2-components-web-react-core-drawer-usage.md 第 121 到 125 行，知识库 6-13-drawer 还没收这一节，开发前先补）</a>; Frank 11-09 定「查看用弹框，修改用右侧栏」</td>
+<td>未做</td>
+</tr>
+<tr>
+<td>210</td>
+<td>对照屏四处改动：两栏加页签、胶囊能点、一次只补一条、颜色的意思减少（其中颜色一处已由 #227 定）</td>
+<td>8</td>
+<td><a href="../ui-ux/fluent-2/components-react/6-39-tablist.html">Fluent 2, Tablist: Tablist</a>; <a href="../ui-ux/wcag-2-2/perceivable/distinguishable.html">WCAG 2.2, Distinguishable: 1.4.1 Use of Color</a></td>
+<td>等 Frank 定</td>
+</tr>
+<tr>
+<td>234</td>
+<td>「补充经历」改成对话式，一次做完整：猜不出是哪条就反问并列出几条让人点；文本框有例句；留着这次说过的话，可以接着说；能接受修改指令（改某一行、缩短、换一段经历来回应）；每次摆出改前改后，点了才换；数字、时长、专有名词只能出自用户的话或简历（下一批；新界面，先核知识库来源、出效果图）</td>
+<td>13</td>
+<td>知识库里还没有</td>
+<td>未做</td>
+</tr>
+<tr>
+<td>207</td>
+<td>旧草稿替换失败时说清原因</td>
+<td>1</td>
+<td><a href="../ui-ux/hax-toolkit/guidelines-for-human-ai-interaction/when-wrong/1-3-5-make-clear-why-the-system-did-what-it-did.html">HAX Toolkit, G11: Make clear why the system did what it did</a>; <a href="../ui-ux/fluent-2/components-react/6-44-toast.html">Fluent 2, Toast: Confirmation toast</a></td>
+<td>未做</td>
+</tr>
+<tr>
+<td>211</td>
+<td>补充信息第二批</td>
+<td>8</td>
+<td>知识库里还没有</td>
+<td>未做</td>
+</tr>
+<tr>
+<td>276</td>
+<td>从 Stripe 付款页用浏览器后退回到站内的，也问一次「没有付款的原因」；问不问的规矩照旧（选过不再问，跳过当天不再问）</td>
+<td>2</td>
+<td>知识库里还没有</td>
+<td>未做</td>
+</tr>
+<tr>
+<td>308</td>
+<td>修改邮件正文的侧栏：① 程序接上的筛选题答案与联系方式在侧栏里也看得到，写明由答题生成、要改回答题框改（或并进可改的正文，先问 Frank）；② 侧栏开着时再点「修改」就关侧栏，没存的改动关前提醒；③ 侧栏里的「取消」「保存」只关侧栏，确认框留着。基础简历那条路同查同改</td>
+<td>3</td>
+<td><a href="../ui-ux/fluent-2/components-react/6-13-drawer.html">Fluent 2, Drawer: Dismiss（closed again by interacting with the same button）</a></td>
+<td>未做</td>
+</tr>
+<tr>
+<td>303</td>
+<td>发信前的邮件确认框改走通用 modal 桶的窗口形：标题栏可拖、拉边改大小、记住尺寸，手机全屏；基础简历与改写稿两条路的确认框都改，底栏「取消」「发送」仍在右下</td>
+<td>2</td>
+<td><a href="../ui-ux/fluent-2/components-react/6-11-dialog.html">Fluent 2, Dialog</a>（窗口形是 Frank 10-09 定、11-17 分三种时定「查看与填写走窗口形」）</td>
+<td>未做</td>
+</tr>
+<tr>
+<td>304</td>
+<td>「做过这一行没有」的答案：同一行按职业码前三位认（与 #252 算月数同一口径），各段职业码空着的按读简历时存下的「职位名 → 职业码」表补上，从最近的一段写起，年限是写进去的几段合起来</td>
+<td>3</td>
+<td><a href="../economics-business/alis/look-for-work/3-9-8-chronological-resume-outline.html">alis, Chronological Resumé Outline: Work Entry（most recent first）</a>; <a href="../economics-business/job-bank/job-search/1-5-1-3-work-experience.html">Job Bank, 1.5.1.3 Work Experience: Most relevant work experiences</a></td>
+<td>未做</td>
+</tr>
+<tr>
+<td>220</td>
+<td>把上线时没跑的测试补完（真改写要花模型钱，当天用量已过上限）</td>
+<td>3</td>
+<td>知识库里还没有</td>
+<td>未做</td>
+</tr>
+<tr>
+<td>236</td>
+<td>每条测试写明测法的来源（SWEBOK 第 5 章 Software Testing，知识库里只有骨架，先把第 1、2 层定义补满）；推送时的检查并进 #215 一起做</td>
+<td>3</td>
+<td><a href="../programming/swebok/software-testing/5-test-process.html">SWEBOK, Test Process: 5.1.8 Test Completion</a></td>
+<td>等 Frank 定先后</td>
+</tr>
+<tr>
+<td>213</td>
+<td>这三个测试文件恢复全绿</td>
+<td>3</td>
+<td>知识库里还没有</td>
+<td>未做</td>
+</tr>
+<tr>
+<td>289</td>
+<td>付费页的测试补上那张表；步骤卡先对官方原文定哪边对，再改代码或改测试</td>
+<td>1</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>未做</td>
+</tr>
+<tr>
+<td>196</td>
+<td>派工一张表：做什么、测试、埋点、来源；逻辑改动先写会失败的测试（是否写进 CLAUDE.md）</td>
+<td>1</td>
+<td><a href="../programming/swebok/software-requirements/7-practical-considerations.html">SWEBOK, Practical Considerations: Requirements Tracing</a>; <a href="../programming/swebok/software-requirements/4-requirements-specification.html">SWEBOK, Requirements Specification: Test Driven Development (TDD)</a></td>
+<td>等 Frank 定</td>
+</tr>
+</tbody>
+</table>
+<h3 id="验收标准">验收标准</h3>
+<p>验收标准的编号以功能的编号开头。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>验收标准</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>302.1</td>
+<td>调薪资分量之前，Frank 已看过几位真人改前改后的今日推荐清单并点头<br>怎么验：线上库只读重放，每日推荐档的真人里挑几位，权重改前改后的清单并排</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>302.2</td>
+<td>两个岗别的都一样时，比同职业中位高得多的排在前面；匹配差很多的岗不会只因为薪资高就排到前面<br>怎么验：先写测试，先红后绿</td>
+<td><a href="../programming/swebok/software-requirements/4-requirements-specification.html">SWEBOK, Requirements Specification: Test Driven Development (TDD)</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>280.1</td>
+<td>用户点推荐信里的一个岗之后，库里那一天那一岗记下点击时刻<br>怎么验：测试号收一封信，点一个岗，查库</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>259.1</td>
+<td>用户收藏过、投过、点过「不感兴趣」的岗，即使是上封信之后才上架的，也不出现在下一封匹配信里<br>怎么验：先写测试：测试号收藏一岗、投一岗、点一岗「不感兴趣」，跑一轮匹配信，三岗都不在候选里；先红后绿</td>
+<td><a href="../programming/swebok/software-requirements/4-requirements-specification.html">SWEBOK, Requirements Specification: Test Driven Development (TDD)</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>281.1</td>
+<td>用户打开「我的通道」里既有满足也有不满足条件的省：满足条件的通道排在前面，总条数与改前相同<br>怎么验：测试号看一个这样的省</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>274.1</td>
+<td>用户上传一份读不出字的扫描件后，选择屏上没有「按职位改写」，有「重新上传」和「在线填写」，两颗钮点了都能用<br>怎么验：用那份扫描件在桌面与 375、中英文各走一遍，两颗钮各真点一次</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>284.1</td>
+<td>照这种排法写的简历（词与词之间是制表符、学历带奖项行、要点折行）读出来：学位、学校、日期、奖项各归各格，奖项行不当学校，下一段的公司名不进上一段的要点，折行的要点接成一条，职位名不截短；库里其他真人简历读出的结果没有被改坏<br>怎么验：照这份简历的写法（姓名、学校、公司换成虚构的）先写测试；全库真人简历改前改后逐份比</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>187.1</td>
+<td>（如果要做）用户对没有整理版的帖子点改写时，先出整理版，再改写</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>194.1</td>
+<td>用户对完全不匹配的岗打开投递框：框里没有改写钮，改写额度数不变<br>怎么验：用前台岗和那份大数据简历开框</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>194.2</td>
+<td>用户在「补充经历」里补一句真做过的、对得上要求的经历之后，改写钮出现</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>194.3</td>
+<td>开框就拦的规则在库里的真实投递上重放：被拦下的笔数与问题一行记的数对得上；#195 上线后再放一次，记下还剩几笔<br>怎么验：在库上重放（12-02 重做过一次）</td>
+<td><a href="../programming/swebok/software-testing/3-test-techniques.html">SWEBOK, Test Techniques: 3.5 Usage-Based Techniques</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>254.1</td>
+<td>动手之前先有数：近两周的改写稿里，技能栏比原简历少了项的有多少份、多出原简历没有的项的有多少份，两个数记在这一行</td>
+<td><a href="../programming/swebok/software-testing/4-test-related-measures.html">SWEBOK, Test-Related Measures: 4.1.2 Fault Types, Classification and Statistics</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>254.2</td>
+<td>动手之前先查清：付费用户那两份里多出的 Pallet jack operation 是模型写的还是本人改的（留档是空的，见 #257），结论记在这一行，再定修哪一头</td>
+<td><a href="../programming/swebok/software-testing/4-test-related-measures.html">SWEBOK, Test-Related Measures: 4.1.2 Fault Types, Classification and Statistics</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>254.3</td>
+<td>原简历四条没分组的技能，改写后还是四条、一字不少、不分组；原简历分了组的长清单，改写后各组各项都在，只是顺序变了；原简历没有的项不出现在改写稿里<br>怎么验：先写测试，先红后绿</td>
+<td><a href="../programming/swebok/software-requirements/4-requirements-specification.html">SWEBOK, Requirements Specification: Test Driven Development (TDD)</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>254.4</td>
+<td>用户按仓库工岗改写一页的简历、按非软件岗改写 Frank 的简历：改写稿的技能栏逐项对原件，一项不少、没有多出的；PDF 里各组各占一行<br>怎么验：各真改写一次（仓库工岗用一页简历的测试副本）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>208.1</td>
+<td>同一份简历对同一个岗连算 5 次，分数稳定（容许相差多少还没定，先量再定）<br>怎么验：连算 5 次，记下波动</td>
+<td><a href="../economics-business/assessment-decision-guide/evaluating-and-implementing-assessment-tools/2-1-reliability.html">OPM, Assessment Decision Guide, 2.1 Reliability: Acceptable reliability</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>209.1</td>
+<td>算分十条拆成十行功能之后，每行各配一条验收标准（现在还没拆）</td>
+<td><a href="../programming/swebok/software-requirements/3-requirements-analysis.html">SWEBOK, Requirements Analysis: Atomic; Testable</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>272.1</td>
+<td>用户按仓库工岗改写后，摘要有三到五句，没有和要点一字不差的句子<br>怎么验：用仓库工简历的测试副本真改写一次</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>285.1</td>
+<td>程序删字之后，求职信里没有以逗号开头的句子，也没有缺了前半句的句子<br>怎么验：用那封信的原稿重放程序那几步，找到切断的一步；改后再放一遍</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>219.1</td>
+<td>用户在对照屏上看到的要求序号从 1 到 10 连续，证书类要求也占一个序号</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>288.1</td>
+<td>原简历没写现居地、本人在答题框答了的，改写后简历的页头有现居地；原简历写了的，页头照原件不变<br>怎么验：先写测试；新测试号走一遍看页头</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>212.1</td>
+<td>（等 Frank 定了 Objective 的写法之后再写）</td>
+<td>知识库里还没有</td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>309.1</td>
+<td>用户在对照屏依次点简历、求职信、邮件正文的「修改」：三处都从右边拉出侧栏，简历那一栏默认比另两个宽、能拖宽；改一处点「保存」，简历栏刷新成改后的；点「取消」或再点「修改」只关侧栏<br>怎么验：三颗钮逐个真点，桌面与 375、中英文截图</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>210.1</td>
+<td>对照屏四处改动的效果图里，每个元素都写明它在 Fluent 2 的哪一页</td>
+<td>知识库里还没有</td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>234.1</td>
+<td>用户在「补充经历」里说一句对不上任何要求的话：不报错，反问是哪一条并列出几条，点一条后继续</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>234.2</td>
+<td>用户说「第 3 行短一点」「把 Java 换成我做网站的经历」：摆出改前改后，点了才换</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>234.3</td>
+<td>用户说「把我写得厉害点」：只改措辞，改后不出现简历和这句话里没有的数字、时长、专有名词</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>234.4</td>
+<td>用户连着说三句：前面说过的话还在，能接着改</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>234.5</td>
+<td>用户在桌面与手机（375）、中英文四种屏上都能走完「补充经历」；按住说话照旧能用<br>怎么验：四种屏每步截图</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.11 Configuration Testing</a>; <a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>207.1</td>
+<td>用户用旧草稿点替换而替换失败时，提示里写明失败的原因<br>怎么验：用旧草稿点替换</td>
+<td><a href="../ui-ux/hax-toolkit/guidelines-for-human-ai-interaction/when-wrong/1-3-5-make-clear-why-the-system-did-what-it-did.html">HAX Toolkit, G11: Make clear why the system did what it did</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>211.1</td>
+<td>补充信息第二批各条拆成行之后，每行各配一条验收标准（现在还没拆）</td>
+<td><a href="../programming/swebok/software-requirements/3-requirements-analysis.html">SWEBOK, Requirements Analysis: Atomic; Testable</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>276.1</td>
+<td>用户进了 Stripe 付款页后用浏览器后退回到站内：弹出「没有付款的原因」那一题，选一项后库里有一行；再来一次不再问<br>怎么验：测试号走一遍</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>308.1</td>
+<td>用户在邮件确认框点「修改」：侧栏里看得到确认框里的全部内容；再点「修改」侧栏关，改过未存时先提醒；侧栏点「取消」或「保存」后确认框还在，内容是存过的；基础简历与改写稿两条路都一样<br>怎么验：两条路各开确认框真点一遍，桌面与 375、中英文截图</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>303.1</td>
+<td>用户面对发信前的确认框：能拖动、能拉边改大小，关了再开记得尺寸；手机上全屏；焦点照旧，「发送」「取消」「修改」都点得动；基础简历与改写稿两条路都一样<br>怎么验：两条路各开一次，三颗钮都真点一遍，桌面与 375、中英文截图</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>304.1</td>
+<td>一个人有四段工作（最近的两段没有职业码、一段的码在同一大类的小类、最老的一段码完全相同），投 21234 的岗：「做过这一行没有」的答案从最近的一段写起，包括同一大类的各段，年限是这几段合起来；一段都对不上时照旧留空<br>怎么验：先写测试，先红后绿</td>
+<td><a href="../programming/swebok/software-requirements/4-requirements-specification.html">SWEBOK, Requirements Specification: Test Driven Development (TDD)</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>304.2</td>
+<td>有工作经历的真人各取一遍这一题的答案，改前改后并排看过；改前只写了五年以前的经历、改后写进近几年经历的人数记在这一行<br>怎么验：线上库只读</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>220.1</td>
+<td>（#199）用户在线上用真麦克风按住说话：点一下开始、再点一下就停，不会一直红着停不下来<br>怎么验：在线上对着真麦克风说一句</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.3 System Testing</a>; <a href="../programming/swebok/software-testing/1-software-testing-fundamentals.html">SWEBOK, Software Testing Fundamentals: 1.2.15 Offline vs. Online Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>220.2</td>
+<td>（#200）用户走一遍「补充经历」之后，库里有 say-open、say-gen、say-apply 三个埋点</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>220.3</td>
+<td>（#201）用户改写后的求职信里，学历行不重复列培训名<br>怎么验：真改写一次</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.3 System Testing</a>; <a href="../programming/swebok/software-testing/1-software-testing-fundamentals.html">SWEBOK, Software Testing Fundamentals: 1.2.15 Offline vs. Online Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>220.4</td>
+<td>（#203）有多年相关经历的人改写后，PDF 里工作经历排在教育前面<br>怎么验：投递 2608 真改写一次，看 PDF 里各节的先后</td>
+<td><a href="../economics-business/job-bank/job-search/1-5-1-traditional-template.html">Job Bank, Traditional Template: 1.5.1 Traditional Template</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>220.5</td>
+<td>（#218）改写跑完的那一刻，求职信那一栏只画一遍<br>怎么验：真改写一次</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.3 System Testing</a>; <a href="../programming/swebok/software-testing/1-software-testing-fundamentals.html">SWEBOK, Software Testing Fundamentals: 1.2.15 Offline vs. Online Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>220.6</td>
+<td>（#222）在读云专业的人改写后，技能栏里有 Cloud 那一行<br>怎么验：真改写一次</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.3 System Testing</a>; <a href="../programming/swebok/software-testing/1-software-testing-fundamentals.html">SWEBOK, Software Testing Fundamentals: 1.2.15 Offline vs. Online Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>220.7</td>
+<td>（#225）用户按那个用户支持岗改写后，Projects 里有 Offer2PR<br>怎么验：真改写一次</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.3 System Testing</a>; <a href="../programming/swebok/software-testing/1-software-testing-fundamentals.html">SWEBOK, Software Testing Fundamentals: 1.2.15 Offline vs. Online Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>220.8</td>
+<td>（#223）用户把改写到一半的岗再打开：直接进改写屏并从缺的那一步接着跑；手机（375）与英文界面也一样<br>怎么验：真的改写到一半再开</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.3 System Testing</a>; <a href="../programming/swebok/software-testing/1-software-testing-fundamentals.html">SWEBOK, Software Testing Fundamentals: 1.2.15 Offline vs. Online Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>220.9</td>
+<td>（#221）文件版本变了之后重画对照屏，各块只变一次</td>
+<td><a href="../ui-ux/fluent-2/components-react/6-34-skeleton.html">Fluent 2, Skeleton: Staggered loading</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>220.10</td>
+<td>（#221）用户真改写一轮，从进度框到对照屏只变一次</td>
+<td><a href="../ui-ux/fluent-2/components-react/6-34-skeleton.html">Fluent 2, Skeleton: Staggered loading</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>220.11</td>
+<td>（#227）用户在手机（375）英文界面真改写一轮：对照屏各条要求同一种样式；「补充经历」侧栏里每一枚胶囊都点得动<br>怎么验：375 英文真改写一轮，胶囊逐个点</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.3 System Testing</a>; <a href="../programming/swebok/software-testing/1-software-testing-fundamentals.html">SWEBOK, Software Testing Fundamentals: 1.2.15 Offline vs. Online Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>220.12</td>
+<td>（6aa290ed5 这一批）#244 核对还没完时重开，求职信栏不出「预览失败」；#242 手机（375）上确认框一出来就是全文，高度不再变；#246 求职信 PDF 的列表行折行后与第一行的字对齐<br>怎么验：在浏览器里各看一遍。#244 要真改写到一半才造得出；#242 桌面英文已验（确认框一出来就是全文，4 秒内高度不变）；#246 手上的改写稿是整段写的，没有列表，要另找一份</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.11 Configuration Testing</a>; <a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>220.13</td>
+<td>（6aa290ed5 这一批：#238、#233、#245、#240、#239、#235）真改写出的成稿里：列表去了主语、3 号并成一行、每条要求都有行、学历只写一段、技能栏有 Cloud 与 AI、结尾没有 ask for<br>结果：11-30 凌晨在 Go Auto 那个岗真改写过一次，以上各项都成立</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.3 System Testing</a>; <a href="../programming/swebok/software-testing/1-software-testing-fundamentals.html">SWEBOK, Software Testing Fundamentals: 1.2.15 Offline vs. Online Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>220.14</td>
+<td>（#235）用户按那个用户支持岗改写后，技能栏里有 Cloud 与 AI<br>怎么验：在用户支持岗上真改写一次（Go Auto 岗已验，用户支持岗没跑）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.3 System Testing</a>; <a href="../programming/swebok/software-testing/1-software-testing-fundamentals.html">SWEBOK, Software Testing Fundamentals: 1.2.15 Offline vs. Online Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>236.1</td>
+<td>日记里每条验收标准的来源一格都指到知识库的测试页，没有「知识库里还没有」</td>
+<td><a href="../programming/swebok/software-testing/5-test-process.html">SWEBOK, Test Process: 5.1.8 Test Completion</a>; <a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a>; <a href="../programming/swebok/software-configuration-management/6-software-release-management-and-delivery.html">SWEBOK, Software Release Management and Delivery: 6.2 Software Release Management</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>236.2</td>
+<td>提交说明带着没验完的编号去推送时，推送被拦（同 215.1）</td>
+<td><a href="../programming/swebok/software-testing/5-test-process.html">SWEBOK, Test Process: 5.1.8 Test Completion</a>; <a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a>; <a href="../programming/swebok/software-configuration-management/6-software-release-management-and-delivery.html">SWEBOK, Software Release Management and Delivery: 6.2 Software Release Management</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>213.1</td>
+<td>那三个测试文件全绿；改了期望的，每条写明为什么改</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>289.1</td>
+<td>全套自动测试全绿</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>196.1</td>
+<td>下一个派出去的任务带着这张表</td>
+<td><a href="../programming/swebok/software-requirements/7-practical-considerations.html">SWEBOK, Practical Considerations: Requirements Tracing</a></td>
+<td>未完成</td>
+</tr>
+</tbody>
+</table>
+<h2 id="分批">分批</h2>
+<p>每一批是一次上线，至少 8 个故事点，不到 8 点不准提交，严重的线上缺陷除外（Frank 12-02）；按排队的先后装，装到 8 点就收。等 Frank 定的、来源还没补齐的新界面和新规则不排进来。上过线的批次记在当天页面的「上线」表里，这里只列还没上的。</p>
+<table>
+<thead>
+<tr>
+<th>批</th>
+<th>功能</th>
+<th>故事点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>#300、#301（提醒信改每周、与今日推荐同一份）。原先拟的是与 #311 并成一批，#311 估出 13 点后拆开；先后是主会话拟的，Frank 还没点头</td>
+<td>13</td>
+</tr>
+<tr>
+<td>7</td>
+<td>#274、#280、#207、#208（#280 还在等 Frank 点头）</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<h3 id="批次的变动">批次的变动</h3>
+<ul>
+<li>12-01：第 3 批改成 #229、#253：#237 在等 Frank 定（只改字还是并行），按本节规矩退出批次；#253 是 Frank 看到「❶❶」后同日并进来的；同日 Frank「哪有有问题的还往上推」，229.3 真改写看到的 #260 也并进来；查 #260 要先有 #257 的记录，Frank「照这个顺序做」，这一批超到 11 点。</li>
+<li>12-01 晚：Frank「排下一批先修」：#268 到 #271 四个改写缺陷排成第 4 批，原来的往后顺延；12-02 Frank「修完一起上线」，#266、#267 并进来，#263 真改写时又出现、同属信里的说法，也并进来，第 4 批到 11 点。</li>
+<li>12-02：第 5 批改成 #195、#205：#194 在等 Frank 定，按本节规矩退出批次，而且重放看到它要先有 #195；#234 是来源还没补齐的新界面，也先不做；查 #195 时看到的 #273 已经发到雇主手里，并进来。</li>
+<li>12-02：Frank「先补知识库」：动代码前先把 #195、#205 的来源补上（Job Bank 1.1 补全招聘帖各节）。</li>
+<li>12-02：Frank「查一下问题」「可以，还给用户」，#275、#277 并进来，第 5 批到 10 点。</li>
+<li>12-02 晚：主会话拟的先后（Frank 还没点头）：推荐排到第 6、7 批，#234 往后；#281 等 Frank 定，先不排。</li>
+<li>12-02：Frank「没有来源的也不许开发」：功能还没有来源的 #234、#276、#213、#209、#211 退出批次，先补知识库再排。</li>
+<li>12-03：Frank「你先盘点一下项目状态，然后都接手，然后全部 push」：已改已测的 #295、#283 与 #278 的去空字符没等第 7 批凑满，当天连同数据、文档一起推了。</li>
+<li>12-03：#311 的功能写出来估了 13 点，单独成第 9 批；#300、#301 合计 13 点，顺延成第 10 批。原先拟的「三条都是发信，并成一批」作废。先后是主会话拟的，Frank 还没点头；#311 的方案 12-03 下午交给 Frank，等点头，代码没动。同日 Frank「可以，按方案做」，#311 开工；开工前先补了知识库的 Resend 页（额度用完的回包）。</li>
+</ul>
+<h2 id="规矩">规矩</h2>
+<ol>
+<li>「完成」只用在验过的验收标准上。没验的留在表里，标未完成。这一栏 12-03 以前叫「测试」（Frank 12-03「全部改名」），推送闸认的也是新名字。验收标准的写法（Frank 12-03「补规矩并重写」）：
+<ul>
+<li>第一句写一个场景：在什么情况下、谁做了什么、应当看到什么。句式出自 <a href="../programming/swebok/software-requirements/4-requirements-specification.html">SWEBOK, Requirements Specification: Scenarios</a>：“Given &lt;some context&gt; [and &lt;possibly more context&gt;], when &lt;stimulus&gt; then &lt;outcome&gt; [and &lt;possibly more outcomes&gt;].”</li>
+<li>结果要能实测：写用户看得见或库里数得出的事实，带数字或原文，不写「正常」「没问题」。出处 <a href="../programming/swebok/software-requirements/3-requirements-analysis.html">SWEBOK, Requirements Analysis: Testable</a>：“compliance or noncompliance can be clearly demonstrated”。</li>
+<li>怎么验的（先写测试、连库只读、真改写一次、截图）写在第一句后面的「怎么验」里，验出来的数写在「结果」里，都不写进第一句。</li>
+<li>例：不写「测试号渲一封每周推荐信，桌面与 375、中英文截图」，写「用户在桌面与手机（375）上打开每周推荐信，中英文都排得整齐；点信里的退订链接能退订」。</li>
+<li>新写的一条只写一个场景，情况不同的（出错、空数据、手机）另起一条。没有用户动作的内部改动，把用户换成实际的使用者。</li>
+<li>还写不出场景的（功能没定、清单没拆、要先量先查的），照实写在等什么，不硬凑一句。</li>
+<li>12-03 这一页上当时的 60 条已照此核过一遍，58 条重写了第一句（另 2 条本来就是这个写法）；原来合在一条里的几个场景没有拆，编号不动；按天页面里做完的是历史，不改。</li>
+</ul>
+</li>
+<li>推送按功能算。提交说明写编号；没有验收标准验过的功能不进提交。</li>
+<li>新问题先在这一页编号，不丢下手上的去做新的；Frank 说插队才换。没有日志不许开发（Frank 12-02）：一个编号的问题、功能、验收标准三部分都写齐、挪进「正在处理」之后才动代码，插队的和顺手看到的也一样。</li>
+<li>一个问题和它的功能、验收标准只在一页：处理中在这一页，上线或关闭后整组移到当天的页面。</li>
+<li>「提出」写 Frank 的原话、查库的数或会话交接。「来源」写知识库里的页面；知识库里还没有的如实写明。没有来源的也不许开发（Frank 12-02）：功能一行的来源要指到知识库里的页面，知识库里还没有的先补知识库，补好才开工；修缺陷、Frank 直接定了做法的也一样。验收标准一行的来源同此。此前写的「修明确的缺陷可以先上线，来源事后补」作废。</li>
+<li>每一批是一次上线，至少 8 个故事点，不到 8 点不准提交，严重的线上缺陷除外（Frank 12-02；此前的「不超过 8 点」作废，按排队的先后装到 8 点就收）；单个功能超过 8 点的先拆开。只有整个上线才有用的功能不拆，单独成一批（#234「补充经历」对话式，Frank「这个不能一次性修完吗」）。11-29 当天的三次上线是 18、9、5 点，大小不稳，从下一批起照这条来。8 是起步的数，不是定论：每批记下故事点、从开工到上线的用时、没验的验收标准数、上线后 Frank 又指出的问题数，做满五批后按实际的数调。</li>
+<li>本站是公开的：不写真实用户的姓名、邮箱、电话和简历内容；测试号只写编号。#193 及以前在更早的一张表里，不在本站；那张表所在的目录 11-29 已放进回收站。</li>
+</ol>
+<h2 id="按天记录">按天记录</h2>
+<table>
+<thead>
+<tr>
+<th>日期</th>
+<th>记录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="2026-12-03.html">2026-12-03</a></td>
+<td>#315、#214、#278、#283、#287、#295</td>
+</tr>
+<tr>
+<td><a href="2026-12-02.html">2026-12-02</a></td>
+<td>#279、#282、#286、#195、#205、#273、#275、#277、#263、#266、#267、#268、#269、#270、#271</td>
+</tr>
+<tr>
+<td><a href="2026-12-01.html">2026-12-01</a></td>
+<td>#229、#253、#257、#260、#237、#261</td>
+</tr>
+<tr>
+<td><a href="2026-11-30.html">2026-11-30</a></td>
+<td>#215、#248、#249、#206、#251、#252、#250、#228</td>
+</tr>
+<tr>
+<td><a href="2026-11-29.html">2026-11-29</a></td>
+<td>#197 到 #204、#216 到 #218、#221 到 #225、#227、#230 到 #233、#235、#238 到 #247</td>
+</tr>
+</tbody>
+</table>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-12-03 20:09:09-05:00">12/03/2026 20:09:09</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

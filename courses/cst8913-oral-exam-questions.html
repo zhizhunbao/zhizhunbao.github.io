@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>CST8913 Oral Exam: MapleCare Questions | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="Practice questions for the CST8913 final oral exam, one problem from the professor&#39;s MapleCare case each, grouped by his case sections in his order; each with a table of Problem, Recommend, Azure and Why, and all answers in three short lines at the end for reading aloud. Local review page, not for publishing.">
+      <link rel="icon" href="../favicon.svg">
+      <link rel="stylesheet" href="../public/atlas.min.css">
+      <link rel="stylesheet" href="../public/kb.css">
+      <meta name="kb:rel" content="../">
+      <meta name="kb:navrel" content="../toc.html">
+      <meta name="kb:tocrel" content="toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../index.html" aria-label="Peng Wang">
+          <img src="../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="cst8913-oral-exam-maplecare-questions">CST8913 Oral Exam: MapleCare Questions</h1>
+
+<h2 id="1-current-state">1. Current State</h2>
+<h3 id="11-san-and-the-single-data-center">1.1 SAN and the single data center</h3>
+<p><strong>Question:</strong> The <strong>SAN is near end of life</strong>, and the single data center has <strong>no secondary site</strong>. What would you recommend?</p>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Recommend</th>
+<th>Azure</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><ul><li>SAN near end of life</li><li>Single data center</li><li>No secondary site</li><li>Tape and nightly backups</li></ul></td>
+<td><ul><li>Migrate, then back up and replicate across Canadian regions</li></ul></td>
+<td><ul><li>Azure Backup and snapshots</li><li>Geo-redundant storage</li><li>Azure Site Recovery</li></ul></td>
+<td><ul><li>No SAN refresh</li><li>Two regions, no single point of failure</li><li>Automated backups instead of tape</li></ul></td>
+</tr>
+</tbody>
+</table>
+<h3 id="12-identity">1.2 Identity</h3>
+<p><strong>Question:</strong> MapleCare has <strong>two AD domains</strong>, <strong>local accounts</strong> in legacy apps, and <strong>manual provisioning</strong>. What would you recommend?</p>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Recommend</th>
+<th>Azure</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><ul><li>Two AD domains</li><li>Local accounts in legacy apps</li><li>Manual provisioning and deprovisioning</li></ul></td>
+<td><ul><li>Hybrid identity</li></ul></td>
+<td><ul><li>Microsoft Entra ID</li><li>Integrate with on-prem AD</li><li>Azure RBAC</li></ul></td>
+<td><ul><li>One identity, single sign-on</li><li>Disable one account, access gone everywhere</li><li>Role-based access for admins and apps</li></ul></td>
+</tr>
+</tbody>
+</table>
+<h3 id="13-emr">1.3 EMR</h3>
+<p><strong>Question:</strong> The EMR vendor supports <strong>IaaS VMs only</strong>, and the EMR needs <strong>RPO under 1 hour</strong> and <strong>RTO under 2 hours</strong>. What would you recommend?</p>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Recommend</th>
+<th>Azure</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><ul><li>4 Windows app servers (IIS + .NET), 2 SQL Server cluster nodes</li><li>Critical 24x7, used by all clinics</li><li>Integrated with lab systems and billing</li><li>RPO under 1 hour, RTO under 2 hours</li><li>At most 2 hours of downtime for cutover</li><li>Vendor supports on-prem or IaaS VMs only</li><li>Vendor in migration and performance testing, consulting fees</li></ul></td>
+<td><ul><li>Rehost</li><li>Later, Refactor reporting to PaaS</li></ul></td>
+<td><ul><li>Azure Migrate</li><li>Azure Virtual Machines</li><li>SQL Server on Azure VMs</li><li>Availability zones</li><li>Azure Load Balancer</li><li>Azure Site Recovery</li></ul></td>
+<td><ul><li>No code change, so the vendor still supports it</li><li>Continuous replication keeps the cutover short</li><li>Availability zones and load balancer keep it highly available</li><li>Replica in Canada East meets RPO and RTO</li><li>RPO = maximum data loss, RTO = maximum time to restore</li></ul></td>
+</tr>
+</tbody>
+</table>
+<h3 id="14-pacs">1.4 PACS</h3>
+<p><strong>Question:</strong> PACS holds about <strong>120 TB</strong> of images, and older images are <strong>rarely accessed</strong>. What would you recommend?</p>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Recommend</th>
+<th>Azure</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><ul><li>About 120 TB and growing</li><li>Older images rarely accessed</li><li>SAN near end of life</li></ul></td>
+<td><ul><li>Replatform the storage and archive</li></ul></td>
+<td><ul><li>Azure Blob Storage</li><li>Hot, Cool and Archive tiers</li><li>Lifecycle management</li><li>Azure Data Box</li></ul></td>
+<td><ul><li>Grows without buying a SAN</li><li>Old images on cheaper tiers</li><li>120 TB too large to copy over the network quickly</li></ul></td>
+</tr>
+</tbody>
+</table>
+<h3 id="15-intranet-and-file-servers">1.5 Intranet and file servers</h3>
+<p><strong>Question:</strong> The intranet is <strong>SharePoint 2013</strong>, and departments use <strong>file servers</strong>. What would you recommend?</p>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Recommend</th>
+<th>Azure</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><ul><li>Legacy SharePoint 2013 farm</li><li>File servers with shared drives</li></ul></td>
+<td><ul><li>Replatform</li></ul></td>
+<td><ul><li>SharePoint Online</li><li>Azure Files</li><li>Azure File Sync</li></ul></td>
+<td><ul><li>No servers to patch</li><li>Access from every clinic</li></ul></td>
+</tr>
+</tbody>
+</table>
+<h3 id="16-patient-portal">1.6 Patient portal</h3>
+<p><strong>Question:</strong> The patient portal runs on a <strong>single VM</strong> and is <strong>slow at peak times</strong>. What would you recommend?</p>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Recommend</th>
+<th>Azure</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><ul><li>Public website hosted by an external provider</li><li>Single VM, single point of failure</li><li>Slow at peak times, evenings and weekends</li><li>Needs to become scalable and cloud-native</li></ul></td>
+<td><ul><li>Refactor</li></ul></td>
+<td><ul><li>Azure App Service</li><li>Autoscale</li><li>Azure Database for MySQL</li></ul></td>
+<td><ul><li>Scales out at peak, scales in after</li><li>No single VM, high availability</li><li>Managed PaaS, no OS to patch</li><li>Longer maintenance windows allowed, overnight or weekend</li></ul></td>
+</tr>
+</tbody>
+</table>
+<h3 id="17-scheduling-and-billing">1.7 Scheduling and billing</h3>
+<p><strong>Question:</strong> The scheduling and billing vendor will offer <strong>SaaS in 12 to 18 months</strong>. What would you recommend?</p>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Recommend</th>
+<th>Azure</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><ul><li>Thick client on clinic PCs</li><li>On-prem application server and SQL database</li><li>Database in scope for migration</li><li>Vendor SaaS in 12 to 18 months</li></ul></td>
+<td><ul><li>Rehost the application server and database</li><li>Replace with the vendor SaaS later</li></ul></td>
+<td><ul><li>Azure Virtual Machines</li><li>SQL Server on Azure VMs</li><li>Vendor SaaS</li></ul></td>
+<td><ul><li>In scope, minimal change</li><li>No big investment in a system about to be replaced</li><li>Server and database stay together, low latency</li></ul></td>
+</tr>
+</tbody>
+</table>
+<h3 id="18-phipa-and-patient-data">1.8 PHIPA and patient data</h3>
+<p><strong>Question:</strong> Under <strong>PHIPA</strong>, patient data must <strong>stay in Canada</strong> and every access must be <strong>logged</strong>. What would you recommend?</p>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Recommend</th>
+<th>Azure</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><ul><li>Patient data must stay in Canada</li><li>Strong access controls and auditing</li><li>Yearly third-party security audit</li><li>Migration plan approved by the privacy officer</li><li>Logging of all access to patient data</li></ul></td>
+<td><ul><li>Governance guardrails before migration</li></ul></td>
+<td><ul><li>Azure RBAC</li><li>Azure Key Vault</li><li>Log Analytics workspace</li><li>Microsoft Sentinel</li><li>Azure Policy for allowed regions, tags and naming</li></ul></td>
+<td><ul><li>Least privilege</li><li>Encryption at rest and in transit</li><li>One audit trail as evidence</li><li>Other regions are denied</li><li>Evidence for the privacy officer</li></ul></td>
+</tr>
+</tbody>
+</table>
+<h3 id="19-patching-and-segmentation">1.9 Patching and segmentation</h3>
+<p><strong>Question:</strong> <strong>Patching is inconsistent</strong>, and the network has <strong>little segmentation</strong>. What would you recommend?</p>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Recommend</th>
+<th>Azure</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><ul><li>Inconsistent patching</li><li>Limited network segmentation</li></ul></td>
+<td><ul><li>Security baseline</li></ul></td>
+<td><ul><li>Azure Update Manager</li><li>Network security groups</li><li>Azure Firewall</li></ul></td>
+<td><ul><li>Automated, consistent patching</li><li>Each tier only reaches the next one</li></ul></td>
+</tr>
+</tbody>
+</table>
+<h3 id="110-monitoring-and-manual-processes">1.10 Monitoring and manual processes</h3>
+<p><strong>Question:</strong> <strong>Monitoring tools are fragmented</strong>, and most processes are <strong>manual</strong>. What would you recommend?</p>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Recommend</th>
+<th>Azure</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><ul><li>Separate tools for servers, network and application logs</li><li>Manual DR tests, patch cycles, backup verification</li></ul></td>
+<td><ul><li>Central monitoring and automation</li></ul></td>
+<td><ul><li>Azure Monitor</li><li>Log Analytics workspace</li><li>Bicep or Terraform</li><li>Azure Pipelines</li></ul></td>
+<td><ul><li>One view, one set of alerts</li><li>Repeatable deployments</li><li>Fewer custom scripts</li></ul></td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-drivers-goals-and-scope">2. Drivers, Goals and Scope</h2>
+<h3 id="21-business-drivers">2.1 Business drivers</h3>
+<p><strong>Question:</strong> Why does MapleCare want to <strong>move to the cloud</strong>?</p>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Recommend</th>
+<th>Azure</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><ul><li>Mid-sized healthcare organization, Ontario, 18 clinics, about 900 employees</li><li>SAN near end of life</li><li>Rising power and cooling costs</li><li>Single data center, single point of failure</li><li>Fragmented IT, custom scripts</li></ul></td>
+<td><ul><li>Move most workloads to the cloud in 24 to 30 months</li><li>Decommission the data center</li></ul></td>
+<td><ul><li>Azure VMs and PaaS services</li><li>Two Canadian regions</li><li>Bicep</li></ul></td>
+<td><ul><li>Reduce Data Center Risk &amp; Cost</li><li>CapEx to OpEx, pay for what you use</li><li>Improve Availability &amp; Resilience</li><li>Enable Innovation</li><li>Standardize &amp; Simplify IT</li></ul></td>
+</tr>
+</tbody>
+</table>
+<h3 id="22-scope">2.2 Scope</h3>
+<p><strong>Question:</strong> Why not move <strong>everything at once</strong>, and what stays <strong>out of scope</strong>?</p>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Recommend</th>
+<th>Azure</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><ul><li>EMR critical, 2-hour downtime limit</li><li>Dependencies between apps</li><li>Limited cloud skills</li><li>Low-value legacy apps, very old archive data</li></ul></td>
+<td><ul><li>Pilot first, then core workloads</li><li>Retire low-value legacy apps</li><li>Keep very old archive data offline, accessible on request</li></ul></td>
+<td><ul><li>Azure Migrate dependency analysis</li><li>Migration waves</li></ul></td>
+<td><ul><li>Lower risk</li><li>Learn on non-critical apps</li><li>No effort on what will be retired</li></ul></td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-constraints-and-challenges">3. Constraints and Challenges</h2>
+<h3 id="31-clinics-and-the-network">3.1 Clinics and the network</h3>
+<p><strong>Question:</strong> The <strong>18 clinics</strong> need <strong>fast, reliable access</strong> to the EMR. What would you recommend?</p>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Recommend</th>
+<th>Azure</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><ul><li>EMR critical 24x7 for all clinics</li><li>Hub-and-spoke MPLS WAN, single internet breakout</li></ul></td>
+<td><ul><li>Hybrid connectivity</li></ul></td>
+<td><ul><li>Azure ExpressRoute</li><li>Azure VPN Gateway, site-to-site VPN</li></ul></td>
+<td><ul><li>Private, stable latency, SLA</li><li>VPN cheap, quick, backup</li></ul></td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-skill-gaps">3.2 Skill gaps</h3>
+<p><strong>Question:</strong> The IT team has <strong>limited cloud skills</strong>. What would you recommend?</p>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Recommend</th>
+<th>Azure</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><ul><li>Limited cloud experience</li><li>Need IaC, automation, cloud security</li></ul></td>
+<td><ul><li>Training and pilot first</li></ul></td>
+<td><ul><li>Microsoft Learn</li><li>Azure landing zone accelerator</li></ul></td>
+<td><ul><li>Learn on non-critical apps</li><li>Accelerator gives a tested baseline</li></ul></td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-target-cloud-architecture">4. Target Cloud Architecture</h2>
+<h3 id="41-before-any-workload-moves">4.1 Before any workload moves</h3>
+<p><strong>Question:</strong> What would you build <strong>before migrating any workload</strong>?</p>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Recommend</th>
+<th>Azure</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><ul><li>Fragmented environment from acquisitions</li><li>No central security, identity or logging</li></ul></td>
+<td><ul><li>Landing zone</li></ul></td>
+<td><ul><li>Azure landing zone accelerator</li><li>Management groups</li><li>Prod and Non-prod subscriptions</li><li>Hub-and-spoke virtual networks</li></ul></td>
+<td><ul><li>Guardrails before workloads</li><li>Repeatable through code</li><li>Platform landing zone shared, application landing zones per workload</li></ul></td>
+</tr>
+</tbody>
+</table>
+<h3 id="42-networking">4.2 Networking</h3>
+<p><strong>Question:</strong> How would you <strong>design the network</strong> for MapleCare in the cloud?</p>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Recommend</th>
+<th>Azure</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><ul><li>Hub-and-spoke MPLS WAN</li><li>Single internet breakout</li><li>Limited network segmentation</li></ul></td>
+<td><ul><li>Hub-and-spoke network</li><li>Hybrid connectivity</li><li>Segmentation between tiers</li></ul></td>
+<td><ul><li>Hub-and-spoke virtual networks</li><li>Azure ExpressRoute</li><li>Site-to-site VPN</li><li>Azure Firewall</li><li>Network security groups</li></ul></td>
+<td><ul><li>Central control in the hub</li><li>Private, stable link for clinics</li><li>Each tier only reaches the next one</li></ul></td>
+</tr>
+</tbody>
+</table>
+<h3 id="43-application-strategies">4.3 Application strategies</h3>
+<p><strong>Question:</strong> What are the <strong>6/7 Rs</strong>, and which one fits each <strong>application</strong>?</p>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Recommend</th>
+<th>Azure</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><ul><li>Every application needs a migration strategy</li><li>Classify apps by the 6/7 Rs</li></ul></td>
+<td><ul><li>Rehost, move as is</li><li>Replatform, small changes to use cloud services</li><li>Refactor, change code to fit PaaS</li><li>Rebuild, new cloud-native code</li><li>Replace, switch to SaaS</li><li>Retire, switch off</li><li>Retain, keep for now</li></ul></td>
+<td><ul><li>Azure Migrate</li><li>Azure Files, Azure Blob Storage</li><li>Azure App Service</li><li>Azure Database for MySQL</li><li>SharePoint Online, vendor SaaS</li></ul></td>
+<td><ul><li>Rehost the EMR, vendor supports IaaS only</li><li>Replatform file servers and PACS storage</li><li>Refactor or Rebuild the patient portal</li><li>Replace scheduling and billing with vendor SaaS</li><li>Retire low-value legacy apps</li><li>Retain very old archive data offline</li></ul></td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-migration-phases">5. Migration Phases</h2>
+<h3 id="51-migration-phases">5.1 Migration phases</h3>
+<p><strong>Question:</strong> Walk me through the <strong>migration phases</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Recommend</th>
+<th>Azure</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><ul><li>Most workloads move over 24 to 30 months</li><li>Not everything moves at once</li></ul></td>
+<td><ul><li>Assessment &amp; Discovery</li><li>Landing Zone &amp; Foundation</li><li>Pilot Migrations</li><li>Core Workload Migrations</li><li>Optimization &amp; Decommission</li></ul></td>
+<td><ul><li>Azure Migrate assessment</li><li>Azure landing zone accelerator</li><li>Azure Migrate test migration</li><li>Azure Migrate replication and cutover</li><li>Azure Advisor</li></ul></td>
+<td><ul><li>Know what you have</li><li>Guardrails first</li><li>Learn on non-critical apps, validate performance, monitoring and backup</li><li>Careful cutover for EMR, PACS, portal</li><li>Right-size, then shut down on-prem</li></ul></td>
+</tr>
+</tbody>
+</table>
+<h3 id="52-assessment">5.2 Assessment</h3>
+<p><strong>Question:</strong> How would you <strong>assess the 120 VMs</strong> before migrating?</p>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Recommend</th>
+<th>Azure</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><ul><li>About 120 VMs, fragmented from acquisitions</li><li>Dependencies unknown</li></ul></td>
+<td><ul><li>Discover and assess</li><li>Classify each app by the 6/7 Rs</li><li>Identify technical and business risks</li></ul></td>
+<td><ul><li>Azure Migrate appliance</li><li>Assessment</li><li>Dependency analysis</li></ul></td>
+<td><ul><li>Readiness for Azure</li><li>Right size and monthly cost</li><li>Dependent servers move in the same wave</li><li>Each app gets its R</li><li>Risks known before migration</li></ul></td>
+</tr>
+</tbody>
+</table>
+<h3 id="53-cost-after-migration">5.3 Cost after migration</h3>
+<p><strong>Question:</strong> How would you <strong>control cost</strong> after migration?</p>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Recommend</th>
+<th>Azure</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><ul><li>Resources sized for on-prem peaks</li><li>Cloud spending can grow unnoticed</li></ul></td>
+<td><ul><li>Optimize</li></ul></td>
+<td><ul><li>Azure Advisor</li><li>Azure Reservations</li><li>Azure Hybrid Benefit</li><li>Microsoft Cost Management budgets</li></ul></td>
+<td><ul><li>Size from real usage</li><li>Discounts for steady workloads, reuse licenses</li><li>Budgets and tags show who spends what</li></ul></td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-all-answers">6. All Answers</h2>
+<h3 id="1-current-state-1">1. Current State</h3>
+<p><strong>1.1 SAN and the single data center</strong></p>
+<ul>
+<li>SAN near end of life; Single data center; No secondary site; Tape and nightly backups</li>
+<li><strong>Migrate, then back up and replicate across Canadian regions</strong></li>
+<li>Azure Backup and snapshots; Geo-redundant storage; Azure Site Recovery</li>
+<li>No SAN refresh; Two regions, no single point of failure; Automated backups instead of tape</li>
+</ul>
+<p><strong>1.2 Identity</strong></p>
+<ul>
+<li>Two AD domains; Local accounts in legacy apps; Manual provisioning and deprovisioning</li>
+<li><strong>Hybrid identity</strong></li>
+<li>Microsoft Entra ID; Integrate with on-prem AD; Azure RBAC</li>
+<li>One identity, single sign-on; Disable one account, access gone everywhere; Role-based access for admins and apps</li>
+</ul>
+<p><strong>1.3 EMR</strong></p>
+<ul>
+<li>4 Windows app servers (IIS + .NET), 2 SQL Server cluster nodes; Critical 24x7, used by all clinics; Integrated with lab systems and billing; RPO under 1 hour, RTO under 2 hours; At most 2 hours of downtime for cutover; Vendor supports on-prem or IaaS VMs only; Vendor in migration and performance testing, consulting fees</li>
+<li><strong>Rehost; Later, Refactor reporting to PaaS</strong></li>
+<li>Azure Migrate; Azure Virtual Machines; SQL Server on Azure VMs; Availability zones; Azure Load Balancer; Azure Site Recovery</li>
+<li>No code change, so the vendor still supports it; Continuous replication keeps the cutover short; Availability zones and load balancer keep it highly available; Replica in Canada East meets RPO and RTO; RPO = maximum data loss, RTO = maximum time to restore</li>
+</ul>
+<p><strong>1.4 PACS</strong></p>
+<ul>
+<li>About 120 TB and growing; Older images rarely accessed; SAN near end of life</li>
+<li><strong>Replatform the storage and archive</strong></li>
+<li>Azure Blob Storage; Hot, Cool and Archive tiers; Lifecycle management; Azure Data Box</li>
+<li>Grows without buying a SAN; Old images on cheaper tiers; 120 TB too large to copy over the network quickly</li>
+</ul>
+<p><strong>1.5 Intranet and file servers</strong></p>
+<ul>
+<li>Legacy SharePoint 2013 farm; File servers with shared drives</li>
+<li><strong>Replatform</strong></li>
+<li>SharePoint Online; Azure Files; Azure File Sync</li>
+<li>No servers to patch; Access from every clinic</li>
+</ul>
+<p><strong>1.6 Patient portal</strong></p>
+<ul>
+<li>Public website hosted by an external provider; Single VM, single point of failure; Slow at peak times, evenings and weekends; Needs to become scalable and cloud-native</li>
+<li><strong>Refactor</strong></li>
+<li>Azure App Service; Autoscale; Azure Database for MySQL</li>
+<li>Scales out at peak, scales in after; No single VM, high availability; Managed PaaS, no OS to patch; Longer maintenance windows allowed, overnight or weekend</li>
+</ul>
+<p><strong>1.7 Scheduling and billing</strong></p>
+<ul>
+<li>Thick client on clinic PCs; On-prem application server and SQL database; Database in scope for migration; Vendor SaaS in 12 to 18 months</li>
+<li><strong>Rehost the application server and database; Replace with the vendor SaaS later</strong></li>
+<li>Azure Virtual Machines; SQL Server on Azure VMs; Vendor SaaS</li>
+<li>In scope, minimal change; No big investment in a system about to be replaced; Server and database stay together, low latency</li>
+</ul>
+<p><strong>1.8 PHIPA and patient data</strong></p>
+<ul>
+<li>Patient data must stay in Canada; Strong access controls and auditing; Yearly third-party security audit; Migration plan approved by the privacy officer; Logging of all access to patient data</li>
+<li><strong>Governance guardrails before migration</strong></li>
+<li>Azure RBAC; Azure Key Vault; Log Analytics workspace; Microsoft Sentinel; Azure Policy for allowed regions, tags and naming</li>
+<li>Least privilege; Encryption at rest and in transit; One audit trail as evidence; Other regions are denied; Evidence for the privacy officer</li>
+</ul>
+<p><strong>1.9 Patching and segmentation</strong></p>
+<ul>
+<li>Inconsistent patching; Limited network segmentation</li>
+<li><strong>Security baseline</strong></li>
+<li>Azure Update Manager; Network security groups; Azure Firewall</li>
+<li>Automated, consistent patching; Each tier only reaches the next one</li>
+</ul>
+<p><strong>1.10 Monitoring and manual processes</strong></p>
+<ul>
+<li>Separate tools for servers, network and application logs; Manual DR tests, patch cycles, backup verification</li>
+<li><strong>Central monitoring and automation</strong></li>
+<li>Azure Monitor; Log Analytics workspace; Bicep or Terraform; Azure Pipelines</li>
+<li>One view, one set of alerts; Repeatable deployments; Fewer custom scripts</li>
+</ul>
+<h3 id="2-drivers-goals-and-scope-1">2. Drivers, Goals and Scope</h3>
+<p><strong>2.1 Business drivers</strong></p>
+<ul>
+<li>Mid-sized healthcare organization, Ontario, 18 clinics, about 900 employees; SAN near end of life; Rising power and cooling costs; Single data center, single point of failure; Fragmented IT, custom scripts</li>
+<li><strong>Move most workloads to the cloud in 24 to 30 months; Decommission the data center</strong></li>
+<li>Azure VMs and PaaS services; Two Canadian regions; Bicep</li>
+<li>Reduce Data Center Risk &amp; Cost; CapEx to OpEx, pay for what you use; Improve Availability &amp; Resilience; Enable Innovation; Standardize &amp; Simplify IT</li>
+</ul>
+<p><strong>2.2 Scope</strong></p>
+<ul>
+<li>EMR critical, 2-hour downtime limit; Dependencies between apps; Limited cloud skills; Low-value legacy apps, very old archive data</li>
+<li><strong>Pilot first, then core workloads; Retire low-value legacy apps; Keep very old archive data offline, accessible on request</strong></li>
+<li>Azure Migrate dependency analysis; Migration waves</li>
+<li>Lower risk; Learn on non-critical apps; No effort on what will be retired</li>
+</ul>
+<h3 id="3-constraints-and-challenges-1">3. Constraints and Challenges</h3>
+<p><strong>3.1 Clinics and the network</strong></p>
+<ul>
+<li>EMR critical 24x7 for all clinics; Hub-and-spoke MPLS WAN, single internet breakout</li>
+<li><strong>Hybrid connectivity</strong></li>
+<li>Azure ExpressRoute; Azure VPN Gateway, site-to-site VPN</li>
+<li>Private, stable latency, SLA; VPN cheap, quick, backup</li>
+</ul>
+<p><strong>3.2 Skill gaps</strong></p>
+<ul>
+<li>Limited cloud experience; Need IaC, automation, cloud security</li>
+<li><strong>Training and pilot first</strong></li>
+<li>Microsoft Learn; Azure landing zone accelerator</li>
+<li>Learn on non-critical apps; Accelerator gives a tested baseline</li>
+</ul>
+<h3 id="4-target-cloud-architecture-1">4. Target Cloud Architecture</h3>
+<p><strong>4.1 Before any workload moves</strong></p>
+<ul>
+<li>Fragmented environment from acquisitions; No central security, identity or logging</li>
+<li><strong>Landing zone</strong></li>
+<li>Azure landing zone accelerator; Management groups; Prod and Non-prod subscriptions; Hub-and-spoke virtual networks</li>
+<li>Guardrails before workloads; Repeatable through code; Platform landing zone shared, application landing zones per workload</li>
+</ul>
+<p><strong>4.2 Networking</strong></p>
+<ul>
+<li>Hub-and-spoke MPLS WAN; Single internet breakout; Limited network segmentation</li>
+<li><strong>Hub-and-spoke network; Hybrid connectivity; Segmentation between tiers</strong></li>
+<li>Hub-and-spoke virtual networks; Azure ExpressRoute; Site-to-site VPN; Azure Firewall; Network security groups</li>
+<li>Central control in the hub; Private, stable link for clinics; Each tier only reaches the next one</li>
+</ul>
+<p><strong>4.3 Application strategies</strong></p>
+<ul>
+<li>Every application needs a migration strategy; Classify apps by the 6/7 Rs</li>
+<li><strong>Rehost, move as is; Replatform, small changes to use cloud services; Refactor, change code to fit PaaS; Rebuild, new cloud-native code; Replace, switch to SaaS; Retire, switch off; Retain, keep for now</strong></li>
+<li>Azure Migrate; Azure Files, Azure Blob Storage; Azure App Service; Azure Database for MySQL; SharePoint Online, vendor SaaS</li>
+<li>Rehost the EMR, vendor supports IaaS only; Replatform file servers and PACS storage; Refactor or Rebuild the patient portal; Replace scheduling and billing with vendor SaaS; Retire low-value legacy apps; Retain very old archive data offline</li>
+</ul>
+<h3 id="5-migration-phases-1">5. Migration Phases</h3>
+<p><strong>5.1 Migration phases</strong></p>
+<ul>
+<li>Most workloads move over 24 to 30 months; Not everything moves at once</li>
+<li><strong>Assessment &amp; Discovery; Landing Zone &amp; Foundation; Pilot Migrations; Core Workload Migrations; Optimization &amp; Decommission</strong></li>
+<li>Azure Migrate assessment; Azure landing zone accelerator; Azure Migrate test migration; Azure Migrate replication and cutover; Azure Advisor</li>
+<li>Know what you have; Guardrails first; Learn on non-critical apps, validate performance, monitoring and backup; Careful cutover for EMR, PACS, portal; Right-size, then shut down on-prem</li>
+</ul>
+<p><strong>5.2 Assessment</strong></p>
+<ul>
+<li>About 120 VMs, fragmented from acquisitions; Dependencies unknown</li>
+<li><strong>Discover and assess; Classify each app by the 6/7 Rs; Identify technical and business risks</strong></li>
+<li>Azure Migrate appliance; Assessment; Dependency analysis</li>
+<li>Readiness for Azure; Right size and monthly cost; Dependent servers move in the same wave; Each app gets its R; Risks known before migration</li>
+</ul>
+<p><strong>5.3 Cost after migration</strong></p>
+<ul>
+<li>Resources sized for on-prem peaks; Cloud spending can grow unnoticed</li>
+<li><strong>Optimize</strong></li>
+<li>Azure Advisor; Azure Reservations; Azure Hybrid Benefit; Microsoft Cost Management budgets</li>
+<li>Size from real usage; Discounts for steady workloads, reuse licenses; Budgets and tags show who spends what</li>
+</ul>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-12-01 21:22:59-05:00">12/01/2026 21:22:59</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

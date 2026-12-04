@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>pgvector | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="pgvector, the open-source vector similarity search extension for Postgres, from its official README: 16 sections that hold terms; 25 terms.">
+      <link rel="icon" href="../../favicon.svg">
+      <link rel="stylesheet" href="../../public/atlas.min.css">
+      <link rel="stylesheet" href="../../public/kb.css">
+      <meta name="kb:rel" content="../../">
+      <meta name="kb:navrel" content="../../toc.html">
+      <meta name="kb:tocrel" content="../toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../../index.html" aria-label="Peng Wang">
+          <img src="../../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="pgvector">pgvector</h1>
+
+<p>Official source: <a href="https://github.com/pgvector/pgvector">pgvector</a>, the project's README.</p>
+<h2 id="glossary">Glossary</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>pgvector</strong><br>pgvector</td>
+<td>&quot;Open-source <strong>vector similarity search</strong> for Postgres Store your vectors <strong>with the rest of your data</strong>.&quot;</td>
+<td>面向 Postgres 的开源<strong>向量相似度搜索</strong>，把向量<strong>和其余数据存在一起</strong>。</td>
+<td><a href="https://github.com/pgvector/pgvector">pgvector, 2026, README, para. 1</a></td>
+</tr>
+<tr>
+<td><strong>1. Querying</strong><br>查询</td>
+<td>(context) &quot;For <strong>cosine similarity</strong>, use <strong>1 - cosine distance</strong>&quot;</td>
+<td>（语境）要得到<strong>余弦相似度</strong>，用 <strong>1 - 余弦距离</strong></td>
+<td><a href="https://github.com/pgvector/pgvector#querying">pgvector, 2026, &quot;Querying&quot;</a></td>
+</tr>
+<tr>
+<td><strong>2. Indexing</strong><br>索引</td>
+<td>(context) &quot;Unlike typical indexes, you will see <strong>different results for queries</strong> after <strong>adding an approximate index</strong>.&quot;</td>
+<td>（语境）与一般索引不同，<strong>查询结果会不一样</strong>，在<strong>加了近似索引</strong>之后。</td>
+<td><a href="https://github.com/pgvector/pgvector#indexing">pgvector, 2026, &quot;Indexing&quot;</a></td>
+</tr>
+<tr>
+<td><strong>2.1 Exact nearest neighbor search</strong><br>精确最近邻搜索</td>
+<td>&quot;By default, pgvector performs <strong>exact nearest neighbor search</strong>, which provides <strong>perfect recall</strong>.&quot;</td>
+<td>pgvector 默认执行<strong>精确最近邻搜索</strong>，召回率是<strong>百分之百</strong>。</td>
+<td><a href="https://github.com/pgvector/pgvector#indexing">pgvector, 2026, &quot;Indexing&quot;</a></td>
+</tr>
+<tr>
+<td><strong>2.2 Approximate nearest neighbor search</strong><br>近似最近邻搜索</td>
+<td>&quot;You can <strong>add an index to use approximate nearest neighbor search</strong>, which <strong>trades some recall for speed</strong>.&quot;</td>
+<td>你可以<strong>加一个索引来使用近似最近邻搜索</strong>，它<strong>用一部分召回率换速度</strong>。</td>
+<td><a href="https://github.com/pgvector/pgvector#indexing">pgvector, 2026, &quot;Indexing&quot;</a></td>
+</tr>
+<tr>
+<td><strong>3. HNSW</strong><br>HNSW</td>
+<td>&quot;An HNSW index creates a <strong>multilayer graph</strong>. It has <strong>better query performance than IVFFlat</strong> (in terms of speed-recall tradeoff), but has slower build times and uses more memory.&quot;</td>
+<td>HNSW 索引会建立一张<strong>多层图</strong>。它的<strong>查询性能优于 IVFFlat</strong>（就速度与召回率的取舍而言），但建索引更慢，占用内存更多。</td>
+<td><a href="https://github.com/pgvector/pgvector#hnsw">pgvector, 2026, &quot;HNSW&quot;</a></td>
+</tr>
+<tr>
+<td><strong>3.1 m</strong><br>m</td>
+<td>&quot;<code>m</code> - the <strong>max number of connections</strong> per <strong>layer</strong> (16 by default)&quot;</td>
+<td><code>m</code>：<strong>最大连接数</strong>，按每<strong>一层</strong>算（默认 16）</td>
+<td><a href="https://github.com/pgvector/pgvector#index-options">pgvector, 2026, &quot;HNSW&quot;</a></td>
+</tr>
+<tr>
+<td><strong>3.2 ef_construction</strong><br>ef_construction</td>
+<td>&quot;<code>ef_construction</code> - the <strong>size of the dynamic candidate list</strong> for <strong>constructing the graph</strong> (64 by default)&quot;</td>
+<td><code>ef_construction</code>：<strong>动态候选列表的大小</strong>，用于<strong>建图</strong>（默认 64）</td>
+<td><a href="https://github.com/pgvector/pgvector#index-options">pgvector, 2026, &quot;HNSW&quot;</a></td>
+</tr>
+<tr>
+<td><strong>4. IVFFlat</strong><br>IVFFlat</td>
+<td>&quot;An IVFFlat index <strong>divides vectors into lists</strong>, and then <strong>searches a subset of those lists</strong> that are closest to the query vector.&quot;</td>
+<td>IVFFlat 索引<strong>把向量分成若干列表</strong>，然后<strong>只搜索其中一部分列表</strong>，即离查询向量最近的那些。</td>
+<td><a href="https://github.com/pgvector/pgvector#ivfflat">pgvector, 2026, &quot;IVFFlat&quot;</a></td>
+</tr>
+<tr>
+<td><strong>5. Filtering</strong><br>过滤</td>
+<td>(context) &quot;A good place to start is <strong>creating an index on the filter column</strong>. This can provide <strong>fast, exact nearest neighbor search</strong> in many cases.&quot;</td>
+<td>（语境）一个好的起点是<strong>在过滤列上建索引</strong>。很多情况下，这能提供<strong>快速且精确的最近邻搜索</strong>。</td>
+<td><a href="https://github.com/pgvector/pgvector#filtering">pgvector, 2026, &quot;Filtering&quot;</a></td>
+</tr>
+<tr>
+<td><strong>6. Multitenancy</strong><br>多租户</td>
+<td>(context) &quot;For <strong>tenant isolation</strong>, use <strong>list partitioning</strong> or separate tables.&quot;</td>
+<td>（语境）要做<strong>租户隔离</strong>，使用<strong>列表分区</strong>或单独的表。</td>
+<td><a href="https://github.com/pgvector/pgvector#multitenancy">pgvector, 2026, &quot;Multitenancy&quot;</a></td>
+</tr>
+<tr>
+<td><strong>7. Iterative Index Scans</strong><br>迭代索引扫描</td>
+<td>&quot;Starting with 0.8.0, you can enable iterative index scans, which will <strong>automatically scan more of the index</strong> until <strong>enough results are found</strong> (or it reaches <code>hnsw.max_scan_tuples</code> or <code>ivfflat.max_probes</code>).&quot;</td>
+<td>从 0.8.0 起可以启用迭代索引扫描，它会<strong>自动扫描更多索引</strong>，直到<strong>找到足够的结果</strong>（或达到 <code>hnsw.max_scan_tuples</code> 或 <code>ivfflat.max_probes</code>）。</td>
+<td><a href="https://github.com/pgvector/pgvector#iterative-index-scans">pgvector, 2026, &quot;Iterative Index Scans&quot;</a></td>
+</tr>
+<tr>
+<td><strong>8. Half-Precision Vectors</strong><br>半精度向量</td>
+<td>&quot;Use the <strong><code>halfvec</code> type</strong> to <strong>store half-precision vectors</strong>&quot;</td>
+<td>使用 <strong><code>halfvec</code> 类型</strong>来<strong>存储半精度向量</strong></td>
+<td><a href="https://github.com/pgvector/pgvector#half-precision-vectors">pgvector, 2026, &quot;Half-Precision Vectors&quot;</a></td>
+</tr>
+<tr>
+<td><strong>9. Half-Precision Indexing</strong><br>半精度索引</td>
+<td>&quot;Index vectors at <strong>half precision</strong> for <strong>smaller indexes</strong>&quot;</td>
+<td>以<strong>半精度</strong>为向量建索引，得到<strong>更小的索引</strong></td>
+<td><a href="https://github.com/pgvector/pgvector#half-precision-indexing">pgvector, 2026, &quot;Half-Precision Indexing&quot;</a></td>
+</tr>
+<tr>
+<td><strong>10. Binary Vectors</strong><br>二进制向量</td>
+<td>&quot;Use the <strong><code>bit</code> type</strong> to <strong>store binary vectors</strong>&quot;</td>
+<td>使用 <strong><code>bit</code> 类型</strong>来<strong>存储二进制向量</strong></td>
+<td><a href="https://github.com/pgvector/pgvector#binary-vectors">pgvector, 2026, &quot;Binary Vectors&quot;</a></td>
+</tr>
+<tr>
+<td><strong>11. Binary Quantization</strong><br>二进制量化</td>
+<td>&quot;Use <strong>expression indexing</strong> for <strong>binary quantization</strong>&quot;</td>
+<td>用<strong>表达式索引</strong>做<strong>二进制量化</strong></td>
+<td><a href="https://github.com/pgvector/pgvector#binary-quantization">pgvector, 2026, &quot;Binary Quantization&quot;</a></td>
+</tr>
+<tr>
+<td><strong>12. Sparse Vectors</strong><br>稀疏向量</td>
+<td>&quot;Use the <strong><code>sparsevec</code> type</strong> to <strong>store sparse vectors</strong>&quot;</td>
+<td>使用 <strong><code>sparsevec</code> 类型</strong>来<strong>存储稀疏向量</strong></td>
+<td><a href="https://github.com/pgvector/pgvector#sparse-vectors">pgvector, 2026, &quot;Sparse Vectors&quot;</a></td>
+</tr>
+<tr>
+<td><strong>13. Hybrid Search</strong><br>混合搜索</td>
+<td>&quot;Use together with <strong>Postgres full-text search</strong> for <strong>hybrid search</strong>.&quot;</td>
+<td>与 <strong>Postgres 全文搜索</strong>一起使用，实现<strong>混合搜索</strong>。</td>
+<td><a href="https://github.com/pgvector/pgvector#hybrid-search">pgvector, 2026, &quot;Hybrid Search&quot;</a></td>
+</tr>
+<tr>
+<td><strong>14. Indexing Subvectors</strong><br>子向量索引</td>
+<td>&quot;Use <strong>expression indexing</strong> to <strong>index subvectors</strong>&quot;</td>
+<td>用<strong>表达式索引</strong>来<strong>为子向量建索引</strong></td>
+<td><a href="https://github.com/pgvector/pgvector#indexing-subvectors">pgvector, 2026, &quot;Indexing Subvectors&quot;</a></td>
+</tr>
+<tr>
+<td><strong>15. Monitoring</strong><br>监控</td>
+<td>(context) &quot;<strong>Monitor recall</strong> by <strong>comparing results from approximate search with exact search</strong>.&quot;</td>
+<td>（语境）<strong>监控召回率</strong>，做法是<strong>把近似搜索的结果与精确搜索比较</strong>。</td>
+<td><a href="https://github.com/pgvector/pgvector#monitoring">pgvector, 2026, &quot;Monitoring&quot;</a></td>
+</tr>
+<tr>
+<td><strong>16. Reference</strong><br>参考</td>
+<td>(No definition)</td>
+<td>（无定义）</td>
+<td><a href="https://github.com/pgvector/pgvector#reference">pgvector, 2026, &quot;Reference&quot;</a></td>
+</tr>
+<tr>
+<td><strong>16.1 Vector Type</strong><br>vector 类型</td>
+<td>&quot;Each vector takes <strong><code>4 * dimensions + 8</code> bytes</strong> of storage. Each element is a <strong>single-precision floating-point number</strong> (like the <code>real</code> type in Postgres), and all elements must be finite (no <code>NaN</code>, <code>Infinity</code> or <code>-Infinity</code>).&quot;</td>
+<td>每个向量占 <strong><code>4 * dimensions + 8</code> 字节</strong>。每个元素是一个<strong>单精度浮点数</strong>（类似 Postgres 的 <code>real</code> 类型），且所有元素必须是有限值（不能是 <code>NaN</code>、<code>Infinity</code> 或 <code>-Infinity</code>）。</td>
+<td><a href="https://github.com/pgvector/pgvector#vector-type">pgvector, 2026, &quot;Reference&quot;</a></td>
+</tr>
+<tr>
+<td><strong>16.2 Halfvec Type</strong><br>halfvec 类型</td>
+<td>&quot;Each half vector takes <strong><code>2 * dimensions + 8</code> bytes</strong> of storage. Each element is a <strong>half-precision floating-point number</strong>, and all elements must be finite (no <code>NaN</code>, <code>Infinity</code> or <code>-Infinity</code>).&quot;</td>
+<td>每个半精度向量占 <strong><code>2 * dimensions + 8</code> 字节</strong>。每个元素是一个<strong>半精度浮点数</strong>，且所有元素必须是有限值（不能是 <code>NaN</code>、<code>Infinity</code> 或 <code>-Infinity</code>）。</td>
+<td><a href="https://github.com/pgvector/pgvector#halfvec-type">pgvector, 2026, &quot;Reference&quot;</a></td>
+</tr>
+<tr>
+<td><strong>16.3 Bit Type</strong><br>bit 类型</td>
+<td>&quot;Each <strong>bit vector</strong> takes <strong><code>dimensions / 8 + 8</code> bytes</strong> of storage.&quot;</td>
+<td>每个<strong>位向量</strong>占 <strong><code>dimensions / 8 + 8</code> 字节</strong>。</td>
+<td><a href="https://github.com/pgvector/pgvector#bit-type">pgvector, 2026, &quot;Reference&quot;</a></td>
+</tr>
+<tr>
+<td><strong>16.4 Sparsevec Type</strong><br>sparsevec 类型</td>
+<td>&quot;Each <strong>sparse vector</strong> takes <strong><code>8 * non-zero elements + 16</code> bytes</strong> of storage.&quot;</td>
+<td>每个<strong>稀疏向量</strong>占 <strong><code>8 * non-zero elements + 16</code> 字节</strong>。</td>
+<td><a href="https://github.com/pgvector/pgvector#sparsevec-type">pgvector, 2026, &quot;Reference&quot;</a></td>
+</tr>
+</tbody>
+</table>
+<p>Copyright: Portions Copyright (c) 1996-2026, PostgreSQL Global Development Group. Portions Copyright (c) 1994, The Regents of the University of California. Used under the PostgreSQL License.</p>
+<h2 id="references">References</h2>
+<p>pgvector. (2026). <em>pgvector</em> (Version 0.8.7) [Computer software]. GitHub. Retrieved December 2, 2026, from <a href="https://github.com/pgvector/pgvector">https://github.com/pgvector/pgvector</a></p>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-12-03 14:18:24-05:00">12/03/2026 14:18:24</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

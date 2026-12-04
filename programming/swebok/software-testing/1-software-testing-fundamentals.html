@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>1. Software Testing Fundamentals | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="SWEBOK, Chapter 5: Software Testing: 1. Software Testing Fundamentals: 19 terms.">
+      <link rel="icon" href="../../../favicon.svg">
+      <link rel="stylesheet" href="../../../public/atlas.min.css">
+      <link rel="stylesheet" href="../../../public/kb.css">
+      <meta name="kb:rel" content="../../../">
+      <meta name="kb:navrel" content="../../../toc.html">
+      <meta name="kb:tocrel" content="../../toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../../../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../../../index.html" aria-label="Peng Wang">
+          <img src="../../../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../../../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../../../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="1-software-testing-fundamentals">1. Software Testing Fundamentals</h1>
+
+<h2 id="glossary">Glossary</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Software Testing Fundamentals</strong><br>软件测试基础</td>
+<td>(No definition)</td>
+<td>（无定义）</td>
+<td><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4">Washizaki, 2026, Chapter 5, section 1, p. 5-3</a></td>
+</tr>
+<tr>
+<td><strong>1.1 Faults vs. Failures</strong><br>故障与失效</td>
+<td>&quot;It is essential to distinguish between the <strong>cause of a malfunction</strong> (for which the term <strong>fault</strong> is used here) and an <strong>undesired effect observed in the system’s delivered service</strong> (a <strong>failure</strong>).&quot;</td>
+<td>必须区分<strong>故障产生的原因</strong>（这里用<strong>故障</strong>一词指称）与<strong>在系统所交付的服务中观察到的不期望效果</strong>（<strong>失效</strong>）。</td>
+<td><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4">Washizaki, 2026, Chapter 5, section 1.1, para. 1, p. 5-3</a></td>
+</tr>
+<tr>
+<td><strong>1.2 Key Issues</strong><br>关键问题</td>
+<td>(No definition)</td>
+<td>（无定义）</td>
+<td><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4">Washizaki, 2026, Chapter 5, section 1.2, p. 5-4</a></td>
+</tr>
+<tr>
+<td><strong>1.2.1 Test Case Creation</strong><br>测试用例生成</td>
+<td>&quot;Test case creation or generation <strong>creates the test suite</strong> useful for testing the SUT <strong>for specific purposes</strong> (e.g., adequacy, accuracy, or assessment).&quot;</td>
+<td>测试用例的创建或生成<strong>产出测试套件</strong>，用于<strong>为特定目的</strong>（例如充分性、准确性或评估）测试被测系统（SUT）。</td>
+<td><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4">Washizaki, 2026, Chapter 5, section 1.2.1, para. 1, p. 5-4</a></td>
+</tr>
+<tr>
+<td><strong>1.2.2 Test Selection and Adequacy Criteria</strong><br>测试选择与充分性准则</td>
+<td>&quot;A <strong>test selection criterion</strong> is a means of <strong>selecting test cases or determining that a test suite is sufficient</strong> for a specified purpose. Test case selection aims to <strong>reduce the cardinality of the test suites</strong> while keeping the same effectiveness in terms of coverage or fault detection rate. <strong>Test adequacy criteria</strong> can be used to decide <strong>when sufficient testing is accomplished</strong>.&quot;</td>
+<td><strong>测试选择准则</strong>是一种手段，用来<strong>挑选测试用例，或判定某个测试套件对指定目的已经足够</strong>。测试用例选择旨在<strong>减少测试套件中的用例数量</strong>，同时在覆盖率或故障检出率方面保持同样的有效性。<strong>测试充分性准则</strong>可用来判定<strong>何时已完成足够的测试</strong>。</td>
+<td><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4">Washizaki, 2026, Chapter 5, section 1.2.2, para. 1, p. 5-4</a></td>
+</tr>
+<tr>
+<td><strong>1.2.3 Prioritization/Minimization</strong><br>优先级排序/最小化</td>
+<td>&quot;<strong>Test case prioritization</strong> aims to <strong>define a test execution order</strong> according to some criteria (e.g., coverage, fault detection rate, similarity, and risk), so those tests with a higher priority are executed before those with a lower priority. <strong>Test case minimization</strong> usually aims to <strong>reduce a test suite by removing redundant test cases</strong> according to some criterion or purpose.&quot;</td>
+<td><strong>测试用例优先级排序</strong>旨在按某些准则（例如覆盖率、故障检出率、相似度和风险）<strong>确定测试执行顺序</strong>，使优先级高的测试先于优先级低的测试执行。<strong>测试用例最小化</strong>通常旨在按某种准则或目的<strong>删去冗余的测试用例来缩减测试套件</strong>。</td>
+<td><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4">Washizaki, 2026, Chapter 5, section 1.2.3, para. 1, p. 5-4</a></td>
+</tr>
+<tr>
+<td><strong>1.2.4 Purpose of Testing</strong><br>测试的目的</td>
+<td>&quot;Different well-defined purposes can guide testing activity; it is only by <strong>considering a specific purpose</strong> that a test suite can be generated (selected), executed, and evaluated (see Section 2 for more details).&quot;</td>
+<td>不同的、定义明确的目的可以指导测试活动；只有<strong>考虑某个具体目的</strong>，才能生成（选出）、执行并评估一个测试套件（详见第 2 节）。</td>
+<td><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4">Washizaki, 2026, Chapter 5, section 1.2.4, para. 1, p. 5-4</a></td>
+</tr>
+<tr>
+<td><strong>1.2.5 Assessment and Certification</strong><br>评估与认证</td>
+<td>&quot;Test cases should be generated and executed to <strong>provide evidence</strong> useful for <strong>evaluating and/or certifying adherence to the selected prescriptions</strong>.&quot;</td>
+<td>应生成并执行测试用例，以<strong>提供证据</strong>，用于<strong>评估和/或认证对所选规定的遵守情况</strong>。</td>
+<td><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4">Washizaki, 2026, Chapter 5, section 1.2.5, para. 1, p. 5-4</a></td>
+</tr>
+<tr>
+<td><strong>1.2.6 Testing for Quality Assurance/Improvement</strong><br>质量保证/改进测试</td>
+<td>&quot;Thus, quality improvement and assurance involve <strong>defining methods, tools, skills, and practices</strong> to achieve the specific quality level and objectives.&quot;</td>
+<td>因此，质量改进与保证涉及<strong>确定方法、工具、技能和实践</strong>，以达到特定的质量水平和目标。</td>
+<td><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4">Washizaki, 2026, Chapter 5, section 1.2.6, para. 1, p. 5-4</a></td>
+</tr>
+<tr>
+<td><strong>1.2.7 The Oracle Problem</strong><br>测试预言问题</td>
+<td>&quot;An <strong>oracle</strong> can be any <strong>human or mechanical agent</strong> that <strong>decides whether the SUT behaved correctly</strong> in each test and according to the expected outcomes.&quot;</td>
+<td><strong>测试预言</strong>（oracle）可以是任何<strong>人或机械的执行者</strong>，由它在每次测试中依据预期结果<strong>判定被测系统（SUT）的行为是否正确</strong>。</td>
+<td><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4">Washizaki, 2026, Chapter 5, section 1.2.7, para. 1, p. 5-5</a></td>
+</tr>
+<tr>
+<td><strong>1.2.8 Theoretical and Practical Limitations</strong><br>理论与实践局限性</td>
+<td>&quot;Testing theory warns against <strong>ascribing unjustified confidence to a series of successful tests</strong>.&quot;</td>
+<td>测试理论警告人们不要<strong>因为一系列测试通过就赋予其不应有的信心</strong>。</td>
+<td><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4">Washizaki, 2026, Chapter 5, section 1.2.8, para. 1, p. 5-5</a></td>
+</tr>
+<tr>
+<td><strong>1.2.9 The Problem of Infeasible Paths</strong><br>不可行路径问题</td>
+<td>&quot;<strong>Infeasible paths</strong> are <strong>control flow paths that cannot be exercised by any input data</strong> (i.e., test cases).&quot;</td>
+<td><strong>不可行路径</strong>是<strong>任何输入数据（即测试用例）都无法执行到的控制流路径</strong>。</td>
+<td><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4">Washizaki, 2026, Chapter 5, section 1.2.9, para. 1, p. 5-5</a></td>
+</tr>
+<tr>
+<td><strong>1.2.10 Testability</strong><br>可测试性</td>
+<td>&quot;The term <strong>software testability</strong> has two related but different meanings. On the one hand, it refers to the <strong>ease with which a given test coverage criterion can be satisfied</strong>; on the other hand, it is defined as the <strong>likelihood</strong>, possibly measured statistically, <strong>that a test suite will expose a failure if the software is faulty</strong>.&quot;</td>
+<td><strong>软件可测试性</strong>一词有两个相关但不同的含义。一方面，它指<strong>满足某个给定测试覆盖准则的难易程度</strong>；另一方面，它被定义为<strong>当软件有故障时，测试套件暴露出失效的可能性</strong>，这一可能性可以用统计方法度量。</td>
+<td><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4">Washizaki, 2026, Chapter 5, section 1.2.10, para. 1, p. 5-5</a></td>
+</tr>
+<tr>
+<td><strong>1.2.11 Test Execution and Automation</strong><br>测试执行与自动化</td>
+<td>&quot;An important challenge of testing is to <strong>improve attainable automation</strong>, either by developing advanced techniques for generating the test inputs or, beyond test generation, by finding innovative support procedures to (fully) <strong>automate the different testing activities</strong> — for instance, to increase the number of test cases generated or executed.&quot;</td>
+<td>测试的一项重要挑战是<strong>提高可达到的自动化程度</strong>：要么开发生成测试输入的先进技术，要么在测试生成之外寻找创新的支撑规程，以（完全）<strong>自动化各项测试活动</strong>，例如增加生成或执行的测试用例数量。</td>
+<td><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4">Washizaki, 2026, Chapter 5, section 1.2.11, para. 1, p. 5-5</a></td>
+</tr>
+<tr>
+<td><strong>1.2.12 Scalability</strong><br>可扩展性</td>
+<td>&quot;<strong>Scalability</strong> is the software’s ability to <strong>increase and scale up on its nonfunctional requirements</strong>, such as load, number of transactions, and volume of data.&quot;</td>
+<td><strong>可扩展性</strong>是软件<strong>在非功能需求（如负载、事务数量和数据量）上增长和扩展的能力</strong>。</td>
+<td><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4">Washizaki, 2026, Chapter 5, section 1.2.12, para. 1, p. 5-5</a></td>
+</tr>
+<tr>
+<td><strong>1.2.13 Test Effectiveness</strong><br>测试有效性</td>
+<td>&quot;Evaluating the SUT, measuring a testing technique’s efficacy, and <strong>judging whether testing can be stopped</strong> are important evidences for software testing, and they may require <strong>defining and selecting the proper test effectiveness measures</strong>.&quot;</td>
+<td>评估被测系统（SUT）、度量某项测试技术的功效、<strong>判断测试能否停止</strong>，都是软件测试的重要依据，它们可能需要<strong>定义和选择合适的测试有效性度量</strong>。</td>
+<td><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4">Washizaki, 2026, Chapter 5, section 1.2.13, para. 1, p. 5-5</a></td>
+</tr>
+<tr>
+<td><strong>1.2.14 Controllability, Replication, and Generalization</strong><br>可控性、可复现性与泛化</td>
+<td>&quot;<strong>Controllability</strong> refers to the <strong>transition of testing activities from the laboratory</strong> (i.e., controlled conditions) <strong>to reality</strong> (i.e., uncontrolled conditions). <strong>Replication</strong> refers to the <strong>ability for different people to perform the same testing activities</strong>. The purpose is to verify whether a given testing theory works, at least in the laboratory. The <strong>generalization</strong> of testing is connected to <strong>external validity</strong> — i.e., the extent to which the test approach can be applied to broader settings or target populations.&quot;</td>
+<td><strong>可控性</strong>指测试活动<strong>从实验室</strong>（即受控条件）<strong>过渡到现实</strong>（即不受控条件）。<strong>可复现性</strong>指<strong>不同的人能够执行同样的测试活动</strong>，目的是验证某个测试理论是否可行，至少在实验室中可行。测试的<strong>泛化</strong>与<strong>外部效度</strong>相关，即该测试方法能在多大程度上应用到更广的环境或目标人群。</td>
+<td><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4">Washizaki, 2026, Chapter 5, section 1.2.14, para. 1, items 1-3, p. 5-6</a></td>
+</tr>
+<tr>
+<td><strong>1.2.15 Offline vs. Online Testing</strong><br>离线与在线测试</td>
+<td>&quot;Usually, the SUT is validated <strong>in an environment without external interaction</strong> in <strong>offline testing</strong>, whereas the SUT <strong>interacts with the real application environment</strong> in <strong>online testing</strong>.&quot;</td>
+<td>通常，在<strong>离线测试</strong>中，被测系统（SUT）是在<strong>没有外部交互的环境中</strong>被确认的；而在<strong>在线测试</strong>中，被测系统<strong>与真实的应用环境交互</strong>。</td>
+<td><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4">Washizaki, 2026, Chapter 5, section 1.2.15, para. 1, p. 5-6</a></td>
+</tr>
+<tr>
+<td><strong>1.3 Relationship of Testing to Other Activities</strong><br>测试与其他活动的关系</td>
+<td>&quot;Software testing is <strong>related to but different from</strong> static software quality management techniques, proofs of correctness, debugging, and program construction.&quot;</td>
+<td>软件测试与静态软件质量管理技术、正确性证明、调试和程序构造<strong>相关但又不同</strong>。</td>
+<td><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4">Washizaki, 2026, Chapter 5, section 1.3, para. 1, p. 5-6</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="references">References</h2>
+<p>IEEE Computer Society. (n.d.). <em>SWEBOK Guide V4.0 topics</em>. Retrieved November 7, 2026, from <a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering/topics">https://www.computer.org/education/bodies-of-knowledge/software-engineering/topics</a></p>
+<p>Washizaki, H. (Ed.). (2026). <em>Guide to the software engineering body of knowledge (SWEBOK Guide), version 4.0a</em>. IEEE Computer Society. <a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4">https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4</a></p>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-11-30 16:08:07-05:00">11/30/2026 16:08:07</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

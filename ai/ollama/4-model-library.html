@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>4. Model Library | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="Ollama: 4. Model Library, the embedding models read so far, bge-m3 and qwen3-embedding; 10 terms.">
+      <link rel="icon" href="../../favicon.svg">
+      <link rel="stylesheet" href="../../public/atlas.min.css">
+      <link rel="stylesheet" href="../../public/kb.css">
+      <meta name="kb:rel" content="../../">
+      <meta name="kb:navrel" content="../../toc.html">
+      <meta name="kb:tocrel" content="../toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../../index.html" aria-label="Peng Wang">
+          <img src="../../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="4-model-library">4. Model Library</h1>
+
+<p>Official source: <a href="https://ollama.com/library">Ollama library</a>, Ollama; the two models' own model cards where the library page does not say it.</p>
+<p>Parts:</p>
+<ul>
+<li>4.1 bge-m3</li>
+<li>4.2 qwen3-embedding</li>
+</ul>
+<h2 id="glossary">Glossary</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>4.1 bge-m3</strong><br>bge-m3</td>
+<td>&quot;BGE-M3 is a new model from BAAI distinguished for its versatility in <strong>Multi-Functionality</strong>, <strong>Multi-Linguality</strong>, and <strong>Multi-Granularity</strong>.&quot;</td>
+<td>BGE-M3 是 BAAI 的新模型，以其多方面的能力著称：<strong>多功能</strong>、<strong>多语言</strong>和<strong>多粒度</strong>。</td>
+<td><a href="https://ollama.com/library/bge-m3">Ollama, n.d., &quot;bge-m3&quot;</a></td>
+</tr>
+<tr>
+<td><strong>4.1.1 Multi-Functionality</strong><br>多功能</td>
+<td>&quot;It can simultaneously perform the <strong>three common retrieval functionalities of embedding model</strong>: <strong>dense retrieval, multi-vector retrieval, and sparse retrieval</strong>.&quot;</td>
+<td>它能同时完成<strong>嵌入模型的三种常见检索功能</strong>：<strong>稠密检索、多向量检索和稀疏检索</strong>。</td>
+<td><a href="https://ollama.com/library/bge-m3">Ollama, n.d., &quot;bge-m3&quot;</a></td>
+</tr>
+<tr>
+<td><strong>4.1.2 Multi-Linguality</strong><br>多语言</td>
+<td>&quot;It can support <strong>more than 100 working languages</strong>.&quot;</td>
+<td>它能支持<strong>一百多种工作语言</strong>。</td>
+<td><a href="https://ollama.com/library/bge-m3">Ollama, n.d., &quot;bge-m3&quot;</a></td>
+</tr>
+<tr>
+<td><strong>4.1.3 Multi-Granularity</strong><br>多粒度</td>
+<td>&quot;It is able to <strong>process inputs of different granularities</strong>, spanning from <strong>short sentences to long documents</strong> of up to 8192 tokens.&quot;</td>
+<td>它能<strong>处理不同粒度的输入</strong>，从<strong>短句到长文档</strong>，最长 8192 个 token。</td>
+<td><a href="https://ollama.com/library/bge-m3">Ollama, n.d., &quot;bge-m3&quot;</a></td>
+</tr>
+<tr>
+<td><strong>4.1.4 Queries without instructions</strong><br>查询不加指令</td>
+<td>(context) &quot;The only difference is that the BGE-M3 model <strong>no longer requires adding instructions</strong> to <strong>the queries</strong>.&quot;</td>
+<td>（语境）唯一的区别是，BGE-M3 模型<strong>不再需要添加指令</strong>到<strong>查询</strong>里。</td>
+<td><a href="https://huggingface.co/BAAI/bge-m3">BAAI, n.d., &quot;bge-m3&quot; model card</a></td>
+</tr>
+<tr>
+<td><strong>4.2 qwen3-embedding</strong><br>qwen3-embedding</td>
+<td>&quot;Building upon the foundational models of the <strong>Qwen3 series</strong>, Qwen3 Embedding provides a comprehensive range of <strong>text embeddings models in various sizes</strong>&quot;</td>
+<td>在 <strong>Qwen3 系列</strong>基础模型之上，Qwen3 Embedding 提供了一整套<strong>各种规模的文本嵌入模型</strong></td>
+<td><a href="https://ollama.com/library/qwen3-embedding">Ollama, n.d., &quot;qwen3-embedding&quot;</a></td>
+</tr>
+<tr>
+<td><strong>4.2.1 Comprehensive Flexibility</strong><br>全面的灵活性</td>
+<td>&quot;The Qwen3 Embedding series offers a <strong>full spectrum of sizes</strong> (from 0.6B to 8B) for embedding models, <strong>catering to diverse use cases that prioritize efficiency and effectiveness</strong>.&quot;</td>
+<td>Qwen3 Embedding 系列为嵌入模型提供<strong>完整的规模范围</strong>（从 0.6B 到 8B），<strong>满足注重效率与效果的各种用途</strong>。</td>
+<td><a href="https://ollama.com/library/qwen3-embedding">Ollama, n.d., &quot;qwen3-embedding&quot;</a></td>
+</tr>
+<tr>
+<td><strong>4.2.2 Multilingual Capability</strong><br>多语言能力</td>
+<td>&quot;The Qwen3 Embedding series offer <strong>support for over 100 languages</strong>, thanks to the <strong>multilingual capabilites of Qwen3 models</strong>.&quot;</td>
+<td>Qwen3 Embedding 系列<strong>支持一百多种语言</strong>，这得益于 <strong>Qwen3 模型的多语言能力</strong>。</td>
+<td><a href="https://ollama.com/library/qwen3-embedding">Ollama, n.d., &quot;qwen3-embedding&quot;</a></td>
+</tr>
+<tr>
+<td><strong>4.2.3 MRL Support</strong><br>支持自定义维度</td>
+<td>&quot;<code>MRL Support</code> indicates whether the embedding model <strong>supports custom dimensions</strong> for the <strong>final embedding</strong>.&quot;</td>
+<td><code>MRL Support</code> 表示嵌入模型是否<strong>支持自定义维度</strong>，用于<strong>最终的嵌入</strong>。</td>
+<td><a href="https://huggingface.co/Qwen/Qwen3-Embedding-0.6B">Qwen, n.d., &quot;Qwen3-Embedding-0.6B&quot; model card</a></td>
+</tr>
+<tr>
+<td><strong>4.2.4 Instruction Aware</strong><br>可按指令调整</td>
+<td>&quot;<code>Instruction Aware</code> notes whether the embedding or reranking model <strong>supports customizing the input instruction</strong> according to <strong>different tasks</strong>.&quot;</td>
+<td><code>Instruction Aware</code> 说明嵌入模型或重排模型是否<strong>支持自定义输入指令</strong>，以适应<strong>不同任务</strong>。</td>
+<td><a href="https://huggingface.co/Qwen/Qwen3-Embedding-0.6B">Qwen, n.d., &quot;Qwen3-Embedding-0.6B&quot; model card</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="specifications">Specifications</h2>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Size in the Ollama library</th>
+<th>Context window</th>
+<th>Embedding dimension</th>
+<th>License</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>bge-m3 (567m)</td>
+<td>1.2 GB</td>
+<td>8K</td>
+<td>1024</td>
+<td>MIT</td>
+<td><a href="https://ollama.com/library/bge-m3">library</a>; <a href="https://huggingface.co/BAAI/bge-m3">model card</a></td>
+</tr>
+<tr>
+<td>qwen3-embedding:0.6b</td>
+<td>639 MB</td>
+<td>32K</td>
+<td>up to 1024 (32 to 1024)</td>
+<td>Apache 2.0</td>
+<td><a href="https://ollama.com/library/qwen3-embedding">library</a>; <a href="https://huggingface.co/Qwen/Qwen3-Embedding-0.6B">model card</a></td>
+</tr>
+<tr>
+<td>qwen3-embedding:4b</td>
+<td>2.5 GB</td>
+<td>40K</td>
+<td>2560</td>
+<td>Apache 2.0</td>
+<td><a href="https://ollama.com/library/qwen3-embedding">library</a>; <a href="https://huggingface.co/Qwen/Qwen3-Embedding-0.6B">model card</a></td>
+</tr>
+<tr>
+<td>qwen3-embedding:8b</td>
+<td>4.7 GB</td>
+<td>40K</td>
+<td>up to 4096 (32 to 4096)</td>
+<td>Apache 2.0</td>
+<td><a href="https://ollama.com/library/qwen3-embedding">library</a>; <a href="https://huggingface.co/Qwen/Qwen3-Embedding-0.6B">model card</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="references">References</h2>
+<p>BAAI. (n.d.). <em>bge-m3</em> [Model card]. Hugging Face. Retrieved December 2, 2026, from <a href="https://huggingface.co/BAAI/bge-m3">https://huggingface.co/BAAI/bge-m3</a></p>
+<p>Ollama. (n.d.-a). <em>bge-m3</em>. Ollama library. Retrieved December 2, 2026, from <a href="https://ollama.com/library/bge-m3">https://ollama.com/library/bge-m3</a></p>
+<p>Ollama. (n.d.-b). <em>qwen3-embedding</em>. Ollama library. Retrieved December 2, 2026, from <a href="https://ollama.com/library/qwen3-embedding">https://ollama.com/library/qwen3-embedding</a></p>
+<p>Qwen. (n.d.). <em>Qwen3-Embedding-0.6B</em> [Model card]. Hugging Face. Retrieved December 2, 2026, from <a href="https://huggingface.co/Qwen/Qwen3-Embedding-0.6B">https://huggingface.co/Qwen/Qwen3-Embedding-0.6B</a></p>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-12-03 14:18:24-05:00">12/03/2026 14:18:24</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>2026-11-29 | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="Offer2PR development diary, record of November 29, 2026: one session took over all the work, the diary was started, and commits cd6f57196, 8afed5660 and 2fd321200 and b50423980 went live with twelve features.">
+      <link rel="icon" href="../favicon.svg">
+      <link rel="stylesheet" href="../public/atlas.min.css">
+      <link rel="stylesheet" href="../public/kb.css">
+      <meta name="kb:rel" content="../">
+      <meta name="kb:navrel" content="../toc.html">
+      <meta name="kb:tocrel" content="toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../index.html" aria-label="Peng Wang">
+          <img src="../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="2026-11-29">2026-11-29</h1>
+
+<p>这一天做完的记录：问题、回应它的功能、验过的验收标准。最后做完的排在最前面。</p>
+<h2 id="上线">上线</h2>
+<p>最近的一次排在最前面。时间是提交的时间（多伦多）。</p>
+<table>
+<thead>
+<tr>
+<th>提交</th>
+<th>时间</th>
+<th>带的功能</th>
+<th>故事点</th>
+<th>没验的验收标准</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6aa290ed5</td>
+<td>23:38</td>
+<td>#235、#242、#243、#230、#244、#231、#241、#247、#246、#238、#233、#245、#240、#239</td>
+<td>28</td>
+<td>11</td>
+</tr>
+<tr>
+<td>b50423980</td>
+<td>21:56</td>
+<td>#227、#224</td>
+<td>4</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2fd321200</td>
+<td>21:08</td>
+<td>#221</td>
+<td>5</td>
+<td>2</td>
+</tr>
+<tr>
+<td>8afed5660</td>
+<td>20:53</td>
+<td>#222、#223、#225</td>
+<td>9</td>
+<td>3</td>
+</tr>
+<tr>
+<td>cd6f57196</td>
+<td>20:04</td>
+<td>#199 到 #203、#218</td>
+<td>18</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<h2 id="验收标准">验收标准</h2>
+<p>验收标准的编号以功能的编号开头。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>验收标准</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>239.1</td>
+<td>先写测试（用那封信的文字）：学历行只有一段学历</td>
+<td><a href="../programming/swebok/software-requirements/4-requirements-specification.html">SWEBOK, Requirements Specification: Test Driven Development (TDD)</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>239.2</td>
+<td>线上版本是 6aa290ed5；首页、定价页、职位页都回 200</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.3 Installation Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>246.1</td>
+<td>先写测试：求职信一条长的列表行折成两行，第二行的起点与第一行「- 」后面的字相同</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>246.2</td>
+<td>对照屏截图：职位描述的要点折行后与符号后的字对齐；375 与桌面、中英文</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.11 Configuration Testing</a>; <a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>246.3</td>
+<td>线上版本是 6aa290ed5；首页、定价页、职位页都回 200</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.3 Installation Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>240.1</td>
+<td>先写测试（用那封信的文字）：列表各行不以 I 开头，以动词开头</td>
+<td><a href="../programming/swebok/software-requirements/4-requirements-specification.html">SWEBOK, Requirements Specification: Test Driven Development (TDD)</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>240.2</td>
+<td>重写那封信，逐行读一遍：每行不超过两行字，事实与原来相同</td>
+<td><a href="../economics-business/job-bank/job-search/1-5-1-3-work-experience.html">Job Bank, Work Experience: Strong action verb</a>; <a href="../economics-business/job-bank/job-search/1-5-2-4-skills.html">Job Bank, Skills: Five to seven bullets</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>240.3</td>
+<td>线上版本是 6aa290ed5；首页、定价页、职位页都回 200</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.3 Installation Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>238.1</td>
+<td>先查那封信：10 号那一行是从哪条要求来的，为什么没认成 3 号</td>
+<td>知识库里还没有</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>238.2</td>
+<td>先写测试（用那封信与那个帖子的文字）：成本效益那一行标 3 号，排在 2 号后面</td>
+<td><a href="../programming/swebok/software-requirements/4-requirements-specification.html">SWEBOK, Requirements Specification: Test Driven Development (TDD)</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>238.3</td>
+<td>线上版本是 6aa290ed5；首页、定价页、职位页都回 200</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.3 Installation Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>233.1</td>
+<td>查那封信 4 号为什么没有行（是被删了，还是没写）</td>
+<td>知识库里还没有</td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>233.2</td>
+<td>重写那封信：1 到 8 都在</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>233.3</td>
+<td>线上版本是 6aa290ed5；首页、定价页、职位页都回 200</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.3 Installation Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>230.1</td>
+<td>改写跑到一半的岗再开：底栏的额度数不再预扣</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a>; <a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>230.2</td>
+<td>线上版本是 6aa290ed5；首页、定价页、职位页都回 200</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.3 Installation Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>245.1</td>
+<td>先写测试（用那封信的文字）：结尾段不含 ask for；成本效益只有一行</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>245.2</td>
+<td>线上版本是 6aa290ed5；首页、定价页、职位页都回 200</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.3 Installation Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>231.1</td>
+<td>时间线记录：弹框出现的那一拍正文里就有东西，不是空的</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>231.2</td>
+<td>线上版本是 6aa290ed5；首页、定价页、职位页都回 200</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.3 Installation Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>247.1</td>
+<td>先查：求职信栏的点击现在挂在哪里、为什么不生效（#227 上线时只验了胶囊）</td>
+<td>知识库里还没有</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>247.2</td>
+<td>逐行真点：每一行点了两栏同时选中，再点取消；375 与桌面、中英文</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.11 Configuration Testing</a>; <a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>247.3</td>
+<td>线上版本是 6aa290ed5；首页、定价页、职位页都回 200</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.3 Installation Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>244.1</td>
+<td>先查：核对那一步求职信文件是不是还没写出，预览为什么报失败</td>
+<td>知识库里还没有</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>244.2</td>
+<td>改写一轮的时间线记录：求职信栏从加载到成稿之间不出现「预览失败」</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>244.3</td>
+<td>线上版本是 6aa290ed5；首页、定价页、职位页都回 200</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.3 Installation Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>243.1</td>
+<td>先写测试：改写已开始的岗，再点改写不要确认、不预扣</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>243.2</td>
+<td>线上版本是 6aa290ed5；首页、定价页、职位页都回 200</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.3 Installation Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>242.1</td>
+<td>基础简历投递点发送：确认框出现的那一拍正文里就有联系方式那一段，之后高度不变；375 与桌面</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>242.2</td>
+<td>线上版本是 6aa290ed5；首页、定价页、职位页都回 200</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.3 Installation Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>235.1</td>
+<td>先写测试：归纳那条路上，在读 Cloud、刚读完 AI 的人，归纳后的技能栏里有云和 AI 的项；4 条新用例先红后绿，三次变异探针对得上，相关 20 个测试文件 232 条全过</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>235.2</td>
+<td>筛行那条路也认缩写：刚读完 Artificial Intelligence 的人，AI / ML 行不被筛掉</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>235.3</td>
+<td>真改写一次那个用户支持岗：技能栏里有 Cloud 和 AI</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.3 System Testing</a>; <a href="../programming/swebok/software-testing/1-software-testing-fundamentals.html">SWEBOK, Software Testing Fundamentals: 1.2.15 Offline vs. Online Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>235.4</td>
+<td>线上版本是 6aa290ed5；首页、定价页、职位页都回 200</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.3 Installation Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>241.1</td>
+<td>对照屏上没有「补充经历」的钮，胶囊点了不开侧栏、没有死钮；「修改」照常能用；375 与桌面、中英文截图</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.11 Configuration Testing</a>; <a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>241.2</td>
+<td>线上版本是 6aa290ed5；首页、定价页、职位页都回 200</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.3 Installation Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>227.1</td>
+<td>页面上虚线、灰块、白底胶囊的元素数是 0；屏一出来就是一种样式，分数回来后不再变样</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>227.2</td>
+<td>逐个点 8 枚胶囊、8 种求职信高亮、8 个职位描述标记：24 个全部能选中、能取消，没有被别的元素挡住</td>
+<td><a href="../ui-ux/fluent-2/components-react/6-40-tag.html">Fluent 2, Tag: Interaction tag</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>227.3</td>
+<td>时间线记录：空白，然后等待框，然后全部内容同一时刻出现，只变一次</td>
+<td><a href="../ui-ux/fluent-2/components-react/6-34-skeleton.html">Fluent 2, Skeleton: Staggered loading</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>227.4</td>
+<td>桌面中文、桌面英文、375 中文三种屏看过，375 下胶囊不溢出；类型检查 0 错、规范检查 0 错、相关 7 个测试文件 82 条全过</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.11 Configuration Testing</a>; <a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>227.5</td>
+<td>线上版本是 b50423980；首页、定价页、职位页都回 200</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.3 Installation Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>227.6</td>
+<td>375 英文；「补充经历」侧栏里的胶囊逐个点；真改写一轮（见 #220）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.3 System Testing</a>; <a href="../programming/swebok/software-testing/1-software-testing-fundamentals.html">SWEBOK, Software Testing Fundamentals: 1.2.15 Offline vs. Online Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>224.1</td>
+<td>逐个点每一种胶囊、高亮、标记：能选中、能取消（原先白底和虚线的胶囊不是按钮，随 #227 都改成了按钮）</td>
+<td><a href="../ui-ux/fluent-2/components-react/6-40-tag.html">Fluent 2, Tag: Interaction tag</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>224.2</td>
+<td>线上版本是 b50423980；首页、定价页、职位页都回 200</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.3 Installation Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>232.1</td>
+<td>规矩第 5 条已照此改写</td>
+<td>知识库里还没有</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>221.1</td>
+<td>时间线记录（打开已有草稿、重放改写跑完那一刻）：屏第一次出现时简历栏和求职信栏各一个加载、职位描述有正文；之后所有变化落在同一个时刻，此后不再变。子代理跑过，主会话重跑结果一致</td>
+<td><a href="../ui-ux/fluent-2/components-react/6-34-skeleton.html">Fluent 2, Skeleton: Staggered loading</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>221.2</td>
+<td>375 与 1500、中英文四种屏，等待时与到齐后各截一张，共 8 张</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.11 Configuration Testing</a>; <a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>221.3</td>
+<td>类型检查 0 错、规范检查 0 错、相关 8 个测试文件 87 条全过；到齐判定的测试先红后绿</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>221.4</td>
+<td>线上版本是 2fd321200；首页、定价页、职位页都回 200</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.3 Installation Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>221.5</td>
+<td>文件版本变了之后的重画（用户改一处、补充经历替换成功）：各块只变一次（见 #220）</td>
+<td><a href="../ui-ux/fluent-2/components-react/6-34-skeleton.html">Fluent 2, Skeleton: Staggered loading</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>221.6</td>
+<td>真改写一轮，从进度框到对照屏只变一次（见 #220）</td>
+<td><a href="../ui-ux/fluent-2/components-react/6-34-skeleton.html">Fluent 2, Skeleton: Staggered loading</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>222.1</td>
+<td>先写测试（用那 7 行真数据）：新增三条先红后绿；Cloud 行留着，Web &amp; Backend 仍被删，很早的学历救不回任何一行</td>
+<td><a href="../programming/swebok/software-requirements/4-requirements-specification.html">SWEBOK, Requirements Specification: Test Driven Development (TDD)</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>222.2</td>
+<td>两次变异探针：去掉新理由、去掉两年的限制，对应的用例变红</td>
+<td><a href="../programming/swebok/software-testing/4-test-related-measures.html">SWEBOK, Test-Related Measures: 4.2.1 Fault Injection</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>222.3</td>
+<td>类型检查 0 错、规范检查 0 错；到上限的那个文件从 1000 行降到 941 行；主会话重跑相关测试全过</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>222.4</td>
+<td>线上版本是 8afed5660；首页、定价页、职位页都回 200</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.3 Installation Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>222.5</td>
+<td>真改写一次：技能栏里有 Cloud 那一行（见 #220）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.3 System Testing</a>; <a href="../programming/swebok/software-testing/1-software-testing-fundamentals.html">SWEBOK, Software Testing Fundamentals: 1.2.15 Offline vs. Online Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>223.1</td>
+<td>先写测试：改写已开始、PDF 还没有时开在改写屏；没开始的开在选择屏；从升级框进来的不受影响；先红后绿</td>
+<td><a href="../programming/swebok/software-requirements/4-requirements-specification.html">SWEBOK, Requirements Specification: Test Driven Development (TDD)</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>223.2</td>
+<td>本地把起始态回包改成「已开始、没有 PDF」再打开：不出选择框，出的是对照屏</td>
+<td><a href="../ui-ux/hax-toolkit/guidelines-for-human-ai-interaction/over-time/1-4-1-remember-recent-interactions.html">HAX Toolkit, G12: Remember recent interactions</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>223.3</td>
+<td>本地把两格都改成假再打开：出选择框</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>223.4</td>
+<td>线上版本是 8afed5660；首页、定价页、职位页都回 200</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.3 Installation Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>223.5</td>
+<td>真的改写到一半的岗再开：直接进改写屏并接着跑；375 与英文界面（见 #220）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.3 System Testing</a>; <a href="../programming/swebok/software-testing/1-software-testing-fundamentals.html">SWEBOK, Software Testing Fundamentals: 1.2.15 Offline vs. Online Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>225.1</td>
+<td>查 Course Labs 的来历：是档案里的第四个项目，不是改写编出来的</td>
+<td>知识库里还没有</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>225.2</td>
+<td>先写测试：四个项目只有第四个相关，改后四个都在、第四个排第一、其余照原序；先红后绿</td>
+<td><a href="../programming/swebok/software-requirements/4-requirements-specification.html">SWEBOK, Requirements Specification: Test Driven Development (TDD)</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>225.3</td>
+<td>项目全留之后仍能压进两页（页数用替身算）；压页最多把一个项目压到只剩标题，不会整段消失</td>
+<td><a href="../economics-business/job-bank/job-search/1-9-2-write-a-good-resume.html">Job Bank, Write a Good Resume: Limit your resume to two pages</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>225.4</td>
+<td>主会话重跑相关测试全过</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>225.5</td>
+<td>线上版本是 8afed5660；首页、定价页、职位页都回 200</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.3 Installation Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>225.6</td>
+<td>真改写一次那个用户支持岗：Projects 里有 Offer2PR（见 #220）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.3 System Testing</a>; <a href="../programming/swebok/software-testing/1-software-testing-fundamentals.html">SWEBOK, Software Testing Fundamentals: 1.2.15 Offline vs. Online Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>218.1</td>
+<td>先写的测试改前红（带分数的结果落了两次），改后绿</td>
+<td><a href="../programming/swebok/software-requirements/4-requirements-specification.html">SWEBOK, Requirements Specification: Test Driven Development (TDD)</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>218.2</td>
+<td>不花模型钱重放改写跑完那一刻：求职信文件原先取 2 个版本，改后取 1 个</td>
+<td><a href="../programming/swebok/software-testing/3-test-techniques.html">SWEBOK, Test Techniques: 3.5 Usage-Based Techniques</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>218.3</td>
+<td>真改写一次（见 #220）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.3 System Testing</a>; <a href="../programming/swebok/software-testing/1-software-testing-fundamentals.html">SWEBOK, Software Testing Fundamentals: 1.2.15 Offline vs. Online Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>203.1</td>
+<td>先改测试的期望跑出红，再改代码变绿</td>
+<td><a href="../programming/swebok/software-requirements/4-requirements-specification.html">SWEBOK, Requirements Specification: Test Driven Development (TDD)</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>203.2</td>
+<td>查库：那个岗的经验判的是「相近」，新规则下是传统排法</td>
+<td><a href="../economics-business/job-bank/job-search/1-5-1-traditional-template.html">Job Bank, Traditional Template: 1.5.1 Traditional Template</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>203.3</td>
+<td>真改写一次，看 PDF 里各节的先后（见 #220）</td>
+<td><a href="../economics-business/job-bank/job-search/1-5-1-traditional-template.html">Job Bank, Traditional Template: 1.5.1 Traditional Template</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>202.1</td>
+<td>桌面拖放、手机 375 点选、中英文：传完进下一屏，网址不变</td>
+<td><a href="../ui-ux/wcag-2-2/operable/input-modalities.html">WCAG 2.2, Input Modalities: 2.5.7 Dragging Movements</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>202.2</td>
+<td>投递页的两条测试改成新的形，都过</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>201.1</td>
+<td>真改写两次（投递 2606、2607），逐行读过</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.3 System Testing</a>; <a href="../programming/swebok/software-testing/1-software-testing-fundamentals.html">SWEBOK, Software Testing Fundamentals: 1.2.15 Offline vs. Online Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>201.2</td>
+<td>求职信的 24 条测试全过</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>201.3</td>
+<td>真改写一次，学历行不重复列培训名（见 #220）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.3 System Testing</a>; <a href="../programming/swebok/software-testing/1-software-testing-fundamentals.html">SWEBOK, Software Testing Fundamentals: 1.2.15 Offline vs. Online Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>200.1</td>
+<td>手机与桌面、中英文四种屏：待补充的要求在三处是同一种样式（比的是计算后的样式）</td>
+<td><a href="../ui-ux/wcag-2-2/understandable/predictable.html">WCAG 2.2, Predictable: 3.2.4 Consistent Identification</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>200.2</td>
+<td>先说 6 号再说 4 号：卡片 4 在前、6 在后；真点「替换」三次，都存下了</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>200.3</td>
+<td>接管后相关测试全过</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>200.4</td>
+<td>三个埋点进了库（见 #220）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>199.1</td>
+<td>假识别器 6 项（点一下再点一下、按住松开、识别开始前松开、松开没送到、不回结束、键盘）：修前 4 项不过，修后 6 项全过</td>
+<td><a href="../ui-ux/fluent-2/components-react/6-6-button.html">Fluent 2, Button: Toggle button</a>; <a href="../ui-ux/wcag-2-2/operable/keyboard-accessible.html">WCAG 2.2, Keyboard Accessible: 2.1.1 Keyboard</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>199.2</td>
+<td>停下后马上再按住：接着听（截图时发现的问题，已修）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>199.3</td>
+<td>375 与 1280、中英文四种屏、三种状态截图；网址不变</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.11 Configuration Testing</a>; <a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>199.4</td>
+<td>类型检查 0 错、规范检查 0 错、相关 70 条测试全过</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>199.5</td>
+<td>线上版本是 cd6f57196；首页、定价页、职位页都回 200</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.3 Installation Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>199.6</td>
+<td>对着真麦克风说一句（见 #220）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.3 System Testing</a>; <a href="../programming/swebok/software-testing/1-software-testing-fundamentals.html">SWEBOK, Software Testing Fundamentals: 1.2.15 Offline vs. Online Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>217.1</td>
+<td>按这条规矩推的第一笔 cd6f57196：提交说明写了编号，也写了没测的地方</td>
+<td>知识库里还没有</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>216.1</td>
+<td>本地预览：顶栏 Offer2PR 排在 Blog 后面</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>216.2</td>
+<td>本地预览：菜单只有 Overview 和 2026-11-29</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>216.3</td>
+<td>生成的页面：行数与源文件一致，没有残留星号</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>204.1</td>
+<td>工作区类型检查：0 错</td>
+<td>知识库里还没有</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>204.2</td>
+<td>词表闸只管一级目录名，现有 13 个子目录都没登记，同例；规范检查 0 错</td>
+<td>知识库里还没有</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>198.1</td>
+<td>规矩写在 Overview 页</td>
+<td>知识库里还没有</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>197.1</td>
+<td>三个会话各回一份交接，都写明已停、没提交、没推</td>
+<td>知识库里还没有</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>197.2</td>
+<td>接管时的基线：类型检查 0 错；改动的 68 个文件规范检查 0 错；相关 173 条测试全过</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>197.3</td>
+<td>本地已提交的内容与线上逐字相同（树无差别）</td>
+<td>知识库里还没有</td>
+<td>完成</td>
+</tr>
+</tbody>
+</table>
+<h2 id="功能">功能</h2>
+<p>功能的编号与它回应的问题相同。故事点是按工作量和不确定性估的相对大小，只用 1、2、3、5、8 这几个数。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>功能</th>
+<th>故事点</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>239</td>
+<td>学历那一行只写对得上这条要求的最高或最近一段（写哪一段等 Frank 定）</td>
+<td>2</td>
+<td>知识库里还没有</td>
+<td>已上线 6aa290ed5</td>
+</tr>
+<tr>
+<td>246</td>
+<td>求职信 PDF 的列表行与对照屏职位描述的要点行，折行后与第一行符号后面的字对齐（悬挂缩进）</td>
+<td>2</td>
+<td>知识库里还没有</td>
+<td>已上线 6aa290ed5</td>
+</tr>
+<tr>
+<td>240</td>
+<td>信里回应要求的列表写成要点：去掉主语，以动词开头，一行不超过两行字（Frank 直接定的写法）</td>
+<td>3</td>
+<td><a href="../economics-business/job-bank/job-search/1-5-1-3-work-experience.html">Job Bank, Work Experience: Strong action verb</a>; <a href="../economics-business/job-bank/job-search/1-5-2-4-skills.html">Job Bank, Skills: Five to seven bullets</a></td>
+<td>已上线 6aa290ed5</td>
+</tr>
+<tr>
+<td>238</td>
+<td>信里回应同一条要求的行用帖子里那条要求的序号，不另起新号</td>
+<td>2</td>
+<td>知识库里还没有</td>
+<td>已上线 6aa290ed5</td>
+</tr>
+<tr>
+<td>233</td>
+<td>信里每条技能要求都有一行，序号连续</td>
+<td>3</td>
+<td>知识库里还没有</td>
+<td>已上线 6aa290ed5</td>
+</tr>
+<tr>
+<td>230</td>
+<td>额度判定也认「改写已经开始」</td>
+<td>2</td>
+<td>知识库里还没有</td>
+<td>已上线 6aa290ed5</td>
+</tr>
+<tr>
+<td>245</td>
+<td>结尾段不重复列表的引子；同一条要求只写一行</td>
+<td>2</td>
+<td>知识库里还没有</td>
+<td>已上线 6aa290ed5</td>
+</tr>
+<tr>
+<td>231</td>
+<td>开框那一小段也有内容可看，不出空白</td>
+<td>2</td>
+<td><a href="../ui-ux/fluent-2/components-react/6-37-spinner.html">Fluent 2, Spinner: Spinner</a></td>
+<td>已上线 6aa290ed5</td>
+</tr>
+<tr>
+<td>247</td>
+<td>求职信栏的每一行都能点：点了选中这一条要求（两栏同时标出），再点一次或点空白处取消</td>
+<td>2</td>
+<td>知识库里还没有</td>
+<td>已上线 6aa290ed5</td>
+</tr>
+<tr>
+<td>244</td>
+<td>先查原因；核对还没完时求职信栏不出「预览失败」</td>
+<td>2</td>
+<td>知识库里还没有</td>
+<td>已上线 6aa290ed5</td>
+</tr>
+<tr>
+<td>243</td>
+<td>这一岗改写已经开始或已有改写稿时，再点改写不弹扣额度的确认（与 #230 一起做）</td>
+<td>1</td>
+<td>知识库里还没有</td>
+<td>已上线 6aa290ed5</td>
+</tr>
+<tr>
+<td>242</td>
+<td>信末那一段在确认框打开之前取好，框一出来就是全文</td>
+<td>1</td>
+<td><a href="../ui-ux/fluent-2/components-react/6-37-spinner.html">Fluent 2, Spinner: Spinner</a></td>
+<td>已上线 6aa290ed5</td>
+</tr>
+<tr>
+<td>235</td>
+<td>与在读或最近读完的专业对得上的技能，在「按本岗归纳」那条路上也保留；缩写与全称算同一个（AI 与 Artificial Intelligence）</td>
+<td>3</td>
+<td>知识库里还没有</td>
+<td>已上线 6aa290ed5</td>
+</tr>
+<tr>
+<td>241</td>
+<td>「补充经历」整个入口先去掉，用户改内容走现有的「修改」（Frank 11-29 深夜改定「补充经历 先去掉，点 修改 用户也能修改」；代码留着，对话式 #234 做完再开）</td>
+<td>1</td>
+<td>知识库里还没有</td>
+<td>已上线 6aa290ed5</td>
+</tr>
+<tr>
+<td>227</td>
+<td>对照屏上各条要求的行、胶囊、标记用同一种样式，不分虚线和灰色，也不为分类再算一遍；每一枚胶囊都能点</td>
+<td>3</td>
+<td>知识库里还没有</td>
+<td>已上线 b50423980</td>
+</tr>
+<tr>
+<td>224</td>
+<td>对照屏上每一种胶囊、求职信高亮、职位描述标记都能点</td>
+<td>1</td>
+<td><a href="../ui-ux/fluent-2/components-react/6-40-tag.html">Fluent 2, Tag: Interaction tag</a></td>
+<td>已上线 b50423980</td>
+</tr>
+<tr>
+<td>232</td>
+<td>来源闸只拦一类：新界面和新的写法规则来源没齐不许上线；修缺陷、Frank 直接定了做法的可以上线；测试方法类的来源集中补</td>
+<td>1</td>
+<td>知识库里还没有</td>
+<td>已关闭</td>
+</tr>
+<tr>
+<td>221</td>
+<td>对照屏一次到位：分数、简历、求职信没到齐之前，一直显示改写进行中的那个三栏框；到齐后一次换成对照屏</td>
+<td>5</td>
+<td><a href="../ui-ux/fluent-2/components-react/6-34-skeleton.html">Fluent 2, Skeleton: Staggered loading</a>; <a href="../ui-ux/fluent-2/components-react/6-37-spinner.html">Fluent 2, Spinner: Layout</a></td>
+<td>已上线 2fd321200</td>
+</tr>
+<tr>
+<td>222</td>
+<td>改写筛技能栏时，与在读或最近读完的专业对得上的那一行不筛掉</td>
+<td>3</td>
+<td>知识库里还没有</td>
+<td>已上线 8afed5660</td>
+</tr>
+<tr>
+<td>223</td>
+<td>这一岗的要求清单一存下就算改写已开始，再开投递框直接进改写屏，从缺的那一步接着跑</td>
+<td>3</td>
+<td><a href="../ui-ux/hax-toolkit/guidelines-for-human-ai-interaction/over-time/1-4-1-remember-recent-interactions.html">HAX Toolkit, G12: Remember recent interactions</a></td>
+<td>已上线 8afed5660</td>
+</tr>
+<tr>
+<td>225</td>
+<td>改写时项目一段都不删、文字不动，只调先后：与本岗相关的排前面，其余照原来的先后跟在后面</td>
+<td>3</td>
+<td><a href="../ui-ux/fluent-2/working-with-ai/3-2-types-of-ai-harm.html">Fluent 2, Types of AI Harm: Incomplete</a>; <a href="../economics-business/job-bank/job-search/1-9-2-write-a-good-resume.html">Job Bank, Write a Good Resume: Tailor your resume</a></td>
+<td>已上线 8afed5660</td>
+</tr>
+<tr>
+<td>218</td>
+<td>改写跑完时求职信只画一遍</td>
+<td>2</td>
+<td>知识库里还没有</td>
+<td>已上线 cd6f57196</td>
+</tr>
+<tr>
+<td>203</td>
+<td>简历排法按岗自动选：只有经验判「没有」、且有在读或刚读完的学历，才把教育排前面；判「相近」的照传统排法</td>
+<td>3</td>
+<td><a href="../economics-business/job-bank/job-search/1-5-1-traditional-template.html">Job Bank, Traditional Template: 1.5.1 Traditional Template</a>; <a href="../economics-business/job-bank/job-search/1-5-2-3-education.html">Job Bank, Youth Template Education: Education</a></td>
+<td>已上线 cd6f57196</td>
+</tr>
+<tr>
+<td>202</td>
+<td>「先准备一份简历」改用通用的拖放大框</td>
+<td>3</td>
+<td>知识库里还没有</td>
+<td>已上线 cd6f57196</td>
+</tr>
+<tr>
+<td>201</td>
+<td>求职信：培训进列表；在读的排最前；学历只说一遍；过去的职位用过去时；一门课回应几条要求时并成一行</td>
+<td>5</td>
+<td><a href="../economics-business/job-bank/job-search/1-5-1-4-education.html">Job Bank, Education: Professional training, abroad study programs and workshops</a>; <a href="../economics-business/job-bank/job-search/1-9-2-write-a-good-resume.html">Job Bank, Write a Good Resume: Limit your resume to two pages</a></td>
+<td>已上线 cd6f57196</td>
+</tr>
+<tr>
+<td>200</td>
+<td>确认步的胶囊与上一步同形；卡片按要求的序号排；加三个埋点</td>
+<td>2</td>
+<td><a href="../ui-ux/wcag-2-2/understandable/predictable.html">WCAG 2.2, Predictable: 3.2.4 Consistent Identification</a></td>
+<td>已上线 cd6f57196</td>
+</tr>
+<tr>
+<td>199</td>
+<td>「按住说话」随时停得下来：短按算点一下，再点一下结束；在听时再按算结束；松开早于识别真正开始也算数；浏览器 1.5 秒没回应就强行停</td>
+<td>3</td>
+<td><a href="../ui-ux/fluent-2/components-react/6-6-button.html">Fluent 2, Button: Toggle button</a>; <a href="../ui-ux/wcag-2-2/operable/keyboard-accessible.html">WCAG 2.2, Keyboard Accessible: 2.1.1 Keyboard</a></td>
+<td>已上线 cd6f57196</td>
+</tr>
+<tr>
+<td>217</td>
+<td>测试跑过的直接推，不逐次再问</td>
+<td>1</td>
+<td>知识库里还没有</td>
+<td>已关闭</td>
+</tr>
+<tr>
+<td>216</td>
+<td>开发日记放进知识库：顶栏 Blog 后面的 Offer2PR 一栏；Overview 放正在处理的，按天的页面放历史记录；问题、功能、测试分开，来源指向知识库页面</td>
+<td>5</td>
+<td><a href="../programming/swebok/software-requirements/7-practical-considerations.html">SWEBOK, Practical Considerations: Requirements Tracing</a></td>
+<td>已关闭</td>
+</tr>
+<tr>
+<td>204</td>
+<td>复核这两处（不用改）</td>
+<td>1</td>
+<td>知识库里还没有</td>
+<td>已关闭</td>
+</tr>
+<tr>
+<td>198</td>
+<td>四条做法写成日记的规矩：测试跑过的才推；提出的问题当场编号；测试跑过才算完成；还有不用等 Frank 的就接着做</td>
+<td>1</td>
+<td>知识库里还没有</td>
+<td>已关闭</td>
+</tr>
+<tr>
+<td>197</td>
+<td>改动、提交、推送只由主会话一处做；其他会话停下并交接</td>
+<td>2</td>
+<td>知识库里还没有</td>
+<td>已关闭</td>
+</tr>
+</tbody>
+</table>
+<h2 id="问题">问题</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>问题</th>
+<th>提出</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>239</td>
+<td>求职信的学历那一行太长：在读的、读完的、本科三段学历全写进了一句</td>
+<td>Frank 11-29 深夜截图「教育有必要写这么多吗」；那一行写了在读 Cloud Development and Operations、读完的 Artificial Intelligence Software Development 研究生证书、本科三段</td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>246</td>
+<td>带符号的行折到第二行时顶到了最左边，没有和第一行的字对齐（求职信列表的「- 」行、职位描述的「• 」行）</td>
+<td>Frank 11-29 深夜两张截图「这个上下对其是不是也改一下」</td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>240</td>
+<td>求职信列表各行太长，每行都以 I 开头写成整句</td>
+<td>Frank 11-29 深夜截图「这部分是不是简介一些，把主语去掉，改成 bullets」</td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>238</td>
+<td>求职信列表里，帖子的 3 号要求（成本效益与投资回报分析）没有按 3 号写，被写成了排在最后的 10 号「Cost-benefit analysis」</td>
+<td>Frank 11-29 深夜截图（Analyst, Information Technology 岗）「第三点被 第 10 点 替换了」；右栏 3 号是 Prepare cost-benefit and return-on-investment analyses，信里是 1、2、4、7、8、9、10</td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>233</td>
+<td>求职信的列表缺 4 号那一行（Web Designer 岗，4 号是 Animation software，信里是 1、2、3、5、6、7、8）；又一例：Analyst, Information Technology 岗的信里没有 5 号（quality assurance）和 6 号</td>
+<td>主会话看 Frank 11-29 深夜的截图；同一岗的「补充经历」侧栏里 4 号 Animation software 在；Frank 11-29 深夜同一张截图「第 5 项 也没有啊」</td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>230</td>
+<td>改写跑到一半的岗，在额度上仍按没生成过算，底栏可能再预扣 1 个</td>
+<td>#223 子代理的交回，11-29：额度的几个判定仍只看有没有改写稿</td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>245</td>
+<td>求职信里「ask for」出现两次（列表前「Your posting asks for:」，结尾段又写「For the experience you ask for」）；同一封里成本效益那条要求还写了两行（Return-on-investment analysis 与 Cost-benefit analysis）</td>
+<td>Frank 11-29 深夜截图「这个有两个 ask for」</td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>231</td>
+<td>开投递框后约 1.5 秒弹框正文是空白，之后才出等待的三栏框</td>
+<td>#221 子代理的交回，11-29：取现状的那一小段外层没有任何加载</td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>247</td>
+<td>对照屏求职信栏里点列表的行没有反应：点了不选中，已经选中的那一条也取消不了</td>
+<td>Frank 11-29 深夜截图（Land Survey Technologist 岗，6 号是选中的）「求职信 这部分点 没效果 没法 focus 没法取消」</td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>244</td>
+<td>改写到「正在逐条核对」那一步时，求职信栏写「预览失败 打开」</td>
+<td>Frank 11-29 深夜截图「这个为什么会预览失败」</td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>243</td>
+<td>已经进过改写的岗，回到选择屏再点「按职位改写」，又弹「将消耗 1 个改写额度」</td>
+<td>Frank 11-29 深夜截图「从改写过来的，再点回去 就不要在弹这个 改写额度了」；与 #230 是同一处判定（只看有没有改写稿，不认改写已经开始）</td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>242</td>
+<td>基础简历投递点「发送投递」，邮件确认框先出一个短的，随后又变成带联系方式那一段的，看着像弹了两次</td>
+<td>Frank 11-29 深夜两张截图「点发送的时候怎么弹两次」；主会话查代码：信末那一段是确认框打开之后才去取的，取到后框长高一次</td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>235</td>
+<td>#222 上线后，用户支持岗的改写稿技能栏仍然只有 Networking、Databases、Languages 三行，没有 Cloud 和 AI</td>
+<td>Frank 11-29 深夜截图「这个 skills 应该把我的 Cloud 和 AI 相关的能力加进去吧」；主会话查代码：技能栏有两条路，#222 只改了「筛行」那条，「按本岗归纳」那条（模型重新分组）没套这条规则；另外「AI / ML」与「Artificial Intelligence」只按整词比，缩写对不上</td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>241</td>
+<td>「补充经历」里按住说话识别出来的字很差（中英文混着说，出来的是「Yes for Messenger我开放了很多相关的这种讯息系统爸爸的也有这个person」）</td>
+<td>Frank 11-29 深夜截图「语音识别这个质量很差，要不这个语音这个先改成打字的吧，或者用户自己用自己的手机语音输入，把格式给加上」</td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>227</td>
+<td>没对上的行分虚线和灰色两种，用户分不清；而且屏出来之后样式还要再变一次</td>
+<td>Frank 11-29 截图「这个要不都用一样的样式吧 不要分虚线和灰色了」「因为你觉得完整的有可能用户觉得还是需要补充」「不要分虚线和灰色的了，不用再算一遍了」</td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>224</td>
+<td>对照屏上的胶囊和高亮点了没反应</td>
+<td>Frank 11-29 两张截图「这里面为什么都点不了现在」</td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>232</td>
+<td>来源没补齐的功能能不能上线，没有规矩；日记里原先写的「先补知识库再做功能」和当天实际做的不符</td>
+<td>Frank 11-29「来源你没补齐 需要先补来源吗」「知识库 没补完是不是 不能上线」「只拦新界面和新规则」</td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>221</td>
+<td>对照屏出现之后还要变三四次：先是分数卡写加载中、简历栏空着，接着分数和胶囊到，再是求职信，最后是简历</td>
+<td>Frank 11-29「整个页面还是会变三次」「可以一次性全出来 没问题吧」「之前不是有个假的统一的处理中的框吗？用那个不好吗」「现在是这样一段一段往出跳」</td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>222</td>
+<td>改写稿把「Cloud &amp; DevOps」那一行技能筛掉了，而学历第一条写的是在读云专业</td>
+<td>Frank 11-29「我这个 skills Cloud 是不是要单独列一下」「可以，保留」；查库：投递 2614 档案里技能 7 行、改写稿 5 行</td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>223</td>
+<td>改写已经开始的岗，再点一次又弹「选择投递方式」</td>
+<td>Frank 11-29 截图「同一个职位 点过 职位改写 再点第二次 应该直接弹正在改写的页面吧，不应该在弹这个框吧」</td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>225</td>
+<td>改写稿的 Projects 只剩 Course Labs 一个，档案里另外三个项目（含 Offer2PR）被整段删了</td>
+<td>Frank 11-29 截图「projects 是不是别用我的 lab 做为 projects 吧」；查库：档案里有四个项目，投递 2616 只留了 Course Labs；主会话提「只调先后、不整段删」，Frank「可以」</td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>218</td>
+<td>改写跑完那一刻，求职信那一栏画了两遍</td>
+<td>Frank 11-29 截图「这部分怎么现在会刷两次」「用户会看到刷两次」</td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>203</td>
+<td>有八年相关经历的人，工作经历被排到了第 2 页</td>
+<td>11-29 功能清单第 17、18 条；Frank 11-29「或者是自动变」；交接：投递 2608</td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>202</td>
+<td>投递框「先准备一份简历」那一步用的是自己的小上传控件</td>
+<td>Frank 11-29，关于投递框里的上传框</td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>201</td>
+<td>求职信没把培训写进列表、学历说了两遍、过去的职位用了现在时</td>
+<td>11-29 功能清单第 13 到 16 条，出自知识库里 Job Bank 的简历写法</td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>200</td>
+<td>「补充经历」确认步里同一条要求有两种样式，卡片也不按要求的序号排</td>
+<td>Frank 11-29「这个为什么两种样式」「这个用户 补充经历的 顺序是什么」</td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>199</td>
+<td>「按住说话」点一下之后一直是红的，停不下来</td>
+<td>Frank 11-29 线上实测「这个点开结束不了了」</td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>217</td>
+<td>每次推送都要另等一句同意</td>
+<td>主会话问；Frank 11-29「验收过就推」</td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>216</td>
+<td>要求和状态只留在各会话的对话里，和仓库外的一个文件里</td>
+<td>Frank 11-29「做一个开发日记」「每一项都要有 source 吧」「整份放知识库」「offer2pr 是不是需要单独拿到一级来」「这个放到 Blog 后面吧」「一个 Overview 一个日期就完事了吧」「问题 功能 测试 三个表吧」「source 列是知识库」「Overview 是当前正在处理的内容。2026-11-29 是历史的记录表」「正在进行的表，是不是应该包含问题 功能 和 测试 三部分，每次都只包含这一个问题」「这部分还是改成中文吧」</td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>204</td>
+<td>交接里说工作区有两处类型报错、一个新子目录没进词表</td>
+<td>「求职信弱项标记与修改」会话的交接，11-29</td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>198</td>
+<td>弄一半就推上线；提了新问题旧的就忘；没测就说结束；每次回复都剩一堆没弄</td>
+<td>Frank 11-29「现在开发过程总是弄一半，然后就要推上线」「后面提了一个新问题，前面提的问题就忘了」「很多功能都是做一半就说结束了，我说测了吗？回答没测」「每次回复都是，还剩一堆没弄的就停了」</td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>197</td>
+<td>三个会话同时改同一批文件，各自留着没提交的改动</td>
+<td>Frank 11-29「你告诉他们都停，你来全部接管。」</td>
+<td>已解决</td>
+</tr>
+</tbody>
+</table>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-12-03 14:35:26-05:00">12/03/2026 14:35:26</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>
