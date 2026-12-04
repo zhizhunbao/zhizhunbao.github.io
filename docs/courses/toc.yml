@@ -14,10 +14,6 @@ items:
 - name: "CST8915 Quiz 3: Container Orchestration I and II"
   href: cst8915-quiz-3.md
 - name: "CST8915 Quiz 4: Backing Services"
-  items:
-  - name: "Quiz Tree"
-    href: cst8915-quiz-4.md
-  - name: "Questions"
-    href: cst8915-quiz-4-questions.md
+  href: cst8915-quiz-4.md
 - name: "CST8916 Quiz 4: Stream Analytics"
   href: cst8916-quiz-4.md
