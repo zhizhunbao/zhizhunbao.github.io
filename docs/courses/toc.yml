@@ -5,6 +5,8 @@ items:
   href: cst8913-oral-exam.md
 - name: "CST8913 Oral Exam: MapleCare Questions"
   href: cst8913-oral-exam-questions.md
+- name: "CST8912 Lab 8: Tags, Azure Policy and Resource Locks"
+  href: cst8912-lab-8.md
 - name: "CST8914 Accessible by Design"
   href: cst8914.md
 - name: "CST8914 Oral Exam Practice"
@@ -12,8 +14,10 @@ items:
 - name: "CST8915 Quiz 3: Container Orchestration I and II"
   href: cst8915-quiz-3.md
 - name: "CST8915 Quiz 4: Backing Services"
-  href: cst8915-quiz-4.md
-- name: "CST8915 Quiz 4: Questions"
-  href: cst8915-quiz-4-questions.md
+  items:
+  - name: "Quiz Tree"
+    href: cst8915-quiz-4.md
+  - name: "Questions"
+    href: cst8915-quiz-4-questions.md
 - name: "CST8916 Quiz 4: Stream Analytics"
   href: cst8916-quiz-4.md
