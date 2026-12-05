@@ -110,7 +110,7 @@ function content() {
     if (first === 'Week' && t.rows[0]?.cells.length === 4) t.classList.add('kb-coverage')
     // dated tables (Market timelines and news: Date | ...): the date never wraps
     if (first === 'Date') t.classList.add('kb-dated')
-    // status tables (the Offer2PR diary: ... | 状态): the short first and last columns never wrap (未完成 broke after 未完)
+    // status tables (the Offer2PR diary: ... | 状态): the first column never wraps; the last keeps a minimum width so a short status stays on one line (未完成 broke after 未完) and a long one wraps (kb.css)
     if (t.querySelector('th:last-child')?.textContent.trim() === '状态') t.classList.add('kb-status')
     const wrap = el('div', { class: 'table-wrapper' })
     t.replaceWith(wrap)

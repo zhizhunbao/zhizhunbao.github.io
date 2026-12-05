@@ -192,8 +192,12 @@ body { line-height: 1.75; }
 .content table.kb-terms td mjx-container.kb-wide[display="true"] { display: block; }
 .content table.kb-terms td:nth-child(4) { font-size: 13px; color: var(--theme-text-subtle); }
 
-/* Status tables (the Offer2PR diary, last header 状态): the label and status columns stay on one line */
-.content table.kb-status th, .content table.kb-status td:first-child, .content table.kb-status td:last-child { white-space: nowrap; }
+/* Status tables (the Offer2PR diary, last header 状态): the label column stays on one line. The status column wraps (a long
+   status on one line took the whole width and squeezed the content column) but keeps room for a short status on one line
+   (未完成 broke after 未完); the source column keeps a readable width. */
+.content table.kb-status th, .content table.kb-status td:first-child { white-space: nowrap; }
+.content table.kb-status td:last-child { min-width: 8em; }
+.content table.kb-status td:nth-last-child(2) { min-width: 11em; }
 
 /* Coverage tables (Week | Group | Terms in the course | Source): same widths in every course table */
 .content table.kb-coverage { table-layout: fixed; }
