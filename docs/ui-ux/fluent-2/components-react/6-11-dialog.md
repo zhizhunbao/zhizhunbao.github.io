@@ -1,6 +1,6 @@
 ---
 title: "6.11 Dialog"
-description: "Fluent 2, 6.11 Dialog: 9 terms."
+description: "Fluent 2, 6.11 Dialog: 14 terms."
 ms.date: 2026-11-06
 ---
 
@@ -19,6 +19,11 @@ ms.date: 2026-11-06
 | **Header**<br>标题栏 | (context) "A header, which can contain **a title** and **a dismiss icon**" | （语境）标题栏，可以包含**标题**和**关闭图标** | [Microsoft, n.d., "Dialog", Layout](https://fluent2.microsoft.design/components/web/react/core/dialog/usage#:~:text=A%20header%2C%20which%20can%20contain%20a) |
 | **Body**<br>正文 | (context) "Use the body content area for **additional info or instructions**, if needed. Don’t **restate the title** in the body." | （语境）需要时用正文区放**补充信息或说明**。不要在正文里**重复标题**。 | [Microsoft, n.d., "Dialog", Content](https://fluent2.microsoft.design/components/web/react/core/dialog/usage#:~:text=Use%20the%20body%20content%20area%20for) |
 | **Footer**<br>底部 | (context) "**Optional footer**, which can contain **up to three actions**." | （语境）**可选的底部**，最多可以放**三个操作**。 | [Microsoft, n.d., "Dialog", Layout](https://fluent2.microsoft.design/components/web/react/core/dialog/usage#:~:text=Optional%20footer%2C%20which%20can%20contain%20up) |
+| **Alert use**<br>警告框的用途 | (context) "Alert dialogs are **forceful interruptions**. Use them only in cases of **potential loss**, like unsaved changes or confirming destructive actions." | （语境）警告对话框是**强行打断**。只在**可能造成损失**时使用，比如未保存的改动或确认破坏性操作。 | [Microsoft, n.d., "Dialog", Types](https://fluent2.microsoft.design/components/web/react/core/dialog/usage#:~:text=Alert%20dialogs%20are%20forceful%20interruptions) |
+| **Scrolling**<br>滚动 | (context) "Headers (including dialog title and dismiss icon) and footers (including any button actions) will **remain persistent** at the top and bottom of the dialog container, even on scroll. **Overflow body content will scroll** behind." | （语境）标题栏（含标题与关闭图标）与底部（含按钮）**固定**在对话框的顶端与底端，滚动时也不动；**正文超出的部分在中间滚动**。 | [Microsoft, n.d., "Dialog", Behavior, Scrolling](https://fluent2.microsoft.design/components/web/react/core/dialog/usage#:~:text=will%20remain%20persistent%20at%20the%20top) |
+| **Nesting dialogs**<br>叠框 | (context) "**Don’t nest dialogs.** Selecting an action in a dialog should **move people forward** in their workflow." | （语境）**不要叠对话框**。在对话框里选一个操作，应当让用户在流程里**往前走**。 | [Microsoft, n.d., "Dialog", Accessibility, Nesting dialogs](https://fluent2.microsoft.design/components/web/react/core/dialog/usage#:~:text=Don%E2%80%99t%20nest%20dialogs) |
+| **Title**<br>标题 | (context) "Dialog titles are mandatory and should explain **the main information** in a clear, concise, and specific **statement or question**. … don’t use “Error” as a title. Instead, use an informative statement like, “Your session ended.”" | （语境）对话框必须有标题，用清楚、简洁、具体的**一句陈述或一个问题**说出**主要信息**。……不要用「错误」当标题，要用说明事实的句子，比如「你的会话已结束」。 | [Microsoft, n.d., "Dialog", Content](https://fluent2.microsoft.design/components/web/react/core/dialog/usage#:~:text=Dialog%20titles%20are%20mandatory) |
+| **Button labels**<br>按钮名 | (context) "Write button labels that are **specific responses to the main information in the title**. The title “Delete this file” could have buttons labeled “Delete” and “Cancel.” … **Limit labels to one or two words.**" | （语境）按钮名要**直接回应标题里的主要信息**。标题「删除这个文件」的按钮可以叫「删除」和「取消」。……**按钮名限一到两个词**。 | [Microsoft, n.d., "Dialog", Content](https://fluent2.microsoft.design/components/web/react/core/dialog/usage#:~:text=Write%20button%20labels%20that%20are%20specific) |
 | **Dialog focus**<br>对话框焦点 | (context) "When a dialog is opened, **keyboard focus** should go to **the first interactive element** within the container." | （语境）对话框打开时，**键盘焦点**应移到容器内**第一个可交互的元素**上。 | [Microsoft, n.d., "Dialog", Accessibility](https://fluent2.microsoft.design/components/web/react/core/dialog/usage#:~:text=When%20a%20dialog%20is%20opened%2C%20keyboard) |
 
 ## References
