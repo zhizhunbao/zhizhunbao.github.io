@@ -1,6 +1,6 @@
 ---
 title: "4. LinkedIn"
-description: "Market > LinkedIn: its reports on a timeline, one row per edition, newest first; its post types, with the figures LinkedIn and a third-party report give for each."
+description: "Market > LinkedIn: its reports on a timeline, one row per edition, newest first; its post types, with the figures LinkedIn and a third-party report give for each, and best practices for posting."
 ms.date: 2026-12-06
 ---
 
@@ -42,11 +42,65 @@ ms.date: 2026-12-06
 | 9 | **Polls**<br>投票 | "Run a poll with **up to four options** (max. 30 characters per option) on LinkedIn. Your poll can be open for **one day, three days, one week, or two weeks**." | 在 LinkedIn 上发起投票，**最多四个选项**（每个选项最多 30 个字符）。投票可以开放**一天、三天、一周或两周**。 | (No figure) | [LinkedIn for Nonprofits, n.d., "9. Polls" section](https://nonprofit.linkedin.com/resource-hub/posting/types-of-posts#polls) |
 | 10 | **Reposting Content**<br>转发内容 | "With LinkedIn’s reposting feature, you can **reshare content from other people or Pages**, with the option to **incorporate additional post text of your own**." | 借助 LinkedIn 的转发功能，你可以**转发别人或其他主页的内容**，并可选择**加上你自己的帖子文字**。 | (No figure) | [LinkedIn for Nonprofits, n.d., "10. Reposting content" section](https://nonprofit.linkedin.com/resource-hub/posting/types-of-posts#reposting-content) |
 
+## Best Practices
+
+### 0. General
+
+| # | Practice | Quote | 中文翻译 | Source |
+|---|---|---|---|---|
+| 0.1 | **Frequency**<br>发帖频率 | "**Limit your posts to 2 to 3 times per week**, ensuring they **provide value to your target audience**." | **每周发帖限制在 2 到 3 次**，并确保它们**给你的目标受众带来价值**。 | Third party: [Degraux, 2024, "Posting on LinkedIn: The Basic Principles" section](https://www.linkedin.com/pulse/linkedin-best-practices-optimize-your-posts-according-xavier-degraux-gkfze#:~:text=Limit%20your%20posts%20to) |
+| 0.2 | **Interaction**<br>发后互动 | "**Engage with your post** (comments and reactions) for **a minimum of 15 minutes after its publication**." | **在自己的帖子下互动**（评论和回应），**发布后至少持续 15 分钟**。 | Third party: [Degraux, 2024, "Posting on LinkedIn: The Basic Principles" section](https://www.linkedin.com/pulse/linkedin-best-practices-optimize-your-posts-according-xavier-degraux-gkfze#:~:text=Engage%20with%20your%20post) |
+| 0.3 | **Language**<br>语言 | "Posts published in **a language other than English** have, on average, **10 to 30% less reach**." | 用**英语以外的语言**发布的帖子，平均**触达少 10% 到 30%**。 | Third party: [Degraux, 2024, "Posting on LinkedIn: The Basic Principles" section](https://www.linkedin.com/pulse/linkedin-best-practices-optimize-your-posts-according-xavier-degraux-gkfze#:~:text=Posts%20published%20in%20a) |
+| 0.4 | **Format**<br>格式选择 | "**Choose the format based on your goal**. "Text only" and the classic "text + image(s)" work better **for narratives**, while video or documents work better **for informative or educational posts**." | **按目标选择格式**。「纯文字」和经典的「文字加图」更适合**讲故事**，视频或文档更适合**传递信息或教学的帖子**。 | Third party: [Degraux, 2024, "Posting on LinkedIn: The Basic Principles" section](https://www.linkedin.com/pulse/linkedin-best-practices-optimize-your-posts-according-xavier-degraux-gkfze#:~:text=Choose%20the%20format%20based) |
+| 0.5 | **Format Mix**<br>格式轮换 | "Using **the same format repeatedly** can **reduce the reach of your posts by 30%**." | 反复使用**同一种格式**，可能使**帖子的触达减少 30%**。 | Third party: [Degraux, 2024, "Posting on LinkedIn: The Basic Principles" section](https://www.linkedin.com/pulse/linkedin-best-practices-optimize-your-posts-according-xavier-degraux-gkfze#:~:text=Using%20the%20same%20format) |
+
+### 1. Text-Only Posts
+
+| # | Practice | Quote | 中文翻译 | Source |
+|---|---|---|---|---|
+| 1.1 | **Hook**<br>开头 | "**Make your first sentence engaging**, especially for longer posts that will get **cut off beneath a “read more” line**." | **让第一句话吸引人**，尤其是较长的帖子，它们会**在「查看更多」那一行下面被截断**。 | [LinkedIn for Nonprofits, n.d., "1. Text-only posts" section, "Best practices"](https://nonprofit.linkedin.com/resource-hub/posting/types-of-posts#text-ads) |
+| 1.2 | **Text Blocks**<br>文字块 | "**Avoid big blocks of text**, which can be **cumbersome to read**." | **避免大段文字**，那样**读起来费劲**。 | [LinkedIn for Nonprofits, n.d., "1. Text-only posts" section, "Best practices"](https://nonprofit.linkedin.com/resource-hub/posting/types-of-posts#text-ads) |
+| 1.3 | **Paragraphs**<br>段落 | "Break your texts into **small paragraphs, with a maximum of 4 lines**, to facilitate reading and **boost engagement** (+15%)." | 把文字分成**小段，每段最多 4 行**，便于阅读，并**提升互动**（+15%）。 | Third party: [Degraux, 2024, "Publishing Rich Text-Only Posts on LinkedIn" section](https://www.linkedin.com/pulse/linkedin-best-practices-optimize-your-posts-according-xavier-degraux-gkfze#:~:text=Break%20your%20texts%20into) |
+| 1.4 | **Length**<br>长度 | "The "sweet spot" is **between 1,800 and 2,100 characters**. Below a thousand characters, **the reach is 25% lower**." | 最佳区间是**1,800 到 2,100 个字符**。不到一千个字符，**触达低 25%**。 | Third party: [Degraux, 2024, "Publishing Rich Text-Only Posts on LinkedIn" section](https://www.linkedin.com/pulse/linkedin-best-practices-optimize-your-posts-according-xavier-degraux-gkfze#:~:text=The%20"sweet%20spot"%20is) |
+| 1.5 | **Question**<br>提问 | "**Asking a question at the end of your post** increases its **engagement rate by 20 to 40%**." | **在帖子末尾提一个问题**，会使**互动率提高 20% 到 40%**。 | Third party: [Degraux, 2024, "Publishing Rich Text-Only Posts on LinkedIn" section](https://www.linkedin.com/pulse/linkedin-best-practices-optimize-your-posts-according-xavier-degraux-gkfze#:~:text=Asking%20a%20question%20at) |
+
+### 2. Single-Image Posts
+
+| # | Practice | Quote | 中文翻译 | Source |
+|---|---|---|---|---|
+| 2.1 | **Image Size**<br>图片尺寸 | "The optimum image size is **a minimum of 552 x 276 pixels**, and the maximum image size is **5MB**." | 最佳图片尺寸**至少 552 x 276 像素**，图片最大**5MB**。 | [LinkedIn for Nonprofits, n.d., "2. Single-image posts" section, "Best practices"](https://nonprofit.linkedin.com/resource-hub/posting/types-of-posts#single-image) |
+| 2.2 | **Post Text**<br>配文 | "**Always include text with your image posts** to **provide context and drive action**." | **图片帖一定要配文字**，用来**交代背景、促成行动**。 | [LinkedIn for Nonprofits, n.d., "2. Single-image posts" section, "Best practices"](https://nonprofit.linkedin.com/resource-hub/posting/types-of-posts#single-image) |
+| 2.3 | **Alt Text**<br>替代文字 | "**Add descriptive alt text** to **improve the accessibility** of your posts." | **加上描述性的替代文字**，以**提高帖子的无障碍性**。 | [LinkedIn for Nonprofits, n.d., "2. Single-image posts" section, "Best practices"](https://nonprofit.linkedin.com/resource-hub/posting/types-of-posts#single-image) |
+| 2.4 | **Image Type**<br>图片类型 | "Use **authentic images**, preferably personalized (+45% engagement), or **infographics** (+45 to +50%). Avoid generic stock images, **screenshots** (-15%), and, at all costs, **promotional visuals of your products or services**, which can result in up to 75% less reach." | 使用**真实的图片**，最好是个性化的（互动 +45%），或**信息图**（+45% 到 +50%）。避免通用图库图片、**截图**（-15%），并且无论如何不要用**宣传你产品或服务的图片**，它们可能让触达最多少 75%。 | Third party: [Degraux, 2024, "Anatomy of the Best LinkedIn Posts with Image or Images" section](https://www.linkedin.com/pulse/linkedin-best-practices-optimize-your-posts-according-xavier-degraux-gkfze#:~:text=Use%20authentic%20images%2C%20preferably) |
+| 2.5 | **Orientation**<br>图片方向 | "**Vertical images** are better suited for mobile use on LinkedIn (64% of sessions) and are associated with a higher **click-through rate** (CTR) **by 15%** compared to the average for square visuals and 25% compared to horizontal images." | **竖图**更适合 LinkedIn 上的手机使用（占会话的 64%），与方图的平均水平相比，**点击率**（CTR）**高 15%**，比横图高 25%。 | Third party: [Degraux, 2024, "Anatomy of the Best LinkedIn Posts with Image or Images" section](https://www.linkedin.com/pulse/linkedin-best-practices-optimize-your-posts-according-xavier-degraux-gkfze#:~:text=Vertical%20images%20are%20better) |
+| 2.6 | **Text Length**<br>文字长度 | "The ideal text length for this visual format is **900 to 1,200 characters**. Beyond that, you **lose 10% reach per additional 300 characters**." | 这种图文格式的理想文字长度是**900 到 1,200 个字符**。超出后，**每多 300 个字符，触达少 10%**。 | Third party: [Degraux, 2024, "Anatomy of the Best LinkedIn Posts with Image or Images" section](https://www.linkedin.com/pulse/linkedin-best-practices-optimize-your-posts-according-xavier-degraux-gkfze#:~:text=The%20ideal%20text%20length) |
+| 2.7 | **Sentence Length**<br>句子长度 | "Posts composed of **sentences with fewer than 12 words** perform better (**+20% reach**)." | 由**少于 12 个词的句子**组成的帖子表现更好（**触达 +20%**）。 | Third party: [Degraux, 2024, "Anatomy of the Best LinkedIn Posts with Image or Images" section](https://www.linkedin.com/pulse/linkedin-best-practices-optimize-your-posts-according-xavier-degraux-gkfze#:~:text=Posts%20composed%20of%20sentences) |
+| 2.8 | **Timing**<br>发布时间 | "In any case, **the 8:00 am to 10:30 am time slot** is **preferable**." | 无论如何，**上午 8:00 到 10:30 这个时段**都**更可取**。 | Third party: [Degraux, 2024, "Anatomy of the Best LinkedIn Posts with Image or Images" section](https://www.linkedin.com/pulse/linkedin-best-practices-optimize-your-posts-according-xavier-degraux-gkfze#:~:text=In%20any%20case%2C%20the) |
+
+### 3. Multi-Image Posts
+
+| # | Practice | Quote | 中文翻译 | Source |
+|---|---|---|---|---|
+| 3.1 | **Sizing**<br>尺寸统一 | "**Coordinate sizing and formatting** for all the images you include to make sure none of the images end up looking **shrunken, distorted, or cropped**." | **统一所有图片的尺寸和格式**，确保没有一张图看起来**被缩小、变形或裁掉**。 | [LinkedIn for Nonprofits, n.d., "3. Multi-image posts" section, "Best practices"](https://nonprofit.linkedin.com/resource-hub/posting/types-of-posts#multi-image) |
+| 3.2 | **Number of Images**<br>图片张数 | "Beyond the first, **each additional image** generates **an extra 5% reach**, up to the 5th image." | 从第二张起，**每多一张图**带来**额外 5% 的触达**，到第 5 张为止。 | Third party: [Degraux, 2024, "Anatomy of the Best LinkedIn Posts with Image or Images" section](https://www.linkedin.com/pulse/linkedin-best-practices-optimize-your-posts-according-xavier-degraux-gkfze#:~:text=Beyond%20the%20first%2C%20each) |
+| 3.3 | **Consecutive Posts**<br>连续发布 | "If you publish **3 consecutive image posts**, **the drop is 20%**." | 如果**连续发 3 条图片帖**，**触达下降 20%**。 | Third party: [Degraux, 2024, "Anatomy of the Best LinkedIn Posts with Image or Images" section](https://www.linkedin.com/pulse/linkedin-best-practices-optimize-your-posts-according-xavier-degraux-gkfze#:~:text=If%20you%20publish%203) |
+
+### 4. What to Avoid
+
+| # | Practice | Quote | 中文翻译 | Source |
+|---|---|---|---|---|
+| 4.1 | **Links**<br>链接 | "For example, **if you’re posting a link**, **express an opinion** with it." | 例如，**如果你发一个链接**，**要附上你的观点**。 | [Davies, 2019, "Tips and Best Practices" section, "Encourage conversations"](https://news.linkedin.com/2019/January/what-s-in-your-linkedin-feed--people-you-know--talking-about-thi#:~:text=For%20example%2C%20if%20you’re) |
+| 4.2 | **Hashtags**<br>话题标签 | "Use hashtags (**we recommend no more than three**) to help other members **find the conversations that match their own interests**." | 使用话题标签（**我们建议不超过三个**），帮助其他会员**找到符合他们兴趣的对话**。 | [Davies, 2019, "Tips and Best Practices" section, "Niche over broad"](https://news.linkedin.com/2019/January/what-s-in-your-linkedin-feed--people-you-know--talking-about-thi#:~:text=Use%20hashtags%20(we%20recommend) |
+| 4.3 | **Engagement Bait**<br>诱导互动 | "We’re improving our systems to reduce repetitive, low‑substance posts and **engagement bait**, such as “comment to agree” prompts or **videos that don’t match the text**." | 我们正在改进系统，减少重复、空洞的帖子和**诱导互动的内容**，例如「同意的请评论」这类提示，或**与文字不符的视频**。 | [LinkedIn Corporate Communications Team, 2026, "Showing Less Engagement Bait and Recycled Content" section](https://news.linkedin.com/2026/ImprovingTheFeed#:~:text=We’re%20improving%20our%20systems) |
+| 4.4 | **Automation**<br>自动化 | "If we detect excessive post creation that indicates **inauthentic activity, or the use of an automation tool**, we may **limit the visibility of those posts**." | 如果我们发现发帖过多，表明存在**不真实的活动或使用了自动化工具**，可能会**限制这些帖子的可见范围**。 | [LinkedIn, n.d., "Keep in mind" note](https://www.linkedin.com/help/linkedin/answer/a528176#:~:text=If%20we%20detect%20excessive) |
+
 ## References
 
 Davies, P. (2019, June 25). *What's in your LinkedIn feed: People you know, talking about things you care about*. LinkedIn Pressroom. <https://news.linkedin.com/2019/January/what-s-in-your-linkedin-feed--people-you-know--talking-about-thi>
 
 Degraux, X. (2024, January 30). *LinkedIn: Best practices to optimize your posts according to the 2024 algorithm report* [Third-party summary of the Algorithm Insights 2024 Report]. LinkedIn. <https://www.linkedin.com/pulse/linkedin-best-practices-optimize-your-posts-according-xavier-degraux-gkfze>
+
+LinkedIn Corporate Communications Team. (2026, March 12). *How LinkedIn is improving the feed to show more relevant, authentic professional content*. LinkedIn Pressroom. <https://news.linkedin.com/2026/ImprovingTheFeed>
 
 LinkedIn Economic Graph. (2025, January). *Work Change Report: AI is coming to work*. <https://pulse.linkedin.com/research-and-trends/publications/work-change-report>
 
@@ -57,3 +111,5 @@ LinkedIn Marketing Solutions. (n.d.). *LinkedIn Pages best practices*. Retrieved
 LinkedIn Talent Solutions. (2024, October). *Global talent trends*. <https://business.linkedin.com/talent-solutions/global-talent-trends>
 
 LinkedIn. (n.d.). *About LinkedIn*. Retrieved November 3, 2026, from <https://about.linkedin.com/>
+
+LinkedIn. (n.d.). *Post and share updates*. LinkedIn Help. Retrieved December 6, 2026, from <https://www.linkedin.com/help/linkedin/answer/a528176>
