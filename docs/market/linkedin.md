@@ -1,14 +1,14 @@
 ---
 title: "4. LinkedIn"
-description: "Market > LinkedIn: its reports on a timeline, one row per edition, newest first."
-ms.date: 2026-11-03
+description: "Market > LinkedIn: its reports on a timeline, one row per edition, newest first; its post types, with the figures LinkedIn and a third-party report give for each."
+ms.date: 2026-12-06
 ---
 
 # 4. LinkedIn
 
 ## Classification
 
-![LinkedIn: its report series in rows, left to right: Global Talent Trends, Work Change Report.](media/linkedin.png)
+![LinkedIn: its report series in rows, left to right: Global Talent Trends, Work Change Report; then a Post Types group with its ten types: Text-Only Posts, Single-Image Posts, Multi-Image Posts, Native Videos, Articles, Newsletters, Documents, Celebrate an Occasion, Polls, Reposting Content.](media/linkedin.png)
 
 ## Glossary
 
@@ -17,6 +17,7 @@ ms.date: 2026-11-03
 | **LinkedIn**<br>领英 | "Welcome to LinkedIn, the **world's largest professional network** with **more than 1 billion members**" | 欢迎来到 LinkedIn，**全球最大的职业社交网络**，拥有**超过 10 亿会员**。 | [LinkedIn, n.d., "About LinkedIn" section, para. 1](https://about.linkedin.com/#:~:text=Welcome%20to%20LinkedIn%2C%20the%20world%27s%20largest%20professional%20network) |
 | **Global Talent Trends**<br>全球人才趋势 | "**Data-driven insights** into the **changing world of work**" | 关于**不断变化的工作世界**的**数据驱动洞察** | [LinkedIn Talent Solutions, 2024, para. 1](https://business.linkedin.com/talent-solutions/global-talent-trends#:~:text=Data-driven%20insights%20into%20the%20changing%20world%20of%20work) |
 | **Work Change Report**<br>工作变革报告 | "Using insights gained from **more than one billion professionals and 69 million companies** across LinkedIn" | 利用来自 LinkedIn 上**超过十亿专业人士和 6,900 万家公司**的洞察 | [LinkedIn Economic Graph, 2025, "These changes are starting to be felt in the workplace" section](https://pulse.linkedin.com/research-and-trends/publications/work-change-report#:~:text=Using%20insights%20gained%20from%20more%20than%20one%20billion) |
+| **Post Types**<br>帖子类型 | "There are **many types of LinkedIn posts**, each with **unique benefits and best practices**." | LinkedIn 帖子有**很多种类型**，每种都有**各自的好处和最佳做法**。 | [LinkedIn for Nonprofits, n.d., "Why post on LinkedIn?" section](https://nonprofit.linkedin.com/resource-hub/posting/types-of-posts#why-post) |
 
 ## Timeline
 
@@ -24,10 +25,34 @@ ms.date: 2026-11-03
 |---|---|---|---|---|
 | 2025-01 | Work Change Report: AI is coming to work | "Using insights gained from **more than one billion professionals and 69 million companies** across LinkedIn" | <ul><li>"By 2030, **70% of the skills used in most jobs will change**, with AI emerging as a catalyst."</li><li>"Since 2022, the rate at which LinkedIn members **add new skills** to their profiles has **increased by 140%**."</li></ul> | [LinkedIn Economic Graph, 2025, "These changes are starting to be felt in the workplace" section](https://pulse.linkedin.com/research-and-trends/publications/work-change-report)  |
 | 2024-10 | Global Talent Trends, October 2024 | "we surface data insights from **LinkedIn's Economic Graph**, the **LinkedIn Executive Confidence Index survey**, and our global member community of **over a billion professionals**" | <ul><li>"**Internal mobility has increased 6%** year-over-year."</li><li>"About **8 in 10 global executives** see at least one way **GAI will help their employees**."</li><li>"Employees skilled at using GAI are **5x more likely** than others to develop skills like creative ideation, design thinking, and emotional intelligence."</li><li>"**69% of U.S. executives** say they plan to prioritize hiring candidates with **soft skills**."</li></ul> | [LinkedIn Talent Solutions, 2024, intro para. 4 and the sections "Hiring around the world is sluggish", "The time for organizations to welcome GAI is now", "AI adoption goes hand in hand with broad skill development", "Recruiting leaders will be zeroing in on soft skills"](https://business.linkedin.com/talent-solutions/global-talent-trends)  |
+| 2019-06 | What's in your LinkedIn feed: People You Know, Talking About Things You Care About | "In this article, I’ll discuss **how we think about conversations and ranking**, and **best practices** for seeing your own posts be successful and appear in others’ feeds." | <ul><li>"Despite the rumors, **the algorithm doesn’t favor any particular format**."</li><li>"We have **video, images, multi-images, text and long-form articles**."</li></ul> | [Davies, 2019, "Tips and Best Practices" section, "Encourage conversations"](https://news.linkedin.com/2019/January/what-s-in-your-linkedin-feed--people-you-know--talking-about-thi#:~:text=Despite%20the%20rumors) |
+
+## Post Types
+
+| # | Post Type | Definition | 中文翻译 | Figures | Source |
+|---|---|---|---|---|---|
+| 1 | **Text-Only Posts**<br>纯文字帖 | "Text-only posts are exactly what they sound like: **posts where the text** does **all the talking**." | 纯文字帖就像它的名字一样：**帖子里由文字**来**说出全部内容**。 | <ul><li>Third party, Degraux (2024): "They are much more effective **for a profile (1.17 times the average reach)** than **for a page (0.46 times the median reach)**."</li><li>Third party, Degraux (2024): "Among all formats, text-only is the one that **best suits external call-to-action (CTA)**, such as "download this" or "join me on," with **a maximum 25% higher click-through rate (CTR)**."</li><li>Third party, Degraux (2024): "However, due to the lack of visuals, reach decreases for inspirational content (-25%), employer branding (-45%), event-related content (-50%), and, of course, **promotional content (up to -80%)**."</li></ul> | [LinkedIn for Nonprofits, n.d., "1. Text-only posts" section](https://nonprofit.linkedin.com/resource-hub/posting/types-of-posts#text-ads) |
+| 2 | **Single-Image Posts**<br>单图帖 | "A single-image post is **a photo, screenshot, infographic, or other static visual** accompanied by **optional text**." | 单图帖是**一张照片、截图、信息图或其他静态图片**，可配上**可选的文字**。 | <ul><li>LinkedIn for Nonprofits (n.d.): "Posts that include at least one image typically get **two times more comments** than those without."</li><li>LinkedIn Marketing Solutions (n.d.): "Images typically result in a **2x higher comment rate**."</li><li>Third party, Degraux (2024): "LinkedIn posts with one or multiple images, generating **1.26 times the average reach** of posts, remain **the most popular LinkedIn publishing format** (48% of total posts)."</li></ul> | [LinkedIn for Nonprofits, n.d., "2. Single-image posts" section](https://nonprofit.linkedin.com/resource-hub/posting/types-of-posts#single-image) |
+| 3 | **Multi-Image Posts**<br>多图帖 | "Multi-image posts allow you to showcase **multiple static images** in an **engaging collage** that people can click and expand to view more detail." | 多图帖让你把**多张静态图片**拼成一个**吸引人的拼图**来展示，人们可以点开放大，查看更多细节。 | <ul><li>LinkedIn Marketing Solutions (n.d.): "We've seen **custom image collages (3-4 images in one post)** perform **especially well for organizations**."</li><li>Third party, Degraux (2024): "LinkedIn posts with one or multiple images, generating **1.26 times the average reach** of posts, remain **the most popular LinkedIn publishing format** (48% of total posts)."</li></ul> | [LinkedIn for Nonprofits, n.d., "3. Multi-image posts" section](https://nonprofit.linkedin.com/resource-hub/posting/types-of-posts#multi-image) |
+| 4 | **Native Videos**<br>原生视频 | "A native video post is **video content** shared **with your followers on LinkedIn**" | 原生视频帖是**视频内容**，分享给**你在 LinkedIn 上的关注者** | <ul><li>LinkedIn Marketing Solutions (n.d.): "Video gets **5x more engagement** on LinkedIn, **Live Video gets 24x more**"</li><li>Third party, Degraux (2024): "However, it continues to generate more reach than the average, precisely **1.17 times when posted from a profile** and **1.4 times from a page**."</li><li>Third party, Degraux (2024): "Publish your videos natively, directly on LinkedIn (via the "media" icon), instead of **a YouTube link (-50% reach and -20% engagement)** or a Vimeo link, which experiences **a performance drop between 10 and 20%**."</li></ul> | [LinkedIn for Nonprofits, n.d., "4. Native videos" section](https://nonprofit.linkedin.com/resource-hub/posting/types-of-posts#native-video) |
+| 5 | **Articles**<br>文章 | "Post **editorial-style articles** directly **on the LinkedIn platform** from your nonprofit’s LinkedIn Page." | 发布**社论式的文章**，直接发在**LinkedIn 平台上**，从你的非营利组织的 LinkedIn 主页发出。 | (No figure) | [LinkedIn for Nonprofits, n.d., "5. Articles" section](https://nonprofit.linkedin.com/resource-hub/posting/types-of-posts#articles) |
+| 6 | **Newsletters**<br>新闻通讯 | "Publish **a recurring series of newsletters** directly **on LinkedIn**." | 发布**一系列定期出刊的新闻通讯**，直接发在**LinkedIn 上**。 | (No figure) | [LinkedIn for Nonprofits, n.d., "6. Newsletters" section](https://nonprofit.linkedin.com/resource-hub/posting/types-of-posts#newsletters) |
+| 7 | **Documents**<br>文档 | "Upload and share **PowerPoint presentations, Microsoft Word documents, and PDFs** with **your supporters**." | 上传并分享**PowerPoint 演示文稿、Microsoft Word 文档和 PDF**，分享给**你的支持者**。 | <ul><li>Third party, Degraux (2024): "Even as its lead over other formats diminishes, particularly due to its widespread use (8.1% of posts vs. 4.2% a year earlier), the "carousel" format, aka the "document" or "PDF," still generates **the highest reach**, averaging **1.6 times more than the average for all formats**."</li></ul> | [LinkedIn for Nonprofits, n.d., "7. Documents" section](https://nonprofit.linkedin.com/resource-hub/posting/types-of-posts#documents) |
+| 8 | **Celebrate an Occasion**<br>庆祝时刻 | "Acknowledge **occasions and milestones** using **your own images or animated assets** that LinkedIn has created for you." | 庆祝**重要时刻和里程碑**，用**你自己的图片或动画素材**（LinkedIn 已为你做好）。 | (No figure) | [LinkedIn for Nonprofits, n.d., "8. Celebrate an occasion" section](https://nonprofit.linkedin.com/resource-hub/posting/types-of-posts#celebrate) |
+| 9 | **Polls**<br>投票 | "Run a poll with **up to four options** (max. 30 characters per option) on LinkedIn. Your poll can be open for **one day, three days, one week, or two weeks**." | 在 LinkedIn 上发起投票，**最多四个选项**（每个选项最多 30 个字符）。投票可以开放**一天、三天、一周或两周**。 | (No figure) | [LinkedIn for Nonprofits, n.d., "9. Polls" section](https://nonprofit.linkedin.com/resource-hub/posting/types-of-posts#polls) |
+| 10 | **Reposting Content**<br>转发内容 | "With LinkedIn’s reposting feature, you can **reshare content from other people or Pages**, with the option to **incorporate additional post text of your own**." | 借助 LinkedIn 的转发功能，你可以**转发别人或其他主页的内容**，并可选择**加上你自己的帖子文字**。 | (No figure) | [LinkedIn for Nonprofits, n.d., "10. Reposting content" section](https://nonprofit.linkedin.com/resource-hub/posting/types-of-posts#reposting-content) |
 
 ## References
 
+Davies, P. (2019, June 25). *What's in your LinkedIn feed: People you know, talking about things you care about*. LinkedIn Pressroom. <https://news.linkedin.com/2019/January/what-s-in-your-linkedin-feed--people-you-know--talking-about-thi>
+
+Degraux, X. (2024, January 30). *LinkedIn: Best practices to optimize your posts according to the 2024 algorithm report* [Third-party summary of the Algorithm Insights 2024 Report]. LinkedIn. <https://www.linkedin.com/pulse/linkedin-best-practices-optimize-your-posts-according-xavier-degraux-gkfze>
+
 LinkedIn Economic Graph. (2025, January). *Work Change Report: AI is coming to work*. <https://pulse.linkedin.com/research-and-trends/publications/work-change-report>
+
+LinkedIn for Nonprofits. (n.d.). *Types of posts on LinkedIn*. Retrieved December 6, 2026, from <https://nonprofit.linkedin.com/resource-hub/posting/types-of-posts>
+
+LinkedIn Marketing Solutions. (n.d.). *LinkedIn Pages best practices*. Retrieved December 6, 2026, from <https://business.linkedin.com/marketing-solutions/linkedin-pages/best-practices>
 
 LinkedIn Talent Solutions. (2024, October). *Global talent trends*. <https://business.linkedin.com/talent-solutions/global-talent-trends>
 
