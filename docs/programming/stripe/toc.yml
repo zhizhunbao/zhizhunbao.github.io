@@ -26,3 +26,5 @@ items:
   items:
   - name: "7.1 Build a payments page"
     href: prebuilt-components/build-a-payments-page.md
+  - name: "7.2 Recover abandoned carts"
+    href: prebuilt-components/recover-abandoned-carts.md

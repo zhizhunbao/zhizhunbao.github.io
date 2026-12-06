@@ -16,3 +16,4 @@ Licence: no open licence is shown on the cached pages (checked 2026-11-08). Defi
 | 1.2 Receipts and paid invoices | yes (2026-11-08) |
 | 2.1 Provide a customer portal to your customers | yes (2026-11-08) |
 | 7.1 Build a payments page | yes (2026-11-08) |
+| 7.2 Recover abandoned carts | yes (2026-12-06; cached `docs-payments-checkout-abandoned-carts.md`, `urls_kb_offer2pr_276_20261206.txt`, `--plain`; definitions are the page's own sentences, read from the cache) |
