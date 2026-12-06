@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>CST8915 Quiz 3: Container Orchestration I and II | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="CST8915 Quiz 3 review: every slide of Lecture 6 and Lecture 9 in order, with its terms and animations. Local review page, not for publishing.">
+      <link rel="icon" href="../favicon.svg">
+      <link rel="stylesheet" href="../public/atlas.min.css">
+      <link rel="stylesheet" href="../public/kb.css">
+      <meta name="kb:rel" content="../">
+      <meta name="kb:navrel" content="../toc.html">
+      <meta name="kb:tocrel" content="toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../index.html" aria-label="Peng Wang">
+          <img src="../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="cst8915-quiz-3-container-orchestration-i-and-ii">CST8915 Quiz 3: Container Orchestration I and II</h1>
+
+<h2 id="overview-1-container-orchestration-lecture-6">Overview 1: Container Orchestration (Lecture 6)</h2>
+<p><img src="media/cst8915/orchestration-overview.png" alt="Without orchestration an operator runs containers on many hosts by hand; a container orchestrator answers five questions with eight tasks, each done in Kubernetes by a part from Lecture 9, and brings three benefits."></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Part</th>
+<th>What it means</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Without orchestration</strong></td>
+<td>With one host, a few docker run commands are enough; with many hosts, an operator has to run and watch every container by hand.</td>
+<td>只有一台主机时，敲几条 docker run 就够了；主机多了，就得有人手工运行和照看每个容器。</td>
+<td>Lecture 6, slides 7 to 10</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Crashing node, manual work, human cost, cloud bill</strong></td>
+<td>Without orchestration, scaling and fixing crashing nodes stay manual, the human cost grows, and the public cloud bill gets expensive.</td>
+<td>没有编排，扩容和修复崩溃节点都靠手工，人力成本越来越高，公有云账单也越来越贵。</td>
+<td>Lecture 6, slides 14 and 15</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Container orchestrator</strong></td>
+<td>Automates and simplifies provisioning, deployment and management of containerized applications; Kubernetes is the de facto standard.</td>
+<td>自动完成并简化容器化应用的开通、部署和管理；Kubernetes 是事实标准。</td>
+<td>Lecture 6, slides 11 to 13 and 20</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Where?</strong> Scheduling, affinity/anti-affinity</td>
+<td>Places container instances on machines, near each other for performance or apart for availability; the Kubernetes Scheduler does it.</td>
+<td>把容器实例放到机器上，放近一点提高性能，分开放提高可用性；由 Kubernetes 的 Scheduler 完成。</td>
+<td>Lecture 6, slide 17; Lecture 9, slide 15</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Broken?</strong> Health monitoring, failover</td>
+<td>Detects failures and moves a failed instance to a healthy machine; the controller manager does it (self-healing).</td>
+<td>发现故障，把出故障的实例搬到健康的机器上；由 controller manager 完成（自愈）。</td>
+<td>Lecture 6, slide 17; Lecture 9, slides 15 and 38</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>How many?</strong> Scaling</td>
+<td>Adds or removes container instances to meet demand; Deployment replicas and the Horizontal Pod Autoscaler do it.</td>
+<td>按需求增加或减少容器实例；由 Deployment 的副本数和 HPA 完成。</td>
+<td>Lecture 6, slide 17; Lecture 9, slide 38</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Talk?</strong> Networking, service discovery</td>
+<td>An overlay network lets containers talk, and containers find each other by name; the Service and kube-proxy do it.</td>
+<td>覆盖网络让容器互相通信，容器按名字找到彼此；由 Service 和 kube-proxy 完成。</td>
+<td>Lecture 6, slide 17; Lecture 9, slides 18 and 30</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Upgrade?</strong> Rolling upgrades</td>
+<td>Upgrades a few instances at a time with zero downtime and rolls back bad changes; Deployment rolling updates and rollbacks do it.</td>
+<td>每次升级一部分实例，零停机，有问题自动回滚；由 Deployment 的滚动更新和回滚完成。</td>
+<td>Lecture 6, slide 17; Lecture 9, slide 38</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Benefits</strong></td>
+<td>Simplified operations (the most important benefit), resilience, and added security from fewer human errors.</td>
+<td>简化运维（最重要的好处）、韧性，以及因减少人为失误而更安全。</td>
+<td>Lecture 6, slide 19</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Twelve-Factor</strong></td>
+<td>Orchestrators embrace factor VIII Concurrency (scale out by copies) and factor IX Disposability (fast startup, graceful shutdown).</td>
+<td>编排器体现了十二要素的第 VIII 条并发（靠多份副本横向扩展）和第 IX 条易处置性（快速启动、优雅关闭）。</td>
+<td>Lecture 6, slide 18</td>
+</tr>
+</tbody>
+</table>
+<p><img src="media/cst8915/w09-08-1.gif" alt="Container orchestrator as a conductor (Lecture 9, slide 8 animation)"></p>
+<h2 id="overview-2-kubernetes-components-lecture-9">Overview 2: Kubernetes Components (Lecture 9)</h2>
+<p><img src="media/cst8915/k8s-overview.png" alt="Kubernetes components and their interactions: the developer runs kubectl apply (1); the API server stores the desired state in etcd (2); the scheduler assigns a node (3); the API server tells the kubelet to run the Pod (4); the kubelet has the container runtime start the containers (5); the controller manager keeps the replicas (6); the cloud controller manager creates the Azure load balancer (7). A user reaches the Pods through the EXTERNAL-IP, the load balancer and the Service, whose rules kube-proxy maintains."></p>
+<h3 id="layers-and-components">Layers and Components</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1 Outside the cluster</strong><br><em>集群外部</em></td>
+<td>Everything that is not part of Kubernetes.</td>
+<td>不属于 Kubernetes 的一切。</td>
+<td>Lecture 9, slides 11 and 13</td>
+</tr>
+<tr>
+<td><strong>1.1 Developer</strong><br><em>开发者</em></td>
+<td>The person who writes the YAML and runs kubectl on their own PC.</td>
+<td>在自己电脑上写 YAML、运行 kubectl 的人。</td>
+<td>Lecture 9, slide 13</td>
+</tr>
+<tr>
+<td><strong>1.1.1 kubectl, YAML</strong><br><em>kubectl、YAML</em></td>
+<td>kubectl is a command-line tool that lets you interact with a Kubernetes cluster; the YAML file describes what you want.</td>
+<td>kubectl 是与 Kubernetes 集群交互的命令行工具；YAML 文件描述你想要什么。</td>
+<td>Lecture 9, slide 13; Lab 7, Step 2</td>
+</tr>
+<tr>
+<td><strong>1.2 Registry</strong><br><em>镜像仓库</em></td>
+<td>A web service that stores container images.</td>
+<td>存放容器镜像的网站服务。</td>
+<td>Lecture 6, slide 6</td>
+</tr>
+<tr>
+<td><strong>1.2.1 stores images</strong><br><em>存放镜像</em></td>
+<td>Keeps the built images that the nodes download.</td>
+<td>保存构建好的镜像，供节点下载。</td>
+<td>Lecture 6, slide 6</td>
+</tr>
+<tr>
+<td><strong>1.2.2 Docker Hub, ACR</strong><br><em>Docker Hub、ACR</em></td>
+<td>Two registries: Docker Hub (public) and Azure Container Registry (private, on Azure).</td>
+<td>两个镜像仓库：Docker Hub（公共）和 Azure Container Registry（Azure 上的私有仓库）。</td>
+<td>Lecture 6, slide 6; Lab 6</td>
+</tr>
+<tr>
+<td><strong>1.3 User</strong><br><em>用户</em></td>
+<td>A person using the application in a web browser.</td>
+<td>用浏览器使用应用的人。</td>
+<td>Lab 6, Step 3</td>
+</tr>
+<tr>
+<td><strong>1.3.1 opens EXTERNAL-IP</strong><br><em>打开 EXTERNAL-IP</em></td>
+<td>The user types the load balancer's public IP address into the browser.</td>
+<td>用户在浏览器里输入负载均衡器的公网 IP 地址。</td>
+<td>Lab 6, Step 3</td>
+</tr>
+<tr>
+<td><strong>2 Control plane (master node)</strong><br><em>控制平面（主节点）</em></td>
+<td>The computers that run the scheduling software; in AKS, Azure runs them for you.</td>
+<td>运行调度软件的计算机；在 AKS 中由 Azure 替你运行。</td>
+<td>Lecture 9, slide 11, 14 and 20</td>
+</tr>
+<tr>
+<td><strong>2.1 etcd</strong><br><em>etcd</em></td>
+<td>A program: the cluster's database.</td>
+<td>一个程序：集群的数据库。</td>
+<td>Lecture 9, slide 14</td>
+</tr>
+<tr>
+<td><strong>2.1.1 key-value store</strong><br><em>键值存储</em></td>
+<td>Data is saved as keys with values.</td>
+<td>数据按“键和值”的形式保存。</td>
+<td>Lecture 9, slide 14</td>
+</tr>
+<tr>
+<td><strong>2.1.2 configuration and state</strong><br><em>配置和状态</em></td>
+<td>It holds the configuration and state of the Kubernetes cluster.</td>
+<td>它保存 Kubernetes 集群的配置和状态。</td>
+<td>Lecture 9, slide 14</td>
+</tr>
+<tr>
+<td><strong>2.1.3 also called backing store</strong><br><em>又叫 backing store</em></td>
+<td>Slide 20 lists it as the backing store of the control plane.</td>
+<td>第 20 页把它列为控制平面的 backing store（后备存储）。</td>
+<td>Lecture 9, slide 20</td>
+</tr>
+<tr>
+<td><strong>2.2 API server</strong><br><em>API 服务器</em></td>
+<td>A program: the front door of the control plane.</td>
+<td>一个程序：控制平面的入口。</td>
+<td>Lecture 9, slide 14</td>
+</tr>
+<tr>
+<td><strong>2.2.1 all communication</strong><br><em>全部通信</em></td>
+<td>Manages all the communication between the different parts of the Kubernetes system.</td>
+<td>管理 Kubernetes 系统各部分之间的全部通信。</td>
+<td>Lecture 9, slide 14</td>
+</tr>
+<tr>
+<td><strong>2.2.2 every component talks to it</strong><br><em>每个组件都和它通信</em></td>
+<td>kubectl, the scheduler, the controller managers and every kubelet read and write through it.</td>
+<td>kubectl、调度器、控制器管理器和每个 kubelet 都通过它读写。</td>
+<td>Lecture 9, slide 13 to 17</td>
+</tr>
+<tr>
+<td><strong>2.2.3 kube-apiserver</strong><br><em>kube-apiserver</em></td>
+<td>The name of the API server program.</td>
+<td>API 服务器程序的名字。</td>
+<td>Lecture 9, slide 14</td>
+</tr>
+<tr>
+<td><strong>2.3 Scheduler</strong><br><em>调度器</em></td>
+<td>A program that decides where Pods run.</td>
+<td>决定 Pod 在哪里运行的程序。</td>
+<td>Lecture 9, slide 15</td>
+</tr>
+<tr>
+<td><strong>2.3.1 assigns Pods to nodes</strong><br><em>把 Pod 分配到节点</em></td>
+<td>Assigns containers to worker nodes.</td>
+<td>把容器分配到工作节点。</td>
+<td>Lecture 9, slide 15</td>
+</tr>
+<tr>
+<td><strong>2.4 Controller manager</strong><br><em>控制器管理器</em></td>
+<td>A program that keeps the cluster as you described it.</td>
+<td>让集群保持你所描述状态的程序。</td>
+<td>Lecture 9, slide 15</td>
+</tr>
+<tr>
+<td><strong>2.4.1 keeps the desired state</strong><br><em>维持期望状态</em></td>
+<td>Ensures the desired state of the cluster is maintained.</td>
+<td>确保集群维持在期望状态。</td>
+<td>Lecture 9, slide 15</td>
+</tr>
+<tr>
+<td><strong>2.4.2 self-healing, replicas, HPA</strong><br><em>自愈、副本、HPA</em></td>
+<td>Replaces failed Pods, keeps the replica count, and scales Pods automatically.</td>
+<td>替换失败的 Pod，维持副本数，并自动扩缩 Pod。</td>
+<td>Lecture 9, slide 38</td>
+</tr>
+<tr>
+<td><strong>2.4.3 many controllers, one process</strong><br><em>多个控制器，一个进程</em></td>
+<td>Each controller is logically separate, but all run in one process.</td>
+<td>每个控制器在逻辑上是独立的，但都在一个进程里运行。</td>
+<td>kubernetes.io, Cluster Architecture</td>
+</tr>
+<tr>
+<td><strong>2.5 Cloud controller manager</strong><br><em>云控制器管理器</em></td>
+<td>A program that links the cluster to the cloud provider.</td>
+<td>把集群和云服务商连接起来的程序。</td>
+<td>Lecture 9, slide 16 and 20</td>
+</tr>
+<tr>
+<td><strong>2.5.1 talks to the cloud provider</strong><br><em>与云服务商通信</em></td>
+<td>Communicates with the cloud provider regarding resources.</td>
+<td>就各种资源与云服务商通信。</td>
+<td>Lecture 9, slide 16</td>
+</tr>
+<tr>
+<td><strong>2.5.2 nodes, IPs, load balancer</strong><br><em>节点、IP、负载均衡器</em></td>
+<td>The resources it manages: nodes, IP addresses and load balancers.</td>
+<td>它管理的资源：节点、IP 地址和负载均衡器。</td>
+<td>Lecture 9, slide 16</td>
+</tr>
+<tr>
+<td><strong>3, 4 Worker node</strong><br><em>工作节点</em></td>
+<td>A VM in the cluster that runs the tasks (the Pods).</td>
+<td>集群里运行任务（Pod）的虚拟机。</td>
+<td>Lecture 9, slide 11 and 17</td>
+</tr>
+<tr>
+<td><strong>3.1, 4.1 kubelet</strong><br><em>kubelet</em></td>
+<td>A program on every worker node.</td>
+<td>每个工作节点上都有的程序。</td>
+<td>Lecture 9, slide 17</td>
+</tr>
+<tr>
+<td><strong>3.1.1 talks to the API server</strong><br><em>与 API 服务器通信</em></td>
+<td>Learns which Pods its node must run and reports their status.</td>
+<td>得知本节点要运行哪些 Pod，并回报它们的状态。</td>
+<td>Lecture 9, slide 17</td>
+</tr>
+<tr>
+<td><strong>3.1.2 runs the node's Pods</strong><br><em>运行本节点的 Pod</em></td>
+<td>Manages the containers on its node.</td>
+<td>管理本节点上的容器。</td>
+<td>Lecture 9, slide 17</td>
+</tr>
+<tr>
+<td><strong>3.2, 4.2 Container runtime</strong><br><em>容器运行时</em></td>
+<td>A program that runs containers, such as Docker or containerd.</td>
+<td>运行容器的程序，例如 Docker 或 containerd。</td>
+<td>Lecture 9, slide 17</td>
+</tr>
+<tr>
+<td><strong>3.2.1 pulls images</strong><br><em>拉取镜像</em></td>
+<td>Downloads the image from the registry before it starts a container.</td>
+<td>启动容器之前先从镜像仓库下载镜像。</td>
+<td>Lab 6, Step 3</td>
+</tr>
+<tr>
+<td><strong>3.2.2 runs containers</strong><br><em>运行容器</em></td>
+<td>Starts and stops the containers of the Pods.</td>
+<td>启动和停止 Pod 里的容器。</td>
+<td>Lecture 9, slide 17</td>
+</tr>
+<tr>
+<td><strong>3.3, 4.3 kube-proxy</strong><br><em>kube-proxy</em></td>
+<td>A program on every worker node that handles networking.</td>
+<td>每个工作节点上负责网络的程序。</td>
+<td>Lecture 9, slide 18</td>
+</tr>
+<tr>
+<td><strong>3.3.1 writes network rules</strong><br><em>写网络规则</em></td>
+<td>Manages networking and helps with communication inside and outside the cluster.</td>
+<td>管理网络，协助集群内外的通信。</td>
+<td>Lecture 9, slide 18</td>
+</tr>
+<tr>
+<td><strong>3.3.2 for Services</strong><br><em>为 Service 服务</em></td>
+<td>Its rules make a Service's address reach the Pods behind it.</td>
+<td>它写的规则让发往 Service 的流量能到达背后的 Pod。</td>
+<td>Lecture 9, slide 18 and 31</td>
+</tr>
+<tr>
+<td><strong>5 Deployment (replicas: 3)</strong><br><em>Deployment（3 个副本）</em></td>
+<td>A record (Kubernetes object) that declares the desired state: three Pods from one template.</td>
+<td>一条记录（Kubernetes object），声明期望状态：按同一模板运行三个 Pod。</td>
+<td>Lecture 9, slide 34 to 36</td>
+</tr>
+<tr>
+<td><strong>5.1 to 5.3 Pod</strong><br><em>Pod</em></td>
+<td>A record for the smallest deployable unit; the container inside it is the running program.</td>
+<td>最小可部署单元的记录；它里面的容器才是正在运行的程序。</td>
+<td>Lecture 9, slide 25 and 26</td>
+</tr>
+<tr>
+<td><strong>5.1.1 app=web</strong><br><em>app=web</em></td>
+<td>The label on the Pod; the Service finds the Pods by it.</td>
+<td>Pod 上的标签；Service 靠它找到这些 Pod。</td>
+<td>Lab 7, Step 3</td>
+</tr>
+<tr>
+<td><strong>6 Service: 4 types</strong><br><em>Service：4 种类型</em></td>
+<td>A record that gives a set of Pods a stable endpoint.</td>
+<td>为一组 Pod 提供稳定访问端点的记录。</td>
+<td>Lecture 9, slide 30 to 32</td>
+</tr>
+<tr>
+<td><strong>6.1 ClusterIP</strong><br><em>ClusterIP</em></td>
+<td>The default Service type.</td>
+<td>默认的 Service 类型。</td>
+<td>Lecture 9, slide 32</td>
+</tr>
+<tr>
+<td><strong>6.1.1 the default type</strong><br><em>默认类型</em></td>
+<td>Used when you do not set a type.</td>
+<td>不指定类型时就用它。</td>
+<td>Lecture 9, slide 32</td>
+</tr>
+<tr>
+<td><strong>6.1.2 virtual IP, inside only</strong><br><em>虚拟 IP，只在集群内</em></td>
+<td>Exposes the service only within the Kubernetes cluster.</td>
+<td>只在 Kubernetes 集群内部暴露服务。</td>
+<td>Lecture 9, slide 32</td>
+</tr>
+<tr>
+<td><strong>6.2 NodePort</strong><br><em>NodePort</em></td>
+<td>A Service type that opens a port on every node.</td>
+<td>在每个节点上开一个端口的 Service 类型。</td>
+<td>Lecture 9, slide 32</td>
+</tr>
+<tr>
+<td><strong>6.2.1 each node's IP</strong><br><em>每个节点的 IP</em></td>
+<td>The service is reached through any node's IP address.</td>
+<td>通过任一节点的 IP 地址访问服务。</td>
+<td>Lecture 9, slide 32</td>
+</tr>
+<tr>
+<td><strong>6.2.2 a static port</strong><br><em>一个固定端口</em></td>
+<td>The same fixed port number on every node.</td>
+<td>每个节点上都是同一个固定端口号。</td>
+<td>Lecture 9, slide 32</td>
+</tr>
+<tr>
+<td><strong>6.3 Ingress</strong><br><em>Ingress</em></td>
+<td>Listed on the slide as the fourth type; kubernetes.io calls it an entry point, not a Service type.</td>
+<td>课件把它列为第四种类型；kubernetes.io 说它是入口，不是 Service 类型。</td>
+<td>Lecture 9, slide 32</td>
+</tr>
+<tr>
+<td><strong>6.3.1 gateway, reverse proxy</strong><br><em>网关、反向代理</em></td>
+<td>Acts as a gateway or reverse proxy in front of the services.</td>
+<td>在服务前面充当网关或反向代理。</td>
+<td>Lecture 9, slide 32</td>
+</tr>
+<tr>
+<td><strong>6.3.2 routes web traffic</strong><br><em>路由 Web 流量</em></td>
+<td>Routes external web traffic into the cluster to the right service.</td>
+<td>把外部 Web 流量路由进集群，交给相应的服务。</td>
+<td>Lecture 9, slide 32</td>
+</tr>
+<tr>
+<td><strong>6.4 LoadBalancer</strong><br><em>LoadBalancer</em></td>
+<td>A Service type that uses the cloud provider's load balancer.</td>
+<td>使用云服务商负载均衡器的 Service 类型。</td>
+<td>Lecture 9, slide 32</td>
+</tr>
+<tr>
+<td><strong>6.4.1 cloud load balancer</strong><br><em>云负载均衡器</em></td>
+<td>Exposes the service to the internet via a cloud provider's load balancer.</td>
+<td>通过云服务商的负载均衡器把服务暴露到互联网。</td>
+<td>Lecture 9, slide 32</td>
+</tr>
+<tr>
+<td><strong>6.4.2 selector app=web</strong><br><em>selector app=web</em></td>
+<td>Sends the traffic to the Pods labelled app=web.</td>
+<td>把流量发给带 app=web 标签的 Pod。</td>
+<td>Lab 7, Step 3</td>
+</tr>
+<tr>
+<td><strong>7 Azure</strong><br><em>Azure</em></td>
+<td>Azure resources outside the cluster.</td>
+<td>集群之外的 Azure 资源。</td>
+<td>Lab 6</td>
+</tr>
+<tr>
+<td><strong>7.1 Azure LB</strong><br><em>Azure 负载均衡器</em></td>
+<td>The load balancer Azure creates for a LoadBalancer Service.</td>
+<td>Azure 为 LoadBalancer 类型的 Service 创建的负载均衡器。</td>
+<td>Lecture 9, slide 32; Lab 6, Step 3</td>
+</tr>
+<tr>
+<td><strong>7.1.1 EXTERNAL-IP</strong><br><em>外部 IP</em></td>
+<td>The public IP address users open in the browser.</td>
+<td>用户在浏览器里打开的公网 IP 地址。</td>
+<td>Lab 6, Step 3</td>
+</tr>
+</tbody>
+</table>
+<p><img src="media/cst8915/w09-22-1.gif" alt="Kubernetes cluster (Lecture 9, slide 22 animation)"></p>
+<h2 id="overview-3-deployment-lecture-9">Overview 3: Deployment (Lecture 9)</h2>
+<p><img src="media/cst8915/deployment.png" alt="A Deployment declares a desired state of three replicas from a Pod template; the Service finds the Pods by label; Kubernetes keeps the desired state by self-healing, scaling, and rolling updates that can be rolled back."></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Part</th>
+<th>What it means</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>my-deployment.yaml</strong></td>
+<td>replicas: 3 is the desired count; selector.matchLabels and the template's labels both say app: nginx; the template's container uses the nginx image.</td>
+<td>replicas: 3 是期望的副本数；selector.matchLabels 和 template 的 labels 都写 app: nginx；template 里的容器用 nginx 镜像。</td>
+<td>Lab 7, Step 3</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>kubectl apply</strong> → <strong>Deployment</strong></td>
+<td>The Deployment declaratively defines the desired state of Pods and replicas and creates three Pods from the template.</td>
+<td>Deployment 以声明式定义 Pod 和副本的期望状态，并按 template 创建三个 Pod。</td>
+<td>Lecture 9, slides 34 to 36</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Controller manager</strong></td>
+<td>Compares the running Pods with the desired state and fixes any difference.</td>
+<td>比较正在运行的 Pod 和期望状态，并修正任何差异。</td>
+<td>Lecture 9, slides 15 and 36</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Service</strong> → <strong>Pods</strong></td>
+<td>The Service's selector app: nginx finds the Pods by their label, so it keeps working when Pods are replaced.</td>
+<td>Service 的 selector app: nginx 按标签找到 Pod，所以 Pod 被替换后它照样能用。</td>
+<td>Lecture 9, slide 31; Lab 7, Step 3</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Self-healing</strong></td>
+<td>A deleted or failed Pod is replaced by a new Pod with a new name; the Deployment itself stays.</td>
+<td>被删除或失败的 Pod 由一个新名字的新 Pod 替换；Deployment 本身不受影响。</td>
+<td>Lecture 9, slide 38; Lab 6, Step 3</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Scaling</strong></td>
+<td>kubectl scale --replicas=3 adds Pods on the existing nodes; the HPA does the same automatically from CPU or custom metrics.</td>
+<td>kubectl scale --replicas=3 在现有节点上增加 Pod；HPA 根据 CPU 或自定义指标自动这样做。</td>
+<td>Lecture 9, slide 38; Lab 6, Step 3</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Rolling update and rollback</strong></td>
+<td>A new image replaces the Pods one at a time with zero downtime; if something goes wrong, roll back to the previous version.</td>
+<td>新镜像一次替换一个 Pod，零停机；出了问题就回滚到上一个版本。</td>
+<td>Lecture 9, slide 38</td>
+</tr>
+</tbody>
+</table>
+<p><img src="media/cst8915/w09-28-1.gif" alt="Pod: two containers sharing one network namespace (Lecture 9, slide 28 animation)"></p>
+<p><img src="media/cst8915/w09-35-1.gif" alt="Kubernetes Deployment (Lecture 9, slide 35 animation)"></p>
+<h2 id="all-concepts-lectures-6-and-9">All Concepts (Lectures 6 and 9)</h2>
+<h3 id="cloud-native-basics">Cloud-Native Basics</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Term</th>
+<th>Definition</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Scaling containers</strong><br>容器扩展</td>
+<td>Running more or fewer copies of containers, often across many hosts, to match demand.</td>
+<td>根据需求运行更多或更少的容器副本，通常分布在很多台主机上。</td>
+<td>Lecture 6, slide 2</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Pillars of cloud native</strong><br>云原生的支柱</td>
+<td>Cloud infrastructure plus five foundations: modern design, microservices, containers, backing services, and automation.</td>
+<td>云基础设施加上五个基础：现代设计、微服务、容器、支撑服务和自动化。</td>
+<td>Lecture 6, slide 3</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Cloud infrastructure</strong><br>云基础设施</td>
+<td>The cloud platform that cloud-native apps run on.</td>
+<td>云原生应用运行所在的云平台。</td>
+<td>Lecture 6, slide 3</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Modern design</strong><br>现代设计</td>
+<td>Designing applications for the cloud with principles such as the Twelve-Factor App.</td>
+<td>按十二要素应用等原则，为云来设计应用。</td>
+<td>Lecture 6, slide 3</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Microservices</strong><br>微服务</td>
+<td>Small, independent services that each handle one business capability and together make up the application.</td>
+<td>小型、独立的服务，每个负责一项业务功能，合起来组成整个应用。</td>
+<td>Lecture 6, slide 3</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Containers</strong><br>容器</td>
+<td>Packages that hold a service together with everything it needs, so it runs the same way on any host.</td>
+<td>把服务和它需要的一切打包在一起，使它在任何主机上都以同样的方式运行。</td>
+<td>Lecture 6, slide 3</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Backing services</strong><br>支撑服务</td>
+<td>Services an app uses over the network, such as databases and message brokers.</td>
+<td>应用通过网络使用的服务，例如数据库和消息代理。</td>
+<td>Lecture 6, slide 3</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Automation</strong><br>自动化</td>
+<td>Using tools and pipelines instead of manual steps to build, test, deploy, and manage infrastructure.</td>
+<td>用工具和流水线代替手工步骤来构建、测试、部署和管理基础设施。</td>
+<td>Lecture 6, slide 3</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Monolithic app</strong><br>单体应用</td>
+<td>An application built and deployed as one single unit.</td>
+<td>作为一个整体来构建和部署的应用。</td>
+<td>Lecture 6, slide 4</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Microservice + 12 Factor App</strong><br>微服务 + 十二要素应用</td>
+<td>Following both sets of principles leads to a great, scalable architecture.</td>
+<td>同时遵循这两套原则，就能得到良好、可扩展的架构。</td>
+<td>Lecture 6, slide 4</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Containerized microservices</strong><br>容器化微服务</td>
+<td>Microservices that each run in their own container.</td>
+<td>每个都运行在自己容器里的微服务。</td>
+<td>Lecture 6, slide 4</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Host operating system (host OS)</strong><br>宿主操作系统</td>
+<td>The operating system of the machine that runs the containers or VMs.</td>
+<td>运行容器或虚拟机的那台机器的操作系统。</td>
+<td>Lecture 6, slide 4</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>Infrastructure</strong><br>基础设施</td>
+<td>The physical computers, storage, and network that everything else runs on.</td>
+<td>其他一切都运行在其上的物理计算机、存储和网络。</td>
+<td>Lecture 6, slide 4</td>
+</tr>
+</tbody>
+</table>
+<h3 id="running-containers-on-hosts">Running Containers on Hosts</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Term</th>
+<th>Definition</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Provision</strong><br>开通</td>
+<td>&quot;the process of preparing and configuring the infrastructure needed to run your containerized microservices.&quot;</td>
+<td>准备和配置运行容器化微服务所需基础设施的过程。</td>
+<td>Lecture 6, slide 5</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Infrastructure setup</strong><br>基础设施准备</td>
+<td>&quot;Ensures that all the underlying systems (compute, network, and storage resources) are ready to host the containers before they're deployed.&quot;</td>
+<td>确保所有底层系统（计算、网络和存储资源）在容器部署之前就已准备好承载它们。</td>
+<td>Lecture 6, slide 5</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Compute resources</strong><br>计算资源</td>
+<td>The processors (CPU) and memory that actually run the workloads.</td>
+<td>真正运行工作负载的处理器（CPU）和内存。</td>
+<td>Lecture 6, slide 5</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Network resources</strong><br>网络资源</td>
+<td>The virtual networks, IP addresses, and firewall rules that let machines and containers communicate.</td>
+<td>让机器和容器能够通信的虚拟网络、IP 地址和防火墙规则。</td>
+<td>Lecture 6, slide 5</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Storage resources</strong><br>存储资源</td>
+<td>The disks and storage services that keep data and files.</td>
+<td>保存数据和文件的磁盘和存储服务。</td>
+<td>Lecture 6, slide 5</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Deployment</strong><br>部署</td>
+<td>&quot;Releasing your containerized microservices onto the provisioned infrastructure so they can be executed and serve traffic.&quot;</td>
+<td>把容器化微服务发布到已开通的基础设施上，使其能够运行并承接流量。</td>
+<td>Lecture 6, slide 5</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Application rollout</strong><br>应用上线</td>
+<td>&quot;Takes your built container images and runs them in the orchestrated environment.&quot;</td>
+<td>把构建好的容器镜像拿到编排环境中运行。</td>
+<td>Lecture 6, slide 5</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Orchestrated environment</strong><br>编排环境</td>
+<td>An environment where a container orchestrator runs and manages the containers.</td>
+<td>由容器编排器运行和管理容器的环境。</td>
+<td>Lecture 6, slide 5</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Serve traffic</strong><br>承接流量</td>
+<td>To receive and answer users' requests.</td>
+<td>接收并响应用户的请求。</td>
+<td>Lecture 6, slide 5</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Compute node</strong><br>计算节点</td>
+<td>One machine, physical or virtual, that provides compute resources to run containers.</td>
+<td>提供计算资源来运行容器的一台物理或虚拟机器。</td>
+<td>Lecture 6, slide 6</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Azure Container Registry</strong><br>Azure 容器镜像仓库</td>
+<td>Azure's managed private registry for storing and managing container images.</td>
+<td>Azure 托管的私有镜像仓库，用来存储和管理容器镜像。</td>
+<td>Lecture 6, slide 6</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Single container host</strong><br>单台容器主机</td>
+<td>One machine that runs all of an application's containers.</td>
+<td>运行一个应用全部容器的一台机器。</td>
+<td>Lecture 6, slide 7</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>docker run</strong><br>docker run</td>
+<td>The Docker command that starts a container from an image; enough when there is one host.</td>
+<td>从镜像启动一个容器的 Docker 命令；只有一台主机时这样就够了。</td>
+<td>Lecture 6, slide 7</td>
+</tr>
+</tbody>
+</table>
+<h3 id="why-orchestration">Why Orchestration</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Term</th>
+<th>Definition</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Lightweight</strong><br>轻量的</td>
+<td>Using few resources and starting quickly.</td>
+<td>占用资源少，启动快。</td>
+<td>Lecture 6, slide 14</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Ephemeral</strong><br>短暂的</td>
+<td>Short-lived and expected to be created and destroyed often.</td>
+<td>存在时间短，预计会经常被创建和销毁。</td>
+<td>Lecture 6, slide 14</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Production</strong><br>生产环境</td>
+<td>The live environment where real users use the application.</td>
+<td>真实用户正在使用应用的线上环境。</td>
+<td>Lecture 6, slide 14</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Operational complexity</strong><br>运维复杂度</td>
+<td>How hard it is to deploy, run, and maintain a system.</td>
+<td>部署、运行和维护一个系统的难度。</td>
+<td>Lecture 6, slide 14</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Manual work</strong><br>手工操作</td>
+<td>Work that people do by hand instead of letting tools do it automatically.</td>
+<td>由人手工完成、而不是由工具自动完成的工作。</td>
+<td>Lecture 6, slide 15</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Crashing node</strong><br>崩溃的节点</td>
+<td>A host machine that has failed and stopped running its containers.</td>
+<td>出了故障、停止运行其容器的主机。</td>
+<td>Lecture 6, slide 15</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Human cost</strong><br>人力成本</td>
+<td>The cost of the people needed to run and fix the services.</td>
+<td>运行和修复服务所需人员的成本。</td>
+<td>Lecture 6, slide 15</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Public cloud provider</strong><br>公有云服务商</td>
+<td>A company that rents computing resources to the public and bills for what is used.</td>
+<td>向公众出租计算资源、按用量收费的公司。</td>
+<td>Lecture 6, slide 15</td>
+</tr>
+</tbody>
+</table>
+<h3 id="container-orchestrator">Container Orchestrator</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Term</th>
+<th>Definition</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Container management</strong><br>容器管理</td>
+<td>&quot;Container management is done with a special software program called a container orchestrator.&quot;</td>
+<td>容器管理由一种叫作容器编排器的专门软件来完成。</td>
+<td>Lecture 6, slide 10</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Operating at scale</strong><br>大规模运行</td>
+<td>Running many independent containers at the same time.</td>
+<td>同时运行很多个独立的容器。</td>
+<td>Lecture 6, slide 10</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Container orchestration</strong><br>容器编排</td>
+<td>&quot;The automation of much of the operational effort required to run containerized workloads and services.&quot;</td>
+<td>把运行容器化工作负载和服务所需的大部分运维工作自动化。</td>
+<td>Lecture 6, slide 11; Lecture 9, slide 8</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Container lifecycle</strong><br>容器生命周期</td>
+<td>The stages a container goes through, from being provisioned and deployed to being scaled and removed.</td>
+<td>容器经历的各个阶段，从开通、部署到扩缩和删除。</td>
+<td>Lecture 6, slide 11</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Operational effort</strong><br>运维工作量</td>
+<td>The work needed to keep software running in production.</td>
+<td>让软件在生产环境中持续运行所需的工作。</td>
+<td>Lecture 6, slide 11</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Load balancing</strong><br>负载均衡</td>
+<td>Spreading incoming traffic across several container instances.</td>
+<td>把进来的流量分摊到多个容器实例上。</td>
+<td>Lecture 6, slide 11</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Container Orchestrator</strong><br>容器编排器</td>
+<td>&quot;Automates and simplifies provisioning, and deployment and management of containerized applications.&quot;</td>
+<td>自动完成并简化容器化应用的开通、部署和管理。</td>
+<td>Lecture 6, slide 2; Lecture 6, slide 13</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Declarative way</strong><br>声明式方式</td>
+<td>Describing the result you want and letting the tool work out the steps.</td>
+<td>描述你想要的结果，由工具自己决定步骤。</td>
+<td>Lecture 6, slide 14</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Kubernetes (K8S)</strong><br>Kubernetes</td>
+<td>&quot;It's a portable, extensible, open-source platform for managing containerized workloads.&quot;</td>
+<td>它是一个可移植、可扩展、开源的平台，用于管理容器化工作负载。</td>
+<td>Lecture 6, slide 2; Lecture 6, slide 20; Lecture 9, slide 9</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>De facto standard</strong><br>事实标准</td>
+<td>The option almost everyone uses, even though no official body declared it the standard.</td>
+<td>几乎所有人都在用的选项，尽管没有官方机构宣布它是标准。</td>
+<td>Lecture 6, slide 20</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Helmsman</strong><br>舵手</td>
+<td>&quot;The name &quot;Kubernetes&quot; comes from the Greek word κυβερνήτης (kybernētēs), which means &quot;helmsman&quot; or &quot;pilot.&quot;&quot;</td>
+<td>&quot;Kubernetes&quot; 这个名字来自希腊语 κυβερνήτης（kybernētēs），意思是“舵手”或“领航员”。</td>
+<td>Lecture 9, slide 9</td>
+</tr>
+</tbody>
+</table>
+<h3 id="orchestrator-tasks">Orchestrator Tasks</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Term</th>
+<th>Definition</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Scheduling</strong><br>调度</td>
+<td>&quot;Automatically provision container instances.&quot;</td>
+<td>自动开通容器实例。</td>
+<td>Lecture 6, slide 17</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Affinity/anti-affinity</strong><br>亲和性/反亲和性</td>
+<td>&quot;Provision containers nearby or far apart from each other, helping availability and performance.&quot;</td>
+<td>把容器放得彼此靠近或彼此远离，以提高可用性和性能。</td>
+<td>Lecture 6, slide 17</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Health monitoring</strong><br>健康监控</td>
+<td>&quot;Automatically detect and correct failures.&quot;</td>
+<td>自动发现并纠正故障。</td>
+<td>Lecture 6, slide 17</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Failover</strong><br>故障转移</td>
+<td>&quot;Automatically reprovision a failed instance to a healthy machine.&quot;</td>
+<td>自动把出故障的实例重新开通到一台健康的机器上。</td>
+<td>Lecture 6, slide 17</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Scaling</strong><br>扩缩</td>
+<td>&quot;Automatically add or remove a container instance to meet demand.&quot;</td>
+<td>自动增加或移除容器实例以满足需求。</td>
+<td>Lecture 6, slide 17</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Networking</strong><br>联网</td>
+<td>&quot;Manage a networking overlay for container communication.&quot;</td>
+<td>管理一层覆盖网络，供容器之间通信。</td>
+<td>Lecture 6, slide 17</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Service discovery</strong><br>服务发现</td>
+<td>&quot;Enable containers to locate each other.&quot;</td>
+<td>让容器能够找到彼此。</td>
+<td>Lecture 6, slide 17; Lecture 9, slide 30</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Rolling upgrades</strong><br>滚动升级</td>
+<td>&quot;Coordinate incremental upgrades with zero downtime deployment. Automatically roll back problematic changes.&quot;</td>
+<td>协调增量升级，实现零停机部署。自动回滚有问题的变更。</td>
+<td>Lecture 6, slide 17</td>
+</tr>
+</tbody>
+</table>
+<h3 id="benefits-and-twelve-factor">Benefits and Twelve-Factor</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Term</th>
+<th>Definition</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Concurrency</strong><br>并发</td>
+<td>Scale out via the process model.</td>
+<td>通过进程模型横向扩展。</td>
+<td>Lecture 6, slide 18</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Disposability</strong><br>易处置性</td>
+<td>Maximize robustness with fast startup and graceful shutdown.</td>
+<td>通过快速启动和优雅关闭使健壮性最大化。</td>
+<td>Lecture 6, slide 18</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Simplified operations</strong><br>简化运维</td>
+<td>The most important benefit of container orchestration and the main reason for its adoption; it manages the complexity of containers.</td>
+<td>容器编排最重要的好处，也是采用它的主要原因；它管理了容器的复杂性。</td>
+<td>Lecture 6, slide 19</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Resilience</strong><br>韧性</td>
+<td>&quot;Automatically restart or scale a container or cluster, boosting resilience.&quot;</td>
+<td>自动重启或扩缩容器或集群，提高韧性。</td>
+<td>Lecture 6, slide 19</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Added security</strong><br>更高的安全性</td>
+<td>&quot;Keeping containerized applications secure by reducing or eliminating the chance of human error.&quot;</td>
+<td>通过减少或消除人为失误的机会，让容器化应用保持安全。</td>
+<td>Lecture 6, slide 19</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cluster">Cluster</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Term</th>
+<th>Definition</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Kubernetes architecture</strong><br>Kubernetes 架构</td>
+<td>How a Kubernetes cluster is built: the control plane and the worker nodes (slides 11 to 22).</td>
+<td>Kubernetes 集群的构成：控制平面和工作节点（第 11 到 22 页）。</td>
+<td>Lecture 9, slide 2</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Deploying applications on Kubernetes</strong><br>在 Kubernetes 上部署应用</td>
+<td>The objects you deploy: Pods, Services and Deployments (slides 24 to 37).</td>
+<td>你部署的对象：Pod、Service 和 Deployment（第 24 到 37 页）。</td>
+<td>Lecture 9, slide 2</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Kubernetes features</strong><br>Kubernetes 功能</td>
+<td>Scaling, self-healing, and rolling updates and rollbacks (slide 38).</td>
+<td>扩缩、自愈，以及滚动更新和回滚（第 38 页）。</td>
+<td>Lecture 9, slide 2</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Cluster</strong><br>集群</td>
+<td>&quot;A cluster is a set of computers that you configure to work together and view as a single system.&quot;</td>
+<td>集群是一组经过配置、协同工作并被视为单一系统的计算机。</td>
+<td>Lecture 9, slide 11</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Nodes</strong><br>节点</td>
+<td>&quot;The computers in a cluster that run the tasks are called nodes&quot;</td>
+<td>集群中运行任务的计算机叫作节点。</td>
+<td>Lecture 9, slide 11</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>kubectl</strong><br>kubectl</td>
+<td>&quot;kubectl is a command-line tool that allows you to interact with a Kubernetes cluster.&quot;</td>
+<td>kubectl 是一个命令行工具，让你与 Kubernetes 集群交互。</td>
+<td>Lecture 9, slide 13</td>
+</tr>
+</tbody>
+</table>
+<h3 id="control-plane">Control Plane</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Term</th>
+<th>Definition</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Control planes</strong><br>控制平面</td>
+<td>&quot;the computers that run the scheduling software are called control planes.&quot;</td>
+<td>运行调度软件的计算机叫作控制平面。</td>
+<td>Lecture 9, slide 11</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Master node</strong><br>主节点</td>
+<td>The node that runs the control plane; the official documentation calls it the control plane.</td>
+<td>运行控制平面的节点；官方文档称之为控制平面。</td>
+<td>Lecture 9, slide 14</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>API server</strong><br>API 服务器</td>
+<td>&quot;Manages all the communication between the different parts of the Kubernetes system.&quot;</td>
+<td>管理 Kubernetes 系统各部分之间的全部通信。</td>
+<td>Lecture 9, slide 14</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>etcd</strong><br>etcd</td>
+<td>&quot;A key-value store that holds the configuration and state of the Kubernetes cluster.&quot;</td>
+<td>保存 Kubernetes 集群配置和状态的键值存储。</td>
+<td>Lecture 9, slide 14</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Scheduler</strong><br>调度器</td>
+<td>&quot;Assigns containers to worker nodes.&quot;</td>
+<td>把容器分配到工作节点。</td>
+<td>Lecture 9, slide 15</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Controller manager</strong><br>控制器管理器</td>
+<td>&quot;Ensures the desired state of the cluster is maintained.&quot;</td>
+<td>确保集群维持在期望状态。</td>
+<td>Lecture 9, slide 15</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Cloud controller (manager)</strong><br>云控制器（管理器）</td>
+<td>&quot;communicates with cloud provider regarding resources such as nodes and IP addresses.&quot;</td>
+<td>就节点、IP 地址等资源与云服务商通信。</td>
+<td>Lecture 9, slide 16; Lecture 9, slide 20</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Backing store</strong><br>后备存储</td>
+<td>One of the services that make up the control plane; the store that slide 14 calls etcd.</td>
+<td>组成控制平面的服务之一；即第 14 页所说的 etcd。</td>
+<td>Lecture 9, slide 20</td>
+</tr>
+</tbody>
+</table>
+<h3 id="worker-node">Worker Node</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Term</th>
+<th>Definition</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Worker node</strong><br>工作节点</td>
+<td>A node that runs the containers; slides 17 and 18 show its parts.</td>
+<td>运行容器的节点；第 17、18 页展示它的组成。</td>
+<td>Lecture 9, slide 17</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Kubelet</strong><br>Kubelet</td>
+<td>&quot;Talks to the API server and manages containers on its node&quot;</td>
+<td>与 API 服务器通信，并管理本节点上的容器。</td>
+<td>Lecture 9, slide 17</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Container Runtime</strong><br>容器运行时</td>
+<td>&quot;Runs containers (Docker, containerd, etc.).&quot;</td>
+<td>运行容器（Docker、containerd 等）。</td>
+<td>Lecture 9, slide 17</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Kube-proxy</strong><br>Kube-proxy</td>
+<td>&quot;Manages networking and helps with communication inside and outside the cluster.&quot;</td>
+<td>管理网络，并协助集群内外的通信。</td>
+<td>Lecture 9, slide 18</td>
+</tr>
+</tbody>
+</table>
+<h3 id="pod">Pod</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Term</th>
+<th>Definition</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Pods, Services, Deployments</strong><br>Pod、Service、Deployment</td>
+<td>&quot;When deploying applications on Kubernetes, you manage several core concepts that define how your applications run, communicate, and scale in a cluster&quot;</td>
+<td>在 Kubernetes 上部署应用时，你要管理几个核心概念，它们决定应用在集群中如何运行、通信和扩缩。</td>
+<td>Lecture 9, slide 24</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Kubernetes Pods</strong><br>Kubernetes Pod</td>
+<td>&quot;Kubernetes Pods are the smallest and most basic deployable units in Kubernetes.&quot;</td>
+<td>Kubernetes Pod 是 Kubernetes 中最小、最基本的可部署单元。</td>
+<td>Lecture 9, slide 25; Lecture 9, slide 26</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Encapsulate</strong><br>封装</td>
+<td>&quot;They encapsulate one or more containers, storage resources, a unique network IP, and configuration options on how the container(s) should run.&quot;</td>
+<td>它们封装一个或多个容器、存储资源、一个唯一的网络 IP，以及容器应如何运行的配置选项。</td>
+<td>Lecture 9, slide 25</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Higher-level abstraction</strong><br>更高层的抽象</td>
+<td>&quot;Pods serve as a higher-level abstraction that allows Kubernetes to group containers that need to work together.&quot;</td>
+<td>Pod 作为更高层的抽象，让 Kubernetes 能把需要协同工作的容器组合在一起。</td>
+<td>Lecture 9, slide 26</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Tightly coupled</strong><br>紧密耦合</td>
+<td>&quot;sometimes multiple containers are tightly coupled and must be deployed together, share resources, or communicate directly.&quot;</td>
+<td>有时多个容器紧密耦合，必须一起部署、共享资源或直接通信。</td>
+<td>Lecture 9, slide 27</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Single unit of deployment</strong><br>单一部署单元</td>
+<td>&quot;In Kubernetes, a pod allows you to treat these multiple containers as a single unit of deployment, making it easier to manage their lifecycle together.&quot;</td>
+<td>在 Kubernetes 中，Pod 让你把这些容器当作一个部署单元，更容易一起管理它们的生命周期。</td>
+<td>Lecture 9, slide 27</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Sidecar container</strong><br>边车容器</td>
+<td>&quot;Imagine you have an application container (e.g., a web server) that needs a sidecar container (e.g., a logging agent).&quot;</td>
+<td>设想有一个应用容器（例如 Web 服务器），它需要一个边车容器（例如日志代理）。</td>
+<td>Lecture 9, slide 28</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Network namespace</strong><br>网络命名空间</td>
+<td>&quot;Share the same network namespace (they can communicate via localhost).&quot;</td>
+<td>共享同一个网络命名空间（它们可以通过 localhost 通信）。</td>
+<td>Lecture 9, slide 28</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Pod templates</strong><br>Pod 模板</td>
+<td>&quot;Pod templates are YAML-coded files that you reuse and include in other objects to manage pod deployments.&quot;</td>
+<td>Pod 模板是用 YAML 编写的文件，可以复用并包含在其他对象中，用来管理 Pod 的部署。</td>
+<td>Lecture 9, slide 29</td>
+</tr>
+</tbody>
+</table>
+<h3 id="service">Service</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Term</th>
+<th>Definition</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Kubernetes Service</strong><br>Kubernetes Service</td>
+<td>&quot;A Kubernetes Service is a way to expose an application running on a set of Kubernetes Pods, making it accessible within or outside of a Kubernetes cluster.&quot;</td>
+<td>Kubernetes Service 是一种暴露运行在一组 Pod 上的应用的方式，使它能在集群内部或外部被访问。</td>
+<td>Lecture 9, slide 30</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Stable endpoints</strong><br>稳定的端点</td>
+<td>&quot;Provides stable endpoints to pods for communication.&quot;</td>
+<td>为 Pod 提供用于通信的稳定端点。</td>
+<td>Lecture 9, slide 31</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Decouple</strong><br>解耦</td>
+<td>&quot;Services decouple the underlying pod IP addresses from external users or systems, as pods can die and be replaced, but their service remains accessible.&quot;</td>
+<td>Service 把底层 Pod 的 IP 地址与外部用户或系统解耦，因为 Pod 可能死掉并被替换，但它们的 Service 仍然可以访问。</td>
+<td>Lecture 9, slide 31</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>ClusterIP</strong><br>ClusterIP</td>
+<td>&quot;The default type. It exposes the service only within the Kubernetes cluster.&quot;</td>
+<td>默认类型。只在 Kubernetes 集群内部暴露服务。</td>
+<td>Lecture 9, slide 32</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>NodePort</strong><br>NodePort</td>
+<td>&quot;Exposes the service on each node's IP at a static port.&quot;</td>
+<td>在每个节点的 IP 的一个固定端口上暴露服务。</td>
+<td>Lecture 9, slide 32</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>LoadBalancer</strong><br>LoadBalancer</td>
+<td>&quot;Exposes the service to the internet via a cloud provider's load balancer (useful in managed Kubernetes environments).&quot;</td>
+<td>通过云服务商的负载均衡器把服务暴露到互联网（适用于托管的 Kubernetes 环境）。</td>
+<td>Lecture 9, slide 32</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Ingress</strong><br>Ingress</td>
+<td>&quot;Acts as a gateway or reverse proxy that routes external traffic (usually web traffic) into your cluster, distributing it to the appropriate services (e.g., web applications, APIs).&quot;</td>
+<td>充当网关或反向代理，把外部流量（通常是 Web 流量）路由进集群，并分发给相应的服务（例如 Web 应用、API）。</td>
+<td>Lecture 9, slide 32</td>
+</tr>
+</tbody>
+</table>
+<h3 id="deployment">Deployment</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Term</th>
+<th>Definition</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Kubernetes Deployment</strong><br>Kubernetes Deployment</td>
+<td>&quot;A Kubernetes Deployment is a higher-level abstraction in Kubernetes that enables you to manage, scale, and maintain the lifecycle of your applications more efficiently.&quot;</td>
+<td>Kubernetes Deployment 是 Kubernetes 中的更高层抽象，让你更高效地管理、扩缩和维护应用的生命周期。</td>
+<td>Lecture 9, slide 34</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Desired state</strong><br>期望状态</td>
+<td>&quot;It provides a way to declaratively define the desired state for your application and ensures that Kubernetes automatically reaches and maintains this state.&quot;</td>
+<td>它提供一种声明式定义应用期望状态的方式，并确保 Kubernetes 自动达到并维持这个状态。</td>
+<td>Lecture 9, slide 34</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Replicas</strong><br>副本</td>
+<td>&quot;It allows you to define the desired state of your application (e.g., how many replicas of a pod should be running) and ensures that Kubernetes maintains that state.&quot;</td>
+<td>它让你定义应用的期望状态（例如应运行多少个 Pod 副本），并确保 Kubernetes 维持这个状态。</td>
+<td>Lecture 9, slide 36</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Horizontal Pod Autoscaler</strong><br>Pod 水平自动扩缩器</td>
+<td>&quot;Automatically scale the number of pods in response to CPU or custom metrics.&quot;</td>
+<td>根据 CPU 或自定义指标自动扩缩 Pod 的数量。</td>
+<td>Lecture 9, slide 38</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Vertical scaling</strong><br>纵向扩缩</td>
+<td>&quot;Adjust resources like CPU and memory for pods dynamically.&quot;</td>
+<td>动态调整 Pod 的 CPU 和内存等资源。</td>
+<td>Lecture 9, slide 38</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Self-Healing</strong><br>自愈</td>
+<td>&quot;Kubernetes automatically replaces or restarts containers when they fail, crash, or stop responding.&quot;</td>
+<td>容器失败、崩溃或停止响应时，Kubernetes 自动替换或重启它们。</td>
+<td>Lecture 9, slide 38</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Rolling Updates and Rollbacks</strong><br>滚动更新与回滚</td>
+<td>&quot;Kubernetes handles updates with zero downtime using rolling updates. Roll back to a previous deployment if something goes wrong.&quot;</td>
+<td>Kubernetes 用滚动更新实现零停机更新；出问题时回滚到之前的部署。</td>
+<td>Lecture 9, slide 38</td>
+</tr>
+</tbody>
+</table>
+<h2 id="labs-6-and-7-commands">Labs 6 and 7: Commands</h2>
+<h3 id="azure-cli">Azure CLI</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>az login</code></td>
+<td>Logs in to your Azure account from the Azure CLI.</td>
+<td>在 Azure CLI 中登录 Azure 账号。</td>
+<td>Lab 6, Step 2</td>
+</tr>
+<tr>
+<td><code>az account set --subscription &lt;subscription-id&gt;</code></td>
+<td>Sets the subscription that holds the cluster.</td>
+<td>设置集群所在的订阅。</td>
+<td>Lab 6, Step 2</td>
+</tr>
+<tr>
+<td><code>az aks get-credentials --resource-group AlgonquinPetStoreRG --name AlgonquinPetStoreCluster</code></td>
+<td>Pulls the configuration files that let kubectl access the AKS cluster; add --overwrite-existing to replace an older configuration.</td>
+<td>拉取让 kubectl 能访问 AKS 集群的配置文件；加 --overwrite-existing 可覆盖旧配置。</td>
+<td>Lab 6, Step 2</td>
+</tr>
+</tbody>
+</table>
+<h3 id="kubectl-check-and-connect">kubectl: Check and connect</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kubectl version --client</code></td>
+<td>Shows the kubectl client version, confirming the installation.</td>
+<td>显示 kubectl 客户端版本，确认安装成功。</td>
+<td>Lab 6, Step 1</td>
+</tr>
+<tr>
+<td><code>kubectl get nodes</code></td>
+<td>Lists the cluster's nodes, testing the connection.</td>
+<td>列出集群的节点，测试连接。</td>
+<td>Lab 6, Step 2</td>
+</tr>
+</tbody>
+</table>
+<h3 id="kubectl-create-directly-with-kubectl">kubectl: Create directly with kubectl</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kubectl run my-pod --image=nginx --port=80</code></td>
+<td>Creates a Pod directly.</td>
+<td>直接创建一个 Pod。</td>
+<td>Lab 7, Step 3</td>
+</tr>
+<tr>
+<td><code>kubectl create deployment my-deployment --image=nginx</code></td>
+<td>Creates a Deployment directly.</td>
+<td>直接创建一个 Deployment。</td>
+<td>Lab 7, Step 3</td>
+</tr>
+<tr>
+<td><code>kubectl expose deployment my-deployment --type=LoadBalancer --port=80</code></td>
+<td>Exposes the Deployment as a LoadBalancer Service.</td>
+<td>把 Deployment 暴露为一个 LoadBalancer Service。</td>
+<td>Lab 7, Step 3</td>
+</tr>
+</tbody>
+</table>
+<h3 id="kubectl-create-from-yaml">kubectl: Create from YAML</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kubectl apply -f &lt;file-name&gt;.yaml</code></td>
+<td>Creates or updates the resources defined in the YAML file.</td>
+<td>按 YAML 文件创建或更新其中定义的资源。</td>
+<td>Lab 6, Step 3; Lab 7, Steps 2 to 4</td>
+</tr>
+</tbody>
+</table>
+<h3 id="kubectl-inspect">kubectl: Inspect</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kubectl get pods</code></td>
+<td>Lists the Pods and whether they are running.</td>
+<td>列出 Pod 以及它们是否在运行。</td>
+<td>Lab 6, Step 3; Lab 7, Step 3</td>
+</tr>
+<tr>
+<td><code>kubectl get deployments</code></td>
+<td>Lists the Deployments.</td>
+<td>列出 Deployment。</td>
+<td>Lab 7, Step 3</td>
+</tr>
+<tr>
+<td><code>kubectl get services</code></td>
+<td>Lists the Services, with the EXTERNAL-IP of a LoadBalancer.</td>
+<td>列出 Service，包括 LoadBalancer 的 EXTERNAL-IP。</td>
+<td>Lab 6, Step 3; Lab 7, Step 3</td>
+</tr>
+<tr>
+<td><code>kubectl get service store-front</code></td>
+<td>Shows one Service.</td>
+<td>查看一个 Service。</td>
+<td>Lab 6, Step 3</td>
+</tr>
+<tr>
+<td><code>kubectl get pods -o wide</code></td>
+<td>Adds each Pod's IP address and node.</td>
+<td>额外显示每个 Pod 的 IP 地址和所在节点。</td>
+<td>Lab 6, Step 3</td>
+</tr>
+<tr>
+<td><code>kubectl get pods -l app=store-front --show-labels</code></td>
+<td>Selects the Pods with the label app=store-front and shows their labels.</td>
+<td>选出带 app=store-front 标签的 Pod，并显示其标签。</td>
+<td>Lab 6, Step 3</td>
+</tr>
+<tr>
+<td><code>kubectl get pods -l app=store-front --watch</code></td>
+<td>Keeps watching those Pods as they change.</td>
+<td>持续观察这些 Pod 的变化。</td>
+<td>Lab 6, Step 3</td>
+</tr>
+<tr>
+<td><code>kubectl logs deployment/store-front --tail=20</code></td>
+<td>Prints the last 20 lines of output from one Store Front Pod.</td>
+<td>打印某个 Store Front Pod 最近 20 行输出。</td>
+<td>Lab 6, Step 3</td>
+</tr>
+</tbody>
+</table>
+<h3 id="kubectl-scale-and-self-heal">kubectl: Scale and self-heal</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kubectl scale deployment/store-front --replicas=3</code></td>
+<td>Scales the Deployment to three Pods on the existing nodes; it adds no nodes.</td>
+<td>把 Deployment 扩到三个 Pod，放在现有节点上；不会增加节点。</td>
+<td>Lab 6, Step 3</td>
+</tr>
+<tr>
+<td><code>kubectl rollout status deployment/store-front --timeout=120s</code></td>
+<td>Waits up to 120 seconds for the rollout to finish.</td>
+<td>最多等 120 秒，直到发布完成。</td>
+<td>Lab 6, Step 3</td>
+</tr>
+<tr>
+<td><code>kubectl delete pod &lt;pod-name&gt;</code></td>
+<td>Deletes one Pod; the Deployment creates a new one to keep the desired count (self-healing).</td>
+<td>删除一个 Pod；Deployment 会新建一个以维持期望数量（自愈）。</td>
+<td>Lab 6, Step 3</td>
+</tr>
+</tbody>
+</table>
+<h3 id="kubectl-delete">kubectl: Delete</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kubectl delete -f &lt;file-name&gt;.yaml</code></td>
+<td>Deletes all resources defined in the YAML file.</td>
+<td>删除 YAML 文件中定义的全部资源。</td>
+<td>Lab 6, Step 3; Lab 7, Steps 2 to 4</td>
+</tr>
+<tr>
+<td><code>kubectl delete pods my-pod</code></td>
+<td>Deletes the Pod created with kubectl run.</td>
+<td>删除用 kubectl run 创建的 Pod。</td>
+<td>Lab 7, Step 3</td>
+</tr>
+<tr>
+<td><code>kubectl delete deployments.apps my-deployment</code></td>
+<td>Deletes the Deployment created with kubectl create.</td>
+<td>删除用 kubectl create 创建的 Deployment。</td>
+<td>Lab 7, Step 3</td>
+</tr>
+<tr>
+<td><code>kubectl delete service my-deployment</code></td>
+<td>Deletes the Service created with kubectl expose.</td>
+<td>删除用 kubectl expose 创建的 Service。</td>
+<td>Lab 7, Step 3</td>
+</tr>
+</tbody>
+</table>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-11-30 16:08:07-05:00">11/30/2026 16:08:07</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

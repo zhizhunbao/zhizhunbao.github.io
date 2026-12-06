@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>CST8912 Lab 8: Tags, Azure Policy and Resource Locks | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="CST8912 Graded Lab Activity #8 as one tree: the handout&#39;s five tasks in its order, compressed to keywords, with term tables. Local review page, not for publishing.">
+      <link rel="icon" href="../favicon.svg">
+      <link rel="stylesheet" href="../public/atlas.min.css">
+      <link rel="stylesheet" href="../public/kb.css">
+      <meta name="kb:rel" content="../">
+      <meta name="kb:navrel" content="../toc.html">
+      <meta name="kb:tocrel" content="toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../index.html" aria-label="Peng Wang">
+          <img src="../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="cst8912-lab-8-tags-azure-policy-and-resource-locks">CST8912 Lab 8: Tags, Azure Policy and Resource Locks</h1>
+
+<h2 id="lab-tree">Lab Tree</h2>
+<div class="kb-numbered">
+<h3 id="1-assign-tags-via-the-azure-portal">1 Assign tags via the Azure portal</h3>
+<h4 id="11-resource-group">1.1 Resource group</h4>
+<p><strong>Question:</strong> Which <strong>resource group</strong> does the lab start with?</p>
+<ul>
+<li>CST8912
+<ul>
+<li>Location Canada Central</li>
+<li>Created from Resource groups → + Create</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>resource group</strong></td>
+<td>a container that holds related Azure resources</td>
+<td>资源组：装相关 Azure 资源的容器</td>
+</tr>
+</tbody>
+</table>
+<h4 id="12-tag">1.2 Tag</h4>
+<p><strong>Question:</strong> Which <strong>tag</strong> goes on the resource group?</p>
+<ul>
+<li>Cost Center
+<ul>
+<li>Value 000</li>
+<li>Added on the Tags tab before Review + Create</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>tag</strong></td>
+<td>a name and value pair put on a resource</td>
+<td>标签：贴在资源上的名称和值</td>
+</tr>
+<tr>
+<td><strong>governance</strong></td>
+<td>rules that keep cloud resources organized and compliant</td>
+<td>治理：让云资源保持有序、合规的规则</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2-enforce-tagging-via-an-azure-policy">2 Enforce tagging via an Azure policy</h3>
+<h4 id="21-policy-definition">2.1 Policy definition</h4>
+<p><strong>Question:</strong> Which <strong>built-in policy</strong> enforces the tag?</p>
+<p><img src="media/cst8912/lab8-policy-definition.png" alt="Require a tag and its value on resources: the policy definition, effect Deny, parameters tagName and tagValue (Lab 8, Task 2)"></p>
+<ul>
+<li>Require a tag and its value on resources
+<ul>
+<li>Policy → Authoring → Definitions</li>
+<li>Search &quot;require a tag&quot;</li>
+<li>Screenshot of the policy definition</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>policy definition</strong></td>
+<td>the rule a policy checks</td>
+<td>策略定义：策略要检查的规则</td>
+</tr>
+<tr>
+<td><strong>built-in</strong></td>
+<td>provided by Azure, not written by you</td>
+<td>内置：Azure 自带，不用自己写</td>
+</tr>
+</tbody>
+</table>
+<h4 id="22-assignment">2.2 Assignment</h4>
+<p><strong>Question:</strong> How is the policy <strong>assigned</strong>?</p>
+<ul>
+<li>Scope
+<ul>
+<li>Resource group CST8912</li>
+</ul>
+</li>
+<li>Assignment name
+<ul>
+<li>Require Cost Center tag with Default value</li>
+</ul>
+</li>
+<li>Policy enforcement
+<ul>
+<li>Enabled</li>
+</ul>
+</li>
+<li>Parameters
+<ul>
+<li>Tag Name Cost Center</li>
+<li>Tag Value 000</li>
+</ul>
+</li>
+<li>Remediation tab
+<ul>
+<li>Create a Managed Identity left unchecked</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>assignment</strong></td>
+<td>a policy applied to a scope</td>
+<td>分配：把策略应用到某个范围</td>
+</tr>
+<tr>
+<td><strong>scope</strong></td>
+<td>where the policy applies</td>
+<td>范围：策略生效的地方</td>
+</tr>
+<tr>
+<td><strong>parameter</strong></td>
+<td>a value you fill in when assigning</td>
+<td>参数：分配时填的值</td>
+</tr>
+<tr>
+<td><strong>policy enforcement</strong></td>
+<td>whether the policy is actually applied</td>
+<td>策略强制：策略是否真正执行</td>
+</tr>
+</tbody>
+</table>
+<h4 id="23-test">2.3 Test</h4>
+<p><strong>Question:</strong> How do you show the policy <strong>works</strong>?</p>
+<p><img src="media/cst8912/lab8-validation-failed.png" alt="Create a storage account, Review + create: Validation failed on the Tags step (Lab 8, Task 2)"></p>
+<ul>
+<li>Wait 5 to 10 minutes</li>
+<li>Create a storage account without the tag</li>
+<li>Validation failed
+<ul>
+<li>Resource deployment disallowed by the policy</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>storage account</strong></td>
+<td>the Azure resource that holds storage data</td>
+<td>存储账户</td>
+</tr>
+<tr>
+<td><strong>validation</strong></td>
+<td>the check before Create</td>
+<td>验证：创建前的检查</td>
+</tr>
+<tr>
+<td><strong>disallowed</strong></td>
+<td>not permitted</td>
+<td>不允许</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3-apply-tagging-via-an-azure-policy">3 Apply tagging via an Azure policy</h3>
+<h4 id="31-new-assignment">3.1 New assignment</h4>
+<p><strong>Question:</strong> Which policy <strong>replaces</strong> the Task 2 assignment?</p>
+<ul>
+<li>Delete the Require Cost Center tag with Default value assignment</li>
+<li>Assign Inherit a tag from the resource group if missing
+<ul>
+<li>Scope CST8912</li>
+<li>Assignment name Inherit the Cost Center tag and its value 000 from the resource group if missing</li>
+<li>Tag Name Cost Center</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>inherit</strong></td>
+<td>take the value from the parent</td>
+<td>继承：从上一级拿值</td>
+</tr>
+<tr>
+<td><strong>child resource</strong></td>
+<td>a resource inside the resource group</td>
+<td>子资源：资源组里的资源</td>
+</tr>
+</tbody>
+</table>
+<h4 id="32-remediation">3.2 Remediation</h4>
+<p><strong>Question:</strong> What does the <strong>Remediation</strong> tab set?</p>
+<p><img src="media/cst8912/lab8-remediation.png" alt="Assign policy, Remediation tab: Create a remediation task checked, policy to remediate Inherit a tag from the resource group if missing (Lab 8, Task 3)"></p>
+<ul>
+<li>Create a remediation task
+<ul>
+<li>Enabled</li>
+</ul>
+</li>
+<li>Policy to remediate
+<ul>
+<li>Inherit a tag from the resource group if missing</li>
+</ul>
+</li>
+<li>Screenshot of the policy remediation page</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>remediate</strong></td>
+<td>fix resources that break the policy</td>
+<td>修复：改正不合规的资源</td>
+</tr>
+<tr>
+<td><strong>remediation task</strong></td>
+<td>the job that fixes existing resources</td>
+<td>修复任务：修正已有资源的作业</td>
+</tr>
+<tr>
+<td><strong>non-compliant</strong></td>
+<td>not meeting the policy</td>
+<td>不合规</td>
+</tr>
+</tbody>
+</table>
+<h4 id="33-test">3.3 Test</h4>
+<p><strong>Question:</strong> How do you show the tag is <strong>applied</strong>?</p>
+<ul>
+<li>Create another storage account without the tag</li>
+<li>Validation passed</li>
+<li>Tags blade
+<ul>
+<li>Cost Center : 000 assigned automatically</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>blade</strong></td>
+<td>a page of the Azure portal</td>
+<td>边栏页：Azure 门户里的一页</td>
+</tr>
+</tbody>
+</table>
+<h3 id="4-configure-and-test-resource-locks">4 Configure and test resource locks</h3>
+<h4 id="41-lock">4.1 Lock</h4>
+<p><strong>Question:</strong> Which <strong>lock</strong> goes on the resource group?</p>
+<ul>
+<li>rg-lock
+<ul>
+<li>Lock type Delete</li>
+<li>Read-only also offered</li>
+</ul>
+</li>
+<li>Resource group → Settings → Locks → Add</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>resource lock</strong></td>
+<td>stops a resource from being deleted or changed</td>
+<td>资源锁：防止资源被删除或更改</td>
+</tr>
+<tr>
+<td><strong>delete lock</strong></td>
+<td>can change, cannot delete</td>
+<td>删除锁：能改，不能删</td>
+</tr>
+<tr>
+<td><strong>read-only lock</strong></td>
+<td>cannot change, cannot delete</td>
+<td>只读锁：不能改，也不能删</td>
+</tr>
+</tbody>
+</table>
+<h4 id="42-test">4.2 Test</h4>
+<p><strong>Question:</strong> How do you show the lock <strong>works</strong>?</p>
+<p><img src="media/cst8912/lab8-delete-denied.png" alt="Failed to delete resource group CST8912: it has locks applied (Lab 8, Task 4)"></p>
+<ul>
+<li>Delete resource group
+<ul>
+<li>Type cst8912 to confirm</li>
+<li>Warning: permanent, cannot be undone</li>
+</ul>
+</li>
+<li>Notification denying the deletion</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>permanent</strong></td>
+<td>cannot be undone</td>
+<td>永久的：不能撤销</td>
+</tr>
+<tr>
+<td><strong>deny</strong></td>
+<td>refuse</td>
+<td>拒绝</td>
+</tr>
+</tbody>
+</table>
+<h3 id="5-clean-up-the-resources">5 Clean up the resources</h3>
+<h4 id="51-steps">5.1 Steps</h4>
+<p><strong>Question:</strong> What does <strong>clean up</strong> remove?</p>
+<ul>
+<li>Policy assignment
+<ul>
+<li>Policy → Authoring → Assignments → Delete assignment</li>
+</ul>
+</li>
+<li>Role:Infra tag
+<ul>
+<li>Storage account → Tags → Delete → Apply</li>
+</ul>
+</li>
+<li>Storage account
+<ul>
+<li>Overview → Delete, type the name to confirm</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>clean up</strong></td>
+<td>delete what the lab created</td>
+<td>清理：删除实验创建的资源</td>
+</tr>
+</tbody>
+</table>
+<h4 id="52-where-roleinfra-comes-from">5.2 Where Role:Infra comes from</h4>
+<p><strong>Question:</strong> Why does clean up delete a <strong>Role:Infra</strong> tag that no task creates?</p>
+<ul>
+<li>Older AZ-104 lab (2023)
+<ul>
+<li>Task 1 tags the resource group Role : Infra</li>
+<li>Clean up deletes the Role:Infra tag</li>
+</ul>
+</li>
+<li>Newer AZ-104 lab (2024 on)
+<ul>
+<li>Every task uses Cost Center : 000</li>
+<li>Clean up deletes the resource group</li>
+</ul>
+</li>
+<li>The handout
+<ul>
+<li>Tasks 1 to 4 from the newer lab</li>
+<li>Clean up step 4 from the older lab, word for word</li>
+</ul>
+</li>
+</ul>
+<p><img src="media/cst8912/az104-task1-old-2023-12.png" alt="Older AZ-104 Lab 02b, Task 1: the tag Role with value Infra (MicrosoftLearning/AZ-104-MicrosoftAzureAdministrator, commit 8cdc660, 2023-12-06)"></p>
+<p><img src="media/cst8912/az104-cleanup-old-2023-12.png" alt="Older AZ-104 Lab 02b, Task 4 Clean up resources: step 4 deletes the Role:Infra tag, the same words as the handout (commit 8cdc660, 2023-12-06)"></p>
+<p><img src="media/cst8912/az104-cleanup-new-2026-08.png" alt="Newer AZ-104 Lab 02b, Cleanup your resources: delete the resource group, no Role:Infra (commit cec9e1f, 2026-08-02)"></p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AZ-104</strong></td>
+<td>Microsoft Azure Administrator, the course whose labs the handout follows</td>
+<td>微软 Azure 管理员课程，handout 改编自它的实验</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-12-05 16:35:07-05:00">12/05/2026 16:35:07</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

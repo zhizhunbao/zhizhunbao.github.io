@@ -1,0 +1,12 @@
+{
+  "voice": "en-US-AriaNeural",
+  "rate": "-10%",
+  "headings": {
+    "1": "cst8914/audio/titles/title-1.mp3",
+    "2": "cst8914/audio/titles/title-2.mp3",
+    "3": "cst8914/audio/titles/title-3.mp3",
+    "4": "cst8914/audio/titles/title-4.mp3",
+    "5": "cst8914/audio/titles/title-5.mp3"
+  },
+  "zhVoice": "zh-CN-XiaoxiaoNeural"
+}

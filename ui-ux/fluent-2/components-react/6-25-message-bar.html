@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>6.25 Message Bar | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="Fluent 2, 6.25 Message Bar: 18 terms.">
+      <link rel="icon" href="../../../favicon.svg">
+      <link rel="stylesheet" href="../../../public/atlas.min.css">
+      <link rel="stylesheet" href="../../../public/kb.css">
+      <meta name="kb:rel" content="../../../">
+      <meta name="kb:navrel" content="../../../toc.html">
+      <meta name="kb:tocrel" content="../../toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../../../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../../../index.html" aria-label="Peng Wang">
+          <img src="../../../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../../../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../../../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="625-message-bar">6.25 Message Bar</h1>
+
+<h2 id="glossary">Glossary</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Message bar</strong><br>消息栏</td>
+<td>&quot;A message bar communicates <strong>important information</strong> about the state of the entire product or <strong>the surface where it appears</strong>, such as a page, drawer, dialog, or card.&quot;</td>
+<td>消息栏传达<strong>重要信息</strong>，说明整个产品或<strong>它所在界面</strong>（如页面、抽屉、对话框或卡片）的状态。</td>
+<td><a href="https://fluent2.microsoft.design/components/web/react/core/messagebar/usage#:%7E:text=A%20message%20bar%20communicates%20important%20information">Microsoft, n.d., &quot;Message bar&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Info</strong><br>信息</td>
+<td>&quot;Use an info message bar to communicate <strong>helpful information that doesn’t require immediate action</strong> but that could improve an experience. For example, when an app has updates or a report can be personalized. <strong>Link and buttons are optional</strong>.&quot;</td>
+<td>用信息消息栏传达<strong>不需要立即处理的有用信息</strong>，这些信息可以改善体验。例如应用有更新，或报告可以个性化。<strong>链接和按钮可有可无</strong>。</td>
+<td><a href="https://fluent2.microsoft.design/components/web/react/core/messagebar/usage#:%7E:text=Use%20an%20info%20message%20bar%20to">Microsoft, n.d., &quot;Message bar&quot;, Types</a></td>
+</tr>
+<tr>
+<td><strong>Success</strong><br>成功</td>
+<td>&quot;Use a success message bar to communicate that <strong>something went right</strong> related to the surface where it appears, the whole app, or <strong>a task someone just completed</strong>. Link and buttons are optional.&quot;</td>
+<td>用成功消息栏传达<strong>某件事做对了</strong>，它与所在界面、整个应用或<strong>某人刚完成的任务</strong>有关。链接和按钮可有可无。</td>
+<td><a href="https://fluent2.microsoft.design/components/web/react/core/messagebar/usage#:%7E:text=Use%20a%20success%20message%20bar%20to">Microsoft, n.d., &quot;Message bar&quot;, Types</a></td>
+</tr>
+<tr>
+<td><strong>Warning</strong><br>警告</td>
+<td>&quot;Use a warning message bar to inform about <strong>temporary states</strong>, like connectivity issues, or states that could become harmful or destructive. Warnings alert people to potential consequences, but don’t prevent them from moving forward in a task. Warnings <strong>must include a button, link, or both</strong> to help prevent a problem.&quot;</td>
+<td>用警告消息栏告知<strong>临时状态</strong>（如连接问题），或可能变得有害、有破坏性的状态。警告提醒人注意潜在后果，但不阻止他们继续任务。警告<strong>必须带按钮、链接或两者</strong>，帮助避免问题。</td>
+<td><a href="https://fluent2.microsoft.design/components/web/react/core/messagebar/usage#:%7E:text=Use%20a%20warning%20message%20bar%20to">Microsoft, n.d., &quot;Message bar&quot;, Types</a></td>
+</tr>
+<tr>
+<td><strong>Error</strong><br>错误</td>
+<td>&quot;Use an error message bar when <strong>something goes wrong that needs to be addressed before continuing</strong>, like an application losing connection or entering invalid information. Errors block people from moving forward in a task. Error message bars <strong>must include a button, link, or both</strong> to help resolve the problem.&quot;</td>
+<td>当<strong>出了问题、必须先处理才能继续</strong>时用错误消息栏，比如应用断开连接或输入了无效信息。错误会阻止人继续任务。错误消息栏<strong>必须带按钮、链接或两者</strong>，帮助解决问题。</td>
+<td><a href="https://fluent2.microsoft.design/components/web/react/core/messagebar/usage#:%7E:text=Use%20an%20error%20message%20bar%20when">Microsoft, n.d., &quot;Message bar&quot;, Types</a></td>
+</tr>
+<tr>
+<td><strong>Reflow</strong><br>重排</td>
+<td>&quot;Message bar content <strong>never truncates</strong>. For a cleaner layout, reflow after the second line pushes <strong>a message bar’s actions below the body</strong>.&quot;</td>
+<td>消息栏的内容<strong>从不截断</strong>。为了布局更整洁，超过第二行后重排会把<strong>消息栏的操作推到正文下方</strong>。</td>
+<td><a href="https://fluent2.microsoft.design/components/web/react/core/messagebar/usage#:%7E:text=Message%20bar%20content%20never%20truncates.%20For">Microsoft, n.d., &quot;Message bar&quot;, Behavior</a></td>
+</tr>
+<tr>
+<td><strong>Dismissal</strong><br>关闭方式</td>
+<td>(context) &quot;Message bars are always dismissible with <strong>a Close button (X)</strong> to allow people to <strong>get them out of the way</strong>.&quot;</td>
+<td>（语境）消息栏总能用<strong>关闭按钮</strong>（X）关闭，让用户可以<strong>把它们移开</strong>。</td>
+<td><a href="https://fluent2.microsoft.design/components/web/react/core/messagebar/usage#:%7E:text=Message%20bars%20are%20always%20dismissible%20with">Microsoft, n.d., &quot;Message bar&quot;, Behavior</a></td>
+</tr>
+<tr>
+<td><strong>App or feature-level</strong><br>应用或功能级</td>
+<td>&quot;A page-level message bar communicates information about <strong>the state of the whole app</strong> or the specific page it is on. It appears <strong>below the command bar</strong> in the main content area.&quot;</td>
+<td>页面级消息栏传达的信息，关于<strong>整个应用的状态</strong>或它所在的特定页面的状态。它出现在主内容区的<strong>命令栏下方</strong>。</td>
+<td><a href="https://fluent2.microsoft.design/components/web/react/core/messagebar/usage#:%7E:text=A%20page-level%20message%20bar%20communicates%20information">Microsoft, n.d., &quot;Message bar&quot;, Layout</a></td>
+</tr>
+<tr>
+<td><strong>Container-level</strong><br>容器级</td>
+<td>&quot;A container-level message bar informs about the state of the content within <strong>a specific content container</strong> such as <strong>a section, tab, card, dialog, or drawer</strong>.&quot;</td>
+<td>容器级消息栏说明<strong>某个特定内容容器</strong>里内容的状态，比如<strong>一个区块、选项卡、卡片、对话框或抽屉</strong>。</td>
+<td><a href="https://fluent2.microsoft.design/components/web/react/core/messagebar/usage#:%7E:text=A%20container-level%20message%20bar%20informs%20about">Microsoft, n.d., &quot;Message bar&quot;, Layout</a></td>
+</tr>
+<tr>
+<td><strong>Tab-level</strong><br>选项卡级</td>
+<td>&quot;A tab-level message bar informs about <strong>the state of content within a tab</strong>. Place it <strong>just below the tabs</strong> and above the main content for that tab.&quot;</td>
+<td>选项卡级消息栏说明<strong>某个选项卡内内容的状态</strong>。把它放在<strong>选项卡正下方</strong>、该选项卡主内容的上方。</td>
+<td><a href="https://fluent2.microsoft.design/components/web/react/core/messagebar/usage#:%7E:text=A%20tab-level%20message%20bar%20informs%20about">Microsoft, n.d., &quot;Message bar&quot;, Layout</a></td>
+</tr>
+<tr>
+<td><strong>Card-level</strong><br>卡片级</td>
+<td>&quot;A card-level message bar informs about <strong>the state of a card</strong>. On a card with dividers, place it <strong>below the card title</strong>. On a card without dividers, place it below the card header.&quot;</td>
+<td>卡片级消息栏说明<strong>一张卡片的状态</strong>。卡片有分隔线时放在<strong>卡片标题下方</strong>；没有分隔线时放在卡片页眉下方。</td>
+<td><a href="https://fluent2.microsoft.design/components/web/react/core/messagebar/usage#:%7E:text=A%20card-level%20message%20bar%20informs%20about">Microsoft, n.d., &quot;Message bar&quot;, Layout</a></td>
+</tr>
+<tr>
+<td><strong>Within a form</strong><br>表单内</td>
+<td>(context) &quot;A message bar notifies people about <strong>one or more problems in a form</strong>. When a form is submitted with errors, <strong>focus moves up to the message bar</strong> at the top of the form, scrolling the page, if necessary. The specific errors are then reinforced with one or more inline error messages next to the problematic fields.&quot;</td>
+<td>（语境）消息栏告知用户<strong>表单里的一个或多个问题</strong>。带着错误提交表单时，<strong>焦点会上移到消息栏</strong>（位于表单顶部），必要时滚动页面。具体的错误再由问题字段旁的一条或多条内联错误消息加以强调。</td>
+<td><a href="https://fluent2.microsoft.design/components/web/react/core/messagebar/usage#:%7E:text=A%20message%20bar%20notifies%20people%20about">Microsoft, n.d., &quot;Message bar&quot;, Layout</a></td>
+</tr>
+<tr>
+<td><strong>Drawer-level</strong><br>抽屉级</td>
+<td>&quot;A drawer-level message bar informs about <strong>the state of secondary content or actions</strong> in a drawer. Place it <strong>below the header</strong> and at the top of the content area.&quot;</td>
+<td>抽屉级消息栏说明抽屉里<strong>次要内容或操作的状态</strong>。把它放在<strong>页眉下方</strong>、内容区顶部。</td>
+<td><a href="https://fluent2.microsoft.design/components/web/react/core/messagebar/usage#:%7E:text=A%20drawer-level%20message%20bar%20informs%20about">Microsoft, n.d., &quot;Message bar&quot;, Layout</a></td>
+</tr>
+<tr>
+<td><strong>Title</strong><br>标题</td>
+<td>&quot;Title (<strong>optional</strong>) improves scannability by putting <strong>the most important info first</strong>.&quot;</td>
+<td>标题（<strong>可选</strong>）把<strong>最重要的信息放在最前面</strong>，便于快速浏览。</td>
+<td><a href="https://fluent2.microsoft.design/components/web/react/core/messagebar/usage#:%7E:text=Title%20(optional)%20improves%20scannability%20by%20putting">Microsoft, n.d., &quot;Message bar&quot;, Content</a></td>
+</tr>
+<tr>
+<td><strong>Body</strong><br>正文</td>
+<td>&quot;Body (<strong>required</strong>) summarizes the message <strong>clearly and quickly</strong>.&quot;</td>
+<td>正文（<strong>必需</strong>）<strong>清楚、迅速地</strong>概括消息。</td>
+<td><a href="https://fluent2.microsoft.design/components/web/react/core/messagebar/usage#:%7E:text=Body%20(required)%20summarizes%20the%20message%20clearly">Microsoft, n.d., &quot;Message bar&quot;, Content</a></td>
+</tr>
+<tr>
+<td><strong>Dismiss</strong><br>关闭</td>
+<td>&quot;Dismiss (<strong>optional</strong>) allows the user to <strong>get the message bar out of the way</strong>.&quot;</td>
+<td>关闭（<strong>可选</strong>）让用户<strong>把消息栏移开</strong>。</td>
+<td><a href="https://fluent2.microsoft.design/components/web/react/core/messagebar/usage#:%7E:text=Dismiss%20(optional)%20allows%20the%20user%20to">Microsoft, n.d., &quot;Message bar&quot;, Content</a></td>
+</tr>
+<tr>
+<td><strong>Link</strong><br>链接</td>
+<td>&quot;Link (<strong>optional</strong>) provides <strong>additional information related to the message</strong>.&quot;</td>
+<td>链接（<strong>可选</strong>）提供<strong>与消息相关的补充信息</strong>。</td>
+<td><a href="https://fluent2.microsoft.design/components/web/react/core/messagebar/usage#:%7E:text=Link%20(optional)%20provides%20additional%20information%20related">Microsoft, n.d., &quot;Message bar&quot;, Content</a></td>
+</tr>
+<tr>
+<td><strong>Button</strong><br>按钮</td>
+<td>&quot;Button (<strong>optional</strong>) provides <strong>a clear next step</strong> related to the message.&quot;</td>
+<td>按钮（<strong>可选</strong>）提供与消息相关的<strong>明确的下一步</strong>。</td>
+<td><a href="https://fluent2.microsoft.design/components/web/react/core/messagebar/usage#:%7E:text=Button%20(optional)%20provides%20a%20clear%20next">Microsoft, n.d., &quot;Message bar&quot;, Content</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="references">References</h2>
+<p>Microsoft. (n.d.). <em>Fluent 2 Design System</em>. Retrieved November 6, 2026, from <a href="https://fluent2.microsoft.design/">https://fluent2.microsoft.design/</a></p>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-11-30 16:08:07-05:00">11/30/2026 16:08:07</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

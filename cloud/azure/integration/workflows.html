@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>10.1 Workflows | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="Microsoft Azure, 10.1 Workflows: Azure Logic Apps, logic app, workflow, trigger, action, built-in connector, managed connector, Recurrence, run after.">
+      <link rel="icon" href="../../../favicon.svg">
+      <link rel="stylesheet" href="../../../public/atlas.min.css">
+      <link rel="stylesheet" href="../../../public/kb.css">
+      <meta name="kb:rel" content="../../../">
+      <meta name="kb:navrel" content="../../../toc.html">
+      <meta name="kb:tocrel" content="../../toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../../../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../../../index.html" aria-label="Peng Wang">
+          <img src="../../../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../../../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../../../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="101-workflows">10.1 Workflows</h1>
+
+<h2 id="classification">Classification</h2>
+<p><img src="media/workflows.png" alt="Workflows: Azure Logic Apps, with its terms Logic app, Workflow, Trigger, Action, Built-in connector, Managed connector, Recurrence and Run after."></p>
+<h2 id="glossary">Glossary</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Azure Logic Apps</strong><br>Azure 逻辑应用</td>
+<td>&quot;Azure Logic Apps is a <strong>cloud service and platform</strong> for <strong>automating enterprise business process workflows</strong> and <strong>integrating services, systems, apps, and data</strong> across <strong>cloud, on-premises, and hybrid environments</strong> with <strong>little or no code</strong>.&quot;</td>
+<td>Azure Logic Apps 是一个<strong>云服务和平台</strong>，用于<strong>自动化企业业务流程工作流</strong>，以及<strong>集成服务、系统、应用和数据</strong>，范围涵盖<strong>云端、本地和混合环境</strong>，只需<strong>少量代码或无需代码</strong>。</td>
+<td><a href="https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview#:%7E:text=Azure%20Logic%20Apps%20is%20a%20cloud%20service%20and%20platform">Microsoft, 2026c, para. 1</a></td>
+</tr>
+<tr>
+<td><strong>Logic app</strong><br>逻辑应用</td>
+<td>&quot;The <strong>Azure resource</strong> that you create when you want to <strong>build a workflow</strong>.&quot; … &quot;A <strong>Consumption logic app resource</strong> that supports <strong>a single workflow</strong>, which is hosted and run in <strong>multitenant Azure Logic Apps</strong>&quot; … &quot;A <strong>Standard logic app resource</strong> that supports <strong>multiple workflows</strong>, which are hosted and run in <strong>single-tenant Azure Logic Apps</strong>, App Service Environment (ASE) v3 - Windows plans only, or a partially connected environment&quot;</td>
+<td>为了<strong>构建工作流</strong>而创建的 <strong>Azure 资源</strong>。……<strong>消耗型逻辑应用资源</strong>支持<strong>单个工作流</strong>，托管并运行在<strong>多租户 Azure Logic Apps</strong> 中……<strong>标准型逻辑应用资源</strong>支持<strong>多个工作流</strong>，托管并运行在<strong>单租户 Azure Logic Apps</strong>、App Service Environment (ASE) v3（仅 Windows 计划）或部分连接的环境中。</td>
+<td><a href="https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview#:%7E:text=The%20Azure%20resource%20that%20you%20create%20when%20you%20want%20to%20build%20a%20workflow">Microsoft, 2026c, &quot;Key terms&quot; section, table</a></td>
+</tr>
+<tr>
+<td><strong>Workflow</strong><br>工作流</td>
+<td>&quot;A <strong>series of operations</strong> that define a <strong>task, business process, or workload</strong>. Each workflow always starts with a <strong>single trigger operation</strong>, after which you must add <strong>one or more action operations</strong>.&quot;</td>
+<td>由<strong>一系列操作</strong>组成，定义一项<strong>任务、业务流程或工作负载</strong>。每个工作流总是以<strong>单个触发器操作</strong>开始，之后必须添加<strong>一个或多个 action 操作</strong>。</td>
+<td><a href="https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview#:%7E:text=A%20series%20of%20operations%20that%20define%20a%20task">Microsoft, 2026c, &quot;Key terms&quot; section, table</a></td>
+</tr>
+<tr>
+<td><strong>Trigger</strong><br>触发器</td>
+<td>&quot;The <strong>first operation</strong> in any workflow that specifies the <strong>criteria to meet</strong> before running any subsequent operations in that workflow.&quot;</td>
+<td>任何工作流中的<strong>第一个操作</strong>，它指定在运行该工作流的任何后续操作之前<strong>必须满足的条件</strong>。</td>
+<td><a href="https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview#:%7E:text=The%20first%20operation%20in%20any%20workflow%20that%20specifies%20the%20criteria">Microsoft, 2026c, &quot;Key terms&quot; section, table</a></td>
+</tr>
+<tr>
+<td><strong>Action</strong><br>动作</td>
+<td>&quot;Each <strong>subsequent operation</strong> that <strong>follows the trigger</strong> in the workflow.&quot;</td>
+<td>工作流中的每个<strong>后续操作</strong>，它们<strong>跟在触发器之后</strong>。</td>
+<td><a href="https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview#:%7E:text=Each%20subsequent%20operation%20that%20follows%20the%20trigger">Microsoft, 2026c, &quot;Key terms&quot; section, table</a></td>
+</tr>
+<tr>
+<td><strong>Built-in connector</strong><br>内置连接器</td>
+<td>&quot;This connector or operation type <strong>runs natively on the Azure Logic Apps runtime</strong> for <strong>faster performance</strong>, compared to Microsoft-managed connectors that are hosted and run in Azure.&quot;</td>
+<td>这种连接器或操作类型<strong>在 Azure Logic Apps 运行时上原生运行</strong>，从而获得<strong>更快的性能</strong>；相比之下，Microsoft 托管的连接器托管并运行在 Azure 中。</td>
+<td><a href="https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview#:%7E:text=runs%20natively%20on%20the%20Azure%20Logic%20Apps%20runtime%20for%20faster%20performance">Microsoft, 2026c, &quot;Key terms&quot; section, table</a></td>
+</tr>
+<tr>
+<td><strong>Managed connector</strong><br>托管连接器</td>
+<td>&quot;This connector or operation type is a <strong>Microsoft-managed proxy</strong> for a <strong>service or system API</strong>. Most managed connectors require an <strong>authenticated connection</strong>.&quot;</td>
+<td>这种连接器或操作类型是一个<strong>由 Microsoft 托管的代理</strong>，代理的是某个<strong>服务或系统 API</strong>。大多数托管连接器都需要<strong>经过身份验证的连接</strong>。</td>
+<td><a href="https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview#:%7E:text=is%20a%20Microsoft-managed%20proxy%20for%20a%20service%20or%20system%20API">Microsoft, 2026c, &quot;Key terms&quot; section, table</a></td>
+</tr>
+<tr>
+<td><strong>Recurrence</strong><br>定期（Recurrence）触发器</td>
+<td>&quot;Runs your workflow at <strong>regular time intervals</strong> based on your <strong>specified schedule</strong>.&quot;</td>
+<td>以<strong>固定的时间间隔</strong>运行工作流，依据是你<strong>指定的计划</strong>。</td>
+<td><a href="https://learn.microsoft.com/en-us/azure/logic-apps/concepts-schedule-automated-recurring-tasks-workflows#:%7E:text=Runs%20your%20workflow%20at%20regular%20time%20intervals%20based%20on%20your%20specified%20schedule">Microsoft, 2026b, &quot;Schedule triggers&quot; section, list item 1</a></td>
+</tr>
+<tr>
+<td><strong>Run after</strong><br>运行条件（Run after）</td>
+<td>&quot;By default, an action that you add in the designer runs only if the <strong>preceding action completes with Succeeded status</strong>. This <strong>run after behavior</strong> precisely specifies the <strong>run order for actions</strong> in a workflow.&quot;</td>
+<td>默认情况下，在设计器中添加的动作只有在<strong>前一个动作以 Succeeded 状态完成</strong>时才会运行。这种 <strong>run after 行为</strong>精确地规定了工作流中<strong>动作的运行顺序</strong>。</td>
+<td><a href="https://learn.microsoft.com/en-us/azure/logic-apps/error-exception-handling#:%7E:text=This%20run%20after%20behavior%20precisely%20specifies%20the%20run%20order%20for%20actions">Microsoft, 2026a, &quot;Manage the 'run after' behavior&quot; section, para. 2</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="references">References</h2>
+<ul>
+<li>Microsoft. (2026a, July 10). <em>Handle workflow errors and exceptions in Azure Logic Apps</em>. Microsoft Learn. <a href="https://learn.microsoft.com/en-us/azure/logic-apps/error-exception-handling">https://learn.microsoft.com/en-us/azure/logic-apps/error-exception-handling</a></li>
+<li>Microsoft. (2026b, July 10). <em>Schedules for recurring workflow triggers in Azure Logic Apps</em>. Microsoft Learn. <a href="https://learn.microsoft.com/en-us/azure/logic-apps/concepts-schedule-automated-recurring-tasks-workflows">https://learn.microsoft.com/en-us/azure/logic-apps/concepts-schedule-automated-recurring-tasks-workflows</a></li>
+<li>Microsoft. (2026c, September 11). <em>What is Azure Logic Apps?</em> Microsoft Learn. <a href="https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview">https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview</a></li>
+</ul>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-12-05 16:35:06-05:00">12/05/2026 16:35:06</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

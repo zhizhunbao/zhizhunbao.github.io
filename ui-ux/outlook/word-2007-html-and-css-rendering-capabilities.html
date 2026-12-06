@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>6. Word 2007 HTML and CSS Rendering Capabilities in Outlook 2007 | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="Outlook, 6. Word 2007 HTML and CSS Rendering Capabilities in Outlook 2007 (Part 1 of 2), Microsoft, 2006: the Word engine Outlook uses to display HTML mail, its CSS support levels and the HTML and CSS it does not support; terms in this site&#39;s own words (Summary rows).">
+      <link rel="icon" href="../../favicon.svg">
+      <link rel="stylesheet" href="../../public/atlas.min.css">
+      <link rel="stylesheet" href="../../public/kb.css">
+      <meta name="kb:rel" content="../../">
+      <meta name="kb:navrel" content="../../toc.html">
+      <meta name="kb:tocrel" content="../toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../../index.html" aria-label="Peng Wang">
+          <img src="../../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="6-word-2007-html-and-css-rendering-capabilities-in-outlook-2007">6. Word 2007 HTML and CSS Rendering Capabilities in Outlook 2007</h1>
+
+<h2 id="glossary">Glossary</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>6. Word 2007 HTML and CSS Rendering Capabilities in Outlook 2007</strong><br>Outlook 2007 中 Word 2007 的 HTML 与 CSS 渲染能力</td>
+<td>(Summary) Microsoft's 2006 reference to <strong>the HTML elements, attributes and CSS properties</strong> that Outlook 2007 supports and does not support, written <strong>for e-mail newsletters</strong> and other complex HTML.</td>
+<td>（概述）微软 2006 年的参考文档，列出 Outlook 2007 支持与不支持的 <strong>HTML 元素、属性和 CSS 属性</strong>，<strong>供制作电子邮件简报</strong>和其他复杂 HTML 时使用。</td>
+<td><a href="https://learn.microsoft.com/en-us/previous-versions/office/developer/office-2007/aa338201(v=office.12)#introduction-to-html-parsing-and-rendering-in-outlook-2007">Rajabi &amp; Ehrli, 2006, &quot;Introduction to HTML Parsing and Rendering in Outlook 2007&quot;</a></td>
+</tr>
+<tr>
+<td><strong>HTML Parsing and Rendering Engine</strong><br>HTML 解析与渲染引擎</td>
+<td>(Summary) Outlook 2007 <strong>displays HTML message bodies with Word 2007's engine</strong>, so it has <strong>exactly the HTML and CSS support of Word 2007</strong>.</td>
+<td>（概述）Outlook 2007 <strong>用 Word 2007 的引擎显示 HTML 邮件正文</strong>，因此它的 HTML 与 CSS 支持<strong>与 Word 2007 完全相同</strong>。</td>
+<td><a href="https://learn.microsoft.com/en-us/previous-versions/office/developer/office-2007/aa338201(v=office.12)#introduction-to-html-parsing-and-rendering-in-outlook-2007">Rajabi &amp; Ehrli, 2006, &quot;Introduction to HTML Parsing and Rendering in Outlook 2007&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong>Supported HTML and CSS</strong><br>支持的 HTML 与 CSS</td>
+<td>(Summary) Word 2007 supports <strong>a subset of HTML 4.01</strong> and of Internet Explorer 6.0 HTML, and <strong>a subset of CSS level 1</strong>; each element supports one of three levels of CSS properties.</td>
+<td>（概述）Word 2007 支持 <strong>HTML 4.01 的一个子集</strong>和 Internet Explorer 6.0 HTML 的子集，以及 <strong>CSS 1 级的一个子集</strong>；每个元素支持三个 CSS 属性级别之一。</td>
+<td><a href="https://learn.microsoft.com/en-us/previous-versions/office/developer/office-2007/aa338201(v=office.12)#supported-html-elements-attributes-and-cascading-style-sheet-properties">Rajabi &amp; Ehrli, 2006, &quot;Supported HTML Elements, Attributes, and Cascading Style Sheet Properties&quot;</a></td>
+</tr>
+<tr>
+<td><strong>CORE</strong><br>核心级</td>
+<td>(Summary) The <strong>smallest set of CSS properties</strong>, the level of <strong>SPAN</strong> (and of BODY): color and font properties, text-decoration, background-color and background as colour only, text-align, vertical-align, line-height, border, border-color, border-style, border-width, border-collapse and a few more.</td>
+<td>（概述）<strong>最小的一组 CSS 属性</strong>，是 <strong>SPAN</strong>（以及 BODY）的级别：颜色和字体属性、text-decoration、background-color、仅限颜色的 background、text-align、vertical-align、line-height、border、border-color、border-style、border-width、border-collapse 等。</td>
+<td><a href="https://learn.microsoft.com/en-us/previous-versions/office/developer/office-2007/aa338201(v=office.12)#core">Rajabi &amp; Ehrli, 2006, &quot;CORE&quot;</a></td>
+</tr>
+<tr>
+<td><strong>COREEXTENDED</strong><br>核心扩展级</td>
+<td>(Summary) The level of <strong>DIV and P</strong>: <strong>all of CORE plus text-indent and the margin properties</strong> (margin, margin-left, margin-right, margin-top, margin-bottom).</td>
+<td>（概述）<strong>DIV 和 P</strong> 的级别：<strong>CORE 的全部，加上 text-indent 和各 margin 属性</strong>（margin、margin-left、margin-right、margin-top、margin-bottom）。</td>
+<td><a href="https://learn.microsoft.com/en-us/previous-versions/office/developer/office-2007/aa338201(v=office.12)#coreextended">Rajabi &amp; Ehrli, 2006, &quot;COREEXTENDED&quot;</a></td>
+</tr>
+<tr>
+<td><strong>FULL</strong><br>完整级</td>
+<td>(Summary) The level of most other elements, <strong>TABLE, TD, TH and TR among them</strong>: CORE and COREEXTENDED plus <strong>width, height, the padding properties</strong> and the per-side border properties.</td>
+<td>（概述）其余大多数元素的级别，<strong>其中包括 TABLE、TD、TH 和 TR</strong>：CORE 与 COREEXTENDED 的全部，加上 <strong>width、height、各 padding 属性</strong>以及分边的 border 属性。</td>
+<td><a href="https://learn.microsoft.com/en-us/previous-versions/office/developer/office-2007/aa338201(v=office.12)#full">Rajabi &amp; Ehrli, 2006, &quot;FULL&quot;; Table 1</a></td>
+</tr>
+<tr>
+<td><strong>background-color</strong><br>背景色属性</td>
+<td>(Summary) A property <strong>in the CORE list</strong>, so it is supported <strong>at every level</strong>, on SPAN as well as on DIV, P and table cells.</td>
+<td>（概述）<strong>列在 CORE 中</strong>的属性，因此<strong>在各个级别都受支持</strong>，SPAN 以及 DIV、P 和表格单元格上都可以用。</td>
+<td><a href="https://learn.microsoft.com/en-us/previous-versions/office/developer/office-2007/aa338201(v=office.12)#core">Rajabi &amp; Ehrli, 2006, &quot;CORE&quot;</a></td>
+</tr>
+<tr>
+<td><strong>padding</strong><br>内边距属性</td>
+<td>(Summary) A property <strong>only in the FULL list</strong>, so it applies to elements such as TD and TH but <strong>not to DIV, P or SPAN</strong>, whose levels are COREEXTENDED and CORE.</td>
+<td>（概述）<strong>只列在 FULL 中</strong>的属性，因此对 TD、TH 等元素有效，<strong>对 DIV、P、SPAN 无效</strong>，因为它们的级别是 COREEXTENDED 和 CORE。</td>
+<td><a href="https://learn.microsoft.com/en-us/previous-versions/office/developer/office-2007/aa338201(v=office.12)#full">Rajabi &amp; Ehrli, 2006, &quot;FULL&quot;; Table 1</a></td>
+</tr>
+<tr>
+<td><strong>Word 2007 HTML Specification</strong><br>Word 2007 HTML 规范</td>
+<td>(Summary) Table 1, which lists <strong>each supported HTML element with its attributes</strong> and <strong>its CSS support level</strong>; FRAME, FRAMESET, HEAD, HTML, META, STYLE and XML have none.</td>
+<td>（概述）表 1，列出<strong>每个受支持的 HTML 元素及其属性</strong>和<strong>它的 CSS 支持级别</strong>；FRAME、FRAMESET、HEAD、HTML、META、STYLE 和 XML 没有级别。</td>
+<td><a href="https://learn.microsoft.com/en-us/previous-versions/office/developer/office-2007/aa338201(v=office.12)#word-2007-html-specification">Rajabi &amp; Ehrli, 2006, &quot;Word 2007 HTML Specification&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Unsupported HTML Elements</strong><br>不支持的 HTML 元素</td>
+<td>(Summary) HTML 4.01 elements that Word 2007 <strong>treats as unknown</strong>, among them <strong>form, input, button, select, script, iframe</strong> and object.</td>
+<td>（概述）Word 2007 <strong>视为未知元素</strong>的 HTML 4.01 元素，包括 <strong>form、input、button、select、script、iframe</strong> 和 object。</td>
+<td><a href="https://learn.microsoft.com/en-us/previous-versions/office/developer/office-2007/aa338201(v=office.12)#unsupported-html-elements-compared-with-the-html-401-specification">Rajabi &amp; Ehrli, 2006, &quot;Unsupported HTML Elements Compared with the HTML 4.01 Specification&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Unsupported HTML Attributes</strong><br>不支持的 HTML 属性</td>
+<td>(Summary) HTML 4.01 attributes that Word 2007 <strong>treats as unknown</strong>, among them <strong>background when it holds a URL</strong>, title, tabindex and every on- event attribute such as onclick.</td>
+<td>（概述）Word 2007 <strong>视为未知属性</strong>的 HTML 4.01 属性，包括<strong>含网址时的 background</strong>、title、tabindex，以及 onclick 等所有 on 开头的事件属性。</td>
+<td><a href="https://learn.microsoft.com/en-us/previous-versions/office/developer/office-2007/aa338201(v=office.12)#unsupported-html-attributes-compared-with-the-html-401-specification">Rajabi &amp; Ehrli, 2006, &quot;Unsupported HTML Attributes Compared with the HTML 4.01 Specification&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Unsupported CSS Properties (Level 1)</strong><br>不支持的 CSS 属性（1 级）</td>
+<td>(Summary) CSS level 1 properties that Word 2007 <strong>treats as unknown</strong>: background-attachment, <strong>background-image</strong>, background-position, background-repeat, clear, display, <strong>float</strong>, list-style-image, list-style-position, text-transform and word-spacing.</td>
+<td>（概述）Word 2007 <strong>视为未知属性</strong>的 CSS 1 级属性：background-attachment、<strong>background-image</strong>、background-position、background-repeat、clear、display、<strong>float</strong>、list-style-image、list-style-position、text-transform 和 word-spacing。</td>
+<td><a href="https://learn.microsoft.com/en-us/previous-versions/office/developer/office-2007/aa338201(v=office.12)#unsupported-cascading-style-sheet-properties-compared-with-cascading-style-sheets-level-1">Rajabi &amp; Ehrli, 2006, &quot;Unsupported Cascading Style Sheet Properties Compared with Cascading Style Sheets, Level 1&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Unsupported CSS Properties (Level 2.1)</strong><br>不支持的 CSS 属性（2.1 级）</td>
+<td>(Summary) CSS 2.1 properties that Word 2007 <strong>treats as unknown</strong>, among them the background-image group, float and clear, <strong>max-width, min-width, max-height and min-height</strong>, position, top, left, overflow, border-spacing, outline and z-index.</td>
+<td>（概述）Word 2007 <strong>视为未知属性</strong>的 CSS 2.1 属性，包括 background-image 一组、float 和 clear、<strong>max-width、min-width、max-height 和 min-height</strong>、position、top、left、overflow、border-spacing、outline 和 z-index。</td>
+<td><a href="https://learn.microsoft.com/en-us/previous-versions/office/developer/office-2007/aa338201(v=office.12)#unsupported-cascading-style-sheet-properties-compared-with-cascading-style-sheets-level-21">Rajabi &amp; Ehrli, 2006, &quot;Unsupported Cascading Style Sheet Properties Compared with Cascading Style Sheets, Level 2.1&quot;</a></td>
+</tr>
+<tr>
+<td><strong>float</strong><br>浮动属性</td>
+<td>(Summary) A property <strong>in both unsupported lists</strong>, CSS level 1 and CSS 2.1, so Word 2007 <strong>treats it as unknown</strong>.</td>
+<td>（概述）<strong>同时列在两份不支持清单中</strong>（CSS 1 级和 CSS 2.1）的属性，所以 Word 2007 <strong>把它视为未知属性</strong>。</td>
+<td><a href="https://learn.microsoft.com/en-us/previous-versions/office/developer/office-2007/aa338201(v=office.12)#unsupported-cascading-style-sheet-properties-compared-with-cascading-style-sheets-level-1">Rajabi &amp; Ehrli, 2006, &quot;Unsupported Cascading Style Sheet Properties Compared with Cascading Style Sheets, Level 1&quot;</a></td>
+</tr>
+<tr>
+<td><strong>max-width</strong><br>最大宽度属性</td>
+<td>(Summary) A property <strong>in the CSS 2.1 unsupported list</strong>, so Word 2007 <strong>treats it as unknown</strong>; width, which is in the FULL list, is supported on table cells.</td>
+<td>（概述）<strong>列在 CSS 2.1 不支持清单中</strong>的属性，所以 Word 2007 <strong>把它视为未知属性</strong>；列在 FULL 中的 width 在表格单元格上受支持。</td>
+<td><a href="https://learn.microsoft.com/en-us/previous-versions/office/developer/office-2007/aa338201(v=office.12)#unsupported-cascading-style-sheet-properties-compared-with-cascading-style-sheets-level-21">Rajabi &amp; Ehrli, 2006, &quot;Unsupported Cascading Style Sheet Properties Compared with Cascading Style Sheets, Level 2.1&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Other Unsupported Web-Related Features</strong><br>其他不支持的网页功能</td>
+<td>(Summary) <strong>Animated GIF images show only a static frame</strong>, and <strong>Flash shows only a red X</strong> in its place.</td>
+<td>（概述）<strong>动画 GIF 只显示一帧静态图</strong>，<strong>Flash 只在原位置显示一个红色 X</strong>。</td>
+<td><a href="https://learn.microsoft.com/en-us/previous-versions/office/developer/office-2007/aa338201(v=office.12)#other-unsupported-web-related-features">Rajabi &amp; Ehrli, 2006, &quot;Other Unsupported Web-Related Features&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Outlook 2007 Security Concerns</strong><br>Outlook 2007 的安全考虑</td>
+<td>(Summary) <strong>Frameset and Frame</strong> pass the validator as valid Word content but are <strong>blocked in Outlook 2007 e-mail</strong> for security reasons.</td>
+<td>（概述）<strong>Frameset 和 Frame</strong> 在校验工具里算有效的 Word 内容，但出于安全原因<strong>在 Outlook 2007 邮件中被阻止</strong>。</td>
+<td><a href="https://learn.microsoft.com/en-us/previous-versions/office/developer/office-2007/aa338201(v=office.12)#outlook-2007-security-concerns">Rajabi &amp; Ehrli, 2006, &quot;Outlook 2007 Security Concerns&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Outlook 2007 Tool: HTML and CSS Validator</strong><br>Outlook 2007 HTML 与 CSS 校验工具</td>
+<td>(Summary) A Microsoft download that <strong>checks HTML and CSS grammar</strong> against what Word 2007 supports <strong>inside web development tools</strong> such as SharePoint Designer, Expression Web, Visual Studio and Dreamweaver.</td>
+<td>（概述）微软提供下载的工具，按 Word 2007 的支持范围<strong>检查 HTML 与 CSS 语法</strong>，可<strong>在 SharePoint Designer、Expression Web、Visual Studio、Dreamweaver 等网页开发工具中</strong>运行。</td>
+<td><a href="https://learn.microsoft.com/en-us/previous-versions/office/developer/office-2007/aa338201(v=office.12)#introduction-to-html-parsing-and-rendering-in-outlook-2007">Rajabi &amp; Ehrli, 2006, &quot;Introduction to HTML Parsing and Rendering in Outlook 2007&quot;, para. 4</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="references">References</h2>
+<p>Rajabi, Z., &amp; Ehrli, E. (2006, August). <em>Word 2007 HTML and CSS rendering capabilities in Outlook 2007 (Part 1 of 2)</em>. Microsoft Learn (previous versions). Retrieved November 10, 2026, from <a href="https://learn.microsoft.com/en-us/previous-versions/office/developer/office-2007/aa338201(v=office.12)">https://learn.microsoft.com/en-us/previous-versions/office/developer/office-2007/aa338201(v=office.12)</a></p>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-11-30 16:08:07-05:00">11/30/2026 16:08:07</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>
