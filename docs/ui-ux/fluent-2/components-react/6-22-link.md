@@ -1,6 +1,6 @@
 ---
 title: "6.22 Link"
-description: "Fluent 2, 6.22 Link: 5 terms."
+description: "Fluent 2, 6.22 Link: 6 terms."
 ms.date: 2026-11-19
 ---
 
@@ -15,6 +15,7 @@ ms.date: 2026-11-19
 | **Subtle**<br>低调 | "Subtle links are **the same color as body copy** and are **less accessible than default links**. Use subtle links for less visual weight but consider adding other cues that they’re selectable, like an icon." | 低调链接**与正文颜色相同**，**无障碍性不如默认链接**。需要较轻的视觉分量时使用低调链接，但要考虑加上其他表明可选择的提示，比如图标。 | [Microsoft, n.d., "Link", Types](https://fluent2.microsoft.design/components/web/react/core/link/usage#:~:text=Subtle%20links%20are%20the%20same%20color) |
 | **Inverted**<br>反转 | "Inverted links are useful for **darker background colors**." | 反转链接适用于**较深的背景色**。 | [Microsoft, n.d., "Link", Types](https://fluent2.microsoft.design/components/web/react/core/link/usage#:~:text=Inverted%20links%20are%20useful%20for%20darker) |
 | **On-brand**<br>品牌色 | "**On-brand styling** should be used when links are shown **on brand colors**." | **品牌色样式**应在链接显示**在品牌色上**时使用。 | [Microsoft, n.d., "Link", Types](https://fluent2.microsoft.design/components/web/react/core/link/usage#:~:text=On-brand%20styling%20should%20be%20used%20when) |
+| **Icons in links**<br>链接里的图标 | "Using icons in addition to link text can give people **hints about what will happen** if they select a link, like the open icon signifying an external link destination. Icons, like **chevron right >**, can also provide **additional visual cues that a link is selectable** if the inline treatment isn’t used." | 在链接文字之外加图标，可以**提示选中后会发生什么**，例如打开图标表示去往外部链接。不用行内样式时，**向右箭头 >** 这类图标还能**多给一个「这个链接可选」的视觉提示**。 | [Microsoft, n.d., "Link", Layout](https://fluent2.microsoft.design/components/web/react/core/link/usage#:~:text=Using%20icons%20in%20addition%20to%20link) |
 
 ## References
 
