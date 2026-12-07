@@ -21,6 +21,9 @@ items:
   items:
   - name: Google Search Central
     href: google-search-central/index.md
+    items:
+    - name: Job posting structured data
+      href: google-search-central/job-posting.md
   - name: Resend
     href: resend/index.md
   - name: Stripe

@@ -305,14 +305,66 @@ ms.date: 2026-12-06
 | 验收标准 | 改写那一步的请求在浏览器这头被掐断（服务端照常跑完）：界面一直是改写的加载态，没有报错，服务端写完后自动出对照屏，账本里这一趟仍只有 1 次 Opus<br>怎么验：先写单元测试（假的请求：断了之后现状先在跑、再不在跑且有总分 → 接着发后一步；不在跑但没有总分 → 报错；服务端自己回的失败 → 立刻报错）；再用独立浏览器把改写那一步的回包换成一页 524 的 HTML（请求照常发到本地服务端），截图 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
 | 验收标准 | 类型检查、改动文件的 eslint、相关测试全过；全量测试没有新增的红；代码里搜不到写信两次调用、改写后打分三次、定位一次那几路的调用<br>怎么验：跑闸；搜代码 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
 
+### 376 同一家连锁的门店还拆成很多行：带门店号、地名、「Restaurants of 某地」的没并进总的那一行
+
+| 部分 | 内容 | 来源 | 状态 |
+|---|---|---|---|
+| 问题 | #362 只并「只差法律后缀、Restaurant、标点、大小写」的名字，明确写了「Tim Hortons」与「Tim Hortons Kitchener」不合。雇主页上同一家连锁的门店因此各占一行：线下用 12-07 的雇主池数，名字以一家连锁（在招不少于 10 个、跨两个省以上）开头、后面多出门店号的 45 行（Tim Hortons #1570、Canadian Tire #642、Boston Pizza (910)、Shoppers Drug Mart 2424），多出地名的 115 行（McDonalds Hope、Dairy Queen Camrose、Wendy's Edson），多出其他词的 144 行（McDonald's Restaurants of Canada、Dairy Queen Grill & Chill、Circle K convenience Store、Canadian Tire Slave Lake AB），合计约 300 行、在招约 360 个<br>提出：子会话 12-07 报、主会话 12-06 走查；Frank 12-07「先做数据清理那批」 | | 处理中 |
+| 功能 | 一家连锁（合并后在招不少于 10 个、在两个省以上有岗、私营）的合并键是另一个名字合并键的开头时，那个名字并进这家连锁：门店号、地名、店型（Grill & Chill、convenience Store）、「of 某地」都算门店；后面接的是「&」或「and」的不并（Suzanne's & Jenny's 是另一个名字）；连锁之间不互相并。#362「名字还差别的词就不是同一家」那一句对连锁门店作废，非连锁照旧 | [Google, Job posting structured data: hiringOrganization](../cloud/google-search-central/job-posting.md)：“This must be the name of the company (for example, \"Starbucks, Inc\"), and not the specific location that is hiring” | 在做 |
+| 故事点 | 2 | | |
+| 验收标准 | 376.1 访客在雇主页搜 Tim Hortons、Dairy Queen、Shoppers Drug Mart、Boston Pizza、McDonald's，每个只出一行，在招数等于并进来的各行之和；Suzanne's & Jenny's 仍是自己一行<br>怎么验：线下脚本数并前并后的行数与在招数；本地截图 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+
+### 379 职业中介没被滤掉：Quantum 排在全部雇主第 5
+
+| 部分 | 内容 | 来源 | 状态 |
+|---|---|---|---|
+| 问题 | 中介只按公司名里的英文词（recruit、staffing、personnel、placement 等十一个）和 Job Bank 帖上的中介提示句滤。法文名、名字里不带这些词的中介都漏了：Services de Gestion Quantum Ltée 在架 113 个岗（Jobboom 来的），雇主页全部雇主里排第 5；Galaxy Human Resources 8 个、RM Recrutement 6 个、NT Temps 6 个、Aplin 4 个、Supertemp 3 个。这几家公司档里的简介本身写着 recruitment and staffing、temporary staffing agency<br>提出：主会话 12-06 走查；Frank 12-07「先做数据清理那批」 | | 处理中 |
+| 功能 | 中介判定多两条：① 公司名里有法文的 recrut（recrutement、recruteur）；② 公司简介第一节（这家公司做什么）写的是职业中介：staffing、recruitment、recruiting、placement、labour supply 后面接 agency 或 firm，或写 temporary staffing、staffing solutions。判成中介的帖子和公司名命中的一样整条滤掉（12-07 的规矩不变）。简介说的是别的生意、只是顺带提到 staffing 的（Coastal Lifting 吊车出租、MeganMae Catering）不算 | [NAICS Canada 2022, 5613 Employment services](../projects/56-administrative-and-support-waste-management-and-remediation-services/index.md)：“listing employment vacancies and selecting, referring and placing applicants in employment” | 在做 |
+| 故事点 | 2 | | |
+| 验收标准 | 379.1 雇主页与职位板都搜不到 Quantum、Galaxy Human Resources、RM Recrutement、NT Temps 的岗；Kognitive Sales Solutions、Coastal Lifting、MeganMae Catering 的岗还在<br>怎么验：线下跑汇装后数被滤的公司与岗数，逐家看名单；本地截图 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+
+### 380 「私人家庭」被当成一家雇主列在雇主页上
+
+| 部分 | 内容 | 来源 | 状态 |
+|---|---|---|---|
+| 问题 | Job Bank 上保姆、看护这类岗的雇主栏写「Private household」「Private Home」，雇主页把它们当成一家公司列出来：Private household 在招 88 个排第 6，Private Home 24 个；点进去没有官网、简介，是几十户不同人家拼成的一行。站上已有判私人家庭的规则（11-12，找官网时不搜它们），雇主池没用<br>提出：主会话 12-06 走查；Frank 12-07「先做数据清理那批」 | | 处理中 |
+| 功能 | 雇主池不收私人家庭（用 11-12 那条规则判），雇主页上不出现；这些岗照旧在职位板上 | [Google, Job posting structured data: hiringOrganization](../cloud/google-search-central/job-posting.md)：“If the organization is hiring anonymously … use the confidential value” | 在做 |
+| 故事点 | 1 | | |
+| 验收标准 | 380.1 雇主页全部雇主前 20 名里没有 Private household、Private Home，搜 Private 也搜不到这两行；职位板上这些看护岗还在<br>怎么验：本地截图；库里只读数职位板上的岗数不变 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+
+### 381 公司分类分错：理发店、加油站、便利店分进餐饮住宿或能源
+
+| 部分 | 内容 | 来源 | 状态 |
+|---|---|---|---|
+| 问题 | 私营公司的分类先用盒子上本地模型只看名字判的，判不出才用在招岗反推的。模型判错的直接上了页面：Sonu Hair Cut、First Choice Haircutters、SmartStyle、Tommy Guns Original Barbershop 是理发店，分进「餐饮住宿」；Circle K 是便利店，分进「餐饮住宿」；Petro Canada、Chevron、Esso、Shell 的岗都在加油站，分进「能源矿业」；Canac 是建材店，分进「金融保险」。线上在招的私营公司里模型判过的 12,933 家，和反推的不一样的 1,761 家<br>提出：主会话 12-06 走查；Frank 12-07「先做数据清理那批」 | | 处理中 |
+| 功能 | 私营公司先按名字里的行业词定分类，定不了再用模型判的、再用反推的：hair、barber、salon、coiffure、nails、spa → 生活服务；gas station、gas bar、convenience、dépanneur 与加油站牌子（Petro-Canada、Esso、Shell、Chevron、Husky、Co-op Gas）→ 零售批发；restaurant、pizza、café、grill、bakery → 餐饮住宿；trucking、transport、logistics → 运输物流；construction、contracting、roofing、plumbing → 建筑工程；farm、greenhouse → 农林渔；dental、clinic、pharmacy、home care、nursing → 医疗健康。规则住数据层 names 叶，雇主池多存一列「按名字定的分类」（生产库加一列，建表语句先给 Frank 看），雇主页、相似雇主取分类时它排第一 | [NAICS Canada 2022, 8121 Personal care services](../projects/81-other-services-except-public-administration/index.md)：“hair care and esthetic services”；[NAICS Canada 2022, 457 Gasoline stations and fuel vendors](../projects/44-45-retail-trade/index.md)：“retailing motor fuels, whether or not the gasoline station is operated in conjunction with a convenience store” | 在做 |
+| 故事点 | 3 | | |
+| 验收标准 | 381.1 雇主页上 Sonu Hair Cut、First Choice Haircutters、SmartStyle 显示生活服务，Circle K、Petro Canada、Esso、Shell 显示零售批发，Canac 显示零售批发；按名字定了分类的公司里抽 30 家逐家看对不对<br>怎么验：线下数按名字定了分类的家数与和原先不一样的家数，抽样表给 Frank；本地截图 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+
+### 382 公司地址是邮政信箱
+
+| 部分 | 内容 | 来源 | 状态 |
+|---|---|---|---|
+| 问题 | 在架岗的公司里 34 家帖子上抄来的地址、66 家官网上找来的总部地址带邮政信箱：KRM Farms 是「PO BOX 1180 Tisdale, SK」，Petro Canada 的总部是「PO Box 2844 150 6 Ave SW」，Eaglekids 是「38380 Buckley Avenue, PO BOX 538 Squamish」。邮政信箱不是上班的地方，按它点开地图找不到店<br>提出：主会话 12-06 走查；Frank 12-07「先做数据清理那批」 | | 处理中 |
+| 功能 | 地址里的邮政信箱那一段（PO Box、P.O. Box、Box 加数字、Case postale、C.P. 加数字，连同后面的 Station 某某）去掉；去掉后还有街号的留街址，没有街号的地址留空（页面退回显示市和省，照 CLAUDE.md「精确地址需含街号否则留空」） | [Google, Job posting structured data: jobLocation](../cloud/google-search-central/job-posting.md)：“The physical location(s) of the business where the employee will report to work” | 在做 |
+| 故事点 | 1 | | |
+| 验收标准 | 382.1 雇主页与公司页上 KRM Farms 地址只显示 Tisdale, SK，Eaglekids 显示 38380 Buckley Avenue, Squamish；线上在架岗的公司里地址带邮政信箱的为 0<br>怎么验：线下跑汇装后数；本地截图 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+
+### 383 公司名全大写
+
+| 部分 | 内容 | 来源 | 状态 |
+|---|---|---|---|
+| 问题 | 雇主页上在招的 18,359 家里 3,130 家名字全大写（A&W RESTAURANT、BOSTON PIZZA、COMPASSION HOMECARE、MARY BROWN'S RESTAURANT），排在前面的一屏就有四五个，和同屏别的名字不是一种写法<br>提出：主会话 12-06 走查；Frank 12-07「先做数据清理那批」 | | 处理中 |
+| 功能 | 名字里所有字母都是大写、且有一个不少于四个字母的词时，按专有名词改成每个词首字母大写：A&W RESTAURANT → A&W Restaurant，MARY BROWN'S RESTAURANT → Mary Brown's Restaurant；带数字或「&」「.」的词（A&W、A.R.L.、5040）与不多于三个字母且没有元音的词（KFC、RV）原样；三个字母以内的常见词（Inc、Ltd、Bar、Inn、Spa、The、And、Of）改首字母大写。只改显示的名字，公司页网址不变 | [Fluent 2, Typography: Casing](../ui-ux/fluent-2/design-language/1-9-typography.md)：“Don't use all caps … because it's difficult to read”；[Fluent 2, Content design](../ui-ux/fluent-2/ux-frameworks-and-guidelines/2-2-content-design.md)：“Capitalize only the first word of a sentence or phrase and proper nouns” | 在做 |
+| 故事点 | 2 | | |
+| 验收标准 | 383.1 雇主页前 50 名里没有全大写的名字（缩写本身除外，如 KFC、IGA）；全部改过的名字里抽 50 个逐个看，缩写没被改坏<br>怎么验：线下抽样表；本地截图 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+
 ## 排队
 
 按对「有人真的掏钱」的影响排。用户从想投一个岗到付费，按消费者购买决策过程的五个阶段看；「在本站是哪一步」是本站自己的对应，「现在的情况」前四行是 11-28 查库记下的数，第 5 行是 12-03 的。
 
 | 阶段 | 在本站是哪一步 | 现在的情况 | 来源 |
 |---|---|---|---|
-| 375 | 库里有 101 个岗状态 open，却已经不在 mart 里，对账没关掉；雇主页在招数因此与库直数差 1 到 2（Restaurant Normandin 10 对 11，McDonald's FCIP 4 对 6）。12-07 第 14 批子会话验收时查到 | 子会话 12-07 报 | 只记了问题，功能未写 |
-| 376 | 同名合并漏了「McDonald's Restaurants of Canada」「McDonald's Restaurants of PEI」这类带「Restaurants of 某地」的名字，AIP 名单里单独一行、0 岗；另有 Dairy Queen 与 DAIRY QUEEN GRILL & CHILL、Shoppers Drug Mart 与 SHOPPERS DRUG MART 2424 没合（12-06 主会话走查） | 子会话 12-07 报，主会话 12-06 走查 | 只记了问题，功能未写 |
 | 1 需求确认 | 看到一个想投的岗 | 访客七成来自 ChatGPT，落在职位页 | [OpenStax, Principles of Marketing 3.3: Stage 1: Need Recognition](../economics-business/mba/marketing/consumer-markets-and-purchasing-behavior/3-3-the-consumer-purchasing-decision-process.md) |
 | 2 信息搜索 | 开投递框，看有哪几种投法 | 注册框 7 天打开 237 次，完成 31 次 | [OpenStax, Principles of Marketing 3.3: Stage 2: Information Search](../economics-business/mba/marketing/consumer-markets-and-purchasing-behavior/3-3-the-consumer-purchasing-decision-process.md) |
 | 3 评估备选方案 | 用掉免费的那一次改写，和直接投自己的简历比 | 用掉免费改写的 28 人里，20 人之后没再开任何岗 | [OpenStax, Principles of Marketing 3.3: Stage 3: Evaluation of Alternatives](../economics-business/mba/marketing/consumer-markets-and-purchasing-behavior/3-3-the-consumer-purchasing-decision-process.md) |
@@ -336,6 +388,8 @@ ms.date: 2026-12-06
 | 312 | 推荐信、周报、会员匹配信里，公司名和地点挤在一行（「Atlantic Private Protection Service, South Brookfield, NS」），要分两行 | Frank 12-03 看推荐信截图「这个地址和公司名要换行吧」；三种信共用一个职位块，公司与地点用逗号连成一行 | 只记了问题，功能未写 |
 | 313 | 薪资上下限一样时写成区间：推荐信里出现「$38–$38/hr」 | 主会话 12-03 渲染推荐信截图时看到（Kitchen Manager 一岗）；信只照登 salary_text，这串是数据层拼的，几岗这样没查 | 只记了问题，功能未写 |
 | 281 | 我的通道把一省的通道全列出来，满足条件的和不满足的混在一起，没有先后 | Frank 12-02「今日推荐那部分，还是 我的通道 这些都是推荐的」；主会话当天读代码：分组后照官方分类的先后列 | 等 Frank 点头 |
+| 375 | 库里有 101 个岗状态 open，却已经不在 mart 里，对账没关掉；雇主页在招数因此与库直数差 1 到 2（Restaurant Normandin 10 对 11，McDonald's FCIP 4 对 6）。12-07 第 14 批子会话验收时查到 | 子会话 12-07 报 | 只记了问题，功能未写 |
+| 384 | 公司中文译名错：Circle K 译成「环亚集团」、Sonu Hair Cut 译成「索尼的发型」、Nord Quantique 译成「北欧量子」、7-Eleven 译成「七十一一便利店」、Wok Box 译成「wok盒」、帕特森食品集团有限公司后面多一个句号。译名是盒子上本地模型只看名字给的。线下同一条提示词跑 40 个错例：现用的 qwen3.6 与盒子上更大的 qwen3.8 都有一半左右译不好，qwen3.8 还会编出别的公司名（Canac 译成「加拿大汽车协会」）（主会话 12-07） | 主会话 12-07 | 只记了问题，等 Frank 定做法 |
 
 #### 2 信息搜索：开投递框、传简历、读简历、读帖子
 
@@ -446,6 +500,7 @@ ms.date: 2026-12-06
 
 | 批 | 功能 | 故事点 |
 |---|---|---|
+| 15 | #376 连锁门店并进总行、#379 中介按简介判、#380 私人家庭不进雇主池、#381 公司分类先按名字、#382 去掉邮政信箱、#383 全大写的名字 | 11 |
 
 ### 批次的变动
 
@@ -468,6 +523,7 @@ ms.date: 2026-12-06
 - 12-06：Frank 看雇主页效果图「可以，去掉冗余」，又看了数据清洗的代价表定「可以」：#361、#362、#363 成第 13 批；#364（补行业）另起一批，排队等定。
 - 12-06：第 13 批从表里去掉：#361、#362、#363、#367、#357 21:33 随 d9ca2a644 上线，五块移到[当天的页面](2026-12-06.md)。
 - 12-07：第 14 批从表里去掉：#372、#373、#374 01:09 随 9e0bcf740 上线，三块移到[当天的页面](2026-12-07.md)。
+- 12-07：Frank「先做数据清理那批」：#376、#379 到 #383 成第 15 批（11 点）；译名 #384 线下试了两个本地模型都不理想，等 Frank 定做法，先不排。
 
 ## 规矩
 
