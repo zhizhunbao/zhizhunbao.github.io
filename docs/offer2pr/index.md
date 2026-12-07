@@ -296,41 +296,14 @@ ms.date: 2026-12-06
 | 功能 | 改写后的总分不再另调模型：符合要求那一块照旧用改写前并过答案的清单；简历规范与求职信两块里原先由便宜的模型判三次的那五条，改用这一次调用自己答的；程序查的各条照旧。算好在改写那一步存下，对照屏的分数卡照旧只出总分。 | Frank 12-05「改写只调一次模型，之后不再花模型钱」（记在 #330）；Frank 12-06 夜「改写里面分改写、打分和高亮」 | 未完成 |
 | 功能 | 对照屏的高亮不再另调模型：模型指的位置由程序对到将发出的那份 PDF 里的一行，逐字找得到才存；信里的半句照旧要恰好出现一次、不在说雇主的句子里；没依据的要求、模型没指的要求两格都空着（#365 的从严不变）。排版时为了不超页被去掉的那一行，标它的要求自动不标。 | Frank 12-06 夜「从严，不亮」（#365）；Frank 11-29「所有序号 内容 要完全对应 不要漏内容」 | 未完成 |
 | 功能 | 旧的撤干净，不留第二来源：写信的两次调用、改写后打分的三次、定位的一次，连同只测它们的测试删掉。留下的：定位那份规则与逐字核对（现在由这一次调用用）、旧草稿再打开补分（#333）那条路。固定脚本 `/rewrite-eval` 的说明改成直接取线上这一份。 | Frank 12-02「不要打补丁的修法」「换实现要把旧的撤干净」 | 未完成 |
-| 故事点 | 13 |  |  |
+| 功能 | 改写那一步的请求被网关掐断时前端不报错、等结果：线上的请求经 Cloudflare，回源约 100 秒没回就断（回的是一页 HTML）；Opus 一次 32 到 80 秒，重做一次至多约 160 秒，再加排版，会越过这条线，而服务端其实还在跑。现状接口多回一格「这一岗此刻有没有一步在跑」；前端改写那一步遇到请求断了或回包不是 JSON 时，每 5 秒取一次现状、至多等 5 分钟，等到不在跑：稿和总分都在就接着走后面的步骤，否则照旧报错。等待时界面仍是改写那一步的加载态，不出现重试、排队、超时这类字。服务端自己回的失败照旧立刻报。 | Frank 12-03「额度、队列、重试是内部的事，不给用户看」「用户看到的与正常情形一字不差」；Frank 11-24「新用户进来不能遇到任何问题」；[The Kubernetes Authors, 4.2.7 CronJob, Job creation: Jobs should be idempotent](../cloud/kubernetes/workloads/controllers/cron-jobs.md) | 未完成 |
+| 故事点 | 16 |  |  |
 | 验收标准 | 线下不花钱：第三轮存下的 Opus 八份原始回包过线上新代码的后处理（解析、排 PDF、对位置、算分），八份都读得出、都算得出总分；模型指的简历行在 PDF 里对得上的不少于 18 条（线下按印出来的文字是 21 条），对不上的逐条列出原因<br>怎么验：脚本，不调模型 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
 | 验收标准 | 程序核对那一关的测试：稿里放一个原件没有的数字，整次重做一次；重做后干净就用重做的那份；回包读不出按写不成处理；信里算出来的时长被去掉；位置指到不存在的节、条、行时那一条不标<br>怎么验：先红后绿 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 未完成 |
 | 验收标准 | 新测试号从投递框传一份护理简历副本，对一个护理岗真改写一次（约 0.2 美元）：账本里这一趟改写只记 1 次 Opus，没有改写后打分、没有定位的调用；对照屏出胶囊、分数卡有改写后总分；点一条有依据的胶囊，帖子、简历、求职信三栏都亮在对的那一行；记下等待秒数与这一次的钱<br>怎么验：独立浏览器从注册走到对照屏，桌面与 375、英文与中文每步截图；查 `llm_calls` | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md)；Frank 12-06 夜「改完测一下给我截个图」；Frank 11-18「实测一律截图，每步配说明」 | 未完成 |
 | 验收标准 | 对照屏上点得到的钮各真点一遍都能完成：修改简历保存、修改求职信保存（保存后分数不变、不调模型）、改投基础简历再回到改写稿、发送前的检查走到确认发送（不真发）；关掉再打开对照屏不调模型；一份 12-06 的旧改写稿（测试号 1742）打开照常显示<br>怎么验：同一个测试号真点，每步截图；查 `llm_calls` | Frank 11-26「付费路径上每个修、补按钮真点一遍」；[SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 验收标准 | 改写那一步的请求在浏览器这头被掐断（服务端照常跑完）：界面一直是改写的加载态，没有报错，服务端写完后自动出对照屏，账本里这一趟仍只有 1 次 Opus<br>怎么验：先写单元测试（假的请求：断了之后现状先在跑、再不在跑且有总分 → 接着发后一步；不在跑但没有总分 → 报错；服务端自己回的失败 → 立刻报错）；再用独立浏览器把改写那一步的回包换成一页 524 的 HTML（请求照常发到本地服务端），截图 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
 | 验收标准 | 类型检查、改动文件的 eslint、相关测试全过；全量测试没有新增的红；代码里搜不到写信两次调用、改写后打分三次、定位一次那几路的调用<br>怎么验：跑闸；搜代码 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-
-### 372 选了移民项目，雇主页还按全国在招排，前排全是快餐连锁
-
-| 部分 | 内容 | 来源 | 状态 |
-|---|---|---|---|
-| 问题 | 雇主页侧栏点 AIP（RCIP、FCIP 同样），表按全国在招岗排、地址显示总部：AIP 前排是 McDonald's 326、Tim Hortons 300、Wendy's 123、Subway 121，McDonald's 地址是多伦多总部；线上库只读数，McDonald's 在 AIP 四省在招只有 2 个（都在 NL），按四省在招排的前几名是 Tim Hortons 65、Kindred Home Care 36、COMPASSION HOMECARE 28、Subway 24<br>提出：Frank 12-06「不能什么第一都是麦当劳吧」「你不可能所有人都去麦当劳 aip 吧」 | | 处理中 |
-| 功能 | 选了移民项目时，在招数与排序只算这个项目指定地点里的岗（AIP = 大西洋四省；RCIP、FCIP = 指定社区所在的城市；「办过 LMIA」不分地点照算全国），地址一格换成这家在这些地点岗最多的城市；叠了行业、职业、省、市时一起算；指定地点里 0 岗的排在最后 | [IRCC, Atlantic Immigration Program](../social-sciences-humanities/ircc/atlantic-immigration-program.md)：“work and live in 1 of Canada's 4 Atlantic provinces” | 在做 |
-| 故事点 | 3 | | |
-| 验收标准 | 372.1 访客在雇主页（电脑与 375）点 AIP，McDonald's 在招显示 2、排在 Tim Hortons 之后，地址不是多伦多；RCIP、FCIP 各抽两家，在招数与库里按指定社区数的一致<br>怎么验：本地截图，库里只读数对照 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-
-### 373 雇主页侧栏一次只能选一项，不能「AIP + 医疗 + NB」这样叠加，也没有按省选
-
-| 部分 | 内容 | 来源 | 状态 |
-|---|---|---|---|
-| 问题 | #361 做的侧栏一次只选一项：选了 AIP 再点医疗，AIP 就取消了；用户的问法是「我是干某某的，AIP 有哪些雇主」，要两样一起筛；侧栏也没有省份<br>提出：Frank 12-06「移民资格和行业 同步筛选吧」「需要加地址 省 市 吧」 | | 处理中 |
-| 功能 | 侧栏三组：移民资格、行业、省份（新加，13 个省和地区，用全名），每组单选、几组可同时选中；点同组另一项替换，点已选项取消，点「全部雇主」全清；网址带全部参数，刷新不丢；组合后 0 家出空态与「清除筛选」钮；手机上三组在左边拉出的抽屉里，顶上横条写当前选的几项（照 11-21 手机二级侧栏的形） | Frank 12-06 两句原话见问题行；[Job Bank, Search](../economics-business/job-bank/job-search/1-1-search.md)：“search jobs by selecting a specific location” | 在做 |
-| 故事点 | 2 | | |
-| 验收标准 | 373.1 访客在电脑上依次点 AIP、医疗、New Brunswick，三项同时高亮，表里家数与库里一致，刷新后三项还在；再点医疗取消，只剩 AIP 与 NB；点「全部雇主」全清<br>怎么验：本地中英韩截图 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 验收标准 | 373.2 访客在手机（375）上从抽屉里选同样三项，抽屉关上、横条写出三项、页面不横向溢出<br>怎么验：本地 375 中英截图 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-
-### 374 雇主页只能选到行业大类，选不到具体职业和城市
-
-| 部分 | 内容 | 来源 | 状态 |
-|---|---|---|---|
-| 问题 | 侧栏行业只有 9 个大类：厨师只能选「餐饮零售」，按整个大类的岗数排（柜台员、店员都算）；IT 只能选「STEM」，前排全是工程公司；搜索框只搜公司名和地点，打 cook 搜出 Cooke Aquaculture，打 developer 一家都没有；也选不到城市<br>提出：Frank 12-06「比如我是干it的 aip 有哪些雇主」「我是感觉厨师的」「行业也是需要的」「先选行业再选职业」「需要加地址 省 市 吧」 | | 处理中 |
-| 功能 | 选了行业后，搜索框前出一个职业下拉（可打字过滤，列这个大类里有在招岗的职业，每项带在招数），选了只剩招这个职业的雇主、按这个职业的在招岗排；选了省后再出一个城市下拉（同形，城市英文在上、中文灰字在下），选了在招只算这个市；换行业清空职业，换省清空城市；手机上两个下拉在搜索框上方一行一个铺满。侧栏只能嵌一层，职业与城市放不进侧栏，所以放页面里。数据层多算一份「每家公司 × 职业 × 省 × 市」的在招数（在架约 2.6 万岗） | [Fluent 2, Nav](../ui-ux/fluent-2/components-react/6-26-nav.md)：“Nav only supports one level of nesting”；[Fluent 2, Combobox](../ui-ux/fluent-2/components-react/6-10-combobox.md)：“Entering text will filter options”；[Job Bank, Search](../economics-business/job-bank/job-search/1-1-search.md)：“search jobs by selecting a specific location” | 在做 |
-| 故事点 | 3 | | |
-| 验收标准 | 374.1 访客选「餐饮零售」再选 Cooks（厨师），表里每家都有厨师岗在招、按厨师岗数排；选 STEM 再选软件开发类职业，前排是招开发岗的公司<br>怎么验：本地截图，库里只读数对照前 5 家 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 验收标准 | 374.2 访客选 Nova Scotia 再选 Halifax，每家的在招数只算 Halifax 的岗；与 AIP、医疗叠加时数字三样一起算<br>怎么验：本地截图，库里只读数对照 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
 
 ## 排队
 
@@ -338,6 +311,8 @@ ms.date: 2026-12-06
 
 | 阶段 | 在本站是哪一步 | 现在的情况 | 来源 |
 |---|---|---|---|
+| 375 | 库里有 101 个岗状态 open，却已经不在 mart 里，对账没关掉；雇主页在招数因此与库直数差 1 到 2（Restaurant Normandin 10 对 11，McDonald's FCIP 4 对 6）。12-07 第 14 批子会话验收时查到 | 子会话 12-07 报 | 只记了问题，功能未写 |
+| 376 | 同名合并漏了「McDonald's Restaurants of Canada」「McDonald's Restaurants of PEI」这类带「Restaurants of 某地」的名字，AIP 名单里单独一行、0 岗；另有 Dairy Queen 与 DAIRY QUEEN GRILL & CHILL、Shoppers Drug Mart 与 SHOPPERS DRUG MART 2424 没合（12-06 主会话走查） | 子会话 12-07 报，主会话 12-06 走查 | 只记了问题，功能未写 |
 | 1 需求确认 | 看到一个想投的岗 | 访客七成来自 ChatGPT，落在职位页 | [OpenStax, Principles of Marketing 3.3: Stage 1: Need Recognition](../economics-business/mba/marketing/consumer-markets-and-purchasing-behavior/3-3-the-consumer-purchasing-decision-process.md) |
 | 2 信息搜索 | 开投递框，看有哪几种投法 | 注册框 7 天打开 237 次，完成 31 次 | [OpenStax, Principles of Marketing 3.3: Stage 2: Information Search](../economics-business/mba/marketing/consumer-markets-and-purchasing-behavior/3-3-the-consumer-purchasing-decision-process.md) |
 | 3 评估备选方案 | 用掉免费的那一次改写，和直接投自己的简历比 | 用掉免费改写的 28 人里，20 人之后没再开任何岗 | [OpenStax, Principles of Marketing 3.3: Stage 3: Evaluation of Alternatives](../economics-business/mba/marketing/consumer-markets-and-purchasing-behavior/3-3-the-consumer-purchasing-decision-process.md) |
@@ -471,7 +446,6 @@ ms.date: 2026-12-06
 
 | 批 | 功能 | 故事点 |
 |---|---|---|
-| 14 | #372 移民项目只数指定地点、#373 侧栏三组叠加加省份、#374 职业与城市下拉 | 8 |
 
 ### 批次的变动
 
@@ -493,6 +467,7 @@ ms.date: 2026-12-06
 - 12-06：第 7 批从表里去掉：只剩的 #274 由 Frank 12-06「可以,现在改」单独上，挪进「正在处理」。
 - 12-06：Frank 看雇主页效果图「可以，去掉冗余」，又看了数据清洗的代价表定「可以」：#361、#362、#363 成第 13 批；#364（补行业）另起一批，排队等定。
 - 12-06：第 13 批从表里去掉：#361、#362、#363、#367、#357 21:33 随 d9ca2a644 上线，五块移到[当天的页面](2026-12-06.md)。
+- 12-07：第 14 批从表里去掉：#372、#373、#374 01:09 随 9e0bcf740 上线，三块移到[当天的页面](2026-12-07.md)。
 
 ## 规矩
 
@@ -515,6 +490,7 @@ ms.date: 2026-12-06
 
 | 日期 | 记录 |
 |---|---|
+| [2026-12-07](2026-12-07.md) | #372、#373、#374 |
 | [2026-12-06](2026-12-06.md) | #276、#337、#353、#350、#349、#336、#274、#346 |
 | [2026-12-05](2026-12-05.md) | 清排队时关闭的 28 条：#326、#316、#317、#284、#265、#256、#329、#296、#291、#219、#272、#285、#212、#255、#327、#208、#209、#309、#210、#234、#211、#207、#280、#187、#220、#213，以及排队里与「正在处理」重复的 #324、#330 两行 |
 | [2026-12-04](2026-12-04.md) | #254、#318、#314、#319、#300、#301；随它们关闭的 #259、#294 |
