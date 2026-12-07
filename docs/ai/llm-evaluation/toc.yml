@@ -1,6 +1,8 @@
 items:
 - name: Overview
   href: index.md
+- name: AIS
+  href: ais.md
 - name: Artificial Analysis
   href: artificial-analysis.md
 - name: HELM

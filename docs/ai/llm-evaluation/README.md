@@ -23,9 +23,11 @@ Pages cached 2026-11-10 in `references/official-docs` (`urls_kb_llm_evaluation.t
 | HELM documentation (crfm-helm.readthedocs.io) | `stanford-crfm/helm`: Apache 2.0 | Quoted |
 | HELM paper (arXiv:2211.09110) | CC BY 4.0 | Quoted |
 | crfm.stanford.edu/helm (leaderboard site) | No license stated | Not used |
+| AIS paper (Rashkin et al., 2023, Computational Linguistics 49(4)) | CC BY-NC-ND 4.0 (printed on p. 777): verbatim quotes with attribution, no adaptation | Quoted |
 
 ## Notes
 
+- AIS (added 2026-12-06, for Offer2PR: which requirement may be marked against a line of the resume or cover letter): an evaluation framework from a paper, not a site, placed in this entry as the nearest existing group. Microsoft's Groundedness (Content Safety concept page and the Foundry RAG evaluators page, cached the same day) was considered first and not used: it defines groundedness as the extent to which a response is based on the provided information, with no test for whether one cited passage alone supports one claim; AIS states that test ("According to P, s"). The Overview figure still shows the six sites; it is redrawn once the user confirms the page. Left out of the AIS page: Definitions 3 to 8 (utterance, interactions, linguistic context, explicatures, interpretability, the full AIS definition), the formal machinery for sentences that depend on context; each is a candidate for a later row.
 - LiveBench: the site's current board is LiveBench 2.0 (seven suites: Agentic, Reasoning, Coding, Browser Use, Data Analysis, Research, Design), and Instruction Following is not one of them. Instruction Following belongs to LiveBench 1 (the README's six categories, the site's "LiveBench v1" with seven categories, last release 2026-06-25); its definition and scoring come from the paper (section 2.5, appendix A.3.5). The README says questions are released monthly; the v1 page says the tasks were refreshed every six months.
 - LMArena now calls itself Arena (FAQ, Terms of Use title); the page keeps the name LMArena, which the user and the URL use.
 - Open LLM Leaderboard: the Leaderboards index describes it in the past tense; v1 was archived in June 2024. The About page still lists the six v2 benchmarks.
@@ -43,3 +45,4 @@ Pages cached 2026-11-10 in `references/official-docs` (`urls_kb_llm_evaluation.t
 | LMArena | How It Works, FAQ, policy, style control (Summary); Arena-Rank (quoted) | Mixed | written 2026-11-10 |
 | MTEB | docs index, overview, MMTEB paper | Quoted | written 2026-11-10 |
 | Open LLM Leaderboard | Leaderboards docs: index, About, v1 archive | Summary | written 2026-11-10 |
+| AIS | Rashkin et al. (2023), Computational Linguistics 49(4), PDF from ACL Anthology (`cache/pdf/rashkin-2023-measuring-attribution-cl-4-2.pdf`) | Quoted | written 2026-12-06 |

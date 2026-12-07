@@ -15,6 +15,7 @@ ms.date: 2026-11-10
 | Term | Definition | 中文翻译 | Source |
 |---|---|---|---|
 | **LLM Evaluation**<br>大模型评测 | (No definition) | （无定义） | - |
+| **[AIS (Attributable to Identified Sources)](ais.md)**<br>AIS（可归因于已标明来源） | "To this end, we present **an evaluation framework**, Attributable to Identified Sources (AIS), stipulating that **NLG output pertaining to the external world** is to be **verified against an independent, provided source**." | 为此，我们提出一个**评测框架**，即可归因于已标明来源（AIS），它规定**涉及外部世界的自然语言生成输出**要**对照一个独立的、给出的来源加以核实**。 | [Rashkin et al., 2023, Abstract, p. 778](https://aclanthology.org/2023.cl-4.2.pdf#page=2) |
 | **[Artificial Analysis](artificial-analysis.md)**<br>Artificial Analysis | (Summary) A company that **benchmarks AI models, API endpoints and systems** on intelligence, quality, performance and price, measuring **the performance customers actually get** across providers rather than the best a piece of hardware can do. | （概述）一家**为 AI 模型、API 端点和系统做基准测试**的公司，测智能、质量、性能和价格，衡量的是各家服务商那里**客户实际得到的性能**，而不是某种硬件能达到的最好水平。 | [Artificial Analysis, n.d., "Scope"](https://artificialanalysis.ai/methodology#scope) |
 | **[HELM](helm.md)**<br>HELM（语言模型整体评估） | "Holistic Evaluation of Language Models (HELM) is **an open source Python framework** created by the Center for Research on Foundation Models (CRFM) at Stanford for **holistic, reproducible and transparent evaluation of foundation models**, including large language models (LLMs) and multimodal models." | 语言模型整体评估（HELM）是斯坦福基础模型研究中心（CRFM）创建的**开源 Python 框架**，用于对基础模型（包括大语言模型 LLM 和多模态模型）进行**整体、可复现、透明的评估**。 | [Stanford CRFM, n.d., "Holistic Evaluation of Language Models (HELM)", para. 2](https://crfm-helm.readthedocs.io/en/latest/#holistic-evaluation-of-language-models-helm) |
 | **[LiveBench](livebench.md)**<br>LiveBench | "Introducing LiveBench: **a benchmark for LLMs** designed with **test set contamination and objective evaluation** in mind." | 介绍 LiveBench：**一个面向 LLM 的基准**，设计时考虑了**测试集污染与客观评测**。 | [LiveBench, n.d., "Introduction", para. 1](https://github.com/LiveBench/LiveBench#introduction) |
@@ -46,5 +47,7 @@ Hugging Face. (n.d.). Leaderboards and evaluations. In *Leaderboards documentati
 LiveBench. (n.d.). *LiveBench* [Source code]. GitHub. Retrieved November 10, 2026, from <https://github.com/LiveBench/LiveBench>
 
 MTEB. (n.d.). *MTEB: Massive Text Embedding Benchmark* [Documentation]. Retrieved November 10, 2026, from <https://docs.mteb.org/>
+
+Rashkin, H., Nikolaev, V., Lamm, M., Aroyo, L., Collins, M., Das, D., Petrov, S., Tomar, G. S., Turc, I., & Reitter, D. (2023). Measuring attribution in natural language generation models. *Computational Linguistics, 49*(4), 777–840. <https://doi.org/10.1162/coli_a_00486>
 
 Stanford CRFM. (n.d.). *Holistic Evaluation of Language Models (HELM)* [Documentation]. Retrieved November 10, 2026, from <https://crfm-helm.readthedocs.io/en/latest/>
