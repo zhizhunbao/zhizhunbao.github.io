@@ -73,6 +73,32 @@ ms.date: 2026-12-06
 | 验收标准 | 389.1 雇主页搜 Tim Hortons 出它的各家店，每行地址不同，各行在招之和等于公司在招；只有一家店的公司行和改前一样；地址列点表头能排序，地址下面有中文灰字（英文界面没有）；手机卡片地址与在招数同一行；操作列是「查看」<br>怎么验：线下数汇装后的行数与在招数；本地截图（电脑与 375，中英），与效果图 `.claude/verify/b15/mock389/` 对照 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
 | 验收标准 | 389.2 侧栏选 AIP，Tim Hortons 只出大西洋四省的店；从 Miramichi 那行点名字开窗口，只列 Miramichi 的岗，点「全部门店」后岗数等于全公司在招，网址不变<br>怎么验：本地逐个真点，每步截图 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
 
+### 394 埋点总是缺，用户停在哪一步分不清
+
+| 部分 | 内容 | 来源 | 状态 |
+|---|---|---|---|
+| 问题 | 埋点总是缺，用户停在哪一步分不清：点「发送投递」（只查不发那一遍）、关掉邮件确认框、在对照屏改信都不记，只有在确认框点「确定」才记点发送。12-07 真人 1766 免费改写后 95 分，对照屏开了 5 次、最长一次 10 分钟，一直没发，「看了没点」与「点了又取消」分不出。根因：11 月以来补埋点的提交有 8 笔，都是出事后在那一处补；没有规矩要求每颗钮、每次关框都记，也没有闸；11-28 把「下一步、预览、发送」并成「发送投递、确认框、确定」时，点发送的事件留在「确定」上，新出来的钮与取消没人补<br>12-07 付费路径查全（职位页、注册框、投递框、对照屏、升级框），没有埋点的 14 类：① 对照屏点「发送投递」（只查不发那一遍）；② 对照屏邮件确认框「取消」或关掉；③ 对照屏求职信「修改」的打开、保存、取消；④ 对照屏简历「修改」的打开、保存、取消；⑤ 对照屏邮件正文「修改」的打开、保存、恢复原样、关；⑥ 点分数卡胶囊、简历与帖子里的高亮句；⑦ 求职信「待核对」句逐句保留或删除（发送时那一框有）；⑧ 分数卡上的切换钮；⑨ 答题汇总屏点某题「修改」与「保存」；⑩ 基础简历路发送确认框「取消」或关掉；⑪ 基础简历路求职信的生成、上传、添加；⑫ 基础简历路求职信改写框的再改一次、用这一版、关；⑬ 投递完「下一个职位」点跳过；⑭ 没付款原因那一问点跳过。已有的：未登录点投递，注册框打开、完成、关，注册，投递框打开，选投递方式，答题每屏到达与中途关，补充信息打开、保存、逐项，开始改写，进对照屏，匹配分出结果，改投基础简历，缺技能提醒与待核对框各选项，确认框「确定」，发出，下一个职位显示与点一条，升级框打开、关、点付款、结账，推送订阅；付费步骤库里按人另记（pay_steps）。上传简历、上传求职信前端不记，库里有时刻与来源，不算缺。没追到底的三处：改写失败屏的重试、升级框里「直接投基础简历」、基础简历路「用修好的 / 用原件」。付费路径以外（我的、雇主、就业把脉）没查 | Frank 12-07「补上埋点」「补了这么多次 埋点，为什么还缺 埋点」「再检查一下还有哪些没有 埋点」「写进 #394」；主会话读代码（review 的 trySend、send 子桶的 sendReview）与 git log；清单是逐个读处理函数定的（只读脚本 `.claude/verify/track_audit.py` 对 onClose、onSave 这类通用名会误判成有，只当线索） | 处理中 |
+| 功能 | ① 点击：全站已有的那一处点击监听（顶栏里记「点了没反应」的那一处）对每一次点按钮、页签、菜单项、选项都记一笔 ui-click，记三样：页面类型（网址第一段）、所在弹框或侧栏的名字（不在框里的空着）、这颗钮的名字。钮与框的名字取界面词条的键（和「点了没反应」同一套认法）；文字是动态内容的钮（分数卡胶囊、简历与帖子里的高亮句）在元素上标一个固定名字（data-track）；认不出的记成「?」，不记原文。链接只在认得出词条键或标了名字时记（职位名、公司名这类链接不记，换页已有 page 事件）。② 关框：通用弹框、选择框、侧栏里用户自己关的三种方式（右上角关闭钮、Esc、点遮罩）在通用桶一处记一笔 ui-close，记页面类型、框的名字、怎么关的（x、esc、back）；关闭钮不再重复记成 ui-click。业务桶不用为这两件事加代码，新功能自带（只有文字是动态内容的钮要标名字）。③ 两种事件只走本站自己的接口，不发给 Umami（它按月限事件数）；匿名次数进 funnel_events，登录用户另按人进 user_steps；这两张表的分组一格由 32 字放宽到 96 字（加宽语句写进 docs/sql，上线前在线上库先执行）。④ 分组里不放任何原文、邮箱、职位号、公司名。⑤ 原有的各个具名事件照旧，不删不改；「点了没反应」照旧。不做的：不加运维页，上线后要看谁停在哪一步由主会话只读查库 | 看用户在哪一步往下走、在哪一步离开：[Microsoft Azure, 20.4 Monitoring tools: Application Insights](../cloud/azure/management-and-governance/monitoring-tools.md)，同一官方页 Usage 一节「Funnels: Analyze conversion rates to identify where users progress or drop off in the funnel」「Users, sessions, and events: Determine when, where, and how users interact with your web app」（原文缓存 `references/official-docs/cache/md/learn-en-us-azure-azure-monitor-app-app-insights-overview.md`）；Frank 12-07「补上埋点」「补了这么多次 埋点，为什么还缺 埋点」「按默认定」（B：做进通用的一处，每颗钮、每次关框自动记）；Frank 12-08「开始做」 | 在做 |
+| 故事点 | 5 |  |  |
+| 验收标准 | 394.1 分组的拼法与白名单判得对：认得出词条键的钮记键，标了名字的记标的名字，都没有的记「?」；原文、带 @ 的字、数字不会进分组；超过 96 字或不合形的整条不收；ui-click、ui-close 之外的事件判法和改前一样<br>怎么验：先写测试，先红后绿；穷举输入断言性质加手写金标，变异探针全被抓 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 未完成 |
+| 验收标准 | 394.2 问题里列的 14 类缺口和「没追到底的三处」，逐类真点一遍，每类都记到一笔，并且分得清是哪个框的哪颗钮（对照屏邮件确认框的「取消」和求职信「修改」里的「取消」分组不同）<br>怎么验：用已有改写草稿的测试号从投递框走（不调模型），在浏览器里接住发往 /api/funnel/track 的请求；逐类成表（类别、点了什么、接到的分组），电脑与 375 各一遍，每步截图 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 验收标准 | 394.3 弹框、选择框、侧栏各用关闭钮、Esc、点遮罩关一次，每次记到一笔 ui-close，写明怎么关的；点关闭钮没有另记一笔 ui-click<br>怎么验：先写测试（先红后绿）；本地逐个真点，接住请求核对 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 验收标准 | 394.4 这两种事件没有发给 Umami；原有的具名事件（点投递、答题每屏、确认框「确定」）照旧各发一笔；「点了没反应」照旧<br>怎么验：本地接住全部埋点请求核对；相关测试全过 | [SWEBOK, Test Levels: 2.2.5 Regression Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 上线后要数 | 上线当天线上库只读数一次：user_steps 里有当天真人的 ui-click、ui-close，分组里没有 @、没有职位号、没有公司名；上线满 7 天再看 12-07 那种「开了对照屏没发」的人，能不能分出「没点发送」与「点了又取消」 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 待数 |
+
+### 395 只收境内的岗，境外的人没被问身份，答完题、用掉免费改写才知道投不了
+
+| 部分 | 内容 | 来源 | 状态 |
+|---|---|---|---|
+| 问题 | 身份题在帖子有「是否学生」筛选题时不问，境外的人照样走完答题、用掉唯一一次免费改写，投只收已在加拿大有身份（含持工签临时居民）的岗：12-07 真人 1766 投一个 temporary_ok 的岗，答题框只出了学生、排班两题，档案身份为空，按身份拦的那一道（发送钮变灰）因此不起作用。代码里两条规矩撞在一起：11-20「雇主问了是否学生就不再问身份」（为少答题），11-24「工签应该在加拿大是重中之重」（按身份拦）。另：拦截只读档案身份（profile.currentStatus，就业把脉向导填的），答题框答的身份存在 answers.basic.fitWho，两边不通，问了也拦不住 | Frank 12-07「现在不是上来先问身份吗？」「这个不是必问的吗？一上来」；主会话只读查库（1766 档案身份空、步骤记录只有 q1、q2）与读代码（apply/screen 的 showOf、STUDENT_Q_KEY 注释；lib/apply/quality 的 whoFlagsOf 只读档案身份；components/quiz 写 currentStatus）；这位用户有没有工签没核实。12-07 只读数：在架 26,471 个岗里只收已在加拿大有身份的 21,125 个，其中 1,296 个带「是否学生」题 | 处理中 |
+| 功能 | ① 投递框答题：档案与答题框都没有身份时，第一题固定问身份，不再因为帖子有「是否学生」题就跳过；帖子的「是否学生」题照雇主原题问、按本人的答案写，不由身份推（在读的公民、永久居民没有学签，推出来会答错）；「人在哪」用投递框原有的「所在地」一格，不另加题（Frank 12-07 定 B）。② 按身份拦的那一处判定（lib/apply/quality 的 whoFlagsOf）同时认档案身份和答题框答的身份：选「在境外」的，不收境外人的岗（temporary_ok、citizens_pr）拦；只收公民与永久居民的岗，答的不是公民、永久居民的拦。只拦帖子里写明的（Frank 12-07 夜「除非清晰只招境内的才拦」）：帖里有「Who can apply for this job?」那块、原话是「Do not apply if you are not authorized to work in Canada. The employer will not respond to your application.」的才拦；帖里没有这块的不拦（12-07 在架 481 个），写明也收境外人的不拦（4,865 个）；12-07 在架的岗里写明只收境内的 21,167 个，只收公民与永久居民的 0 个。③ 答完身份当场判：投不了的就在答题框里说明一行、给推荐（沿用 11-19 定的开框提示加推荐），不往下答题、不进改写、不扣免费额度 | [Job Bank, 1.1 Search: Glossary「Who can apply for this job?」一行](../economics-business/job-bank/job-search/1-1-search.md)（帖子写明谁能投：公民、永久居民或临时居民）；Frank 11-18「不要因为错误而拦用户，导致填完一堆信息发不了请求」（能预知的拦截在用户动手之前说）；Frank 11-24「工签应该在加拿大是重中之重吧」；Frank 12-07「这个不是必问的吗？一上来」「按 B 改」 | 在做 |
+| 故事点 | 5 |  |  |
+| 验收标准 | 395.1 在境外、档案没填身份的用户，投一个只收已在加拿大有身份、又带「是否学生」题的岗：答题框第一题问身份；选「在境外」后当场看到投不了的一行说明和推荐，没有后面的题、没有进改写，免费改写额度还是 1 次<br>怎么验：新测试号从投递框走真流程（改写接口挂起，不花模型钱），375 与电脑、中英文截图；查库这个号 ai_trials 没有新行 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 验收标准 | 395.2 在读的加拿大公民、档案没填身份，投同一个岗：第一题答身份（公民），「是否学生」那题照样出现，答 Yes 后邮件确认框里那题的答案是 Yes，身份一行是公民；没有被拦<br>怎么验：同上；发送接口在浏览器里接住，看正文 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 验收标准 | 395.3 档案或答题框里已经有身份的用户再开投递框：不再问身份；两处身份不一致时按答题框的（后答的）判<br>怎么验：先写测试，先红后绿 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 未完成 |
+| 验收标准 | 395.4 判定对「档案身份 × 答题框身份 × 帖子谁能投」的每种组合给出的拦不拦都对：境外投 temporary_ok 与 citizens_pr 拦，非公民、非永久居民投 citizens_pr 拦，anyone 的岗谁都不拦，两处身份都空的不拦<br>怎么验：穷举输入断言性质加手写金标，变异探针全被抓 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 未完成 |
+| 上线后要数 | 上线后 7 天里，境外的真人投只收已在加拿大有身份的岗，没有一个人用掉免费改写；怎么数：上线满 7 天线上库只读数（剔除测试号与 user 2、11、320） | [SWEBOK, Test Levels: 2.2.5 Regression Testing](../programming/swebok/software-testing/2-test-levels.md) | 待数 |
+
 ### 402 改写要等一分多钟，等待屏只有转圈和一句话，不知道要等多久、已经等了多久
 
 | 部分 | 内容 | 来源 | 状态 |
@@ -123,7 +149,6 @@ ms.date: 2026-12-06
 | 339 | 付费用户 1667 的简历读完后，三行栏目标题「Core Skills」「Education」「Language」被记成「原件里有、读出来没有」的漏行；读出来的各格里学历 2 段、技能 16 条、语言 1 条都在，被记的只是标题这一行本身；判漏行时只放过全大写的标题，首字母大写的标题没放过，疑似误报；12-05 看了第一封改写稿（2963）的 PDF，学历、技能、语言三节都在。没查：这三条待确认项有没有给用户看到、其余三份改写稿、其他真人简历有多少条同样的误报 | 主会话 12-05 查当天用户时在库里看到（parsed_todo）；Frank 12-05「查一下他简历读丢三段的原因」，查到一半让先记问题 | 只记了问题，功能未写 |
 | 293 | 简历正文里没有姓名的人，成稿与求职信写的是系统从邮箱猜的姓名；本人在答题框里答了姓名也不用 | 主会话 12-03 测 #287 投递框时看到：506 号，测试号在答题框填了姓名，成稿和信的署名却是从邮箱猜的那个。读简历把姓名留空，是对的；猜的那个由传简历后的后台填档案写进投递署名（没有逐词核对原文），答题框答的只留在页面上，点发送才存，改写先用了库里的。全库 159 份里 3 份正文没有姓名（88、309、506 号），后果是把写错姓名的简历发给雇主 | 12-05 清排队：可能已随 #324 解决（改写稿的姓名改由模型照原件写）；原件里没有姓名时用哪个名字、答题框答的姓名进没进稿，没核实<br>只记了问题，功能未写 |
 | 290 | 原件的一段工作只写「Current」、没有起始时间的，改写稿不写在职；职位名原件没写的那一段，成稿里职位名是空的，答题框也不问 | 主会话 12-03 测 #287 投递框时看到：17 号第一段原件就一行单位名加「Current」；日期规整那一步把「Current」收成空，和没写日期分不开，线上代码同样 | 12-05 清排队：可能已随 #324 解决（改写改读原件全文，日期照原件写；工作缺职位名的改写前会问），没有拿 17 号的原件重放，没核实<br>只记了问题，功能未写 |
-| 395 | 身份题在帖子有「是否学生」筛选题时不问，境外的人照样走完答题、用掉唯一一次免费改写，投只收已在加拿大有身份（含持工签临时居民）的岗：12-07 真人 1766 投一个 temporary_ok 的岗，答题框只出了学生、排班两题，档案身份为空，按身份拦的那一道（发送钮变灰）因此不起作用。代码里两条规矩撞在一起：11-20「雇主问了是否学生就不再问身份」（为少答题），11-24「工签应该在加拿大是重中之重」（按身份拦）。另：拦截只读档案身份（profile.currentStatus，就业把脉向导填的），答题框答的身份存在 answers.basic.fitWho，两边不通，问了也拦不住 | Frank 12-07「现在不是上来先问身份吗？」「这个不是必问的吗？一上来」；主会话只读查库（1766 档案身份空、步骤记录只有 q1、q2）与读代码（apply/screen 的 showOf、STUDENT_Q_KEY 注释；lib/apply/quality 的 whoFlagsOf 只读档案身份；components/quiz 写 currentStatus）；这位用户有没有工签没核实。12-07 只读数：在架 26,471 个岗里只收已在加拿大有身份的 21,125 个，其中 1,296 个带「是否学生」题 | 功能、来源、验收标准已写，做法 Frank 12-07 定 B（身份必问、学生题照雇主原题问），可排批 |
 | 398 | 进投递框前几分钟里框开了又关：12-07 真人 1766 传完简历后 4 分钟里投递框开关 4 次，答题框两次在 2 秒内关掉，之后才答完题 | 主会话 12-07 查 1766 为什么没发时，从 Umami 与步骤记录看到 | 只记了问题，原因没核实（可能是在等简历读完） |
 | 292 | 成稿抬头的本人声明：原件把一句话折成两行时，抬头只剩后半句（「relocate.」）；整行是地址加声明的，街道地址也进了抬头 | 主会话 12-03 测 #287 投递框时看到；全库 159 份里 3 份（506、668、1122 号）；取声明是逐行切的，#287 没动这一段，之前就有 | 12-05 清排队：可能已随 #324 解决（抬头改由模型照原件写），没有拿这 3 份原件重放，没核实<br>只记了问题，功能未写 |
 
@@ -185,7 +210,6 @@ ms.date: 2026-12-06
 
 | # | 问题 | 提出 | 状态 |
 |---|---|---|---|
-| 394 | 埋点总是缺，用户停在哪一步分不清：点「发送投递」（只查不发那一遍）、关掉邮件确认框、在对照屏改信都不记，只有在确认框点「确定」才记点发送。12-07 真人 1766 免费改写后 95 分，对照屏开了 5 次、最长一次 10 分钟，一直没发，「看了没点」与「点了又取消」分不出。根因：11 月以来补埋点的提交有 8 笔，都是出事后在那一处补；没有规矩要求每颗钮、每次关框都记，也没有闸；11-28 把「下一步、预览、发送」并成「发送投递、确认框、确定」时，点发送的事件留在「确定」上，新出来的钮与取消没人补<br>12-07 付费路径查全（职位页、注册框、投递框、对照屏、升级框），没有埋点的 14 类：① 对照屏点「发送投递」（只查不发那一遍）；② 对照屏邮件确认框「取消」或关掉；③ 对照屏求职信「修改」的打开、保存、取消；④ 对照屏简历「修改」的打开、保存、取消；⑤ 对照屏邮件正文「修改」的打开、保存、恢复原样、关；⑥ 点分数卡胶囊、简历与帖子里的高亮句；⑦ 求职信「待核对」句逐句保留或删除（发送时那一框有）；⑧ 分数卡上的切换钮；⑨ 答题汇总屏点某题「修改」与「保存」；⑩ 基础简历路发送确认框「取消」或关掉；⑪ 基础简历路求职信的生成、上传、添加；⑫ 基础简历路求职信改写框的再改一次、用这一版、关；⑬ 投递完「下一个职位」点跳过；⑭ 没付款原因那一问点跳过。已有的：未登录点投递，注册框打开、完成、关，注册，投递框打开，选投递方式，答题每屏到达与中途关，补充信息打开、保存、逐项，开始改写，进对照屏，匹配分出结果，改投基础简历，缺技能提醒与待核对框各选项，确认框「确定」，发出，下一个职位显示与点一条，升级框打开、关、点付款、结账，推送订阅；付费步骤库里按人另记（pay_steps）。上传简历、上传求职信前端不记，库里有时刻与来源，不算缺。没追到底的三处：改写失败屏的重试、升级框里「直接投基础简历」、基础简历路「用修好的 / 用原件」。付费路径以外（我的、雇主、就业把脉）没查 | Frank 12-07「补上埋点」「补了这么多次 埋点，为什么还缺 埋点」「再检查一下还有哪些没有 埋点」「写进 #394」；主会话读代码（review 的 trySend、send 子桶的 sendReview）与 git log；清单是逐个读处理函数定的（只读脚本 `.claude/verify/track_audit.py` 对 onClose、onSave 这类通用名会误判成有，只当线索） | 做法已定（Frank 12-07「按默认定」：B，做进通用按钮与弹框，每颗钮、每次关框自动记，一处实现），可排批 |
 | 396 | 答题答「否」原样写进邮件、不提醒：12-07 真人 1766 在「Are you available for shift or on-call work?」答 No，邮件确认框正文直接写给雇主；这个岗的工作安排写着早班、夜班、周末、轮班 | 主会话 12-07 用测试号 1767（复制 1766 那份投递）本地截邮件确认框看到 | 只记了问题，功能未写；是不是因此没发没核实 |
 | 399 | 收件人一栏是五个店名连成一串（Just Fries, Pizza Delight, Manchu Wok, Cafe Depot, Best Bites Catering），信里第一句也照写 | 同上截图看到 | 只记了问题；大概是 Job Bank 原文，没核对 |
 | 343 | #340 的第二批：投递框以外的弹框还是各写各的。升级框、登录注册框的钮在正文里不在右下；删除确认三种问法；加载件全站 42 处只有 13 处铺满居中；5 处手写遮罩没走通用桶；2 个弹框文件没人用（applychoosehard、applyfoot）；修复答题框（对照屏里补信息的那个）仍是 640 宽的窗口，与 12-05 改成小框的投递前答题框不一样；「查看相似职位」打开的职位框头几秒正文空白、没有加载占位；业务代码还能把加载件或提示条直接摆成弹框正文，没有规则拦 | Frank 12-05「这种全站弹框提醒，一共有多少个，能不能统一一下风格，大小，提示，包括后续的新的弹框」「问题的布局和显示，包括加载，是不是也要全站统一一下」；主会话 12-05 做 #340 第一批实测时记下后两条 | 12-05 清排队：其中「修复答题框」一项：#324 撤掉修复建议之后这个框还在不在，没核实<br>12-06 核：#340 第一批 12-05 19:52 已上线（02511c2d4），这一条可以排批了；修复答题框改不改小框要 Frank 定<br>Frank 12-07「按默认定」：修复答题框改成 440 宽的小框，随这一批做 |
@@ -231,7 +255,6 @@ ms.date: 2026-12-06
 | 289 | 付费页的测试补上那张表；步骤卡先对官方原文定哪边对，再改代码或改测试 | 1 | [SWEBOK, Test Levels: 2.2.5 Regression Testing](../programming/swebok/software-testing/2-test-levels.md) | 未做 |
 | 196 | 派工一张表：做什么、测试、埋点、来源；逻辑改动先写会失败的测试（是否写进 CLAUDE.md） | 1 | [SWEBOK, Practical Considerations: Requirements Tracing](../programming/swebok/software-requirements/7-practical-considerations.md); [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 做法已定（Frank 12-07「按默认定」：与 #236 并成一条，写进 CLAUDE.md 原则 4「派工带四张表」，规矩已写）；验收 196.1 等下一次派工 |
 | 364 | 用 LMIA 记录里的职业代码给没有岗位的雇主补行业 | 5 | [Microsoft Learn, Data Quality Services: Enrichment](../data/sql-server/data-movement/data-quality-services-dqs.md)（知识库这一页还没收 Enrichment 一词，开工前先补） | 来源未补；Frank 12-07「按默认定」：不在付费路径上，解封后做 |
-| 395 | ① 投递框答题：档案与答题框都没有身份时，第一题固定问身份，不再因为帖子有「是否学生」题就跳过；帖子的「是否学生」题照雇主原题问、按本人的答案写，不由身份推（在读的公民、永久居民没有学签，推出来会答错）；「人在哪」用投递框原有的「所在地」一格，不另加题（Frank 12-07 定 B）。② 按身份拦的那一处判定（lib/apply/quality 的 whoFlagsOf）同时认档案身份和答题框答的身份：选「在境外」的，不收境外人的岗（temporary_ok、citizens_pr）拦；只收公民与永久居民的岗，答的不是公民、永久居民的拦。只拦帖子里写明的（Frank 12-07 夜「除非清晰只招境内的才拦」）：帖里有「Who can apply for this job?」那块、原话是「Do not apply if you are not authorized to work in Canada. The employer will not respond to your application.」的才拦；帖里没有这块的不拦（12-07 在架 481 个），写明也收境外人的不拦（4,865 个）；12-07 在架的岗里写明只收境内的 21,167 个，只收公民与永久居民的 0 个。③ 答完身份当场判：投不了的就在答题框里说明一行、给推荐（沿用 11-19 定的开框提示加推荐），不往下答题、不进改写、不扣免费额度 | 5 | [Job Bank, 1.1 Search: Glossary「Who can apply for this job?」一行](../economics-business/job-bank/job-search/1-1-search.md)（帖子写明谁能投：公民、永久居民或临时居民）；Frank 11-18「不要因为错误而拦用户，导致填完一堆信息发不了请求」（能预知的拦截在用户动手之前说）；Frank 11-24「工签应该在加拿大是重中之重吧」；Frank 12-07「这个不是必问的吗？一上来」「按 B 改」 | 做法已定（B），可排批 |
 | 360 | ③ 职责类胶囊由判要求的那一次调用顺带给 1 到 4 个词的短词；④ 右栏帖子的标记改用服务端给的位置，一条要求可以标几处，经验那一条按在帖子里的先后拿序号。线下脚本 12-05 夜已跑过（结果见 #352 第一条验收），做法由 Frank 定 | 2 | 同 #352 | 排队 |
 
 ### 验收标准
@@ -256,11 +279,6 @@ ms.date: 2026-12-06
 | 236.2 | 提交说明带着没验完的编号去推送时，推送被拦（同 215.1）<br>结果（12-07）：a513d9375 的提交说明带着 #384、#196、#236，推送被拦，拦下的理由列出 #384 没有验收标准、196.1、236.1、236.2 没验 | [SWEBOK, Test Process: 5.1.8 Test Completion](../programming/swebok/software-testing/5-test-process.md); [SWEBOK, Test Levels: 2.2.5 Regression Testing](../programming/swebok/software-testing/2-test-levels.md); [SWEBOK, Software Release Management and Delivery: 6.2 Software Release Management](../programming/swebok/software-configuration-management/6-software-release-management-and-delivery.md) | 完成 |
 | 289.1 | 全套自动测试全绿 | [SWEBOK, Test Levels: 2.2.5 Regression Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
 | 196.1 | 下一个派出去的任务带着这张表 | [SWEBOK, Practical Considerations: Requirements Tracing](../programming/swebok/software-requirements/7-practical-considerations.md) | 未完成 |
-| 395.1 | 在境外、档案没填身份的用户，投一个只收已在加拿大有身份、又带「是否学生」题的岗：答题框第一题问身份；选「在境外」后当场看到投不了的一行说明和推荐，没有后面的题、没有进改写，免费改写额度还是 1 次<br>怎么验：新测试号从投递框走真流程（改写接口挂起，不花模型钱），375 与电脑、中英文截图；查库这个号 ai_trials 没有新行 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 395.2 | 在读的加拿大公民、档案没填身份，投同一个岗：第一题答身份（公民），「是否学生」那题照样出现，答 Yes 后邮件确认框里那题的答案是 Yes，身份一行是公民；没有被拦<br>怎么验：同上；发送接口在浏览器里接住，看正文 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 395.3 | 档案或答题框里已经有身份的用户再开投递框：不再问身份；两处身份不一致时按答题框的（后答的）判<br>怎么验：先写测试，先红后绿 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 未完成 |
-| 395.4 | 判定对「档案身份 × 答题框身份 × 帖子谁能投」的每种组合给出的拦不拦都对：境外投 temporary_ok 与 citizens_pr 拦，非公民、非永久居民投 citizens_pr 拦，anyone 的岗谁都不拦，两处身份都空的不拦<br>怎么验：穷举输入断言性质加手写金标，变异探针全被抓 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 未完成 |
-| 395.5 | 上线后 7 天里，境外的真人投只收已在加拿大有身份的岗，没有一个人用掉免费改写<br>怎么验：上线满 7 天线上库只读数（剔除测试号与 user 2、11、320） | [SWEBOK, Test Levels: 2.2.5 Regression Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
 | 360.1 | 用户在对照屏看分数卡，每枚要求胶囊不超过一行；点一个序号，帖子栏、简历栏、求职信栏标出的是同一条要求，三栏的序号与内容对得上、没有漏的<br>怎么验：测试号从投递框真改写一次，电脑与 375、中英文截图 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
 
 ## 分批
@@ -270,6 +288,7 @@ ms.date: 2026-12-06
 | 批 | 功能 | 故事点 |
 |---|---|---|
 | 15 | #389 雇主页每家店一行 | 8 |
+| 16 | #395 投递前先问身份、只拦帖子写明只收境内的；#394 按钮与关框自动埋点 | 10 |
 
 ### 批次的变动
 
@@ -295,6 +314,7 @@ ms.date: 2026-12-06
 - 12-07：Frank「先做数据清理那批」：#376、#379 到 #383 成第 15 批（11 点）；译名 #384 线下试了两个本地模型都不理想，等 Frank 定做法，先不排。
 - 12-07：#368、#371、#377、#378 02:58 随 bc590af51 上线（改写改成一次 Sonnet 调用、改写后的总分跟着稿子走、高亮不带日期），四块移到[当天的页面](2026-12-07.md)。
 - 12-07：第 15 批的前五条 #379 到 #383（9 点）22:58 随 bcf2fa560 上线，五块移到[当天的页面](2026-12-07.md)；第 15 批只剩 #389（每家店一行，8 点，代码还没写）。Frank 12-07 夜「先做 A」「接受，提交推送」。
+- 12-08：Frank「开始做」：#395（5 点）、#394（5 点）排成第 16 批，先于第 15 批剩下的 #389 做（对付费的影响更直接）；两块从排队挪到「正在处理」，#394 的功能与验收标准同日写齐；395.5 改成「上线后要数」一行（上线满 7 天才数得出，不挡这次推送）。
 
 ## 规矩
 
