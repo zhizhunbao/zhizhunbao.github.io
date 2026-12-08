@@ -214,6 +214,8 @@ items:
     href: migration/plan.md
   - name: "24.4 Execute"
     href: migration/execute.md
+  - name: "24.5 Database Migration"
+    href: migration/database-migration.md
 - name: "25. Azure Well-Architected Framework"
   href: well-architected-framework/index.md
   items:
