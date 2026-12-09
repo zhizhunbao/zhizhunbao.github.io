@@ -1,6 +1,6 @@
 ---
 title: "3.9.11 Resumé Checklists"
-description: "alis, 3.9 Resumés and References: 3.9.11 Resumé Checklists; 4 terms."
+description: "alis, 3.9 Resumés and References: 3.9.11 Resumé Checklists; 5 terms."
 ms.date: 2026-12-01
 ---
 
@@ -14,6 +14,7 @@ ms.date: 2026-12-01
 | **Work History or Experience**<br>工作经历 | "List **job titles, employer names, dates of employment**, and **work duties**." | 列出**职位、雇主名称、在职日期**和**工作职责**。 | [Government of Alberta, n.d., "Resumé Checklists"](https://alis.alberta.ca/look-for-work/resumes-and-references/resume-checklists/#:~:text=List%20job%20titles%2C%20employer%20names%2C%20dates) |
 | **References Not on the Resumé**<br>推荐人不写在简历上 | "Make sure your **references are not** on your resumé. Bring your references with you to the interview **on a separate sheet of paper**." | 确认**推荐人没有**写在简历上。把推荐人**另写在一张纸上**，面试时带去。 | [Government of Alberta, n.d., "Resumé Checklists"](https://alis.alberta.ca/look-for-work/resumes-and-references/resume-checklists/#:~:text=Make%20sure%20your%20references%20are%20not) |
 | **Filler Words**<br>空泛的套话 | "Avoids **filler words**, such as **“I was responsible for ”** or “My duties involved”" | 避免**空泛的套话**，如 **“I was responsible for ”** 或“My duties involved” | [Government of Alberta, n.d., "Resumé Checklists"](https://alis.alberta.ca/look-for-work/resumes-and-references/resume-checklists/#:~:text=Avoids%20filler%20words%2C%20such%20as%20%E2%80%9CI) |
+| **Signature**<br>签名 | (context) "Does not include a:" "**Signature** (this goes on your **cover letter**)" | （语境）“不包含：”“**签名**（这要写在**求职信**上）” | [Government of Alberta, n.d., "Resumé Checklists"](https://alis.alberta.ca/look-for-work/resumes-and-references/resume-checklists/#:~:text=Signature%20%28this%20goes%20on%20your) |
 
 ## References
 
