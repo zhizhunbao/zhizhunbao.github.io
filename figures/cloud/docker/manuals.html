@@ -1,0 +1,222 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  body { margin: 0; background: #fff; font-family: "Segoe UI", sans-serif; }
+  .frame { display: inline-block; margin: 2px; padding: 14px; border: 1.5px dashed #333; border-radius: 10px; }
+  .title { display: inline-block; border: 2px solid #e8a317; padding: 2px 6px; font-size: 22px; font-weight: 600; color: #222; margin-bottom: 18px; }
+  .row { display: flex; flex-wrap: wrap; gap: 20px; width: 1220px; align-items: stretch; }
+  .row .group { flex: 1 1 auto; }
+  .group { border: 1.5px dashed #0f6cbd; border-radius: 6px; padding: 12px; box-sizing: border-box; }
+  .group .title { white-space: nowrap; color: #0f6cbd; font-size: 19px; margin-bottom: 12px; }
+  .item { border: 2px solid #e8a317; background: #f3f7fd; border-radius: 3px; height: 34px; margin-bottom: 8px; white-space: nowrap; padding: 0 12px;
+          display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; color: #222; }
+</style><style>.item { border: 1.5px solid #0f6cbd; }</style>
+
+</head>
+<body>
+<div class="frame" id="fig">
+  <div class="title">3 Manuals</div>
+  <div class="row">
+    <div class="group">
+      <div class="title">3.1 Overview</div>
+    </div>
+    <div class="group">
+      <div class="title">3.2 Docker Agentic Platform</div>
+      <div class="item">3.2.1 Sign up</div>
+      <div class="item">3.2.2 Get started</div>
+      <div class="item">3.2.3 Kits</div>
+      <div class="item">3.2.4 Sandboxes</div>
+      <div class="item">3.2.5 MCP</div>
+      <div class="item">3.2.6 Secrets</div>
+      <div class="item">3.2.7 Policies</div>
+      <div class="item">3.2.8 FAQ</div>
+      <div class="item">3.2.9 Release notes</div>
+    </div>
+    <div class="group">
+      <div class="title">3.3 AI</div>
+      <div class="item">3.3.1 Docker Sandboxes</div>
+      <div class="item">3.3.2 Sandboxes API and SDK</div>
+      <div class="item">3.3.3 Model Runner</div>
+      <div class="item">3.3.4 Gordon</div>
+      <div class="item">3.3.5 Docker Agent</div>
+      <div class="item">3.3.6 Docker Skills</div>
+      <div class="item">3.3.7 MCP Catalog and Toolkit</div>
+      <div class="item">3.3.8 Compose</div>
+    </div>
+    <div class="group">
+      <div class="title">3.4 Docker Desktop</div>
+      <div class="item">3.4.1 Setup</div>
+      <div class="item">3.4.2 Explore Docker Desktop</div>
+      <div class="item">3.4.3 Features</div>
+      <div class="item">3.4.4 Settings and maintenance</div>
+      <div class="item">3.4.5 Troubleshoot and support</div>
+      <div class="item">3.4.6 Uninstall</div>
+      <div class="item">3.4.7 Release notes</div>
+      <div class="item">3.4.8 Enterprise</div>
+    </div>
+    <div class="group">
+      <div class="title">3.5 Docker Engine</div>
+      <div class="item">3.5.1 Install</div>
+      <div class="item">3.5.2 Storage</div>
+      <div class="item">3.5.3 Networking</div>
+      <div class="item">3.5.4 Containers</div>
+      <div class="item">3.5.5 Cli</div>
+      <div class="item">3.5.6 Daemon</div>
+      <div class="item">3.5.7 Manage resources</div>
+      <div class="item">3.5.8 Logs and metrics</div>
+      <div class="item">3.5.9 Security</div>
+      <div class="item">3.5.10 Swarm mode</div>
+      <div class="item">3.5.11 Deprecated features</div>
+      <div class="item">3.5.12 Docker Engine plugins</div>
+      <div class="item">3.5.13 Release notes</div>
+    </div>
+    <div class="group">
+      <div class="title">3.6 Docker Offload</div>
+      <div class="item">3.6.1 Quickstart</div>
+      <div class="item">3.6.2 About</div>
+      <div class="item">3.6.3 Configure</div>
+      <div class="item">3.6.4 Usage</div>
+      <div class="item">3.6.5 Optimize usage</div>
+      <div class="item">3.6.6 Troubleshoot</div>
+      <div class="item">3.6.7 Give feedback</div>
+    </div>
+    <div class="group">
+      <div class="title">3.7 Docker Build</div>
+      <div class="item">3.7.1 Concepts</div>
+      <div class="item">3.7.2 Build checks</div>
+      <div class="item">3.7.3 Building</div>
+      <div class="item">3.7.4 Builders</div>
+      <div class="item">3.7.5 Bake</div>
+      <div class="item">3.7.6 Cache</div>
+      <div class="item">3.7.7 CI</div>
+      <div class="item">3.7.8 Validating builds</div>
+      <div class="item">3.7.9 Metadata</div>
+      <div class="item">3.7.10 Exporters</div>
+      <div class="item">3.7.11 BuildKit</div>
+      <div class="item">3.7.12 Debug</div>
+      <div class="item">3.7.13 Releases, docker/buildx, GitHub</div>
+    </div>
+    <div class="group">
+      <div class="title">3.8 Docker Build Cloud</div>
+      <div class="item">3.8.1 Setup</div>
+      <div class="item">3.8.2 Usage</div>
+      <div class="item">3.8.3 Continuous integration</div>
+      <div class="item">3.8.4 Optimization</div>
+      <div class="item">3.8.5 Builder settings</div>
+      <div class="item">3.8.6 Release notes</div>
+    </div>
+    <div class="group">
+      <div class="title">3.9 Docker Compose</div>
+      <div class="item">3.9.1 Intro</div>
+      <div class="item">3.9.2 Install</div>
+      <div class="item">3.9.3 Quickstart</div>
+      <div class="item">3.9.4 How tos</div>
+      <div class="item">3.9.5 Compose Bridge</div>
+      <div class="item">3.9.6 Compose SDK</div>
+      <div class="item">3.9.7 Trust model for Compose files</div>
+      <div class="item">3.9.8 Support and feedback</div>
+      <div class="item">3.9.9 Release notes</div>
+    </div>
+    <div class="group">
+      <div class="title">3.10 Docker Extensions</div>
+      <div class="item">3.10.1 Marketplace extensions</div>
+      <div class="item">3.10.2 Non-marketplace extensions</div>
+      <div class="item">3.10.3 Configure a private marketplace</div>
+      <div class="item">3.10.4 Settings and feedback</div>
+      <div class="item">3.10.5 Extensions SDK</div>
+    </div>
+    <div class="group">
+      <div class="title">3.11 Deprecated products and features</div>
+    </div>
+    <div class="group">
+      <div class="title">3.12 Release lifecycle</div>
+    </div>
+    <div class="group">
+      <div class="title">3.13 Docker Hardened Images</div>
+      <div class="item">3.13.1 Quickstart</div>
+      <div class="item">3.13.2 Explore</div>
+      <div class="item">3.13.3 Migration</div>
+      <div class="item">3.13.4 How-tos</div>
+      <div class="item">3.13.5 Tools</div>
+      <div class="item">3.13.6 Release notes</div>
+      <div class="item">3.13.7 Resources and feedback</div>
+    </div>
+    <div class="group">
+      <div class="title">3.14 Docker Hub</div>
+      <div class="item">3.14.1 Quickstart</div>
+      <div class="item">3.14.2 Library</div>
+      <div class="item">3.14.3 Repositories</div>
+      <div class="item">3.14.4 Settings</div>
+      <div class="item">3.14.5 Usage and limits</div>
+      <div class="item">3.14.6 Hub MCP server</div>
+      <div class="item">3.14.7 Troubleshoot</div>
+      <div class="item">3.14.8 Release notes</div>
+    </div>
+    <div class="group">
+      <div class="title">3.15 Docker Scout</div>
+      <div class="item">3.15.1 Install</div>
+      <div class="item">3.15.2 Quickstart</div>
+      <div class="item">3.15.3 Explore</div>
+      <div class="item">3.15.4 How tos</div>
+      <div class="item">3.15.5 Deep dive</div>
+      <div class="item">3.15.6 Policy Evaluation</div>
+      <div class="item">3.15.7 Integrations</div>
+      <div class="item">3.15.8 Release notes</div>
+    </div>
+    <div class="group">
+      <div class="title">3.16 Accounts</div>
+      <div class="item">3.16.1 Individual</div>
+      <div class="item">3.16.2 Organization</div>
+      <div class="item">3.16.3 Company</div>
+    </div>
+    <div class="group">
+      <div class="title">3.17 Subscription and billing</div>
+      <div class="item">3.17.1 Plans</div>
+      <div class="item">3.17.2 Manage</div>
+      <div class="item">3.17.3 Docker Desktop license agreement</div>
+    </div>
+    <div class="group">
+      <div class="title">3.18 Security</div>
+      <div class="item">3.18.1 Announcements</div>
+      <div class="item">3.18.2 Access tokens</div>
+      <div class="item">3.18.3 Authentication</div>
+      <div class="item">3.18.4 Provision</div>
+      <div class="item">3.18.5 Roles and permissions</div>
+    </div>
+    <div class="group">
+      <div class="title">3.19 FAQs</div>
+      <div class="item">3.19.1 Accounts</div>
+      <div class="item">3.19.2 Security</div>
+      <div class="item">3.19.3 Subscription and billing</div>
+      <div class="item">3.19.4 Platform</div>
+    </div>
+    <div class="group">
+      <div class="title">3.20 Support</div>
+    </div>
+    <div class="group">
+      <div class="title">3.21 Release notes</div>
+    </div>
+    <div class="group">
+      <div class="title">3.22 Testcontainers</div>
+    </div>
+    <div class="group">
+      <div class="title">3.23 Testcontainers Cloud</div>
+    </div>
+  </div>
+</div>
+<script>
+  // groups share the page width in equal columns: as many columns as the fullest row holds; a group that wraps keeps the
+  // column width; a group whose content is wider than a column keeps its own width; a full-width (wide) group stays out
+  const row = document.querySelector('.row'), gs = [...row.querySelectorAll(':scope > .group:not(.wide)')];
+  if (gs.length > 1) {
+    gs.forEach(g => { g.style.flex = '0 0 auto'; });
+    const natural = gs.map(g => g.offsetWidth);
+    gs.forEach(g => { g.style.flex = ''; });
+    const rows = {};
+    gs.forEach(g => { rows[g.offsetTop] = (rows[g.offsetTop] || 0) + 1; });
+    const n = Math.max(...Object.values(rows));
+    const w = (row.clientWidth - 20 * (n - 1)) / n;
+    gs.forEach((g, i) => { const x = Math.max(w, natural[i]); g.style.flex = '0 0 ' + x + 'px'; g.style.width = x + 'px'; });
+  }
+</script>
+</body></html>
