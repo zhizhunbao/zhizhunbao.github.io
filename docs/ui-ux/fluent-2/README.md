@@ -60,7 +60,7 @@ Left out (no terms): Get started (What's new is release notes; Design and Develo
 | [6.26 Nav](https://fluent2.microsoft.design/components/web/react/core/nav/usage) | 8 | Behavior (4), Layout (6) | Resources, Behavior, Layout, Accessibility, Content | yes (2026-11-19) |
 | [6.27 Persona](https://fluent2.microsoft.design/components/web/react/core/persona/usage) | 0 | - | Resources, Layout, Accessibility, Content | yes (2026-11-19) |
 | [6.28 Popover](https://fluent2.microsoft.design/components/web/react/core/popover/usage) | 3 | Layout (2), Content (1) | Resources, Layout, Accessibility, Content | yes (2026-11-19) |
-| [6.29 Progress Bar](https://fluent2.microsoft.design/components/web/react/core/progressbar/usage) | 2 | Behavior (2) | Resources, Behavior, Layout, Content | yes (2026-11-15) |
+| [6.29 Progress Bar](https://fluent2.microsoft.design/components/web/react/core/progressbar/usage) | 12 | Behavior (4), Layout (1), Content (6) | Resources, Behavior, Layout, Content | yes (2026-11-15; Layout and Content added 2026-12-10) |
 | [6.30 Radio Group](https://fluent2.microsoft.design/components/web/react/core/radiogroup/usage) | 2 | Layout (2) | Resources, Behavior, Layout, Accessibility, Content | yes (2026-11-19) |
 | [6.31 Rating](https://fluent2.microsoft.design/components/web/react/core/rating/usage) | 7 | Types (3), Behavior (6) | Resources, Types, Behavior, Layout, Accessibility | yes (2026-11-15) |
 | [6.32 Searchbox](https://fluent2.microsoft.design/components/web/react/core/searchbox/usage) | 0 | - | Resources, Behavior, Layout, Accessibility, Content | yes (2026-11-19) |

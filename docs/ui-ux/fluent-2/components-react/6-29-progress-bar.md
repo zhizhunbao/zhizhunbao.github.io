@@ -1,7 +1,7 @@
 ---
 title: "6.29 Progress Bar"
-description: "Fluent 2, 6.29 Progress Bar: 7 terms."
-ms.date: 2026-11-19
+description: "Fluent 2, 6.29 Progress Bar: 12 terms."
+ms.date: 2026-12-10
 ---
 
 # 6.29 Progress Bar
@@ -17,6 +17,11 @@ ms.date: 2026-11-19
 | **Combining steps**<br>合并步骤 | "Combine related steps into **one progress bar** to avoid **“rewinding” the bar**." | 把相关的步骤合并进**一个进度条**，避免**进度条“倒退”**。 | [Microsoft, n.d., "Progress bar", Behavior](https://fluent2.microsoft.design/components/web/react/core/progressbar/usage#:~:text=Combine%20related%20steps%20into%20one%20progress) |
 | **Label**<br>标签 | "Label (**optional**) is **short and clear**." | 标签（**可选**）**简短清楚**。 | [Microsoft, n.d., "Progress bar", Content](https://fluent2.microsoft.design/components/web/react/core/progressbar/usage#:~:text=Label%20(optional)%20is%20short%20and%20clear.) |
 | **Status**<br>状态 | "Status (**optional**) communicates **what’s happening now** or how much progress has been made." | 状态（**可选**）传达**现在正在发生什么**，或已经取得了多少进展。 | [Microsoft, n.d., "Progress bar", Content](https://fluent2.microsoft.design/components/web/react/core/progressbar/usage#:~:text=Status%20(optional)%20communicates%20what%E2%80%99s%20happening%20now) |
+| **Layout**<br>布局 | "A progress bar can appear in **a new drawer**, in **a callout**, or **under the UI that initiates the task**." | 进度条可以出现在**新开的抽屉**里、**标注框**里，或**放在发起这项任务的界面下方**。 | [Microsoft, n.d., "Progress bar", Layout](https://fluent2.microsoft.design/components/web/react/core/progressbar/usage#:~:text=A%20progress%20bar%20can%20appear) |
+| **Label above**<br>标签在上 | "Include a short label **above the progress bar** that describes **what’s taking place**." | 在进度条**上方**放一个简短的标签，说明**正在发生什么**。 | [Microsoft, n.d., "Progress bar", Content](https://fluent2.microsoft.design/components/web/react/core/progressbar/usage#:~:text=Include%20a%20short%20label%20above) |
+| **Status text**<br>状态文字 | "Use status text to communicate **how much progress is being made**, **set expectations for how long a task might take**, or to let people know what could happen if they don’t wait." | 用状态文字传达**已经进展了多少**、**让人对任务大概要多久有预期**，或让人知道不等的话会怎样。 | [Microsoft, n.d., "Progress bar", Content](https://fluent2.microsoft.design/components/web/react/core/progressbar/usage#:~:text=Use%20status%20text%20to%20communicate) |
+| **Time units**<br>时间单位 | "Use units that are **informative and relevant** to give the best idea of how long the task will take to complete. **Avoid time units**—they’re **rarely accurate enough to be trustworthy**." | 用**有信息量、相关的单位**，让人最清楚地知道任务还要多久完成。**避免用时间单位**，因为它们**很少准确到值得信任**。 | [Microsoft, n.d., "Progress bar", Content](https://fluent2.microsoft.design/components/web/react/core/progressbar/usage#:~:text=Use%20units%20that%20are%20informative) |
+| **Error status**<br>出错时的状态 | "When an error occurs, **replace the status text with an error message**." | 出错时，**把状态文字换成错误信息**。 | [Microsoft, n.d., "Progress bar", Content](https://fluent2.microsoft.design/components/web/react/core/progressbar/usage#:~:text=When%20an%20error%20occurs%2C%20replace) |
 
 ## References
 
