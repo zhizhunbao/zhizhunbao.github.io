@@ -1,6 +1,8 @@
 items:
 - name: "Overview"
   href: index.md
+- name: "2026-12-11"
+  href: 2026-12-11.md
 - name: "2026-12-10"
   href: 2026-12-10.md
 - name: "2026-12-09"

@@ -25,3 +25,5 @@ items:
   href: owasp-web-security-testing-guide/toc.yml
 - name: SSCP
   href: sscp/toc.yml
+- name: Unicode Security Mechanisms
+  href: unicode-security-mechanisms/toc.yml
