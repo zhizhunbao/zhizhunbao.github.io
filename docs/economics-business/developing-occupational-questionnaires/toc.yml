@@ -1,0 +1,36 @@
+items:
+- name: Overview
+  href: index.md
+- name: "1. Background and Context"
+  href: background-and-context/index.md
+  items:
+  - name: "1.1 Occupational Questionnaire"
+    href: background-and-context/1-1-occupational-questionnaire.md
+  - name: "1.2 Benefits of Occupational Questionnaires"
+    href: background-and-context/1-2-benefits-of-occupational-questionnaires.md
+  - name: "1.3 Challenges of Occupational Questionnaires"
+    href: background-and-context/1-3-challenges-of-occupational-questionnaires.md
+  - name: "1.4 Setting Up for Success"
+    href: background-and-context/1-4-setting-up-for-success.md
+- name: "2. Steps in Developing Occupational Questionnaires"
+  href: steps-in-developing-occupational-questionnaires/index.md
+  items:
+  - name: "2.1 Developing an Assessment Plan"
+    href: steps-in-developing-occupational-questionnaires/2-1-developing-an-assessment-plan.md
+  - name: "2.2 Assessing Minimum Qualifications"
+    href: steps-in-developing-occupational-questionnaires/2-2-assessing-minimum-qualifications.md
+  - name: "2.3 Writing Items"
+    href: steps-in-developing-occupational-questionnaires/2-3-writing-items.md
+  - name: "2.4 Selecting a Rating Scale"
+    href: steps-in-developing-occupational-questionnaires/2-4-selecting-a-rating-scale.md
+- name: "3. Implementation Issues"
+  href: implementation-issues/index.md
+  items:
+  - name: "3.1 Design a Verification Process"
+    href: implementation-issues/3-1-design-a-verification-process.md
+  - name: "3.2 Evaluating the Process"
+    href: implementation-issues/3-2-evaluating-the-process.md
+  - name: "3.3 Infrastructure"
+    href: implementation-issues/3-3-infrastructure.md
+  - name: "3.4 Red Flags"
+    href: implementation-issues/3-4-red-flags.md

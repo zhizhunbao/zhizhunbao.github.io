@@ -32,5 +32,9 @@ items:
 - name: UX
   href: ux/index.md
   items:
+  - name: GOV.UK Design System
+    href: govuk-design-system/toc.yml
+  - name: GOV.UK Service Manual
+    href: govuk-service-manual/toc.yml
   - name: Microsoft HAX Toolkit
     href: hax-toolkit/toc.yml

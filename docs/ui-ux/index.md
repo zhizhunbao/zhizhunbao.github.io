@@ -1,14 +1,14 @@
 ---
 title: UI/UX
 description: "The UI/UX section: its CS2023 knowledge area, Human-Computer Interaction (HCI), and its official sources, grouped into accessibility, email clients, UI and UX."
-ms.date: 2026-11-02
+ms.date: 2026-12-12
 ---
 
 # UI/UX
 
 ## Classification
 
-![UI/UX sorted into four groups: the curriculum CS2023 HCI with its 6 knowledge units, Accessibility (ARIA Authoring Practices Guide, WAI-ARIA, WCAG 2.2), UI (Apple Human Interface Guidelines, Fluent 2, Material Design) and UX, which has no entries yet.](media/ui-ux.png)
+![UI/UX sorted into five groups: the curriculum CS2023 HCI with its 6 knowledge units, Accessibility (ARIA Authoring Practices Guide, Using ARIA, WAI-ARIA, WCAG 2.2), Email clients (Gmail, Outlook, Yahoo Mail), UI (Apple Human Interface Guidelines, Fluent 2, Material Design) and UX (GOV.UK Design System, GOV.UK Service Manual, Microsoft HAX Toolkit).](media/ui-ux.png)
 
 ## Glossary
 
