@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>2026-12-12 | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="Offer2PR development diary, record of December 12, 2026: commit a503d4d86 stops the expanded +N number list on the review screen from covering the resume text; the numbers now page inside the page margin.">
+      <link rel="icon" href="../favicon.svg">
+      <link rel="stylesheet" href="../public/atlas.min.css">
+      <link rel="stylesheet" href="../public/kb.css">
+      <meta name="kb:rel" content="../">
+      <meta name="kb:navrel" content="../toc.html">
+      <meta name="kb:tocrel" content="toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../index.html" aria-label="Peng Wang">
+          <img src="../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="2026-12-12">2026-12-12</h1>
+
+<p>这一天做完的记录：问题、回应它的功能、验过的验收标准。最后做完的排在最前面。</p>
+<h2 id="上线">上线</h2>
+<p>最近的一次排在最前面。时间是提交的时间（多伦多）。</p>
+<table>
+<thead>
+<tr>
+<th>提交</th>
+<th>时间</th>
+<th>带的功能</th>
+<th>故事点</th>
+<th>上线时没验的验收标准</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cfa9062d0</td>
+<td>13:28</td>
+<td>#441、#443</td>
+<td>6（5 加 1；Frank「可以，开工」「提交并推上线」，点名做；#443 是线上缺陷）</td>
+<td>0。13:30 推送，钩子的日记闸、eslint、裸构建都过；13:35 <code>/api/version</code> 核到 cfa9062d0。线上登录后的页面没核（这台浏览器线上没登录）。没验的照两块里写的：线上没点过、韩文界面没开。上线后满 7 天数第二个岗平均被问几题。</td>
+</tr>
+<tr>
+<td>c76f6bb64</td>
+<td>03:46</td>
+<td>#438、#439</td>
+<td>11（6 加 5；Frank「可以，改线上」，点名做）</td>
+<td>0。03:47 推送，钩子的日记闸、eslint、裸构建都过；03:52 <code>/api/version</code> 核到 c76f6bb64。线上登录后的页面没核（这台浏览器线上没登录）。已开过的岗照读存下的判定，那几题照旧问：要看效果得开一个没开过的岗。没验的照两块里写的。</td>
+</tr>
+<tr>
+<td>bad779146</td>
+<td>02:34</td>
+<td>#437、#440</td>
+<td>6（3 加 3；Frank「#437、#440 先提交推上线」，点名做）</td>
+<td>0。02:38 推送，钩子的日记闸、eslint、裸构建都过；02:42 <code>/api/version</code> 核到 bad779146。线上登录后的页面没核：这台浏览器线上没登录，未登录打开投递链接出的是注册框（正常）。没验的照两块里写的：真有一次改写在跑时关掉重开、答完全部题交上去。</td>
+</tr>
+<tr>
+<td>a503d4d86</td>
+<td>00:51</td>
+<td>#436</td>
+<td>3（线上缺陷；Frank「先把覆盖的问题解决了」「赶紧修复上线」，点名做）</td>
+<td>0。00:54 推送，钩子的日记闸、eslint、裸构建都过；00:57 <code>/api/version</code> 核到 a503d4d86；01:00 在线上登录态核了点「+2」不再盖字（见 #436 那一块）。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="记录">记录</h2>
+<h3 id="441-换一个岗上一个岗刚答过的题又问一遍">441 换一个岗，上一个岗刚答过的题又问一遍</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>改写前的答题，答案是按「一人一岗」存的，换一个岗，上一个岗答过的全部重问。12-12 真人 1865 第 1 岗答了 9 题，第 2 岗（同一种职位）被问 14 题，其中 4 题与第 1 岗一字不差；他看完第 2 岗的稿，点发送出了升级框，改投了基础简历，是当天唯一走到付费门的人。12-09 起真人答过题的 16 人、19 个岗，平均每岗 8.4 题；在第二个岗答过题的 2 人共 24 题，9 题与前一个岗原句相同，9 题两次答得都一样。Job Bank 的职责是固定句库：最近 168 份判定的 1,094 条职责里，789 条的原句在别的判定里也出现过</td>
+<td>Frank 12-12「今天的用户和改写」「那怎么处理啊这种问题？」「可以，开工」；主会话 12-12 线上库只读（脚本 <code>.claude/verify/today1212b.mts</code>、<code>repeat1212.mjs</code>）、读代码（答案的键是「用户加判定的键」，判定的键带职位号）</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>状态：已上线（cfa9062d0，12-12 13:35 换版）；线上登录后的页面没核（这台浏览器线上没登录）。取一岗的判定与答案时（投递框的分、答题框、改写三处共用的那一处），多取这个人在别的岗答过的题：帖子里证书、工具、职责三类要求，原句相同（只差大小写、标点、空格）的，这一岗不再问 —— 答过「是」的照样算有，连同当时选的那段工作与补充一起交给改写；答过「否」的照旧算没对上。缺职位名那一题不带（题面是模型说的位置，每次判定写法不同）。经验、学历、语言三类不带：它们是对着这一岗的那一行工作判的，同一句话换一个岗意思不同。这一岗自己答过的以自己的为准；几个岗答得不一样用较晚开始答的那个岗的（答案行按头一次存的先后排，那张表没有时间列）。不另存一份：直接读以前各岗存下的答案，上线前答过的也用得上。全部带过来、没有要问的题时不出答题框、直接改写（原有的规矩）。不动的：判定、分数的算法、答题框的样子、提示词。带过来的答案在答题框里不显示（这一版没有地方改，要改在对照屏改稿）</td>
+<td>填过的不让人再填：<a href="../ui-ux/wcag-2-2/understandable/input-assistance.html">WCAG 2.2, 3.3.7 Redundant Entry</a>（“Information previously entered by or provided to the user that is required to be entered again in the same process”；原文说的是同一流程，跨岗沿用是本站的引申）；问的是本人做没做过：<a href="../economics-business/assessment-decision-guide/overview-of-assessment-methods/3-12-training-and-experience-t-e-evaluations.html">OPM, 3.12 Training and Experience (T &amp; E) Evaluations</a>（“Applicants read each task statement and indicate whether they have ever performed such activities”）；Frank 11-22 定过方向（回答跨职位复用、不重问）、12-11「要缩的是点改写到看见稿子之间的题数」</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>441.1 一个人在一个岗答过一条证书、工具或职责题，另一个岗的要求原句相同（只差大小写、标点）时：这一题不在要问的题里；答过「是」的那一条在并过的清单里是「符合」，交给改写的话里有它和当时选的那段工作；答过「否」的仍是原来那一档。经验、学历、语言题原句相同也照问。这一岗自己答过的题以自己的答案为准；两个旧岗答得不一样用较晚开始答的那个岗的<br>怎么验：先写单元测试（改前红、改后绿），变异探针</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>441.2 没有在别的岗答过题的人，要问的题与改前一模一样<br>怎么验：单元测试；线上库只读，拿当天只答过一个岗的真人重放，题号与改前的出题函数逐项相同</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>441.3 取以前答案的那一句查询在线上库只读跑：真人 1865 的第 2 岗少 4 题、1806 的第 2 岗少 5 题；没答过题的人取到 0 行；耗时在 50 毫秒以内<br>怎么验：线上库只读脚本</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>441.4 新用户从投递框传简历，第 1 个岗答完题；再开第 2 个同一种职位的岗点「按这个职位改写」：答题框里没有第 1 岗答过的那几句，题数等于没对上的条数减去带过来的条数；第 1 岗答「是」的那一条在第 2 岗改写后的稿里有对应的一行；网址不变、没有横向溢出<br>怎么验：本地真走一遍（判定两次、改写一次），每步截图；375 与电脑、中英文各开一遍答题框</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>上线后要数</td>
+<td>满 7 天：在第二个岗开了答题框的真人，第二个岗平均被问几题（改前 2 人 24 题、平均 12 题）、答完的占比；走到升级框的人数。人数少，只记数不下结论</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>5（取以前的答案 2、带进这一岗 2、接到答题框接口 1；Frank 12-12 点名做，不到 8 点）</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="441-实测报告12-12-下午本地中途为-443-改过代码下面是改完后整套重走的结果">441 实测报告（12-12 下午，本地；中途为 #443 改过代码，下面是改完后整套重走的结果）</h4>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>做了什么</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>新测试一份 12 条（以前的答案只收三类、几个岗并成一份、带进这一岗的 63 种组合、取判定那一处的七种情形），改代码前先跑</td>
+<td>整份红（新子桶还不存在）；改后 12 条全过</td>
+</tr>
+<tr>
+<td>2</td>
+<td>变异探针（#441 的 21 个、#443 的 9 个，一套跑）</td>
+<td>30 个全抓住。#441 头一遍漏 1 个（查询不排除这一岗自己那一行），补一条测试钉住查询的两个参数后整套重跑；另有 1 个改了也等价的（题号 0 本来就对不上任何要求）从清单里拿掉并写明原因</td>
+</tr>
+<tr>
+<td>3</td>
+<td>相关测试、类型检查、eslint</td>
+<td>247 个文件 2,636 条全过；类型检查 0 错；eslint 0 错</td>
+</tr>
+<tr>
+<td>4</td>
+<td>441.2、441.3 线上库只读（工作区的新查询与函数，脚本 <code>.claude/verify/m441/prod441.mts</code>）</td>
+<td>12-09 起只答过一个岗的真人 13 位：新查询对每一位都取到 0 行，题与改前相同。答过第二个岗的 3 位按当时的先后重放：1865 的第 2 岗 14 题里 4 题不再问（当时答「是」1、「否」3），1806 的第 2 岗 10 题里 5 题不再问（都答的「是」），1813 的第 2 岗 1 题照问；合计 25 题少 9 题。没答过题的用户取到 0 行；用户号是别人前缀的（18 对 1863）取不到。查询在库里执行 1.8 毫秒（顺序扫描 2,553 行）；从本机连线上库一来一回中位 34 毫秒、最长 52 毫秒，多出来的是网络。今天打开会变样的旧稿 0 份</td>
+</tr>
+<tr>
+<td>5</td>
+<td>441.4 本地真走（新测试号 1872，编的简历从投递框里传，两个保安主管岗，判定用库里已有的、没新判）：第 1 岗手机英文答完 14 题，两个岗都问的 7 句里 4 句答「是」并选了工作、3 句答「否」；点了最后的按钮、答案存下后就把页面关了，没有发起改写</td>
+<td>14 个答案全在库里；改写记录 0 条</td>
+</tr>
+<tr>
+<td>6</td>
+<td>同一个号开第 2 岗点「按这个职位改写」，手机英文、手机中文、电脑中文、电脑英文各走一遍答题框（不存、不改写）</td>
+<td>四遍都是 8 题（判定要问 15 题，带过来 7 句）；第 1 岗答过的 7 句一句没出现；学历、经验两题照问；其中「Ensure smooth operation of computer equipment and machinery」在第 1 岗算职责、第 2 岗算工具，照样带过来；网址不变、没有横向溢出、页面报错 0</td>
+</tr>
+<tr>
+<td>7</td>
+<td>第 2 岗手机英文答完 8 题（都答「否」），真改写一次</td>
+<td>15 秒出稿，只调一次模型。第 1 岗答「是」的 4 句都交给了改写、都进了稿（技能栏新的一组里 4 个短语）；答「否」的 3 句没有进稿，档位与改写前相同。第 2 岗自己只存了 8 个答案，带过来的没抄进去。匹配分 34 到 64</td>
+</tr>
+<tr>
+<td>8</td>
+<td>同一步，改代码前那一趟（测试号 1871，输入一模一样）</td>
+<td>4 句同样进了稿；那一次模型把这 4 条判成「符合」、对照屏上 4 枚都亮，匹配分 34 到 47。这一趟（步骤 7）模型把同样进了稿的 4 条判成「部分」，对照屏上一枚没亮。两趟的输入相同，差别出在改写那一次模型自己的判定，与答案是带过来的还是在这一岗答的无关；记成 #444 进排队</td>
+</tr>
+<tr>
+<td>9</td>
+<td>存下的稿在电脑中文、电脑英文、手机中文重开</td>
+<td>分数与胶囊不变，不再发改写请求</td>
+</tr>
+<tr>
+<td>10</td>
+<td>同一个号再开第三个同种职位的岗（手机英文，只看答题框）</td>
+<td>10 题只剩 2 题（8 句在前两个岗答过，5 句来自第 1 岗、3 句只在第 2 岗答过）。「之前」那张图是用测试号 1871 把接口那一行临时改回旧写法截的（10 题），截完随即改回、文件与改前逐字节相同</td>
+</tr>
+<tr>
+<td>11</td>
+<td>全程（两趟合计）</td>
+<td>发送接口 0 次；模型花费约 0.11 美元（改写两次；上传读简历几次合计不到 0.01 美元）。库里记的当天合计 1.12 美元</td>
+</tr>
+</tbody>
+</table>
+<p>图在本机 <code>.claude/verify/m441/shots/</code>，对比图 <code>cmp441.png</code> 已发 Frank。没验的：线上没点过；韩文界面没开（这一批没有新界面文字）；答「是」的那句在别的真人简历上怎么进稿，只有这一份编的简历。照实说的两点：带过来的答案在答题框里不显示，这一版没有地方改（要改在对照屏改稿）；走查脚本里有两条检查头一遍写错了（把连着发的三步请求数成三次改写；把改写前就是「部分」的要求亮着当成错），改成读存下的改写记录来核，产品代码没因此改。测试号 1870、1871、1872 没删。</p>
+<h3 id="443-答题超过-12-题时第-12-题之后的答案没有存下">443 答题超过 12 题时，第 12 题之后的答案没有存下</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>存答案的接口只收前 12 个答案（这个上限是 12-05 题数最多 6 道时定的）。12-09（#393）改成没把握的都问、不设题数上限之后，一个岗最多问 15 条要求加缺职位名那一题。第 13 题以后的答案不报错、直接丢掉：答了「是」的不算有、不交给改写，重开答题框那几题又是空的。线上库只读：12-09 起真人 19 份答案里，问了超过 12 题的新判定 2 份（1845 问 13 题、1865 的第 2 个岗问 14 题），两份都只存下 12 个</td>
+<td>主会话 12-12 做 #441 本地真走时发现（测试号 1870 答 14 题，库里只有 12 个）；线上库只读脚本 <code>.claude/verify/m441/cap443.mts</code>；读代码（收答案的函数只取前 12 个）</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>状态：已上线（cfa9062d0，12-12 13:35 换版）；线上登录后的页面没核（这台浏览器线上没登录）。答案的个数不设上限：交上来的整份存下（本来就是一个数组）。存的时候只留这一岗问过的题、一题一个（同一题交了几次用最后一次；不是这一岗的题本来并答案时也不认），所以存下的那一份最多就是这一岗的题数，不靠一个数字卡；原来那个「最多 12 条」的常量撤掉。主会话先后做过两版都没用：把 12 改成 40；改成 200 并且超了整份拒收。已经丢掉的答案没存过、找不回来（埋点只记了走到第几题，没记答的是什么），不补</td>
+<td>Frank 12-12「不要丢」「什么 上限」「一个 json 数组 不就 把所有问题都 保留下来了吗」；Frank 12-09 #393「其余都问、不设题数上限」；填过的不让人再填：<a href="../ui-ux/wcag-2-2/understandable/input-assistance.html">WCAG 2.2, 3.3.7 Redundant Entry</a>（答案没存下，重开又要再答一遍）</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>443.1 收答案：1 到 200 个逐个数都试，交多少收多少、题号一个不少；1,000 个也一个不少。存下的那一份：1 到 30 题的岗答满，存下的个数等于题数、先后照交上来的；不是这一岗的题不存；同一题交了几次用最后一次；同一题重复一万次也只存一个<br>怎么验：单元测试（改前红、改后绿），变异探针</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>443.2 一个问 14 题的岗答完，库里存下 14 个答案<br>怎么验：本地真走（与 #441 的真走同一趟），答完后只读查库</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>1（线上缺陷：用户填的答案被丢掉；与 #441 同一批）</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="443-实测报告12-12-下午本地">443 实测报告（12-12 下午，本地）</h4>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>做了什么</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>线上库只读量影响面（脚本 <code>.claude/verify/m441/cap443.mts</code>）</td>
+<td>12-09 起真人 19 份答案里，新判定问了超过 12 题的 2 份（1845 问 13 题、1865 的第 2 岗问 14 题），两份都只存下 12 个。存下的判定里一份最多 29 条要求（12-08 封顶之前的）</td>
+</tr>
+<tr>
+<td>2</td>
+<td>把钉着「至多 12 条」的旧测试换成新规矩（收答案 2 条、存下的那一份 2 条），改代码前先跑</td>
+<td>2 条红（「1 到 30 题答满」那条本来就绿：原先存的就是交上来的那一份）；改后全过</td>
+</tr>
+<tr>
+<td>3</td>
+<td>变异探针（与 #441 一套跑）</td>
+<td>9 个全抓住（只收前 12 个、只收前 200 个、超了整份拒收、存的时候不筛、别的题也留、同一题用第一次、重复的都留、按题的先后排、一个不留）。头一遍有 1 个让测试挂成报错而不是断言不符，把那条测试写严后整套重跑</td>
+</tr>
+<tr>
+<td>4</td>
+<td>443.2 本地真走（与 #441 同一趟）：改之前测试号 1870 答 14 题；改之后新测试号 1872 答同一个岗的 14 题，再在第 2 个岗答 8 题</td>
+<td>改之前库里 12 个答案；改之后 14 个、8 个，一个不少</td>
+</tr>
+</tbody>
+</table>
+<p>没验的：线上没点过。已经丢掉的答案（1845 的 1 个、1865 的 2 个）找不回来。</p>
+<h3 id="439-答题时点了是的要求被原样抄成简历里的一条要点">439 答题时点了「是」的要求，被原样抄成简历里的一条要点</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>12-12 凌晨 Frank 投一个计算机系统分析师的岗：12 题里 7 题点了「是」、选了一段工作、没写说明。出来的改写稿里这 7 条各成一条要点，全是帖子的原句改成过去式（如「Resolved conflict situations」「Worked with JavaScript Object Notation (JSON)」「Carried out usability testing」），与那段工作别的要点（带系统名、规模、数字）不是一种写法。原因：12-07（#388）起点「是」不写说明也收，交给改写的只有「这条要求的原句 + 哪段工作」，模型手里没有具体事实，就把帖子那句话抄了一遍。</td>
+<td>Frank 12-12「我打是，然后他就傻乎乎的给我填到简历里面去了」「该写也别那种原封不动的写到简历上，那和之前简历风格也不对，不相配呀」</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>状态：已上线（c76f6bb64，12-12 03:52 换版）；线上登录后的页面没核（这台浏览器线上没登录）。点了「是」的要求照旧写进简历，但不许抄帖子的句子：写进所选那段工作时，用那段工作已有要点里写着的系统、对象、场合来说这件事，句式和长短与相邻要点一致；不添简历与答题里没有的数字、成果、工具。工具类（如 JSON）不单独成一条「用过某某」的要点，进技能栏、或并进那段工作里用到它的那一条。先在线下拿 Frank 这份稿与当天两三份真人稿重放改写，改前改后并排给 Frank 看，点头了才改线上的提示词。</td>
+<td><a href="../economics-business/job-bank/job-search/1-5-1-3-work-experience.html">Job Bank 简历指南，Work experience</a>；Frank 12-12；12-04「复杂功能先写脚本在线下测完」</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>439.1 线下脚本（默认空跑；真跑前报花多少钱，当天不超过 2 美元）：每份稿用新旧提示词各改写一次，程序查：点了「是」的要求对应的要点里，与帖子原句连续相同的词不超过一半；没有单独一条只说「用过某工具」的要点；简历与答题里没有的数字一个不多<br>怎么验：脚本出表，改前改后并排截图，主会话逐条核，报告写进日记（不写简历内容）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.3 System Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>439.2 Frank 看过线下结果点头后：提示词改动、相关测试、类型检查、eslint 过<br>怎么验：单元测试</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>439.3 本地真走：新测试号从投递框传一份编造简历，答题点「是」不写说明，出来的稿里这几条不是帖子原句，对照屏照常亮<br>怎么验：本地走一遍，每步截图，原件与改写稿并排</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.3 System Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>5（线下脚本 2、提示词与测试 2、真走 1）；Frank 12-12 点名</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="439-线下重放12-12-凌晨">439 线下重放（12-12 凌晨）</h4>
+<p>脚本 <code>.claude/verify/m439/s439.mts</code>（由 #393 的重放脚本改来）：取一次投递在库里存着的真实判定与真实答题，走线上同一条改写（一次调用），只在脚本里把改写提示第 10 条「新加的一行怎么写」那一句换掉；库只读，线上代码没动。三份稿：Frank 12-12 那份（7 个「是」，都选了工作、没写说明）、当天真人两份（汽修学徒 5 个「是」、护理员 3 个「是」，同样都没写说明）。</p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>做了什么</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>先看线上存着的三份稿（现行写法）</td>
+<td>Frank 那份：7 个「是」各成一条要点，都是帖子原句改过去式，其中一条是「Worked with JavaScript Object Notation (JSON)」；汽修那份：2 条并进已有要点，2 条是帖子原句改过去式；护理那份：没有抄的</td>
+</tr>
+<tr>
+<td>2</td>
+<td>第一种写法（新加的一行要像那段工作别的行；那段工作没有可说的对象就不加行，写成技能栏里两到四个词的短语；工具不单独成行）重放三份</td>
+<td>Frank 那份：工作经历一条没加，7 条进技能栏（6 条职责成一组，JSON 进编程那一组），亮着的要求 10 条不变，两页不变，程序核对 0 条打回。汽修那份：仍有 2 条帖子原句改过去式（模型认为与那段工作别的行是一种写法）。护理那份：并进已有要点，没有抄的</td>
+</tr>
+<tr>
+<td>3</td>
+<td>第二种写法（禁令放最前、可自查：新加的一行不许是帖子那句话、整句或截短、只改时态；只有能落到那段工作自己写着的对象上才许加行，否则进技能栏）重放 Frank 那份与汽修那份</td>
+<td>Frank 那份：同第一种写法（工作经历没加行，7 条进技能栏，亮着的要求 10 条、两页、0 条打回）。汽修那份：2 条并进已有要点，2 条进技能栏（Work order review、Problem and work reports），抄帖子的行 0 条，亮着的要求 10 条不变，两页不变，0 条打回</td>
+</tr>
+<tr>
+<td>4</td>
+<td>花费</td>
+<td>改写 5 次约 0.69 美元（Sonnet）；连同 #438 当天合计约 1.37 美元，上限 2 美元</td>
+</tr>
+</tbody>
+</table>
+<p>定下拿给 Frank 看的是第二种写法。改前改后并排的图在本机 <code>.claude/verify/m439/out/</code>（cmp-3409-p1.png、cmp-3409-p2.png、cmp-3406-p1-nocontact.png），已发 Frank。另看到两件不在本条范围的事：同一份稿两次改写，简介那一段的句子有出入；「几年经验」那一条两次标在不同的工作上。</p>
+<h4 id="439-改线上后的实测报告12-12本地">439 改线上后的实测报告（12-12，本地）</h4>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>做了什么</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>改写提示第 10 条里「新加的一行怎么写」那一句换成线下的第二种写法（逐字），脚本核对线上那一份与线下测的那一份一字不差</td>
+<td>一字不差；换回原先那一句后的 sha256 与改之前相同</td>
+</tr>
+<tr>
+<td>2</td>
+<td>新测试 tailorRowStyle 7 条，改代码前先跑</td>
+<td>7 条全红；改后全过</td>
+</tr>
+<tr>
+<td>3</td>
+<td>相关测试、类型检查、eslint（与 #438 一起跑）</td>
+<td>115 个文件 1,223 条全过；类型检查 0 错；eslint 0 错</td>
+</tr>
+<tr>
+<td>4</td>
+<td>变异探针（这一条 8 个）</td>
+<td>全抓住：留着原先那一句、换回原先那一句、新的一段挪位置、去掉「不许是帖子那句话」、去掉「不添数字结果工具名字」、加不成行的不进技能栏、去掉「指到那个短语」、去掉「工具不单独成行」</td>
+</tr>
+<tr>
+<td>5</td>
+<td>本地真走（同一趟：测试号 1866，编的开发简历，375 英文）：前 5 道职责题点「是」、不写说明，第 1 题手选第一段工作，其余题答「否」；真改写一次</td>
+<td>第 2 到第 5 个「是」那段工作已经选中（#440 在真流程里对）；等待屏两栏都是进度条与已用时间（#437）；改写 43 秒出稿，只调一次模型</td>
+</tr>
+<tr>
+<td>6</td>
+<td>看出来的稿（原件与改写稿并排）</td>
+<td>工作经历 7 条要点，条数与原件相同，没有一条是帖子原句；5 个「是」里 1 个并进已有要点（「…gather and document requirements…」），4 个成了技能栏新的一组「Analysis and security」里的 5 个短语；没有只说「用过某工具」的要点；一页</td>
+</tr>
+<tr>
+<td>7</td>
+<td>对照屏</td>
+<td>8 枚胶囊亮，5 个答「是」的要求都在其中；分数 89、改写前 62</td>
+</tr>
+<tr>
+<td>8</td>
+<td>存下的稿重开（不调模型）：电脑中文、电脑英文、375 中文</td>
+<td>分数与胶囊与刚改写完相同，没有再发改写请求；网址不变、没有横向溢出、页面报错 0</td>
+</tr>
+<tr>
+<td>9</td>
+<td>全程</td>
+<td>发送接口 0 次</td>
+</tr>
+</tbody>
+</table>
+<p>图在本机 <code>.claude/verify/r1211/walk438/</code>（cmp-1866-p1.png 原件与改写稿并排、view-*-review.png），已发 Frank。没验的：线上没点过；韩文界面没开（这一批没有新界面字）；要点本来就是泛泛职责的简历（汽修那一类）改线上后没在本地真走，只有线下重放。</p>
+<h3 id="438-改写前的答题问了明摆着会的东西做网站开发的人被问用没用过-json">438 改写前的答题问了明摆着会的东西：做网站开发的人被问「用没用过 JSON」</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>12-12 凌晨 Frank 投一个计算机系统分析师的岗，答题框 12 题里第 1 题是「Have you used this: JavaScript Object Notation (JSON)?」。库里开框那一次的判定：这一条是工具类，判「简历里没有」，因为简历上没有 JSON 这个词；而简历写着 TypeScript、Next.js、React、PostgreSQL、做过接口。判定说明第 4 条对工具只写了「写着它，或写着明摆着就是它的东西（如一整套软件算它的成员）才算有」，没有「做这份活离不了的东西也算有」。12-09 的 #417（「Internet」那一题）加的是一张「人人都会」的名单，按整项名字比，治不了「对这一行的人明摆着会」的这一类；再往名单里加词是打补丁。同一份判定里职责判得是严的（13 条职责与工具里判符合 1 条、部分 3 条），所以 12-12 说的「沾边就算」是 12-06 旧规则判的那份稿，今天的规则要不要再收紧，线下重放一次再说。</td>
+<td>Frank 12-12「这个怎么问我这么傻的问题呢」「我没用过 JSON」；12-08「简历里有的 肯定不用问啊」；12-02「不要打补丁的修法」</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>状态：已上线（c76f6bb64，12-12 03:52 换版）；线上登录后的页面没核（这台浏览器线上没登录）。判定说明第 4 条给工具一类加一句：简历里写着的工作离了它做不成的（一种数据格式、协议、标记语言，或简历点名的语言、框架、平台自带的那一部分），算「符合」，证据引简历里那份工作或那个工具的原话；只是同一领域、可以不用它的不算。先在线下拿当天真人与测试号的几份稿判新旧两遍，逐条看哪些由问变成不问、有没有不该变的；结果给 Frank 看过才改线上。同一次线下重放 12-06 那份「一句对上四条」的稿，看今天的规则还松不松。</td>
+<td><a href="../economics-business/job-bank/job-search/1-5-1-5-skills.html">Job Bank 简历指南，Skills</a>（写与所投职位相关的技能、雇主会找的词）；Frank 12-04「复杂功能先写脚本在线下测完」</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>438.1 线下脚本（默认空跑；真跑前报花多少钱，当天不超过 2 美元）：每份稿新旧说明各判两遍，列出每条工具类要求新旧判定；由「问」变「不问」的逐条人工核对都是离不了的东西；职责、学历、经验、证书的判定条数不变<br>怎么验：脚本出表，主会话逐条核，报告写进日记（不写简历内容）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.3 System Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>438.2 Frank 看过线下结果点头后：说明改一句、钉着整串的测试更新、版本号换不换写明理由；相关测试、类型检查、eslint 过<br>怎么验：单元测试</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>438.3 本地真走：新测试号从投递框传一份开发类的编造简历，开一个带 JSON 这类要求的岗，答题框里没有这一题；别的题照常<br>怎么验：本地走一遍，每步截图</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.3 System Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>问题</td>
+<td>12-12 上午补：Frank 看另一个岗（酒店前台）的答题框，被问「用没用过数据库软件」。帖子里「Computer and technology knowledge」一节原样列着 Word processing software、Database software、Central reservation system (CRS)、Spreadsheet、Internet，只说一类东西、没点产品名；答题框把每一条套进「Have you used this」。线上库只读数：在架的 Job Bank 岗 25,647 个里 2,001 个带这一节，一共 428 种写法，只说一类的常见的有 Point of sale system 276 个岗、Accounting software 204、Electronic cash register 201、Database software 128、Inventory control software 99。12-09（#417）靠一张 19 个词的名单去掉了 Internet、Spreadsheet 这几种，名单没列到的照问；428 种写法列不完。没核实的：这一节是不是发帖表单里的固定选项（上百个帖子措辞一字不差，是推出来的）。</td>
+<td>Frank 12-12「就问你是否使用过这个软数据库软件，这怎么那么傻呢」「没有具体点产品的这种问题都不需要问废话吗？都是。」；12-02「不要打补丁的修法」</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>补一句（放在「哪些算要求」那几条里，挨着「帖子说是加分项的，简历里有才列」那一句，同一种办法）：帖子只说一类工具、没点产品、厂家、语言或标准名的，简历里写着这一类的某一种（或这一类本身）才列成一条要求、判「符合」，证据引简历里那几个词；简历里没有的不列，不出题、不算分、不出胶囊。与原先对 Frank 说的「没写就算没有」差一点：没写的不是算成没对上，而是不当成要求，因为这一条本人没处可答，留着只会拉低分数。那张 19 个词的名单这一批不动，这句话线下管得住再另说撤不撤。</td>
+<td><a href="../economics-business/job-bank/job-search/1-1-search.html">Job Bank 职位搜索页的栏目名，Computer and technology knowledge</a>；<a href="../economics-business/job-bank/job-search/1-5-1-5-skills.html">Job Bank 简历指南，Skills</a>（写与所投职位相关的技能）；Frank 12-12 定</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>438.4 线下脚本（真跑前报花多少钱，当天合计不超过 2 美元）：三个带这类条目的岗（酒店前台、簿记、餐厅经理）配开发简历与农场工人简历，另拿一份写着会计软件产品名的简历配簿记岗，现行与新写法各判三遍取合；只说一类、简历里没有的条目新写法下不出题，简历里写着某一种的判「符合」；点了产品名的条目照旧；原先那 11 份稿（开发 4、农场 4、当天真人 3）再判一遍，工具题的变化逐条核对，职责与硬条件的变动不高于两遍之间的波动<br>怎么验：脚本出表，主会话逐条核，报告写进日记（不写简历内容）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.3 System Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>6（线下脚本 3、说明与测试 2、真走 1）；不到 8 点，Frank 12-12 点名</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="438-线下判定对比12-12-凌晨">438 线下判定对比（12-12 凌晨）</h4>
+<p>19 份稿，每份由线上同一个模型判三遍取合（与线上同一套做法）：开发简历配 4 个带工具清单的岗、农场工人的测试简历配同样 4 个岗（反例）、当天真人的 3 份、固定评测的 8 份。库只读，线上代码没动。</p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>做了什么</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>现行说明与第一种写法各判一遍（109 次调用）</td>
+<td>开发简历：JSON 两处、HTML、机器学习由「部分」变「符合」（不再问）；React Native 仍是「部分」，Android、Jira、R、iOS、Jenkins、Visio、敏捷、ITIL 仍是「没有」；证书一条没变。农场工人简历：15 条工具一条没变。副作用一处：简历写着 Sage BusinessVision，「Sage 会计软件」由「符合」变成「部分」</td>
+</tr>
+<tr>
+<td>2</td>
+<td>第一种写法再判一遍（59 次调用），量同一种写法两遍之间的波动</td>
+<td>工具类 41 条 0 条变；职责 141 条里 11 条变、学历经验证书 51 条里 1 条变（约 6%）。现行对第一种写法：职责 142 条里 13 条变、学历经验证书 53 条里 2 条变（约 8%）。两者同一水平：新加的那句话没有带动职责与硬条件</td>
+</tr>
+<tr>
+<td>3</td>
+<td>第二种写法（多一句「帖子点名的那一家、那一系列的产品算它」，不算的那句改成「干同一件事的另一种工具」）判一遍（59 次调用）</td>
+<td>开发简历：JSON 两处、HTML、机器学习变「符合」，其余同上；农场工人简历 24 条工具全是「没有」；「Sage 会计软件」回到「符合」；职责与硬条件 202 条里 17 条变（约 8%，与波动同一水平）</td>
+</tr>
+<tr>
+<td>4</td>
+<td>花费</td>
+<td>三遍合计约 0.68 美元（Haiku），当天上限 2 美元</td>
+</tr>
+</tbody>
+</table>
+<p>定下拿给 Frank 看的是第二种写法。另记一件旧事（不在本条范围）：帖子要求多于 15 条时，每一遍列出的 15 条不完全相同，两遍之间约有 15% 的行只在一边出现。</p>
+<h4 id="438-线下判定对比之二只说一类的工具12-12-上午">438 线下判定对比之二：只说一类的工具（12-12 上午）</h4>
+<p>新写法 = 上面的第二种写法，再在「哪些算要求」里加一句：帖子只说一类工具、软件或机器，没点产品、厂家、语言或标准名的，简历里写着这一类的某一种才列（判「符合」），没有的不列。做法同上（同一个模型判三遍取合，库只读，线上代码没动）。</p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>做了什么</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>三个带这类条目的岗（酒店前台、簿记、餐厅经理）配开发简历与农场工人简历，另拿一份写着会计软件产品名的简历配簿记岗，现行与新写法各判一遍（42 次调用）</td>
+<td>只说一类、简历里没有的条目新写法下都不在清单里：Central reservation system (CRS)、Database software（农场工人简历）、Accounting software、Electronic scheduler、Inventory control software、Point of sale system，共 12 处，一处没漏。简历里写着某一种的判「符合」、不问：Database software（开发简历写着 PostgreSQL 等，两处）、Accounting software（那份简历写着一种会计软件）。点了产品名的照旧问：MS Access、QuickBooks、TaxPrep。对得上的职责与硬条件 83 条，0 条变</td>
+</tr>
+<tr>
+<td>2</td>
+<td>同上，看题数</td>
+<td>没有少：这三个岗的要求都多于 15 条，清单封顶 15 条，去掉的位置由帖子里原先排不进去的职责补上（如酒店前台补进「Assist clients/guests with special needs」）。变的是问什么，不是问几题</td>
+</tr>
+<tr>
+<td>3</td>
+<td>原先的 11 份稿（开发 4、农场 4、当天真人 3）与那份带 Accounting software 的评测稿用新写法再判一遍（37 次调用），对着第二种写法那一遍</td>
+<td>JSON 两处、HTML、机器学习照旧判「符合」；React Native 照旧「部分」；Android、Jira、R、iOS 照旧问；农场工人简历的工具照旧全是「没有」。对得上的职责 74 条里 6 条变（约 8%，与两遍之间的波动同一水平），硬条件 38 条 0 条变。评测稿里「Accounting software」与「Sage Accounting Software」并成了一条（判「符合」）</td>
+</tr>
+<tr>
+<td>4</td>
+<td>边界</td>
+<td>Cloud、Agile、Business intelligence、DevOps、Virtualization 这类说的是领域或做法，不是「某类软件」，模型照旧列成要求：简历里有的判「符合」不问，没有的照问。要不要也不问，等 Frank 定</td>
+</tr>
+<tr>
+<td>5</td>
+<td>花费</td>
+<td>两组合计约 0.22 美元（Haiku）；当天合计约 1.59 美元，上限 2 美元</td>
+</tr>
+</tbody>
+</table>
+<h4 id="438-改线上后的实测报告12-12本地">438 改线上后的实测报告（12-12，本地）</h4>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>做了什么</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>两句照线下脚本逐字搬进判定说明（工具怎么判加在第 4 条职责那一句前面；只说一类那一句加在第 2b 条末尾），脚本核对线上那一份与线下测的那一份一字不差；提示词版本号没换（已开过的岗照读存下的判定，那几题照旧问，新句只对新判的生效）</td>
+<td>一字不差；去掉这两句后的 sha256 与改之前相同</td>
+</tr>
+<tr>
+<td>2</td>
+<td>新测试 applyScoreSkill 10 条，改代码前先跑</td>
+<td>5 条红（位置与内容的 5 条；「改写那一次调用不带只说一类那一句」「去掉后与改之前相同」「版本号没换」本来就该绿）；改后全过。钉着整串的两处旧测试（tailorOnce、applyScoreEquiv）哈希跟着换</td>
+</tr>
+<tr>
+<td>3</td>
+<td>相关测试、类型检查、eslint（与 #439 一起跑）</td>
+<td>115 个文件 1,223 条全过；类型检查 0 错；eslint 0 错</td>
+</tr>
+<tr>
+<td>4</td>
+<td>变异探针（与 #439 一起 18 个，其中这一条 10 个）</td>
+<td>全抓住：去掉工具那一句、挪到职责后面、去掉「那一家那一系列」半句、去掉例子、去掉「另一种工具不算」、去掉只说一类那一句、把它挪进第 4 条、「没有的」改成判没有、去掉例子、换版本号</td>
+</tr>
+<tr>
+<td>5</td>
+<td>本地真走（新测试号 1866，从投递框传一份编的开发简历：写着 TypeScript、React、Next.js、Node.js、PostgreSQL，没有 JSON 这个词；岗 113084398 计算机系统分析师；375 英文）</td>
+<td>新判的清单 15 条，JSON 判「符合」（证据引简历里做接口那一行）；答题框 12 题里没有 JSON 那一题，别的 11 道要求题照常出；网址不变、没有横向溢出、页面报错 0</td>
+</tr>
+<tr>
+<td>6</td>
+<td>全程</td>
+<td>发送接口 0 次；模型调用 9 次（读简历 5、开框判 3、改写 1），账上 0.11 美元</td>
+</tr>
+</tbody>
+</table>
+<p>图在本机 <code>.claude/verify/r1211/walk438/</code>（full-en-m375-01 到 22、strip-m375.png），已发 Frank。没验的：线上没点过；带「只说一类」条目的岗（酒店前台那种）改线上后没在本地真走，只有线下判定那一组。看到一件不在本条范围的事：JSON 判了「符合」、算了分，但对照屏没有它的胶囊（简历里没有这个词可标）。</p>
+<h3 id="440-答题框上一题选过一段工作下一题点是后还要重新选一遍">440 答题框：上一题选过一段工作，下一题点「是」后还要重新选一遍</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>改写前的答题框里，职责、工具、经验三类题点「是」后要在「工作经历」那一组里选一段工作，不选「下一题」是灰的。每一题都从没选开始：12 题里 7 题点「是」，就要选 7 次，多数是同一段工作，手机上尤其费事。</td>
+<td>Frank 12-12「第一个问题，用户已经选了哪个段工作经验……那下一个问题就应该自动选到那个工作经验上面去吧」</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>状态：已上线（bad779146，12-12 02:42 换版）；线上登录后的页面没核（这台浏览器线上没登录）。一题点「是」后，「工作经历」那一组默认选中前面最近一题选的那段工作（前面没有选过工作的照旧不选；前面选的是「其他」不带过来）；本人在这一题选了别的，以这一题选的为准。默认选中的与手点的一样算数：不用再点就能下一题，交上去带的就是这段工作。</td>
+<td><a href="../ui-ux/fluent-2/components-react/6-30-radio-group.html">Fluent 2 Radio group, Default selection</a>（单选组默认要有一个选中项，是最合逻辑的那个回答）；Frank 12-12；11-19「系统预选建议项」</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>440.1 这一题没选过：取前面最近一题选的那段工作；前面那题选的是「其他」、答的是「否」、或不是带这一组的题，跳过它再往前找；前面都没有则不选。这一题自己选过的以自己的为准（选「其他」也算）<br>怎么验：先写单元测试（改前红、改后绿），变异探针</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>440.2 收答案：没手点、靠默认选中的那一题，交上去的工作与屏上选中的是同一段；不带这一组的题（证书、语言、学历）不带工作<br>怎么验：先写单元测试（改前红、改后绿），变异探针</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>440.3 本地真走（测试号，题用浏览器里改的回包，不调模型）：375 中文、375 英文、电脑中文：第 1 题点「是」选一段工作，第 2 题点「是」后那一段已选中、「下一题」可点；改选另一段后第 3 题默认是新选的那段；网址不变、没有横向溢出<br>怎么验：本地走一遍，每步截图</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.3 System Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>3（取默认 1、收答案 1、真走 1）；Frank 12-12 点名</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="440-实测报告12-12-凌晨本地">440 实测报告（12-12 凌晨，本地）</h4>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>做了什么</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>新测试一份（取默认、自己选的为准、收答案与屏上同一段、答题框走同一个函数，共 12 条），改代码前先跑</td>
+<td>10 条红（「前面没有选过工作照旧」那条本来就该绿）；改后连同原有三份答题测试 4 份 65 条全过</td>
+</tr>
+<tr>
+<td>2</td>
+<td>相关测试、类型检查、eslint（与 #437 一起跑）</td>
+<td>247 个文件 2,633 条全过；类型检查 0 错；eslint 0 错</td>
+</tr>
+<tr>
+<td>3</td>
+<td>变异探针</td>
+<td>12 个全抓住（不往前找、取最早的、不跳过「其他」、不看答没答「是」、没动过的不看预选、自己选的不优先、不带这一组的题也给默认、前面不带这一组的题也算、收答案取错题、收答案不带工作、「其他」当工作带、答题框只读本题的记录）</td>
+</tr>
+<tr>
+<td>4</td>
+<td>本地真走（测试号 1855，一个库里已有判定的岗，14 题；不调模型，保存答案与改写请求都在浏览器里拦住）：375 中文、375 英文、电脑中文、电脑韩文</td>
+<td>第 1 题点「是」：工作经历一组没有预选、「下一题」是灰的；手选第 2 段；第 2 题点「是」：第 2 段已选中、「下一题」可点；改选第 1 段，第 3 题点「是」默认是第 1 段；第 3 题改「否」那一组消失；第 4 题点「是」默认仍是第 1 段；网址不变、没有横向溢出、页面报错 0</td>
+</tr>
+<tr>
+<td>5</td>
+<td>全程</td>
+<td>发送接口 0 次，保存答案 0 次，改写请求 0 次，没有调模型</td>
+</tr>
+</tbody>
+</table>
+<p>图在本机 <code>.claude/verify/r1211/shots440/</code>（cmp-m-zh.png、cmp-d-zh.png），已发 Frank。没验的：线上没点过；答完全部题交上去（要写库、接着调模型）没走。</p>
+<h3 id="437-改写等待屏求职信那一栏只有转圈没有进度条和已用时间关掉投递框再打开进度条和计时从零开始">437 改写等待屏：求职信那一栏只有转圈，没有进度条和已用时间；关掉投递框再打开，进度条和计时从零开始</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>12-12 凌晨 Frank 在手机上投一个岗，改写等待屏上：① 简历那一栏是「正在改写简历 …」加进度条加「已用 0:05」，求职信那一栏只有一个转圈和「正在撰写求职信 …」，两栏是同一次调用一起写的，样子却不一样（12-10 做 #402 时定成「求职信栏不重复」）；② 改写到一半关掉投递框再点进去，进度条和计时又从 0 开始。查到：服务端那一次改写没有重跑（库里这一岗只有一条改写记录，重开后发的请求接在正在跑的那一次上），但计时是从「这一屏进入改写那一步」的时刻起算的，重开就归零；库里记着这一步真正开始的时刻（#371 记的「有一步在跑」），没有用上。</td>
+<td>Frank 12-12「正在撰写求职信，他这个不应该和上面正在改写简历一样吗？也有个进度条吗？也有一个已用时间吗？」「如果你关闭之后再点进去呢，那东西又从零开始了」</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>状态：已上线（bad779146，12-12 02:42 换版）；线上登录后的页面没核（这台浏览器线上没登录）。① 改写那一步，求职信那一栏与简历那一栏同形：上面一行「正在撰写求职信 …」，一条进度条，下面「已用 分:秒」，与简历栏走的是同一个数；别的步骤不变。② 取现状的回包多一格「这一步已经跑了多久」（毫秒，库里的钟算；没有在跑是 0）；投递框重开时计时从这一步真正开始的时刻接着走，进度条跟着它，不从 0 起。不动的：改写怎么跑、重开后怎么接着等、两分钟的进度条长度、到 95% 停住。</td>
+<td><a href="../ui-ux/fluent-2/components-react/6-29-progress-bar.html">Fluent 2 Progress bar, Behavior 与 Content</a>（确定性进度条让人知道任务完成了多少、让人确信还在进行；状态文字说已经进展了多少）；Frank 12-12</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>437.1 改写那一步两栏各有一条进度条与「已用 分:秒」，两栏的数相同；别的步骤（读取要求、核对、开框）求职信栏与改前一样<br>怎么验：先写组件测试（改前红、改后绿），变异探针</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>437.2 取现状的回包带「已经跑了多久」：有一步在跑时是库里记的开始时刻到现在的毫秒数，没有在跑、或记录过期时是 0；「忙不忙」那一格与改前同口径<br>怎么验：先写测试（改前红、改后绿），变异探针；语句在线上库只读跑一遍</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>437.3 计时：给了「已经跑了多久」就从那里接着数，没给从 0 数；关了再开仍按给的数；进度条到 95% 停住不变<br>怎么验：先写测试（改前红、改后绿），变异探针</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>437.4 本地真走（测试号，不调模型：在浏览器里把取现状的回包改成「还在改写、已跑 40 秒」，改写请求挂住不回）：375 英文、375 中文、电脑英文、电脑中文、电脑韩文，开框即是「已用 0:4x」、进度条约三分之一，两栏相同；不改回包时从 0:00 起；网址不变、没有横向溢出；发送 0 次<br>怎么验：本地走一遍，每步截图，改前改后并排</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.3 System Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>5（求职信栏 1、回包 1、计时 2、真走 1）；不到 8 点，Frank 12-12 点名的两处</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="437-实测报告12-12-凌晨本地">437 实测报告（12-12 凌晨，本地）</h4>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>做了什么</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>新测试一份（两栏同形、接着数、换算开始时刻、等待屏拿到开始时刻，共 10 条），另改 6 份旧测试的入参与断言，改代码前先跑</td>
+<td>5 份里 14 条红；改后 7 份 40 条全过</td>
+</tr>
+<tr>
+<td>2</td>
+<td>相关测试、类型检查、eslint（与 #440 一起跑）</td>
+<td>247 个文件 2,633 条全过（一条真排版的测试头一遍机器忙时超过 5 秒时限，单独重跑通过，与本改动无关）；类型检查 0 错；eslint 0 错</td>
+</tr>
+<tr>
+<td>3</td>
+<td>变异探针</td>
+<td>头一遍 23 个抓住 21 个（漏「开始时刻变了不重数」「秒数向上取整」），补两条测试后整套重跑，23 个全抓住</td>
+</tr>
+<tr>
+<td>4</td>
+<td>新语句在线上库只读跑：没有记录、40 秒前开始的记录、400 秒前开始的（过期）记录</td>
+<td>依次是 0 行、40000 毫秒、0 行</td>
+</tr>
+<tr>
+<td>5</td>
+<td>本地真走（测试号 1855，不调模型：浏览器里把取现状的回包改成「还在改写、已跑 40 秒」，改写请求挂住不回）：375 英文、375 中文、电脑英文、电脑中文、电脑韩文</td>
+<td>开框两栏都是进度条 40/120 与「已用 0:40」（英文 Elapsed、韩文 경과），5 秒后两栏都是 45/120 与 0:45；没有转圈；改写请求 1 次；网址不变、没有横向溢出、页面报错 0</td>
+</tr>
+<tr>
+<td>6</td>
+<td>同上，回包改成「没有在跑」（375 英文）与「已跑 150 秒」（电脑中文）</td>
+<td>前者从 0:00 起、5 秒后 0:05；后者进度条停在 114/120、计时 2:30 走到 2:35</td>
+</tr>
+<tr>
+<td>7</td>
+<td>全程</td>
+<td>发送接口 0 次，没有调模型</td>
+</tr>
+</tbody>
+</table>
+<p>改前改后的图在本机 <code>.claude/verify/r1211/shots437/</code>（cmp-375.png、cmp-desktop.png），已发 Frank；「之前」用的是 Frank 12-12 的手机截图。没验的：真有一次改写在跑时（要调模型）关掉重开；线上没点过。</p>
+<h3 id="436-对照屏页边的n点开后排出来的序号盖住那一行开头的字">436 对照屏页边的「+N」点开后，排出来的序号盖住那一行开头的字</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>#435 上线后 12-12 凌晨在线上看（Frank 的号，一份先前改写好的稿）：简历栏有一行对上四条要求，页边出「1、3、+2」；点「+2」，排出来的「4、11」那一排白底压在这一行正文的开头，圆点和「Led」的前两个字母被盖住。原因：#435 把排开的那一排接在「+N」的右边，而「+N」右边紧挨着就是正文；页边这时已经排满，左边没有空位。被盖住的正是这几个序号说的那一句。</td>
+<td>Frank 12-12「怎么把文字给盖上了」「先把覆盖的问题解决了」</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>状态：已上线（a503d4d86，12-12 00:57 换版）。点「+N」后，没排出来的序号不再压到正文上，改放在页边里：顶替原先排着的那几个序号的位置（白底盖住原先那几个），一次放得下几个就出几个；再点「+N」换下一批，换完最后一批回到原样；按 Esc 回到原样。「+N」的位置不动，上面的数是这一刻没排出来的条数。排出来的序号照旧能点（等于点顶上那条要求）。页边只放得下一个位置的纸（本站生成的稿不会这样），点开时页边多露出一个位置。不动的：没点开时的样子、每个序号的位置、一行不超过上限时的样子。</td>
+<td>Frank 12-12「先把覆盖的问题解决了」；<a href="../ui-ux/fluent-2/components-react/6-28-popover.html">Fluent 2 Popover, Popover positioning</a>（「不要盖住要和弹出框内容一起看的重要信息」，同日补进知识库）；<a href="../ui-ux/fluent-2/components-react/6-40-tag.html">Fluent 2 Tag, Overflow tag interaction</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>436.1 一行 2 到 9 条要求 × 页边放得下 1 到 4 个：点开后每一批的那一排，右边不超过「+N」的左边（不压正文、不压「+N」），左边不到看得见的页边之外；各批合起来正好是没排出来的全部序号，不重不漏；点的次数等于批数加一时回到原样<br>怎么验：先写单元测试（改前红、改后绿），变异探针</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>436.2 组件：点「+N」出第一批，再点出下一批，最后一批之后再点回到原样；按 Esc 回到原样、外面的弹框不关；排出来的序号点了选中对应的要求；「+N」上的数是这一刻没排出来的条数；读屏名三语<br>怎么验：先写单元测试（改前红、改后绿），变异探针</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>436.3 本地真走：测试号 1855 那份稿，在浏览器里把六条要求指到同一句（不动库），电脑英文、电脑中文、375 英文、375 中文：点「+N」前后各截一张，点开后那一行正文一个字都不被盖住（量：那一排的右边不超过正文的左边），每一批都在栏内；Esc 收起、投递框还在、网址不变、没有横向溢出；发送 0 次<br>怎么验：本地走一遍，每步截图，改前改后并排</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.3 System Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>436.4 回归：没点开时每个序号与「+N」的位置和 #435 上线的一样；一行不超过上限的稿没有变化<br>怎么验：同一份稿改前改后各量一遍，逐项比</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.3 System Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>3（摆位 1、组件 1、真走 1）；不到 8 点，Frank 12-12 点名做</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="436-实测报告12-12-凌晨本地">436 实测报告（12-12 凌晨，本地）</h4>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>做了什么</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>新测试一份（页边里分批，6 条）、「+N」组件测试改 2 条、页边摆位旧测试改 1 处，改代码前先跑</td>
+<td>8 条红（那一排在「+N」左边、盖得住原先的序号、分批不重不漏、数跟着批走、点了换批、组件两条、页边只放得下一个时多露一个位置）；改后 25 条全绿</td>
+</tr>
+<tr>
+<td>2</td>
+<td>相关测试、类型检查、eslint</td>
+<td>32 个文件 279 条全过；类型检查 0 错；eslint 0 错</td>
+</tr>
+<tr>
+<td>3</td>
+<td>变异探针（#435 的连同新加的 12 个整套重跑）</td>
+<td>55 个里抓住 55 个</td>
+</tr>
+<tr>
+<td>4</td>
+<td>测试号 1855 那份稿，在浏览器里把六条要求指到同一句（不动库）：电脑英文 1600、电脑中文 1280、电脑韩文 1280、375 英文、375 中文</td>
+<td>没点开是「15、1、+4」；点一下页边里换成「2、3」，再点换成「4、5」，再点回到原样。每一批：那一排的右边不超过「+N」的左边、更不到正文（电脑英文：那一排 4.2 到 28.2，「+N」在 28.2，正文从 57.4 起），左边在栏内，原先那两个序号被完全盖住。点其中一个选中对应的要求、那一排还在；Esc 收起、投递框还在、「+N」位置不变；回车能打开；读屏名三语；网址不变、没有横向溢出</td>
+</tr>
+<tr>
+<td>5</td>
+<td>回归：同一份稿不改数据（没有「+N」），电脑英文</td>
+<td>每个序号的位置与 #435 上线后量的逐项相同（如「6、9、11」在 4.2、16.2、28.2）</td>
+</tr>
+<tr>
+<td>6</td>
+<td>全程</td>
+<td>发送接口 0 次，没有调模型</td>
+</tr>
+</tbody>
+</table>
+<p>改前改后的图在本机 <code>.claude/verify/r1211/shots436/</code>（cmp-1600-en.png、cmp-375.png），已发 Frank。线上 12-12 01:00 补看（Frank 的号，那份一行四条要求的旧稿，只看只量、没点发送）：点「+2」，页边里换成「4、11」，那一排在 4.8 到 30.6，「+2」在 30.6，正文从 61 起；再点回到原样；Esc 收起、投递框还在、网址不变。没验的：真手机上没按过；页边只放得下一个位置的纸只有单元测试，没有真稿。</p>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-12-12 13:51:21-05:00">12/12/2026 13:51:21</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

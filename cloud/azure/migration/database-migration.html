@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>24.5 Database migration | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="Microsoft Azure, 24.5 Database migration: Business justification phase, Premigration phase (Discover, Assess), Migration phase (Migrate, Data sync and cutover), Post-migration phase (Update statistics, Remediate applications, Perform tests, Optimize).">
+      <link rel="icon" href="../../../favicon.svg">
+      <link rel="stylesheet" href="../../../public/atlas.min.css">
+      <link rel="stylesheet" href="../../../public/kb.css">
+      <meta name="kb:rel" content="../../../">
+      <meta name="kb:navrel" content="../../../toc.html">
+      <meta name="kb:tocrel" content="../../toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../../../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../../../index.html" aria-label="Peng Wang">
+          <img src="../../../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../../../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../../../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="245-database-migration">24.5 Database migration</h1>
+
+<h2 id="classification">Classification</h2>
+<p>Not written yet.</p>
+<h2 id="glossary">Glossary</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+<th>中文解释</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Database migration</strong><br>数据库迁移</td>
+<td>(context) &quot;The following tables identify the <strong>services and tools</strong> you can use to <strong>plan for data migration</strong> and complete its <strong>various phases</strong> successfully.&quot;</td>
+<td>（语境）下面几张表列出了可以用来<strong>规划数据迁移</strong>、并顺利完成其<strong>各个阶段</strong>的<strong>服务和工具</strong>。</td>
+<td><a href="https://learn.microsoft.com/en-us/azure/dms/dms-tools-matrix#:%7E:text=The%20following%20tables%20identify%20the%20services%20and%20tools">Microsoft, 2026c, para. 2</a></td>
+</tr>
+<tr>
+<td><strong>Business justification phase</strong><br>业务论证阶段</td>
+<td>(context) The table's columns: &quot;<strong>Discover / inventory</strong>&quot;, &quot;<strong>Target and SKU recommendation</strong>&quot;</td>
+<td>（语境）该表的两列：“<strong>发现 / 清点</strong>”、“<strong>目标和 SKU 推荐</strong>”</td>
+<td><a href="https://learn.microsoft.com/en-us/azure/dms/dms-tools-matrix#:%7E:text=Target%20and%20SKU%20recommendation">Microsoft, 2026c, &quot;Business justification phase&quot; section, table header</a></td>
+</tr>
+<tr>
+<td><strong>Premigration phase</strong><br>预迁移阶段</td>
+<td>(context) &quot;This article provides steps to <strong>prepare your environment</strong> to migrate from SQL Server to <strong>Azure SQL Database, Azure SQL Managed Instance, or SQL Server on Azure VMs</strong>.&quot;</td>
+<td>（语境）本文给出<strong>准备你的环境</strong>的步骤，以便从 SQL Server 迁移到 <strong>Azure SQL 数据库、Azure SQL 托管实例或 Azure VM 上的 SQL Server</strong>。</td>
+<td><a href="https://learn.microsoft.com/en-us/data-migration/sql-server/pre-migration#:%7E:text=This%20article%20provides%20steps%20to%20prepare%20your%20environment">Microsoft, 2026a, para. 1</a></td>
+</tr>
+<tr>
+<td><strong>Discover</strong><br>发现</td>
+<td>&quot;In the <em>discover</em> phase, <strong>scan the network</strong> to <strong>identify all SQL Server instances and features</strong> used by your organization.&quot;</td>
+<td>在<em>发现</em>阶段，<strong>扫描网络</strong>，<strong>找出</strong>你的组织使用的<strong>所有 SQL Server 实例和功能</strong>。</td>
+<td><a href="https://learn.microsoft.com/en-us/data-migration/sql-server/pre-migration#:%7E:text=phase%2C%20scan%20the%20network%20to%20identify%20all%20SQL%20Server%20instances">Microsoft, 2026a, &quot;Discover&quot; section, para. 1</a></td>
+</tr>
+<tr>
+<td><strong>Assess</strong><br>评估</td>
+<td>&quot;Assess your SQL Server databases to <strong>identify migration blockers</strong> or <strong>compatibility issues</strong>.&quot;</td>
+<td>评估你的 SQL Server 数据库，<strong>找出迁移阻碍</strong>或<strong>兼容性问题</strong>。</td>
+<td><a href="https://learn.microsoft.com/en-us/data-migration/sql-server/pre-migration#:%7E:text=your%20SQL%20Server%20databases%20to%20identify%20migration%20blockers">Microsoft, 2026a, &quot;Migration steps&quot; section, Azure SQL Managed Instance tab, bullet 5</a></td>
+</tr>
+<tr>
+<td><strong>Migration phase</strong><br>迁移阶段</td>
+<td>(context) &quot;After you complete the steps for the <strong>pre-migration stage</strong>, you're ready to perform the <strong>schema and data migration</strong>.&quot;</td>
+<td>（语境）完成<strong>预迁移阶段</strong>的步骤之后，就可以进行<strong>架构和数据迁移</strong>了。</td>
+<td><a href="https://learn.microsoft.com/en-us/data-migration/sql-server/database/guide#:%7E:text=After%20you%20complete%20the%20steps%20for%20the">Microsoft, 2026b, &quot;Migrate&quot; section, para. 1</a></td>
+</tr>
+<tr>
+<td><strong>Migrate</strong><br>迁移</td>
+<td>&quot;Migrate <strong>your data</strong> using your chosen <strong>migration method</strong>.&quot;</td>
+<td>用你选定的<strong>迁移方法</strong>迁移<strong>你的数据</strong>。</td>
+<td><a href="https://learn.microsoft.com/en-us/data-migration/sql-server/database/guide#:%7E:text=Migrate%20your%20data%20using%20your%20chosen">Microsoft, 2026b, &quot;Migrate&quot; section, para. 2</a></td>
+</tr>
+<tr>
+<td><strong>Data sync and cutover</strong><br>数据同步和切换</td>
+<td>&quot;During <strong>data sync</strong>, ensure that <strong>all changes on the source are captured and applied to the target</strong> during the migration process.&quot; &quot;After you verify that data is same on both the source and the target, you can <strong>cut over from the source to the target environment</strong>.&quot;</td>
+<td>在<strong>数据同步</strong>期间，确保迁移过程中<strong>源上的所有更改都被捕获并应用到目标</strong>。确认源和目标上的数据相同后，就可以<strong>从源环境切换到目标环境</strong>。</td>
+<td><a href="https://learn.microsoft.com/en-us/data-migration/sql-server/database/guide#:%7E:text=During%20data%20sync%2C%20ensure%20that%20all%20changes">Microsoft, 2026b, &quot;Data sync and cutover&quot; section, paras. 1–2</a></td>
+</tr>
+<tr>
+<td><strong>Post-migration phase</strong><br>迁移后阶段</td>
+<td>&quot;The post-migration phase is crucial for <strong>reconciling any data accuracy issues</strong> and <strong>verifying completeness</strong>, as well as <strong>addressing performance issues</strong> with the workload.&quot;</td>
+<td>迁移后阶段对于<strong>解决任何数据准确性问题</strong>、<strong>核实完整性</strong>以及<strong>处理</strong>工作负载的<strong>性能问题</strong>至关重要。</td>
+<td><a href="https://learn.microsoft.com/en-us/data-migration/sql-server/database/guide#:%7E:text=The%20post-migration%20phase%20is%20crucial">Microsoft, 2026b, &quot;Post-migration&quot; section, para. 2</a></td>
+</tr>
+<tr>
+<td><strong>Update statistics</strong><br>更新统计信息</td>
+<td>&quot;Update statistics with <strong>full scan</strong> <strong>after the migration is completed</strong>.&quot;</td>
+<td><strong>迁移完成后</strong>，用<strong>全扫描</strong>更新统计信息。</td>
+<td><a href="https://learn.microsoft.com/en-us/data-migration/sql-server/database/guide#:%7E:text=with%20full%20scan%20after%20the%20migration%20is%20completed">Microsoft, 2026b, &quot;Update statistics&quot; section, para. 1</a></td>
+</tr>
+<tr>
+<td><strong>Remediate applications</strong><br>修正应用程序</td>
+<td>&quot;After the data is migrated to the target environment, all the <strong>applications that formerly consumed the source</strong> need to <strong>start consuming the target</strong>.&quot;</td>
+<td>数据迁移到目标环境后，所有<strong>以前使用源的应用程序</strong>都需要<strong>改为使用目标</strong>。</td>
+<td><a href="https://learn.microsoft.com/en-us/data-migration/sql-server/database/guide#:%7E:text=After%20the%20data%20is%20migrated%20to%20the%20target%20environment">Microsoft, 2026b, &quot;Remediate applications&quot; section, para. 1</a></td>
+</tr>
+<tr>
+<td><strong>Perform tests</strong><br>执行测试</td>
+<td>&quot;The <strong>test approach for database migration</strong> consists of the following activities:&quot; &quot;<strong>Develop validation tests</strong>&quot;, &quot;<strong>Set up test environment</strong>&quot;, &quot;<strong>Run validation tests</strong>&quot;, &quot;<strong>Run performance tests</strong>&quot;</td>
+<td><strong>数据库迁移的测试方法</strong>包括以下活动：“<strong>编写验证测试</strong>”、“<strong>搭建测试环境</strong>”、“<strong>运行验证测试</strong>”、“<strong>运行性能测试</strong>”</td>
+<td><a href="https://learn.microsoft.com/en-us/data-migration/sql-server/database/guide#:%7E:text=The%20test%20approach%20for%20database%20migration">Microsoft, 2026b, &quot;Perform tests&quot; section, para. 1 and steps 1–4</a></td>
+</tr>
+<tr>
+<td><strong>Optimize</strong><br>优化</td>
+<td>(context) The &quot;Post-migration phase&quot; table's only column after Source and Target: &quot;<strong>Optimize</strong>&quot;</td>
+<td>（语境）“Post-migration phase”表在 Source 和 Target 之后只有一列：“<strong>优化</strong>”</td>
+<td><a href="https://learn.microsoft.com/en-us/azure/dms/dms-tools-matrix#:%7E:text=Optimize">Microsoft, 2026c, &quot;Post-migration phase&quot; section, table header</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="references">References</h2>
+<ul>
+<li>Microsoft. (2026a, February 20). <em>Migrate from SQL Server: Pre-migration</em>. Microsoft Learn. <a href="https://learn.microsoft.com/en-us/data-migration/sql-server/pre-migration">https://learn.microsoft.com/en-us/data-migration/sql-server/pre-migration</a></li>
+<li>Microsoft. (2026b, February 20). <em>Migration guide: SQL Server to Azure SQL Database</em>. Microsoft Learn. <a href="https://learn.microsoft.com/en-us/data-migration/sql-server/database/guide">https://learn.microsoft.com/en-us/data-migration/sql-server/database/guide</a></li>
+<li>Microsoft. (2026c, August 18). <em>Services and tools available for data migration scenarios</em>. Microsoft Learn. <a href="https://learn.microsoft.com/en-us/azure/dms/dms-tools-matrix">https://learn.microsoft.com/en-us/azure/dms/dms-tools-matrix</a></li>
+</ul>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-12-08 18:32:01-05:00">12/08/2026 18:32:01</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

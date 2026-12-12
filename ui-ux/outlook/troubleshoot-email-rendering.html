@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>7. Troubleshoot Email Rendering in Customer Insights - Journeys | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="Outlook, 7. Troubleshoot Email Rendering in Customer Insights - Journeys (Microsoft Learn, 2026-10-22): its best practices for all clients and its Outlook (Classic) section, on the Word-based HTML processing engine; terms quoted from the documentation.">
+      <link rel="icon" href="../../favicon.svg">
+      <link rel="stylesheet" href="../../public/atlas.min.css">
+      <link rel="stylesheet" href="../../public/kb.css">
+      <meta name="kb:rel" content="../../">
+      <meta name="kb:navrel" content="../../toc.html">
+      <meta name="kb:tocrel" content="../toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../../index.html" aria-label="Peng Wang">
+          <img src="../../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="7-troubleshoot-email-rendering-in-customer-insights---journeys">7. Troubleshoot Email Rendering in Customer Insights - Journeys</h1>
+
+<h2 id="glossary">Glossary</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>7. Troubleshoot Email Rendering in Customer Insights - Journeys</strong><br>Customer Insights - Journeys 邮件渲染排错</td>
+<td>&quot;This article documents <strong>known limitations</strong> and provides <strong>recommended mitigations</strong> for email rendering issues across various email clients in Dynamics 365 Customer Insights - Journeys.&quot;</td>
+<td>本文记录 Dynamics 365 Customer Insights - Journeys 中各种邮件客户端渲染问题的<strong>已知限制</strong>，并给出<strong>推荐的缓解办法</strong>。</td>
+<td><a href="https://learn.microsoft.com/en-us/troubleshoot/dynamics-365/customer-insights/journeys/email/email-troubleshoot-rendering#summary">Microsoft, 2026, &quot;Summary&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Inline CSS</strong><br>内联 CSS</td>
+<td>&quot;If you're not using the email designer toolbox, consider <strong>applying all CSS inline</strong> for <strong>consistent styling</strong>.&quot;</td>
+<td>如果不使用邮件设计器工具箱，可考虑<strong>把所有 CSS 都写成内联</strong>，以求<strong>样式一致</strong>。</td>
+<td><a href="https://learn.microsoft.com/en-us/troubleshoot/dynamics-365/customer-insights/journeys/email/email-troubleshoot-rendering#email-rendering-and-best-practices">Microsoft, 2026, &quot;Email rendering and best practices&quot;, list item 2</a></td>
+</tr>
+<tr>
+<td><strong>Email Width</strong><br>邮件宽度</td>
+<td>&quot;Keep your email's <strong>maximum width between 600 and 800 pixels</strong> to prevent <strong>horizontal scrolling or content clipping</strong>.&quot;</td>
+<td>把邮件的<strong>最大宽度控制在 600 到 800 像素之间</strong>，以防<strong>出现横向滚动或内容被裁切</strong>。</td>
+<td><a href="https://learn.microsoft.com/en-us/troubleshoot/dynamics-365/customer-insights/journeys/email/email-troubleshoot-rendering#email-rendering-and-best-practices">Microsoft, 2026, &quot;Email rendering and best practices&quot;, list item 3</a></td>
+</tr>
+<tr>
+<td><strong>Word-Based HTML Processing Engine</strong><br>基于 Word 的 HTML 处理引擎</td>
+<td>&quot;Outlook (Classic) uses a <strong>Word-based HTML processing engine</strong> that has <strong>limited support for standard CSS margins and padding</strong> on HTML elements.&quot;</td>
+<td>Outlook（经典版）使用一种<strong>基于 Word 的 HTML 处理引擎</strong>，它<strong>对 HTML 元素上标准 CSS 的 margin 和 padding 支持有限</strong>。</td>
+<td><a href="https://learn.microsoft.com/en-us/troubleshoot/dynamics-365/customer-insights/journeys/email/email-troubleshoot-rendering#margins-and-padding-render-inconsistently">Microsoft, 2026, &quot;Margins and padding render inconsistently&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong>Margins and Padding</strong><br>外边距与内边距</td>
+<td>(context) &quot;To create correct spacing, <strong>add padding to the <code>td</code> elements</strong> of the tables that <strong>define the layout</strong>.&quot;</td>
+<td>（语境）要得到正确的间距，<strong>给 <code>td</code> 元素加 padding</strong>，这些 <code>td</code> 属于<strong>构成版式的表格</strong>。</td>
+<td><a href="https://learn.microsoft.com/en-us/troubleshoot/dynamics-365/customer-insights/journeys/email/email-troubleshoot-rendering#margins-and-padding-render-inconsistently">Microsoft, 2026, &quot;Margins and padding render inconsistently&quot;, para. 2</a></td>
+</tr>
+<tr>
+<td><strong>CSS Background Image</strong><br>CSS 背景图</td>
+<td>&quot;Outlook (Classic) <strong>doesn't natively support</strong> CSS background images <strong>on sections and columns</strong>.&quot;</td>
+<td>Outlook（经典版）<strong>不原生支持</strong>位于<strong>节和列上的</strong> CSS 背景图。</td>
+<td><a href="https://learn.microsoft.com/en-us/troubleshoot/dynamics-365/customer-insights/journeys/email/email-troubleshoot-rendering#background-images-dont-render">Microsoft, 2026, &quot;Background images don't render&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong>VML (Vector Markup Language)</strong><br>矢量标记语言</td>
+<td>&quot;To render background images, Outlook uses <strong>VML (Vector Markup Language) elements</strong>, which require <strong>a pre-calculated height</strong> for each section or column.&quot;</td>
+<td>为了渲染背景图，Outlook 使用 <strong>VML（矢量标记语言）元素</strong>，这些元素要求每个节或列都有<strong>预先算好的高度</strong>。</td>
+<td><a href="https://learn.microsoft.com/en-us/troubleshoot/dynamics-365/customer-insights/journeys/email/email-troubleshoot-rendering#background-images-dont-render">Microsoft, 2026, &quot;Background images don't render&quot;, para. 2</a></td>
+</tr>
+<tr>
+<td><strong>Background Color</strong><br>背景色</td>
+<td>(context) &quot;Outlook (Classic) treats <strong>background colors that use transparency</strong> as background images, so they're subject to <strong>the same rendering limitations</strong>.&quot;</td>
+<td>（语境）Outlook（经典版）把<strong>带透明度的背景色</strong>当作背景图处理，因此它们受<strong>同样的渲染限制</strong>。</td>
+<td><a href="https://learn.microsoft.com/en-us/troubleshoot/dynamics-365/customer-insights/journeys/email/email-troubleshoot-rendering#background-images-dont-render">Microsoft, 2026, &quot;Background images don't render&quot;, Important</a></td>
+</tr>
+<tr>
+<td><strong>Border Radius</strong><br>圆角</td>
+<td>(context) &quot;Buttons with rounded corners placed on a section or column that has a background image <strong>automatically lose their border radius</strong>, because <strong>VML-based buttons and VML backgrounds</strong> aren't compatible.&quot;</td>
+<td>（语境）放在带背景图的节或列上的圆角按钮会<strong>自动失去圆角</strong>，因为<strong>基于 VML 的按钮与 VML 背景</strong>互不兼容。</td>
+<td><a href="https://learn.microsoft.com/en-us/troubleshoot/dynamics-365/customer-insights/journeys/email/email-troubleshoot-rendering#background-images-dont-render">Microsoft, 2026, &quot;Background images don't render&quot;, list item 2</a></td>
+</tr>
+<tr>
+<td><strong>Line Height</strong><br>行高</td>
+<td>(context) &quot;Outlook (Classic) <strong>renders line height larger</strong> than web-based clients do. This rendering results in more vertical space between lines of text than you intend. Also, <strong>numeric line-height values</strong>, such as <code>line-height: 1.5</code>, aren't supported.&quot;</td>
+<td>（语境）Outlook（经典版）渲染出的<strong>行高比网页邮件客户端的大</strong>。这会让文字行间的垂直间距比预期的多。另外，<code>line-height: 1.5</code> 这类<strong>数字形式的 line-height 值</strong>不受支持。</td>
+<td><a href="https://learn.microsoft.com/en-us/troubleshoot/dynamics-365/customer-insights/journeys/email/email-troubleshoot-rendering#line-height-renders-larger-than-in-web-clients">Microsoft, 2026, &quot;Line height renders larger than in web clients&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong>VML Conditional Comment</strong><br>VML 条件注释</td>
+<td>(context) &quot;If you're using your own custom code, <strong>add an extra row to outer section tables</strong> by using <strong>the following VML conditional comment</strong>:&quot;</td>
+<td>（语境）如果使用自己的自定义代码，就<strong>给外层的节表格加一行</strong>，用的是<strong>下面这段 VML 条件注释</strong>：</td>
+<td><a href="https://learn.microsoft.com/en-us/troubleshoot/dynamics-365/customer-insights/journeys/email/email-troubleshoot-rendering#a-gap-appears-between-sections-when-forwarding">Microsoft, 2026, &quot;A gap appears between sections when forwarding&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Long Words</strong><br>长单词</td>
+<td>(context) &quot;Outlook (Classic) <strong>doesn't support selectively breaking</strong> only long words. It breaks <strong>either all words or none</strong>.&quot;</td>
+<td>（语境）Outlook（经典版）<strong>不支持选择性地只给长单词断行</strong>。它要么<strong>所有单词都断，要么都不断</strong>。</td>
+<td><a href="https://learn.microsoft.com/en-us/troubleshoot/dynamics-365/customer-insights/journeys/email/email-troubleshoot-rendering#long-words-break-section-width">Microsoft, 2026, &quot;Long words break section width&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Table Width</strong><br>表格宽度</td>
+<td>(context) &quot;When <strong>the width or height of an element exceeds</strong> the table or cell width, Outlook <strong>expands the table</strong> to fit the content.&quot;</td>
+<td>（语境）当<strong>元素的宽度或高度超过</strong>表格或单元格宽度时，Outlook 会<strong>撑大表格</strong>以容纳内容。</td>
+<td><a href="https://learn.microsoft.com/en-us/troubleshoot/dynamics-365/customer-insights/journeys/email/email-troubleshoot-rendering#dynamic-images-cause-table-width-to-expand">Microsoft, 2026, &quot;Dynamic images cause table width to expand&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Table Border</strong><br>表格边框</td>
+<td>(context) &quot;Outlook (Classic) <strong>limits table borders</strong> to <strong>a maximum of <code>10px</code></strong>.&quot;</td>
+<td>（语境）Outlook（经典版）把<strong>表格边框限制</strong>在<strong>最多 <code>10px</code></strong>。</td>
+<td><a href="https://learn.microsoft.com/en-us/troubleshoot/dynamics-365/customer-insights/journeys/email/email-troubleshoot-rendering#divider-height-is-limited-to-10px">Microsoft, 2026, &quot;Divider height is limited to 10px&quot;</a></td>
+</tr>
+<tr>
+<td><strong>EXIF Orientation Metadata</strong><br>EXIF 方向元数据</td>
+<td>&quot;Outlook (Classic) can ignore Exchangeable Image File Format (EXIF) orientation metadata, which <strong>specifies how to rotate an image</strong>. The image might appear <strong>sideways or upside down</strong> even though it appears correctly in the email designer and other email clients.&quot;</td>
+<td>Outlook（经典版）可能忽略可交换图像文件格式（EXIF）的方向元数据，这一元数据<strong>规定图像该如何旋转</strong>。于是图像可能显示为<strong>横躺或倒置</strong>，尽管它在邮件设计器和其他邮件客户端里显示正常。</td>
+<td><a href="https://learn.microsoft.com/en-us/troubleshoot/dynamics-365/customer-insights/journeys/email/email-troubleshoot-rendering#images-appear-sideways-or-upside-down">Microsoft, 2026, &quot;Images appear sideways or upside down&quot;</a></td>
+</tr>
+<tr>
+<td><strong>mso-font-alt</strong><br>mso-font-alt 属性</td>
+<td>(context) &quot;If your email uses <strong>a custom <code>@font-face</code> declaration</strong>, also add the <code>mso-font-alt</code> property to <strong>specify the fallback</strong>:&quot;</td>
+<td>（语境）如果邮件使用了<strong>自定义的 <code>@font-face</code> 声明</strong>，还要加上 <code>mso-font-alt</code> 属性来<strong>指定后备字体</strong>：</td>
+<td><a href="https://learn.microsoft.com/en-us/troubleshoot/dynamics-365/customer-insights/journeys/email/email-troubleshoot-rendering#custom-font-fallback-isnt-applied">Microsoft, 2026, &quot;Custom font fallback isn't applied&quot;</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="references">References</h2>
+<p>Microsoft. (2026, October 22). <em>Troubleshoot email rendering in Customer Insights - Journeys</em>. Microsoft Learn. Retrieved November 10, 2026, from <a href="https://learn.microsoft.com/en-us/troubleshoot/dynamics-365/customer-insights/journeys/email/email-troubleshoot-rendering">https://learn.microsoft.com/en-us/troubleshoot/dynamics-365/customer-insights/journeys/email/email-troubleshoot-rendering</a></p>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-11-30 16:08:07-05:00">11/30/2026 16:08:07</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

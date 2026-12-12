@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>2026-12-05 | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="Offer2PR development diary, record of December 5, 2026: the queue of open problems was checked against what went live on December 4 and 5 (whole-file resume rewrite, three-part match score, edit drawer, unified apply dialogs, reminder mail), and 28 of 69 queued problems were closed or merged; the rows are kept here with the reason for each.">
+      <link rel="icon" href="../favicon.svg">
+      <link rel="stylesheet" href="../public/atlas.min.css">
+      <link rel="stylesheet" href="../public/kb.css">
+      <meta name="kb:rel" content="../">
+      <meta name="kb:navrel" content="../toc.html">
+      <meta name="kb:tocrel" content="toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../index.html" aria-label="Peng Wang">
+          <img src="../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="2026-12-05">2026-12-05</h1>
+
+<p>这一天上线的各块里，#333、#334、#340、#341、#345、#335、#338、#351 验收都完成，12-07 清队时（Frank 12-07「按 B 封版」）从<a href="index.html">首页</a>的「正在处理」挪到这里；#330 与被 #324、#330 取代的 #325、#310，Frank 12-07「按默认定」后关掉剩下的验收行挪来；#324 只剩的 324.2 在 12-08 凌晨跑完、通过，整块也挪到了这里。</p>
+<h2 id="上线">上线</h2>
+<p>最近的一次排在最前面。时间是提交的时间（多伦多）。</p>
+<table>
+<thead>
+<tr>
+<th>提交</th>
+<th>时间</th>
+<th>带的功能</th>
+<th>故事点</th>
+<th>上线时没验的验收标准</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>94ef16eef</td>
+<td>23:09</td>
+<td>#335（不调模型的一段）、#338、#345、#351</td>
+<td>没记</td>
+<td>线上没有用测试号登录再点一遍，登录后的实测都是本地做的，本地与线上连的是同一个库。#335 里要调模型的那一段（职责短词、帖子位置、简历与求职信按判改写稿时的原话标）拆成 #352，没有上线；线下脚本排在多伦多 12-06 0 点后跑，结果先给 Frank 看。当晚新记的问题 #346 到 #350 都只记了问题。已存的改写稿 PDF 不回头重排，技能一节的新排法只对上线后的新改写、手改保存、发信前重排生效。Frank：12-05 晚「可以 push」</td>
+</tr>
+<tr>
+<td>02511c2d4</td>
+<td>19:44</td>
+<td>#340 第一批：投递框的拦截、加载、答题、确认屏</td>
+<td>没记</td>
+<td>线上没有用测试号登录再点一遍。第二批拆成排队 #343；实测时撞见的一处判定不一致记成排队 #344（只记了问题）。当天模型花费合计 2.02 美元，比每天 2 美元的上限多 0.02，之后当天不再跑花模型钱的测试。Frank 没有自己走本地测试清单，是看主会话发的截图定的。#335 到 #338、#342 没动。Frank：「按默认值开工」，看图后又定两条「这个框有必要这么大吗」「改，也用小框」，再「可以 push」</td>
+</tr>
+<tr>
+<td>40635ff4e</td>
+<td>16:24</td>
+<td>#334、#341</td>
+<td>没记</td>
+<td>线上没有用测试号登录再点一遍侧栏（测试号的密码不往线上站输），登录后的实测都是本地做的，本地与线上连的是同一个库。上线后仍在、这一批没动的记在 #334 的验收行与排队 #342、#336 里。知识库 12-05 改过的页同日提交。Frank：「你来测」（主会话代走 10 步本地测试清单全过后）「提交并上线」</td>
+</tr>
+<tr>
+<td>d4afa1735</td>
+<td>12:47</td>
+<td>#333 旧草稿补分</td>
+<td>没记</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>94ef16eef（12-05 23:17 上线）线上核了：推送钩子的日记闸、eslint、裸构建都过；<code>/api/version</code> 核过，首页、雇主板、职位页都回 200</p>
+<p>02511c2d4（12-05 19:52 上线）线上核了：推送钩子的日记闸、eslint、裸构建都过；<code>/api/version</code> 核过，首页、雇主板、职位页都回 200；最后一处代码改动之后整套验收重跑全过，结果见 #340 各验收行</p>
+<p>40635ff4e（12-05 16:32 上线）线上核了：推送钩子的日记闸、eslint、裸构建都过；首页、雇主板、职位页都回 200</p>
+<p>d4afa1735（12-05 中午上线）线上核了：线上已换到这一版；线上用测试号 1648 的一份 12-04 旧草稿实测：第一次打开约一分钟出分 55→73（连同基础简历的那一次判定共调便宜的模型 6 次，约 0.018 美元），再开两次与切中文分数不变、不再调模型</p>
+<p>当天两次交接，都没有提交，原样从首页挪来：</p>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>交接</th>
+<th>Frank 原话</th>
+<th>当时线上</th>
+<th>没验的与留下的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12-05 傍晚（新会话接手）</td>
+<td>交接：先把 #334 做完交本地测试，其余等点头；不提交不推送</td>
+<td>Frank 的交接要求</td>
+<td>① #334 主会话自己核过类型检查与相关测试，用新测试号 1678 从投递框走完整套、老稿用 1647 与 1648 实测，结果见 #334 最后两行验收</td>
+<td>#334 等 Frank 本地测试点头才提交。② 途中 Frank 提的几件：日记表格列宽（知识库 <code>kb.css</code> 一条样式，状态一列可换行、留最小宽度，已改没提交）、答题框「确认你的回答」一屏的重新设计（记在 #340，效果图已出等点头）、对照屏职位描述要点折行不统一（#341，已改没提交，与 #334 同一批）、「现在是不是有两个修改简历的地方」（记成排队 #342，等 Frank 定）；③ 当天访客与那段 PROJECTS 的来历两件只查不改，答在对话里；④ #340、#335 到 #338 源码没动</td>
+</tr>
+<tr>
+<td>12-05 下午到晚上</td>
+<td>交接</td>
+<td>「先收尾，放到开发日志里，我换个账号继续」</td>
+<td>线上仍是 d4afa1735，这之后没有提交、没有推送</td>
+<td>① #334（修改简历右侧栏）子会话做到一半，改动都在工作区、没提交，停在哪一步见 #334 各行；② #340（全站弹框统一）现状截图与方案表已出，12-05 主会话按 Frank 看图后的意见出了改版效果图，源码没动，等 Frank 点头才开工；③ #335 到 #338 四件是 12-05 Frank 看对照屏时提的，主会话出了方案和效果图，都在排队里等 Frank 点头，没动代码；④ 12-05 给 user 11 的当期改写额度清零重计（账本里当期 60 行改记到另一个名字，没删行）；⑤ 之前欠着的没变：验收 324.1、324.2、324.3、330.1 后半、330.2 没跑，#332 等 Frank 看，「改投基础简历」那条路自动带的信没验。知识库这边 12-05 改过的页（本页、Dialog 页、Drawer 页）都没提交</td>
+</tr>
+</tbody>
+</table>
+<h2 id="记录">记录</h2>
+<h3 id="324-改写简历只看那张填好的表各节先后写死求职信另写一套换成整份读着改">324 改写简历只看那张填好的表、各节先后写死，求职信另写一套：换成整份读着改</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>改写简历那一步只看读原件时填好的表，原件全文只在最后核对时用到：表填错了后面没人发现（库里真人 90 份读取结果，程序报出 24 份，看了 16 份里 13 份真读错：节标题、姓名、电话、页码被读成工作，雇主与职位名并成一格）；各节先后在排版程序里写死，转行的人对口的证书和实习排在第二页；求职信照另一套材料写，已结束的工作写成现在时。合并 #326、#328、#329 与 #325 里「信怎么写」的部分<br>提出：Frank 12-04「和你直接弄差多少」「你能不能别打补丁一样的修」「你别考虑网站现在了」</td>
+<td>Frank 12-04「你就用脚本 然后改到 和你 自己改的完全一样，然后 直接替换线上的代码，简历和求职信的 重写」</td>
+<td>已核实（12-04 线下脚本八轮，结果见排队里 #324 一行）</td>
+<td></td>
+</tr>
+<tr>
+<td>功能</td>
+<td>改写简历换成「整份读着改」：帖子、基础简历的全文、用户在站上补充的话一次交给模型（Sonnet 5.5，中档），中间不经过那张表；模型交回整份稿：各节先后、摘要、每段工作与要点，外加移动了什么、改了哪几行、删了哪几行、要问本人的话、要提醒本人的硬门槛。总原则「能不动就不动」：各节先后、摘要、要点都从本人写的出发，说得出理由才动；要点照抄，只许改时态、语法、大小写；本人写的摘要对口就照抄；不超过 450 词的简历一行不删（字数由程序数）。规矩原文以线下脚本定稿的那一份为准，原样搬进代码</td>
+<td>Frank 12-04「你就用脚本 然后改到 和你 自己改的完全一样，然后 直接替换线上的代码，简历和求职信的 重写」；<a href="../economics-business/job-bank/job-search/1-9-2-write-a-good-resume.html">Job Bank, 1.9.2: Tailor your resume to suit the position you are applying for、Be honest</a>；<a href="../economics-business/alis/look-for-work/3-9-1-how-to-write-a-great-resume.html">alis, 3.9.1: Step 3 Tailor Your Resumé For Each Job</a></td>
+<td>已完成（12-05 凌晨验收，结果见验收行）</td>
+<td></td>
+</tr>
+<tr>
+<td>功能</td>
+<td>排 PDF 认稿里的先后：各节先后与节名照稿里给的印；对口与不对口的工作可分成两节；一段工作可带「兼职」这类备注；日期照简历给的写到日或月；没有职位名的工作照印雇主与日期，不编职位名。没有先后信息的旧稿照现在的排法打开</td>
+<td><a href="../economics-business/job-bank/job-search/1-5-2-for-youth-and-recent-graduates-template.html">Job Bank, 1.5.2 For Youth and Recent Graduates Template（学历排在工作前）</a>；<a href="../economics-business/alis/look-for-work/3-9-9-combination-resume-outline.html">alis, 3.9.9 Combination Resumé Outline</a>；<a href="../economics-business/alis/look-for-work/3-9-1-how-to-write-a-great-resume.html">alis, 3.9.1: Chronological Resumé（most recent to oldest）</a></td>
+<td>已完成（12-05 凌晨验收，结果见验收行）</td>
+<td></td>
+</tr>
+<tr>
+<td>功能</td>
+<td>改写稿的求职信换成同一份读法的第二次调用：三到四段，开头写岗位与公司并用最对口的一件事介绍自己，中间讲最对口的经历（帖子写了职责时先用一句说这份工作做什么），再讲次对口的经历与帖子点名的证书学历，结尾请求面试；工作按起止日期用时态；不自己算时长，不替人说合适；公司的话只出自公司简介或帖子。程序在信后面接的身份与到岗那一段照旧。基础简历那条路的信这一批不动</td>
+<td>Frank 12-04「你就用脚本 然后改到 和你 自己改的完全一样，然后 直接替换线上的代码，简历和求职信的 重写」；<a href="../economics-business/alis/look-for-work/3-2-2-cover-letter-outline.html">alis, 3.2.2 Cover Letter Outline</a>；<a href="../economics-business/alis/look-for-work/3-2-1-cover-letters-open-the-door-to-an-interview.html">alis, 3.2.1: Don’t Simply Repeat Your Resumé</a></td>
+<td>已完成（12-05 凌晨验收，结果见验收行）</td>
+<td></td>
+</tr>
+<tr>
+<td>功能</td>
+<td>程序对着原文核，不用模型打分：简历里出现原文与用户补充都没有的数字、雇主、学校、职位名，这一步重做一次，仍不过按现在写不成的情形处理（用户看到的与现在一样）；求职信出现没有出处的数字、清单行、禁用的说法或一段超过四句，退回重写，次数上限不变。这一道是防编造的最后一关，不是拿来补规矩的</td>
+<td><a href="../economics-business/job-bank/job-search/1-9-2-write-a-good-resume.html">Job Bank, 1.9.2: Be honest</a>；<a href="../economics-business/alis/look-for-work/3-9-1-how-to-write-a-great-resume.html">alis, 3.9.1: Be Honest</a>；Frank 11-24「编造用程序查」</td>
+<td>已完成（12-05 凌晨验收，结果见验收行）</td>
+<td></td>
+</tr>
+<tr>
+<td>功能</td>
+<td>接回现有的屏与步骤：三屏对照的序号与高亮、改写后的匹配分、最后的核对、修与补的按钮、撤销、手改，都照现在的样子能用；改了的行在对照屏上照旧标出改前改后。要问本人的话与提醒本人的话这一批只存不显示（显示要另出界面方案）</td>
+<td>Frank 12-04「你就用脚本 然后改到 和你 自己改的完全一样，然后 直接替换线上的代码，简历和求职信的 重写」；Frank 11-26「付费路径上每个修、补按钮真点一遍」</td>
+<td>已完成（12-05 凌晨验收，结果见验收行）</td>
+<td></td>
+</tr>
+<tr>
+<td>功能</td>
+<td>旧做法撤干净，不留第二来源：改写简历的旧提示与拼装、按要求逐条抬分重写、挑项目、压缩不相关条目，写信的旧提示、挑经历、开头与年限行的拼装、信后删句那一串，连同只测它们的测试一并删掉；#325 已做的「撤掉清单」那部分与 #310 的判分照留</td>
+<td>Frank 12-02「不要打补丁的修法」</td>
+<td>已完成（12-05 凌晨验收，结果见验收行）</td>
+<td></td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>16</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>五份测试副本（仓库工、景观规划、软件开发、转行拿护理证书、在护理院做过）各从投递框传简历真改写一次：简历 PDF 的各节先后、摘要、要点与线下脚本定稿那一遍是同一套决定（转行那份证书与学历在前、照护与其他工作分两节、起止日期与「兼职」都在；仓库工那份一行不少）；页数不超过原件；印出的数字、雇主、职位名都能在原件找到；求职信三到四段外加程序接的那一段、没有清单行、没有原件没有的数字、已结束的工作不写成现在时<br>怎么验：新测试号从投递框传副本，桌面与 375 每步截图，原件与改写稿并排；约 0.6 美元<br>结果（12-05 凌晨）：五份里真跑了三份（测试副本 1647 仓库工、1649 软件开发、1650 转行护理），另有一份真人简历的副本跑了两遍，都是新测试号从投递框传简历，桌面与 375 每步截图；改写后总分 89、90、93、88、78，与线下定稿那一遍相差 0 到 2 分；程序核对那一关都过了。没做的：1648 景观规划、1651 做过护理两份没跑；各节先后没有和线下那一遍逐节对表</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>关闭（Frank 12-07「按默认定」：写的是 #371 换成一次调用之前的做法，不照原样补跑）</td>
+<td></td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>库里读错的 13 份真人简历的副本里取 4 份（节标题读成工作、姓名读成工作、雇主与职位名并成一格、职责在上雇主在下各一份）真改写：工作清单与原件一致，没有多出来的假工作，日期不丢<br>怎么验：同上，测试号里只用副本，报告只写简历号；约 0.4 美元<br>结果（12-08 凌晨，Frank 12-07「按默认定」）：13 份里取了四份（简历 945 节标题读成工作、468 姓名读成工作、445 雇主与职位名并成一格、444 职责在上雇主在下），各建一个新测试号（1776、1780、1781、1782）从投递框传副本，对一个对口的在架岗真改写一次，不发信。四份的工作清单都与原件一致：段数 3、9、6、5 与原件相同，每段的职位名、雇主、起止年份在原件里逐字找得到（程序核，0 处找不到），没有多出来的假工作，日期没有丢；原先被读成「工作」的节标题现在单独成节，姓名不再出现在工作里，并成一格的雇主与职位名分开了。原件自己把起止写反的一段（十月到七月）照原样留着，没有改。改写后总分 90、93、78、98（改写前 64、66、49、67）。每份有「基础简历屏</td>
+<td>改写稿对照屏」并排图（含个人信息，只给 Frank，在主仓 <code>.claude/verify/v378/cmp/</code>）。附带看到的：这次上传时读取表本身四份里三份已经读对（节标题、姓名没有再被读成工作），445 那份的职位名带着原件的方括号，改写稿里去掉了；四次改写一共调了 6 次 Sonnet（有两次头一稿没过程序核对、整次重写了一遍）。花费：当天账本合计 0.75 美元，这次验收约 0.7 美元（预估 0.5；多出来的是一次走到汇总屏就停的试跑、三次中途停下的号各读了一遍简历、两次重写）。脚本 <code>.claude/verify/b16/324/r324.mjs</code>（真流程）、<code>check324.mjs</code>（核对）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>用户在选简历那一屏补一句话（一个职位名、一张证书、一样工具各试一次）：补的进了简历里该在的位置，信里可以用到，空话不进简历；没补时简历里没有原件之外的事<br>怎么验：测试号真点，截图<br>结果（12-05 凌晨）：补话的入口已随 #330 挪到改写前的答题框。证书试了两次（答「有」并写说明）：证书进了改写稿，发送前的检查认这张证书，改写后总分比不补高 10 分。职位名、工具两种没真跑（各要再花一次改写）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>关闭（Frank 12-07「按默认定」：写的是 #371 换成一次调用之前的做法，不照原样补跑）</td>
+<td></td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>对照屏上现在点得到的每个修、补、撤销、手改按钮真点一遍都能完成；改写后匹配分不低于改写前；序号点开对得上帖子那一条<br>怎么验：测试号逐个真点，每步截图<br>结果（12-05 凌晨）：对照屏上现在点得到的是「修改」简历、「修改」求职信、「改投基础简历」「发送投递」与要求胶囊，各真点一遍都能完成：手改保存后分数不变、不调模型；改投基础简历那一屏能回到改写稿；发送前的检查通过并弹出确认发送。「撤销改写」只在有上一版时出，只改写一次的申请没有上一版，不出这颗钮。五份改写后总分都高于改写前（高 24 到 43 分）。改完 #330 找位置的两处后，五个号的分数卡上每个序号在帖子里都有同号的一处</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+<td></td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>程序核对那一关：先写测试，稿里放进一个原件没有的数字、一个原件没有的雇主、信里一段五句、信里一个算出来的时长，各自被拦下；全都没有时放行<br>怎么验：先红后绿，故意改坏能抓出来<br>结果（12-05 凌晨）：先红后绿：原件没有的数字、雇主、职位名、学校，信里一段五句、清单行、没出处的数字、禁用说法各被拦下，干净的稿放行，算出来的时长由程序去掉；没过时带着那一条重写、至多重写两次</td>
+<td><a href="../programming/swebok/software-requirements/4-requirements-specification.html">SWEBOK, Requirements Specification: Test Driven Development (TDD)</a></td>
+<td>完成</td>
+<td></td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>全量测试全绿；代码里搜不到旧步骤的残留调用；库里一份旧改写稿打开对照屏照常显示、能撤销、能走到发送<br>怎么验：跑全量测试；搜代码；测试号打开旧稿截图<br>结果（12-05 凌晨）：全量 2391 条过、8 条红，红的都在付费概率页（7 条）与申请步骤卡（1 条）两个测试文件里，就是排队里的 #289，这两个文件和它们测的代码本批没动；代码里搜不到旧步骤的调用；12-04 的一份旧草稿（带清单的旧信，测试号）打开对照屏照常显示，发送前的检查通过，能走到确认发送；旧稿没有上一版，不出撤销钮</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>这一块取代 #325 里「信怎么写」的各行（挑经历、中间段、年限学历行、重写条件）；#325 里撤掉清单、对照屏序号、撤「整理格式」钮与 #310 照留，同批上线。</p>
+<h3 id="345-职业不相关的人照常进改写改写没有东西可改">345 职业不相关的人照常进改写，改写没有东西可改</h3>
+<p>12-05 晚开工。Frank 当晚先定「一律拦」，看过本地截图后改判成「只提醒、不给改写、基础简历能投」；下面的功能是改判后的。不单独提交，等同一批凑够 8 点。</p>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>职业不相关、但岗位学历要求不高于高中且经验不到 1 年的（#194 定的「允许跨行」），照常放行。放行之后改写没有东西可改：简历还是原来那一份，求职信只能写「我一直做的是另一行」，匹配分却因为多了一封信涨二十多分，还扣掉一个改写额度<br>12-05 只读重放（线上同一句查询与判定，事实取的是现在的档案与简历，不是投递当时的）：真人投递 327 行、154 人里，这一类 20 行、20 人，其中 12 行做过改写；20 人里没有付费的，14 人在站上只有这一次投递；发出的 15 封没有一封得到回复。重放里另有 1 行（保安投狱警，有回复）被判成不相关，是那个岗已下架、它的职业描述行随之不在表里造成的；官方相近职业里两者互列，开着的岗本来就算相关<br>提出：Frank 12-05 拿自己的软件类简历投农场工人岗，看对照屏</td>
+<td>Frank 12-05「我这种完全不想干的是不是，强行改写 没什么意义」「我觉得如果想做体力劳动的话，就应该先自己改自己的简历」「自己应该提前把不想干的内容给删了，而不是我们给他删和补，我们弄不起」「他们这些点跨行的 估计都是瞎点的，没有一个人是付费的」；同晚看过「一律拦」的本地截图后改判：「关键用户有时候不知道自己相关不相关，应该也可以投基础简历」「就是还是能投，我觉得，只是提醒，用户简历和这个职位不相关，要么投原始简历，要么重新上传相关简历，应该不给改写吧」「不相关的简历，能改写出来啥？」</td>
+<td>完成，12-05 23:17 上线（94ef16eef）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>职业不相关时只提醒、不给改写，不再分岗位允不允许跨行，也不再禁止投递：开框是同一个小框，标题「职位与您的工作经历不相关」，右下两颗钮，主钮「上传相关简历」在最右，左边一颗「直接投基础简历」。点「直接投基础简历」进基础简历屏，照常走完发送；这一屏上「按职位改写」与求职信的「生成」对这类用户不出。改写接口照同一处判定拒绝，不调模型、不记额度；发送接口不再因为职业不相关拒绝。这一岗已经有写好的改写稿的，不出这个框，照常打开那份稿。#194 的「职业不相关但岗位允许跨行的照常放行」「不允许跨行的直接投递与改写都不给」两条作废，帖子的学历与经验要求不再参与判定，判定代码与查询里这两格撤干净。相不相关的三条（同一子大组、官方相近职业、专业对口）不动；一个职业码、一个对口专业都没有的人照旧不判<br>12-05 晚已改完，本地验过，没提交。「已有写好的改写稿的不出这个框」是主会话加的，Frank 没有点名（不加的话，用掉额度写好的稿会被这个框挡住打不开）</td>
+<td>Frank 12-05（见上）；<a href="../economics-business/assessment-decision-guide/evaluating-and-implementing-assessment-tools/2-6-designing-a-selection-process.html">OPM, Assessment Decision Guide, 2.6 Designing a Selection Process: Multiple hurdle approach</a>；<a href="../ui-ux/fluent-2/components-react/6-11-dialog.html">Fluent 2, Dialog: Footer</a>；<a href="../ui-ux/fluent-2/components-react/6-25-message-bar.html">Fluent 2, MessageBar</a>；本日记 #194（12-03）、#340（12-05）</td>
+<td>完成，12-05 23:17 上线（94ef16eef）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>判定逐条成立：职业不相关的人，帖子写「不要求学历、不要求经验」的岗也判成不相关（焊工投鱼厂工人、软件类投农场工人）；相关的三条照旧放行；一个职业码、一个对口专业都没有的人不判<br>怎么验：先写测试，先红后绿，故意改坏能抓出来<br>结果（12-05 晚）：先改测试，改代码之前 10 条里 5 条红；改完 10 条全过，类型检查与 eslint 无报错。在副本上故意改坏三处各自被抓出：不相关但岗有相近职业清单的不拦（4 条红）、不放过没有事实的人（2 条红）、不认官方相近职业（2 条红）</td>
+<td><a href="../programming/swebok/software-requirements/4-requirements-specification.html">SWEBOK, Requirements Specification: Test Driven Development (TDD)</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>这条规则在库里真人的投递上重放：比改之前多拦的正是上面量到的那一类，原先就拦的 19 行照旧拦，相关的 195 行一行不拦<br>怎么验：连正式库只读，用改后的同一句查询与同一个判定函数重放<br>结果（12-05 晚，真人投递 327 行）：相关 195 行、76 人一行不拦；判不了的 92 行、48 人照旧放行；改前改后都拦 19 行、14 人；改后新拦 21 行、21 人，就是原先「允许跨行」放行的那一类（含上面说的保安投狱警那 1 行，岗已下架；21 行里共 5 行的岗已下架）</td>
+<td><a href="../programming/swebok/software-testing/3-test-techniques.html">SWEBOK, Test Techniques: 3.5 Usage-Based Techniques</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>只做过软件类工作的用户打开一个农场工人岗（不要求学历，经验不到 1 年）的投递框：看到「职位与您的工作经历不相关」的小框和右下「上传相关简历」，没有两条投递方式，改写额度数不变；桌面与手机（375）、中英文都一样<br>怎么验：带软件类简历的测试号开框，四种屏截图，改前改后并排<br>结果（12-05 晚，本地，测试号 1649，一个不要求学历、写「No experience (will train)」的农场采摘岗；截图在仓库外 <code>.claude/verify/s345/</code>）：手机 375 与桌面、中英文四屏都是同一个小框（桌面 440 宽，375 上 343 宽），标题「职位与您的工作经历不相关」，右下一颗「上传相关简历」，没有两条投递方式，网址不变；带改写稿的申请数前后都是 1。改前的样子用的是 12-04 #194 的截图（同一类岗当时两条投递方式都在），没有在同一个岗上重拍。「上传相关简历」点了之后的那一段这一批没动，没有重跑（要读简历、花模型钱，12-05 当天已到上限；#340 当天验过）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>作废（同晚改判：框里多一颗「直接投基础简历」，见下面几条；这一条验的是「一律拦」那一版）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>被拦的岗绕过界面直接调发送接口、改写接口：都被拒绝，库里没有发出的投递、没有新的改写记录<br>怎么验：测试号带登录态直接请求两个接口<br>结果（12-05 晚，本地，测试号 1649，同一个农场采摘岗）：存一份草稿后直调发送，只查不发与真发都回 422 offField；改写第一步回 422 offField；库里这个号发出的投递 0、改写记录没有新增，只多了那份草稿（投递 3003）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>作废（同晚改判：发送不再因为不相关被拒，见下面几条）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>拦截框的判定逐条成立：职业不相关时框里是两颗钮（「直接投基础简历」「上传相关简历」）；点过「直接投基础简历」之后不再出这个框；这一岗已有写好的改写稿的不出这个框；别的九种拦截照旧一颗钮<br>怎么验：先写测试，先红后绿<br>结果（12-05 晚）：先改测试，改代码之前 13 条里 3 条红（金标、点过基础简历、已有改写稿）；改完连同判定测试共 23 条全过。基础简历屏底栏另加一条（职业不相关、没开始过改写的不出「按这个职位改写」，开始过的照出「改回本职位简历」），三个文件 32 条全过；类型检查与 eslint 无报错。与改动文件相关的测试共 2085 条，红 8 条，都在 #289 那两个文件（付费概率页、申请步骤卡），这一批没碰</td>
+<td><a href="../programming/swebok/software-requirements/4-requirements-specification.html">SWEBOK, Requirements Specification: Test Driven Development (TDD)</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>只做过软件类工作的用户打开一个农场工人岗（不要求学历，经验不到 1 年）和一个药房助理岗（高中学历、1 到 2 年经验）的投递框：都看到「职位与您的工作经历不相关」的小框，右下两颗钮、主钮在最右，没有「按职位改写」，改写额度数不变；桌面与手机（375）、中英文都一样<br>怎么验：带软件类简历的测试号开框，四种屏截图<br>结果（12-05 晚，本地，测试号 1649；农场采摘岗与一个药房助理岗；截图在仓库外 <code>.claude/verify/s345b/</code> 的 01 到 08）：两个岗、四种屏共 8 屏都是同一个小框（桌面 440 宽，375 上 343 宽），标题「职位与您的工作经历不相关」，右下两颗钮在同一行，左「直接投基础简历」、右「上传相关简历」（主钮，离框右边 20），框里没有「按职位改写」；带改写稿的申请数前后都是 1</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>这位用户点「直接投基础简历」：进到基础简历屏，屏上没有「按职位改写」与求职信的「生成」，网址不变；走到发送前的检查不因为职业不相关被拒；点「上传相关简历」弹出选文件<br>怎么验：测试号两颗钮真点一遍，每步截图；发送只做到「只查不发」，不真发给雇主<br>结果（12-05 晚，本地，测试号 1649）：桌面中文与手机 375 英文各点一次「直接投基础简历」，提醒框消失，进到基础简历屏（左基础简历、右职位描述），底栏只有「发送投递」，没有「按这个职位改写」，网址不变（截图 09、10）；点「上传相关简历」弹出选文件（没有选）。发送只查不发：农场采摘岗回 200，药房助理岗回 422 screen（还有 3 道筛选题没答，不是职业不相关）。没验到的：求职信卡上的「生成」只在原帖要求附信的岗才有那张卡，这两个岗都不要求，页面上没有走到，只有代码里同一个条件；传完相关简历之后的那一段这一批没动，没有重跑（要读简历、花模型钱，12-05 当天已到上限；#340 当天验过）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>这位用户绕过界面直接调改写接口：被拒绝，没有新的改写记录、额度不变<br>怎么验：测试号带登录态直接请求<br>结果（12-05 晚，本地，测试号 1649）：农场采摘岗与药房助理岗的改写第一步都回 422 offField；这个号带改写稿的申请前后都是 1 份，只多了实测存的三份草稿（投递 3003、3006、3007）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>3</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="335-对照屏分数卡的要求胶囊是一整句太长简历栏不高亮求职信栏的序号对不上">335 对照屏分数卡的要求胶囊是一整句、太长；简历栏不高亮，求职信栏的序号对不上</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>对照屏分数卡的要求胶囊有的是一整句，太长；简历栏不高亮（11-29 撤的），求职信栏的高亮与序号对不上哪一句回应哪一条；求职信里一句话塞两条要求，序号没法单标。根因查到一处：11-26 定的胶囊短标签（学历、经验两张对照表加模型给的短词）被 12-05 的 #330 撤掉了，接口现在回的短标签是空的，胶囊就退回整句；旧的学历对照表还会把「不要求学历」认成大专<br>提出：Frank 12-05 白天与晚上两次<br>12-05 晚主会话读代码补的三点：① 胶囊的短标签接口现在固定回空（<code>applyMatchRoute</code> 里 <code>shorts: {}</code>），出短标签的函数与两张对照表在 c94a4b15a 删掉了；② 简历栏画高亮与序号的代码都在，只是对照屏给它的引句清单是空的（11-29 撤的那一处）；③ 求职信栏照每条要求存的「信里那一句」标，12-05 起改写存下的这一格都是空的，所以信栏一处也不标。改写时存下的每条要求带一句简历里的原话（是判基础简历那一次引的，不是判改写稿那一次）</td>
+<td>Frank 12-05「这种比较长的 是不是需要改写」「求职信 和 简历对应部分需要高亮出来吗」「能不能不出现 两个职责，在一个句子里，这样序号是不是单独开」；主会话 12-05 读代码；Frank 12-05 晚看幼教岗样例（测试号 1677）的对照屏又问「这个这么长的没修吗」「三部分高亮匹配，没加吗」。主会话当晚在这一份上实测：18 枚胶囊占 11 行，其中 4 枚两两几乎同一句（第 9 与第 10、第 11 与第 14）；点第 7 枚，只有职位描述一栏滚过去并描边，简历栏与求职信栏没有任何标记</td>
+<td>完成，12-05 23:17 上线（94ef16eef）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>分两段做。<strong>今晚这一段不调模型</strong>：① 胶囊短标签：学历、经验两类由程序按对照表出（「不要求学历」出 No degree needed，不再认成大专）；没有短标签的胶囊只显示一行、超出省略，鼠标停上去或读屏读到的是全文；② 简历栏恢复序号与高亮：照改写时存下的那句原话在将发出的那份 PDF 上找，逐字找得到才标，一条要求只标一处，找不到的不标；点胶囊或点高亮，三栏滚到同一条。模型那一段（③ 到 ⑥）12-05 晚拆成 #352，这一块只管不调模型的这一段</td>
+<td>Frank 12-05 晚「开工」；胶囊短：<a href="../ui-ux/fluent-2/components-react/6-40-tag.html">Microsoft, Fluent 2, 6.40 Tag</a>；三栏按序号标出依据：<a href="../ui-ux/hax-toolkit/guidelines-for-human-ai-interaction/when-wrong/1-3-5-make-clear-why-the-system-did-what-it-did.html">Microsoft, HAX Toolkit, 1.3.5 G11 Make clear why the system did what it did</a>；第 ⑥ 条「一句只回应一条要求」知识库里还没有对应页，来源未补，补了才许开发</td>
+<td>完成，12-05 23:17 上线（94ef16eef）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>帖子的学历写「No degree, certificate or diploma」时，胶囊短标签是 No degree needed；写大专、本科、高中的各出各的；经验写「7 months to less than 1 year」出 7–12 mos exp、写「No experience (will train)」出 No exp needed；不是学历、经验的要求不出短标签<br>怎么验：单元测试，先写测试<br>结果（12-05 晚）：单元测试 <code>applyShorts</code> 22 条全过（含「No degree, certificate or diploma」出 No degree needed、「University certificate or diploma below bachelor level」出 University certificate）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>用户打开一份已有改写稿的对照屏，分数卡里每枚胶囊只占一行，放不下的以省略号结尾，鼠标停上去能看到全文；375 宽上同样一行<br>怎么验：测试号 1677（幼教岗，18 条要求）与 1671（护理岗），电脑与 375、中英文截图，改前改后并排；量每枚胶囊的高度<br>结果（12-05 晚）：测试号 1677（18 枚）与 1671（5 枚），中英文、电脑与 375 共 8 轮逐枚量：高过一行的 0 枚；1677 被截断的 14 枚都带悬停全文；1677 电脑上 18 枚由 11 行变 4 行，375 上两枚一行共 9 行。375 的改前图当时没截，只有改后图</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>用户在对照屏点一枚胶囊，简历栏里这条要求对应的那一行带同一个序号与颜色并滚到眼前；一条要求在简历栏只标一处；存下的那句话在改写稿里逐字找不到的不标；打开对照屏不调模型<br>怎么验：测试号 1677 与 1671，逐枚点，记每条要求简历栏标了几处；看接口记录里没有改写与打分的调用<br>结果（12-05 晚）：逐枚点过：1677 的 18 条里 15 条在简历栏各标一处（页边一个序号），3 条不标（不要求经验的那一条没有原话，另两条存下的原话在改写稿里逐字找不到）；1671 的 5 条里 3 条各标一处，经验与急救证两条不标；打开与点击期间没有改写、打分、投递的接口调用。单元测试 <code>reviewCvQuotes</code> 4 条全过。已知不足留给模型那一段：语言那一条标在概述第一句；急救证在证书一节里有、却因存的是判基础简历时的另一句话而没标</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>3（原 8 点；模型那一段 5 点拆到 #352；与 #338、#345、#351 同一批）</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="338-改写稿的技能一节技能不多每条又比较长时逗号连成一行不好读">338 改写稿的技能一节：技能不多、每条又比较长时，逗号连成一行不好读</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>改写稿的技能一节：技能不多、每条又比较长时，逗号连成一行不好读。现在的排法是 11-25 定的（短的连成一行，起因是技能一项一行把简历撑到三页）<br>提出：Frank 12-05 白天；12-05 晚又贴技能一节的截图「这个问题 也一起做了吧」（一条技能自己带逗号，如「Stock replenishment, rotation, and inventory organization」，连成一行后分不清哪里是一条）</td>
+<td>Frank 12-05「skills 如果技能不是太多的话，每个 skills 描述的比较长的话，是不是改成 bullets 比较好」「先出图看」；主会话 12-05 用站上的排版程序出了前后并排图</td>
+<td>完成，12-05 23:17 上线（94ef16eef）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>技能一节：不超过 7 条、且多数是短语或半句的，一条一行排成要点；条数多且都短的照旧连成一行；排成要点后页数变多就退回原排法</td>
+<td><a href="../economics-business/job-bank/job-search/1-9-2-write-a-good-resume.html">Job Bank, 1.9.2 Write a Good Resume</a>（“limiting each resume section or sub section to 5-7 bullet points”）；Frank 12-05 晚「这个问题 也一起做了吧」</td>
+<td>完成，12-05 23:17 上线（94ef16eef）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>用户的改写稿技能只有几条且每条较长时，技能一节一条一行；技能很多很短的那种仍是连成一行；两种都不超过原来的页数<br>怎么验：先写测试（条数与长度的边界），再用两份测试副本出 PDF 并排截图<br>结果（12-05 晚）：单元测试 <code>cvSkillsBullets</code> 16 条全过；线下用三份测试副本已存的改写稿各排前后两份 PDF：1677（5 条较长）排成 5 行要点、仍是 2 页；1671（10 条）与 1673（分组的 7 行）不变、仍是 2 页。线下对比时撞到一处并当场改掉：整份读着改的稿技能一节的节名照原件写（如 CORE COMPETENCIES），按固定节名找不到，改成按内容认。只有新改写、对照屏手改保存、发信前重排三处走新排法，已存的改写稿 PDF 不回头重排</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>2（与 #335、#345 同一批）</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="351-对照屏底栏在英文韩文手机上折成两三行">351 对照屏底栏在英文、韩文手机上折成两三行</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>对照屏底栏（额度胶囊、「改投基础简历」、「发送投递」）在英文手机上各占一行，共三行，占掉屏幕底部一大块；主会话当晚量：375 宽上英文 3 行（胶囊 117、次钮 204、主钮 141 像素，底栏里能用的约 335）、韩文 2 行、中文 1 行；会员那一句更长（英文 162 像素）<br>提出：Frank 12-05 晚贴英文手机底栏的截图</td>
+<td>Frank 12-05 晚「这个是不是精简一下放到一行，英文 手机 用户」；主会话当晚用测试号 1677 在 375、360 与电脑宽度上量（脚本 <code>f351.mjs</code>）</td>
+<td>完成，12-05 23:17 上线（94ef16eef）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>英文、韩文三处文字改短，375 宽上底栏一行排完：额度胶囊英文「Free credits: N」、会员「Credits left: N」；次钮「Use base resume」；主钮「Send」（基础简历那一屏的发送钮用同一个词条，一起变）；韩文同样改短。中文在 375 宽上本来就是一行，不动；排法与电脑上的样子不动</td>
+<td><a href="../ui-ux/fluent-2/components-react/6-11-dialog.html">Microsoft, Fluent 2, 6.11 Dialog</a>（Button labels：“Limit labels to one or two words.”）；Frank 12-05 晚原话同上</td>
+<td>完成，12-05 23:17 上线（94ef16eef）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>英文与韩文用户在 375 宽的手机上打开对照屏，底栏的额度胶囊与两颗钮在同一行，页面不横向滚动；换成会员那一句同样一行；中文与电脑宽度上和改前一样；基础简历那一屏的底栏不比改前多占行<br>怎么验：测试号 1677，375、360 与电脑宽度，中英韩各截底栏图，量三件的位置；改前改后并排<br>结果（12-05 晚）：375 宽上英文由 3 行变 1 行（胶囊 95、次钮 144、主钮 64 像素），韩文由 2 行变 1 行；换成会员那一句也是 1 行；中文与电脑宽度和改前一样；页面不横向滚动；基础简历那一屏底栏只有一颗发送钮，改后是 Send。360 宽上：英文、韩文免费那一句 1 行，会员那一句差几像素折成 2 行；中文 2 行（改前就是，这次没动）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>1（与 #335、#338、#345 同一批）</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="340-全站弹框的加载题目拦截选择确认各有几种样子不相关的岗给的是补充相关经历">340 全站弹框的加载、题目、拦截、选择、确认各有几种样子；不相关的岗给的是「补充相关经历」</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>通用弹框调用约 38 处（窗口 19、选择框 6、确认框 7、固定大小的普通框 7），同一种状态各写各的。投递框里「拦住了」一种事有几种样子：9 种原因是标题「选择投递方式」下一行灰字（标题与正文对不上），职业不相关是黄条加底栏钮，额度用完是整个升级框或只剩一颗钮的升级框；开框加载是手写遮罩里一个转圈，不在框里；三种小框标题三种写法，删除确认三种问法；升级框、登录框的钮在正文里不在右下；加载件全站 42 处只有 13 处铺满居中；5 处手写遮罩没走通用桶，2 个弹框文件没人用（applychoosehard、applyfoot）。职业不相关的岗给「补充相关经历」选职业放行，等于让人自己改口径绕过拦截<br>提出：Frank 12-05 看截图</td>
+<td>Frank 12-05「这种全站弹框提醒，一共有多少个，能不能统一一下风格，大小，提示，包括后续的新的弹框」「问题的布局和显示，包括加载，是不是也要全站统一一下」「不相关的投递，是不是不要给补充经历按钮，应该直接告诉用户请重新上传相关的简历」</td>
+<td>第一批（投递框）已做完，其余在排队 #343</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>五种状态（加载、一道题、拦住了、选一项、确认）各只有一个实现，住通用 modal 桶，业务代码只挑一种；框的大小跟着状态走：加载、拦住了、选一项、单道是否题用居中小框，看内容、填多格才用窗口；加载完之前不出题目；拦住了一律是框里一条提示条，要用户动手的带一颗右下的钮</td>
+<td>Frank 12-05（同上）；<a href="../ui-ux/fluent-2/components-react/6-11-dialog.html">Fluent 2, Dialog: Title、Body、Footer、Alert use、Nesting dialogs</a>；<a href="../ui-ux/fluent-2/components-react/6-37-spinner.html">Fluent 2, Spinner: Layout、Spinner Label</a>；<a href="../ui-ux/fluent-2/components-react/6-25-message-bar.html">Fluent 2, Message bar: Container-level、Button</a>；<a href="../ui-ux/fluent-2/components-react/6-30-radio-group.html">Fluent 2, Radio group</a></td>
+<td>第一批（投递框）已做完，其余在排队 #343</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>职业不相关的岗：撤「补充相关经历」与它弹的选职业框（连带接口、词条、档案写入一批删），改成一行原因加右下「上传相关简历」；重传替换的是本人唯一那份基础简历（不是只用于这一次），传完当场重判</td>
+<td>Frank 12-05「应该直接告诉用户请重新上传相关的简历」</td>
+<td>已做完（12-05 晚）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>加一道 eslint 规则：业务代码里把加载件或提示条直接摆成弹框正文的过不了；新弹框只能从五种里挑</td>
+<td>Frank 12-05「包括后续的新的弹框」</td>
+<td>挪到排队 #343（第二批）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>12-05 改版（主会话对着知识库核方案表，两处与 Fluent 2 对不上：拦住人的几种用了警告色提示条且不带钮，原文是警告「不阻止人继续」且「必须带按钮或链接」；小框里只放一条提示条，正文与标题说了两遍）。拦截框改成不用提示条，照 Dialog 的三件：标题说原因（一句事实），正文只放标题没说的事实（没有就空一行），右下一颗建议钮（下一步）。Frank 看图后定的四条：① 右上角有叉，不再放「关闭」「取消」钮；② 右下要有建议钮；③ 钮与叉不能挨着（所有拦截框同一高度，正文留一行）；④ 答题框的「上一题」「下一题」都保留。各情形的标题与建议钮：职业不相关「职位与您的工作经历不相关」配「上传相关简历」；下架「这个职位已下架」配「查看相似职位」；没邮箱、退过信「这个职位不接受邮箱投递」配「去原帖投递」；已投递、30 天内投过「您已于某月某日投递」配「查看投递」；每天上限、雇主当天收满「今天的投递次数已用完」正文「明天恢复」配「收藏职位」；会员当期用完「本期改写额度已用完」正文写恢复日配「直接投基础简历」；读取失败「投递信息没有读取成功」配「重试」；开框加载标题「邮箱投递」、框内居中转圈带一行标签。大小：电脑 440 宽，窄屏两边各留 16；中文一行标题时 156 高。</td>
+<td>Frank 12-05「弹框这个是照着 fluent 2 设计的吗」「如果是你设计 你怎么弄」「右上角有关闭了，还要关闭按钮吗」「右下角还是应该有其他的建议按钮」「这个按钮和上面的 叉子 距离太近了吧」；<a href="../ui-ux/fluent-2/components-react/6-11-dialog.html">Microsoft, Fluent 2, 6.11 Dialog</a> Title、Body、Footer、Button labels 四行；<a href="../ui-ux/fluent-2/components-react/6-25-message-bar.html">Microsoft, Fluent 2, 6.25 Message Bar</a> Warning、Error 两行；<a href="../ui-ux/fluent-2/components-react/6-37-spinner.html">Microsoft, Fluent 2, 6.37 Spinner</a> Layout、Spinner Label 两行</td>
+<td>已照 Frank 定的做完（12-05 晚；有出入的地方以下面「开工前核对」与「补的两条」两行为准）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>12-05 改版，答题框：与拦截框同一个小框（440 宽、高随题目、手机上居中不铺满）；进度写在题目上方；选项沿用现在的单选圆点；右下「上一题」「下一题」都保留，「下一题」是主钮在最右，没选之前不可点，第 1 题只出「下一题」；读简历时标题「投递前确认」、框里只有居中转圈，读完才出第一题。要打字的题仍用能拖能拉的窗口（11-26 定），窗口拉大时选项与输入框加最大宽度，不跟着变宽。</td>
+<td>Frank 12-05「答题的弹框 你也 统一设计一下」「上一题 下一题 要保留啊」「响应式页面布局有吗，按钮不会被拖很大吧」；<a href="../ui-ux/fluent-2/components-react/6-30-radio-group.html">Microsoft, Fluent 2, 6.30 Radio Group</a>；<a href="../ui-ux/fluent-2/components-react/6-37-spinner.html">Microsoft, Fluent 2, 6.37 Spinner</a> Layout</td>
+<td>已照 Frank 定的做完（12-05 晚；有出入的地方以下面「开工前核对」与「补的两条」两行为准）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>12-05 改版，答题框最后的「确认你的回答」一屏（Frank 发来现状截图问怎么重新设计：能拖能放大的大窗口里只有一题，标题下还有一行「共 1 题，已答完」，每行三层字且答案最不显眼，行尾一个没有字的箭头）：与答题、拦截同一个 440 宽小框，只留右上角的叉；撤「共 N 题，已答完」那一行；每行两层，问题一行灰色小字当格名（只出界面语言那一句），答案黑字加粗在下；行尾写「修改」两个字、整行可点回到那一题；行外不套卡，行间一条细线；右下「上一题」「改写简历」照留、主钮最右。另提一条待定：只有一题时不出这一屏，答完那一题右下直接是「改写简历」（与 11-19「最后一屏汇总」有出入，要 Frank 点头才算数）</td>
+<td>Frank 12-05「这个的排版如果你重新设计的话 应该怎么设计」；<a href="../ui-ux/fluent-2/components-react/6-11-dialog.html">Microsoft, Fluent 2, 6.11 Dialog</a> Title、Body、Footer 三行；<a href="../ui-ux/fluent-2/components-react/6-15-field.html">Microsoft, Fluent 2, 6.15 Field</a> Vertical alignment；行尾用「修改」两个字替代箭头在知识库里还没有对应页，来源未补</td>
+<td>已照 Frank 定的做完（12-05 晚；有出入的地方以下面「开工前核对」与「补的两条」两行为准）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>12-05 晚开工前核对（主会话对着代码查效果图：建议钮有四处照现在的代码拿不到或与事实不符，另有三处与此前定的相反），Frank 定按默认值开工第一批（投递框的拦截、加载、答题、确认屏），共 8 条：① 没邮箱、退过信的「去原帖投递」，起始态多带一格原帖链接，新开标签页；② 下架的「查看相似职位」，打开这一岗的职位框，相似职位卡在里面；③ 每天上限的「收藏职位」，投递框按职位号调与职位页同一个收藏接口，点了变「已收藏」、不关框；④ 30 天内给同一雇主投过别的职位，标题改「您已于某月某日向这家雇主投递」，查询多回日期与投递号，「查看投递」到「我的求职」打开那一封；⑤ 雇主当天收满单独一个标题「这家雇主今天已收满投递」，正文「明天恢复」，钮「收藏职位」；⑥ 确认屏行尾留箭头，不写「修改」（11-19 这一屏原本每行一颗「修改」，当时已改成整行可点加箭头）；⑦ 只点选的题用固定小框，要打字的题仍是窗口（11-26「答题框走窗口形」只对点选的题改判）；⑧ 只有一题时不出确认屏，答完那一题右下直接是原动作的主钮（11-19「最后一屏汇总」只对一题的情形改判）。第二批（升级框与登录注册框的钮、删除确认、加载件、手写遮罩、eslint 规则、其余弹框截图）等第一批验收过再做</td>
+<td>Frank 12-05「按默认值开工」；<a href="../ui-ux/fluent-2/components-react/6-11-dialog.html">Microsoft, Fluent 2, 6.11 Dialog</a> Title、Body、Footer 三行；<a href="../ui-ux/fluent-2/components-react/6-22-link.html">Microsoft, Fluent 2, 6.22 Link</a> Icons in links 一行（12-05 补）；<a href="../ui-ux/fluent-2/components-react/6-30-radio-group.html">Microsoft, Fluent 2, 6.30 Radio Group</a></td>
+<td>第一批已做完，Frank 12-05 晚看图后「可以 push」；第二批没动，挪到排队 #343</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>12-05 晚第一批做的时候补的两条：① Frank 看只有一个输入框的题（所在地）时说框太大，再看带多行说明框的题时定「也用小框」：投递前答题框每一屏（点选、打一行字、带多行说明框、确认屏、读简历）都是 440 宽的固定小框、高随内容，不再有能拖能拉的窗口（上面第 ⑦ 条与 11-26「答题框走窗口形」对投递前答题框作废；窗口的尺寸记忆与默认宽高、窗口拉大时 600 的最大宽一并撤；修复答题框不在这一批，照旧是窗口）；② 拦截框里收藏或取消成功后，职位页与职位板自己的收藏星标跟着变（第 ③ 条的连带：同一岗的收藏状态在框里与页面上要一致）</td>
+<td>Frank 12-05「不是 这个框有必要这么大吗」「改，也用小框」「按默认值开工」第 ③ 条；<a href="../ui-ux/fluent-2/components-react/6-11-dialog.html">Microsoft, Fluent 2, 6.11 Dialog</a> Body 一行</td>
+<td>已做完（同上）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>用户点开一个投不了的职位（下架、没邮箱、退过信、30 天内投过同一雇主、已投递、每天上限、雇主当天收满、会员当期用完、职业不相关、读取失败，共 10 种），看到同一个 440 宽的小框：标题是一句事实，右下一颗建议钮，右上角一个叉，没有「关闭」「取消」钮；点建议钮去到上面第 ① 到 ⑤ 条写的地方<br>怎么验：独立 Playwright 改起始态回包逐种开框，量框宽与钮、叉的位置，电脑与 375、中英文，前后并排；每颗建议钮真点一遍<br>结果（12-05 晚，最后一处代码改动之后整套重跑）：十种拦截加开框加载，电脑与 375、中英文四种组合逐种开框截图，全是同一个小框（电脑 440 宽，375 上 343 宽、两边各留 16），标题一句事实、右下一颗建议钮、右上一个叉，没有「关闭」「取消」钮。每颗建议钮真点 11 例乘两种组合共 22 条全过：重试回到「选择投递方式」；「查看投递」到「我的求职」打开那一封（对着测试号 974 一封真实已发的投递，只读投递框读得出来）；「查看相似职位」在当前页打开这一岗的职位框、网址不变；「去原帖投递」新开标签页到原帖；「收藏职位」点了变「已收藏」不关框、再点还原，职位页自己的星标跟着变；「直接投基础简历」落基础简历屏；「上传相关简历」弹出选文件。脚本与图：<code>.claude/verify/dlg340/</code> 的 shoot.mjs（<code>final/</code> 124 张）、click.mjs（<code>click/</code>）；前后并排 <code>cmp/</code> 124 张</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>职业不相关的用户点「上传相关简历」传一份与职位相关的简历，同一个框变成「选择投递方式」；全站再找不到「补充相关经历」与它的选职业框<br>怎么验：测试号传两份测试简历（相关、不相关各一份），截图；源码与三语词条里搜不到<br>结果（12-05 晚，最后一处代码改动之后整套重跑）：新测试号 1692（中文电脑）、1693（英文 375）从投递框传一份不相关的简历被拦，点「上传相关简历」再传另一份不相关的仍被拦，再传一份相关的同一个框变成「选择投递方式」、网址不变，各 5 步全过（field.mjs，图在 <code>field/</code>）。源码里「补充相关经历」、选职业框、<code>/api/apply/field</code> 接口与三语词条都搜不到（只剩 4 处注释里的沿革）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>用户答只点选的题时，题在 440 宽的小框里（375 上居中、两边各留 16），进度在题目上方，没选之前「下一题」不可点；答完多题看到确认屏每行两层（问题灰字、答案加粗）、行尾箭头、没有「共 N 题」那一行，点一行回到那一题；只有一题时答完右下直接是主钮，不出确认屏<br>怎么验：新测试号从投递框传简历走一遍，电脑与 375、中英文每步截图<br>结果（12-05 晚，最后一处代码改动之后整套重跑）：新测试号 1688、1689、1690、1694 从投递框传简历走「直接投基础简历」，中英文乘电脑与 375 四组各 15 步全过（walk.mjs，图在 <code>walk/</code>）：每一题都是小框（440 / 343，左右各留 16），进度在题目上方，必答题没答之前「下一题」不可点，第 1 题没有「上一题」；选「是」后出多行说明框仍是同一个小框、只往下长，说明空着「下一题」不可点；确认屏 4 行、每行两层加箭头、没有「共 N 题」，点第一行回到那一题，再回确认屏答过的都还在；主钮落基础简历屏。只有一题时不出确认屏、右下直接是主钮（点选、打字各一种，shoot 的 27、28）。Frank 当晚看图后加的两条一并验了：打一行字的题（所在地带候选、电话）与带说明框的题也是小框（shoot 的 25、25b、25c）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>先写测试：十种拦截各自的标题、正文、建议钮由一个函数给出，同一雇主投过与雇主收满两种不与别的共用标题；一题时不出确认屏、多题时出。先红后绿<br>结果（12-05 晚，最后一处代码改动之后整套重跑）：<code>applyBlock.int.spec.ts</code>（十种拦截的标题、正文、建议钮，三条变异探针都红过）、<code>applyStartPrior.int.spec.ts</code>（同一雇主投过的日期与投递号、原帖链接只认 http 与 https，两条探针都红过）、<code>applyPage.int.spec.ts</code>（一题时不出确认屏、空着不可点、填好点一次落基础简历屏）、<code>applyQuizSum.int.spec.ts</code>。最后一处改动后相关测试 78 个文件 738 条全过；类型检查只剩 dev 生成的 <code>.next/types/validator.ts</code> 引用已删接口的一条（重新构建后消失）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>用户开答题框、简历还在读时，框里只有居中转圈，标题不是题目也不是「确认你的回答」；读完才出第一题或汇总<br>怎么验：出题计划的回包压 20 秒，题没答过与题都答过两种各截一张（Frank 12-05 截到的是后一种：标题「确认你的回答」、转圈贴在窗口顶上，现状截图脚本只截了前一种，要补进去）<br>结果（12-05 晚，最后一处代码改动之后整套重跑）：出题计划回包压 20 秒，题没答过（shoot 的 24）与题都答过（29）两种，四种组合各截一张：标题都是「投递前确认」，框里只有居中转圈带一行「正在读取简历」，小框</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>11（第一批：投递框的拦截、加载、答题、确认屏 8，12-05 改版多出的建议钮与答题框换小框 3）；第二批 5 点挪到排队 #343</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>现状截图脚本（投递框 24 种状态，电脑与 375、中英文）改完原样重跑，每处前后并排；每一处改到的弹框真点开一遍<br>怎么验：独立 Playwright，难造的状态改接口回包，不写库、不调模型<br>结果（12-05 晚，最后一处代码改动之后整套重跑）：原脚本补到 31 种状态（撤掉已删的选职业框一种，加了没原帖链接、打字题、所在地候选、说明框、确认屏、一题两种、题都答过的等待）整套重跑 124 张零失败，另重截确认屏 4 张；原有 24 种与改前逐张并排（<code>cmp/</code>）；改到的框每一处都真点开过（见第一条）。花费：#340 当晚的实测约 0.19 美元（25 次上传读简历，Haiku），当天全站合计 2.02 美元，比每天 2 美元的上限多 0.02（其中 0.16 是别处的 6 次整份改写，不是这一批的测试）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+</tbody>
+</table>
+<h3 id="334-对照屏修改简历是窗口弹框表单和简历对不上">334 对照屏「修改」简历是窗口弹框，表单和简历对不上</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>对照屏本职位简历一栏点「修改」，出来的是窗口弹框，修改求职信却是右侧栏。表单和中间那份简历对不上：各节次序是表单自己定的（简介、工作、教育、证书、获奖、志愿、其他、技能），节名也是表单自己的；教育等五节每条只有名称和说明，学校、地点、起止没有；工作经历只把职位、公司、年份写成一行字；项目经历、个人链接（LINKS）、姓名与联系方式三块表单里没有；原件里单独成节的工作（如 Care Experience）没分开。另外两处连带：手改简历存下后会再跑一次打分（调便宜的模型）；12-05 之前生成的旧改写稿手改过教育等节，再取 PDF 时又被档案里的换回去（库里这种旧稿草稿 925 份）<br>提出：Frank 12-05 看自己的改写稿截图</td>
+<td>Frank 12-05「首先修改的和原简历应该一一对应上，其次这个修改简历应该是 sidebar 和修改求职信一样的」「现在这个 links 那一项没有，教育经历下的公司没有」；Frank 12-05「按只显示开工」（事实格只显示一句已被同日「这些也可以改吧」取代）；Frank 12-05「这些也可以改吧」；Frank 12-05「先收尾，放到开发日志里，我换个账号继续」</td>
+<td>12-05 收尾（追加三条代码都写完、能编译、相关测试全过；没提交、没推送；欠一项实测，见最后一行验收）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>修改简历改走与修改求职信同一个通用右侧栏（宽屏贴右、可拖宽，640px 及以下铺满）。表单照中间那份简历从上到下排：姓名与联系方式、各节照简历的节名与先后、每节每条照简历的先后。事实格（姓名与联系方式、职位、机构、地点、起止、备注）照简历原样显示成灰字、不能改（11-10「职位、公司、年份只显示不能改」照旧）；能改的是写法：简介、每条要点、技能、教育证书获奖志愿项目各条的名称与说明、自定义分区、个人链接（一行一个）。简历上没有的节不出。有没存的改动时点取消、×、Esc 或遮罩，先弹确认框（修改求职信同用这一处）。保存后中间简历与 PDF 随之更新，不调模型、分数不重算。旧稿换事实节（loadFreshDraft）只换「旧读法」的稿、且在打开时就写回，手改在那之后，手改的说明不会被换回，这一条查实不用改</td>
+<td>Frank 12-05（同上）；Frank 12-05「按只显示开工」；CLAUDE.md 11-09「查看用弹框，修改用右侧栏」；<a href="../ui-ux/fluent-2/components-react/6-13-drawer.html">Fluent 2, Drawer: Lose progress、Confirmation</a>；<a href="../ui-ux/fluent-2/components-react/6-15-field.html">Fluent 2, Field: Field、Vertical alignment</a>；<a href="../ui-ux/fluent-2/components-react/6-20-input.html">Fluent 2, Input</a>；<a href="../ui-ux/fluent-2/components-react/6-43-textarea.html">Fluent 2, Textarea</a></td>
+<td>已完成（12-05 验收，结果见验收行；没提交）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>12-05 追加（一）：侧栏要点框里每条开头不显示「- 」这类列表记号；改了之后保存时照原来的记号存回，预览不变。工作经历一条一框、别的分区一框多行的都照此</td>
+<td>主会话 12-05 转 Frank 看侧栏后的追加；截图 s1676c 第 26、27 张</td>
+<td>已完成（12-05：测试号 1676 侧栏里所有框没有一行以记号开头；第一条要点末尾加一词保存，库里那一条仍以「- 」开头、其余各条一字不差，中间简历圆点要点前后都是 16 条、新词在；模型用量账本没有新增；电脑与 375、中英文截图；新测试 3 条，故意去掉补记号那一步两条变红；没提交）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>12-05 追加（二）：事实格改成能改，只存进这一岗的改写稿（不写回档案、不碰原件、不调模型、分数不重算）：工作、项目、教育、证书、志愿、获奖各条的职位或名称、机构、城市、省份或国家、起止、备注，以及姓名、邮箱、电话、城市、省份或国家，都是填着现值的输入框。起止照写的字印（旧排法的稿也照写的字印，原先只按年月拼）；起止清空就不印。本人在对照屏手改保存过的稿记上「手改过」，此后打开、取 PDF 都不再拿档案换事实节（旧排法的稿原先在带旧读法痕迹时会换）</td>
+<td>Frank 12-05「这些也可以改吧」（指工作经历职位名下面那行灰字：公司、地点、起止），取代同日「按只显示开工」里事实格只显示那一句，11-10「职位、公司、年份只显示不能改」作废；主会话 12-05 定只改这一份稿（写回档案要推翻 11-15「事实只在在线填写简历里改」，不做）</td>
+<td>已完成（12-05，没提交）：12-05 定的范围是职位名、公司、地点、起止、姓名与联系方式可改，只存这一岗的稿，不写回档案、不碰原件、不调模型。做法：保存接口把各条的职位或名称、机构、城市、省份或国家、起止、备注与姓名联系方式换成交回的值，起止清空时年月一并清空；稿上记「手改过」，打开稿时见到这一记就不再拿档案换事实节；旧排法的稿也照写的起止与备注印。新单测：保存换格 4 条；「手改过」的老稿不再被换、没手改的照换 2 条（故意去掉那一步判断，后一条变红）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>12-05 追加（三）：侧栏每一格都有格名，写在框的上方（职位或名称、机构、城市、省份或国家、起止、备注、说明、要点、姓名、邮箱、电话），三语；简介、技能、个人链接、自定义分区这种一节只有一个框的，节名就是格名</td>
+<td>Frank 12-05「表单不显示 key 吗」；<a href="../ui-ux/fluent-2/components-react/6-15-field.html">Fluent 2, Field: Field、Vertical alignment</a></td>
+<td>已完成（12-05，没提交；结果见下面验收行）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>新建 @test.local 测试号从投递框上传简历走到对照屏，点「修改」：右侧栏打开、网址不变；逐节逐条逐格与中间简历一致（含教育的学校、地点、起止，项目，LINKS）；改一格保存后中间简历变了、再开是新值、模型用量账本不新增；有改动时点取消先弹确认<br>怎么验：电脑与 375、中英文各一遍，每步截图配说明；修改求职信侧栏照旧能存<br>结果（12-05）：测试号 1676（Frank 简历副本，改写 76→88）与 1677（ECE 简历副本）点「修改」，右侧栏打开、网址不变；侧栏各节节名与先后和中间简历（读它画的那份 PDF 的字）逐个相同（1676 七节含 PROJECTS、LINKS，1677 六节含 FIELD PLACEMENT EXPERIENCE）；每条标题、灰字里的机构、地点、起止逐格都在 PDF 上，PDF 上的加粗行侧栏都有；1676 简介末尾加一句、LINKS 加一行，保存后中间简历重画出这两处，再开是新值；有改动时点取消、按 Esc 先弹「放弃未保存的修改？」，没改动时取消直接关；修改求职信侧栏存下后信里出现新加的一行；模型用量账本在没有别的测试同时跑的那两遍里保存前后都没有新增；电脑与 375（侧栏宽 375）、中英文各一遍，每步截图配说明；另跑相关测试 47 个文件 439 条全过，表单与版式对照的新测试 4 条，故意改坏一处能抓出</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>用一份读错学校或年份的测试简历副本从投递框走一遍：读错的格在改写前的答题框里被问到并改掉，到对照屏时侧栏里显示改对的值；前面没拦住的照实记下，不在这一批修<br>怎么验：测试号真点，每步截图<br>结果（12-05，照实记）：选的是一位真人的简历（档案里学校一格是空的，学校名落进了证书那一格），副本放进测试号 1677 从投递框走一遍：这一次改写读原件时学校（Canadore College）与起止（2023 – 2025）都读对了，答题框只问了一道经历题和身份，没有问到学历；侧栏教育一条显示学校、地点、起止都与原件一致（地点照原件写的「Stanford, Scarborough Campus, ON」）。读错没有重现，所以「答题框问到并改掉」这一条没有验到；那位真人档案里读错的那一格还在，投递框改写不受它影响</td>
+<td>主会话 12-05 转 Frank「按只显示开工」；<a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成（读错没重现，照实记）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>追加：测试号侧栏里每一格框上有格名（中英文）；改一条工作的公司名与起止保存后，中间简历（预览 PDF）是新值，关掉再开侧栏是新值，取 PDF 与发信用的是新值（发信只验到假装成功那一步，不真发）；模型用量账本不新增、分数不变<br>怎么验：电脑与 375、中英文，每步截图</td>
+<td>主会话 12-05 定 A 后改的验收；<a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成（12-05，测试号 1676，截图 14 张在仓库外 <code>.claude/verify/cvside/s1676e/</code>）：侧栏 104 个框，94 个框上有格名、7 个要点框上有「要点」、3 个一节一框的用节名，没有格名的 0 个，中英文同；第一段工作的机构与起止改后保存，中间简历（取 PDF 接口回来的那份）是新值，库里这一岗的稿是新值并记了「手改过」，关掉再开侧栏是新值；点「发送投递」先只查不发、再弹邮件确认框、点发送（发信接口拦成假装成功，不真发），发信取的就是库里这一份稿；整轮模型用量账本没有新增，分数仍是 88；电脑与 375、中英文都截了</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>追加：旧排法的改写稿（不带节序、还是草稿）手改事实保存后关掉再开，不被档案换回；库里没有可测的老稿就照实说，写单测盖住<br>怎么验：查库找老稿实测，或单测先红后绿</td>
+<td>主会话 12-05；<a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成（12-05 接手的主会话实测，测试号 1647、1648 各一份旧排法草稿，截图在仓库外 <code>.claude/verify/cvside/old1647/</code>、<code>old1648/</code>，脚本 old3.mjs）：侧栏里第一格机构手改保存，中间简历是新值，库里记了「手改过」；回首页再开投递框、再开侧栏还是手改的新值，库里没被换回；整轮模型用量账本没有新增。单测先红后绿照旧（见追加（二）那一行）。没验到的一点：这两份草稿如果不记「手改过」会不会真被档案换回，实测里看不出来，只有单测盖住</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>接手的主会话自己从头走一遍（Frank 12-05 交接要求第 2 条）：新测试号从投递框上传、改写一次，再把侧栏每一条验收逐项实测，电脑与 375、中英文每步截图<br>结果（12-05，新测试号 1678，Frank 简历副本，改写 76→100，花约 0.084 美元；截图 56 张与步骤表在仓库外 <code>.claude/verify/cvside/s1678/</code>、途中改过 #341 的代码后整套重跑一遍在 <code>s1678b/</code>，脚本 side5.mjs）：点「修改」右侧栏贴右打开、网址不变；侧栏七节节名与先后和中间简历（读它画的那份 PDF 的字）逐个相同；92 个框里 80 个框上有格名、9 个要点框上有「要点」、3 个一节一框的用节名，没有格名的 0 个，格名都在框的上方，中文界面没有漏翻的；要点框里没有一行以列表记号开头；一次保存改了电话、城市、第一段工作的机构与起止、第一条要点、教育第一条的机构、简介、LINKS，中间简历、取 PDF 接口回来的那份、库里这一岗的稿都是新值并记了「手改过」，库里要点的记号照旧、只有改的那一条变了，分数与状态不变；这个用户别的表（基础简历、档案、投递偏好）里没有出现任何一个改过的值；关掉再开是新值，没改动时「保存」是灰的、「取消」直接关；有改动时点取消、按 Esc、点右上角的叉、点侧栏外面都先弹确认，点继续修改字还在，点放弃才关且没存；起止清空保存后那一条不印起止、库里年月一并清空，再填回又印出来；求职信侧栏照旧能存、有改动按 Esc 同样先问；点发送走到邮件确认框并发出（发信接口由脚本接住，没有真发）；375 宽时侧栏铺满 375、没有横向溢出、保存钮在屏内；整轮模型用量账本没有新增。相关测试 124 个文件 1339 条过、1 条红（申请步骤卡那条，就是排队里的 #289，与本批无关），类型检查零错，eslint 零错。<br>照实记的几处：脚本里两项对照报红是脚本自己的问题，人工看过没事（自定义分区的名称框里写的是原样大小写，简历上印成全大写；技能一节里加粗的组名在技能那个大框里，不是单独一格）；发送成功之后页面照老流程存了一次答案与用户档案（不是这一批加的），存进去的内容里没有侧栏改过的值；姓名与联系方式里「城市」一格装的是「Ottawa, ON」整串、「省份或国家」是空的（答题时所在城市就是这样存的），这一批没动；起止改了只改印出来的字，库里的起止年月不跟着变（清空才清），现在没有别处用到</td>
+<td>主会话 12-05 接手；<a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>Frank 12-05「你来测」：主会话照交给他的 10 步本地测试清单逐步走一遍，每步截图<br>结果（12-05，测试号 1678，脚本 <code>.claude/verify/cvside/frank10.mjs</code>，60 张截图在 <code>cvside/f1678/</code>）：10 步全过。① 点「修改」右侧出侧栏，网址不变；② 七节节名与先后同中间简历，55 个填了字的事实格、25 行文字都印在简历上，92 个框都有格名且在框上方；③ 要点框开头没有「- 」；④ 第一段工作的机构、起止改后保存，中间简历与库里是新值，匹配分卡仍是 100 分、改写前 76，状态仍是草稿；⑤ 再开是刚存的值，没改动时保存钮是灰的，取消直接关；⑥ 改一格后点取消、按 Esc、点叉、点侧栏外都先问，点「继续修改」字还在，放弃后库里不变；⑦ 起止清空后简历不印，填回后又印；⑧ 改过的机构只出现在这一岗的稿里，「我的简历」页的基础简历没有；⑨ 电脑中文格名无英文残留，375 中英文铺满、无溢出、保存钮在屏内；⑩ 职位描述四屏每条要点都悬挂对齐（见 #341）。老稿（测试号 1647）换一个新值手改保存、重开投递框仍是手改的值。类型检查零错，本批 8 个测试文件 45 条全过<br>花费：0.008 美元，是第 8 步头一次打开这个测试号的「我的简历」页触发的基础简历识别（11-15 的老功能，Haiku 两次），不是侧栏；侧栏保存不调模型<br>看图时记下、没动的两处：同一节里上一条的要点框与下一条的「职位或名称」之间没有分隔，要点框左边留了一段空白（375 上占宽度）</td>
+<td>Frank 12-05「你来测」；<code>.claude/verify/cvside/f1678/steps.md</code></td>
+<td>完成（12-05 主会话代测；Frank「提交并上线」，40635ff4e 16:32 上线）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="341-对照屏职位描述的要点有的折行对齐有的顶到最左边">341 对照屏职位描述的要点有的折行对齐、有的顶到最左边</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>对照屏右栏职位描述里，原文自带圆点的行（整理版的职责、硬性要求各条）折到第二行时顶到最左边；只有原文不带圆点、由页面补圆点的行才与圆点后面的字对齐，同一栏两种样子。根因：排行时只给补了圆点的行用「圆点与正文各一格并排」的样式，原文自带圆点的行当成普通一行原样输出（11-29 的 #246 只改到前一种）<br>提出：Frank 12-05 看对照屏截图</td>
+<td>Frank 12-05「这个格式应该像第一行一样统一」</td>
+<td>已改完（12-05，40635ff4e 上线）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>排行时，原文自带圆点的行去掉开头那个圆点、同样标成要点行，与补圆点的行走同一个样式（折行后与圆点后面的字对齐）；不带小标题的整段文字里自带圆点的行同此；要求的序号与高亮照旧</td>
+<td>Frank 12-05（同上）；<a href="../ui-ux/fluent-2/design-language/1-5-layout.html">Microsoft, Fluent 2, 1.5 Layout: Horizontal alignment</a>；本日记 #246（11-29）</td>
+<td>已完成（12-05，40635ff4e 上线；改在排行那一处 <code>jdRowsOf</code>，样式没动）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>先写测试：带小标题的职位描述里自带圆点的行排出来是要点行、正文不含开头的圆点；不带圆点的行照旧补圆点、小标题照旧；整段文字里不带圆点的行照旧不是要点行。先红后绿<br>结果（12-05）：新测试 2 条，改之前两条都红，改之后都过；连同找要求位置的测试共 10 条过；类型检查零错</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>测试号对照屏右栏：每一条要点折到第二行时，左边与第一行圆点后面的字对齐（量左边位置），带序号高亮的行同样<br>怎么验：电脑与 375、中英文截图，改前改后并排<br>结果（12-05，测试号 1678，截图在仓库外 <code>.claude/verify/cvside/jd341/</code>，改前的样子是同一个号的 <code>s1678/13-en-saved.png</code>）：电脑与 375、中英文四种屏，职位描述 12 条都是要点行，折行的 4 条第二行左边都不越过圆点、与第一行的字对齐，开头叠两个圆点的 0 条，序号高亮 2 处照旧。只验了这一个岗（整理版各条自带圆点的那种），整段文字的岗只有单测</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>1（与 #334 同一批提交）</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="333-12-05-之前存下的改写草稿再打开分数卡没有分数">333 12-05 之前存下的改写草稿再打开，分数卡没有分数</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>12-05 之前存下的改写草稿再打开，分数卡只有「匹配分」三个字和要求胶囊，没有分数。旧的分 12-05 随 #330 撤了，新的改写后总分只在改写那一步算一次存下，旧草稿没有经过这一步；简历、求职信、发送都照常。12-05 只读查库：非测试号带改写稿的草稿 100 份、31 人，其中 87 份是近 14 天动过的<br>提出：主会话 12-05 凌晨 #330 验收，用 12-04 的一份测试号旧草稿打开看到；Frank 12-05 问「什么问题」后定「补分」</td>
+<td>Frank 12-05「补分」；Frank 11-30（#249）「还是要写 匹配分的,不然没有分 用户怎么能付费呢」</td>
+<td>已完成（12-05 验收，结果见验收行）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>带改写稿的申请打开对照屏时，没存过改写后总分的，用 #330 同一套打分（改写稿与库里那封信，便宜的模型判三次，加程序查的九条）补算一次并存下，以后再打开只读存下的数。改写那一步与这里用同一处算法，不留第二套。同一份申请同时来两次请求只算一轮；改写稿读不出或没判成就不存，下次打开再补。用户看到的与新申请一样：分数卡先转圈，再出总分、涨幅与「改写前 N」。谁打开补谁，不成批跑；每份约 0.006 美元，基础简历没判过的再加约 0.006 美元</td>
+<td>Frank 12-05「补分」；Frank 12-02「不要打补丁的修法」；<a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>已完成（12-05 验收，结果见验收行）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>先写测试：没存过改写后总分时判三次、算出总分并存下；存过的直接给、不问模型；同一份同时来两次只判一轮；改写稿读不出、三次都没判成时给空、不存<br>怎么验：先红后绿，故意改坏能抓出来<br>结果（12-05）：先红（五条全红，函数还不存在）后绿；故意改坏三处（算完不存、同时来两次不共用、存过的不先读）各自变红</td>
+<td><a href="../programming/swebok/software-requirements/4-requirements-specification.html">SWEBOK, Requirements Specification: Test Driven Development (TDD)</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>测试号的三份 12-04 旧草稿（仓库工、软件开发、转行护理）打开对照屏：分数卡出改写后总分、涨幅与「改写前 N」；关掉再开两次分数不变，模型用量账本不再新增<br>怎么验：测试号真点，桌面与 375、中英文各截图，查用量账本；约 0.04 美元<br>结果（12-05）：三份 12-04 的旧草稿（测试号 1647 仓库工、1649 软件开发、1650 转行护理）第一次打开约半分钟出分数：63→81、66→72、50→75；各调便宜的模型 3 次（每份约 0.006 到 0.010 美元）；再开两次与切到中文分数不变，模型用量账本没有新增；桌面与 375、中英文都截了图</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>12-05 新流程存下的一份申请（测试号 1669）再打开，分数仍是 88、不调模型；全量测试除 #289 那两个文件外全绿<br>怎么验：测试号重开，查用量账本；跑全量测试<br>结果（12-05）：测试号 1669 重开仍是 88，账本没有新增；改写那一步改走同一处算法，另用新测试号从投递框真改写一次（仓库工）：63→89，与凌晨那一遍同分，再打开、切中文账本没有新增；全量 2396 条过、8 条红（#289 那两个文件）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+</tr>
+</tbody>
+</table>
+<h3 id="330-匹配分对不上直接打的分改写与求职信在分里看不见改成三块分">330 匹配分对不上直接打的分，改写与求职信在分里看不见：改成三块分</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>匹配分和直接读帖子、读简历打的分对不上（五份测试副本：仓库工 25 对约 75、做过护理的同样事实 38 / 63 / 100）；清单只取帖子的一部分、每条同等分量、同样的事实换排版分就不同；改写修掉的毛病与新写的求职信在分里看不见，用户看不到涨分<br>提出：Frank 12-04「结果就是 和 你直接改写 直接打分 保持一致」「我给他规范简历，规范求职信 不算涨分吗」，12-05「只有分上去了，用户才可能付费」「改写要人用户觉得明显涨分 用户才能付钱」「求职信应该算是很重要的一部分吧」</td>
+<td>排队里 #330 一行（12-04 夜脚本 t324x 用网站自己的判法重算）</td>
+<td>已核实（线下脚本 t324s、t324f、t324v、t324t、t324r，18 份）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>分数分三块：符合要求 50、简历规范 20、求职信 30，加起来是总分；改写前后各出一个总分与三块的分</td>
+<td>Frank 12-05「可以,就 50/20/30」；<a href="../economics-business/alis/look-for-work/3-2-1-cover-letters-open-the-door-to-an-interview.html">alis, 3.2.1: Cover Letter（get the employer’s attention by showing how your skills and accomplishments make you a good fit）</a></td>
+<td>已完成（12-05 凌晨验收，结果见验收行）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>符合要求：一次读完整份帖子与简历，逐条判语言、学历、经验（按日期算月数）、证书、工具、职责，每条判「有、部分、没写」并引简历原话；语言、学历、经验年限各只答一条（由输出格式卡死，不会拆成两条，也不会把别的东西归进来），证书、工具、职责各列各的；帖子列的经验类型与专长方向算职责。硬条件（语言、学历、经验、证书）与工具职责合成一个分：工具与职责每条值 10 分、合计最多 40 分，其余归硬条件（帖子只列一条职责时这一条不再值 40 分）。福利、工作条件、性格词、入职才查的记录、人人都有的软件不算；帖子写「有更好」「可培训」的只在简历有时才算；学历按高低顺序判，高的盖过低的，帖子点了专业才看专业；证书只要简历里写了这个名字就算有；职责换个说法也算。判三次合成一个（分取中间值），输出用带格式约束的方式取、被截断或读不出来就重取（最多三次）；只在原简历上判一次并存下来，改写不重判</td>
+<td>Frank 12-04「结果就是 和 你直接改写 直接打分 保持一致」；<a href="../economics-business/job-bank/job-search/1-9-2-write-a-good-resume.html">Job Bank, 1.9.2: Tailor your resume to suit the position you are applying for</a>；<a href="../economics-business/alis/look-for-work/3-2-1-cover-letters-open-the-door-to-an-interview.html">alis, 3.2.1: Tailor Each Cover Letter（Study the job posting to see how many of your skills match what this job needs）</a></td>
+<td>已完成（12-05 凌晨验收，结果见验收行）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>缺的东西在改写之前一次问完：传了简历先判一次符合要求（便宜的模型），没对上的硬条件（语言、学历、经验、证书）排最前，再是没对上的工具、简历没写的职责，一份申请最多 6 题，另加程序查出的缺项（某段工作缺职位名、缺雇主）；题目放进现有的投递前答题框，一屏一题；题目只来自这一次判定与程序检查，不为出题另调模型。用户答的由程序并进这一次判定，不调模型：每道题对着一条要求，答「有」并写了一句说明的，那一条改成「有」、说明原话当证据并交给改写；答「没有」的不动；只答「有」不写说明的不收（改写要有原话才能印）。然后改写一次。发送前「证书有没有出处」那道检查要把答题里补的也算出处。改写完不再调模型，对照屏上三处会再调模型的入口都撤，只留本人手动改字：① 底栏「补充经历」钮连同右侧栏、按住说话与它的接口（11-30 起只藏了入口）；② 「补充真实经历」答题框（保存后把简历与求职信各重写一次）；③ 点没对上的要求出的修复建议（接受后重写那一步）</td>
+<td>Frank 12-05「用户不需要知道总发怎么来的，用户填信息改写之前就应该补充完整，后期再加，我不得花模💶吗 这个不应该事一锤子买卖没」「如果一直补充经历那就没玩了」（原话照录，意思是：总分怎么来的不用给用户看；缺的改写前补完；改写只做一次）；撤掉改写后的「补充经历」重写：Frank 12-05 下午看过脚本结果后「可以，撤掉」；修复建议一并撤：Frank 12-05 下午「撤掉」</td>
+<td>已完成（12-05 凌晨验收，结果见验收行）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>简历规范九条，过几条得几成：程序查五条（日期写法统一；没有整行全大写的正文、逗号前后空格正常；同一句没印两遍；文件里没有混着信或模板字；没有出生日期、国籍、性别这类个人信息），模型判四条（每段工作有职位名、雇主、日期，自己接的活如看孩子、自由职业不要求雇主；已结束的工作用过去时；与这个岗位最对口的一节排在不相关的工作前面；没有看得出的拼写语法错），模型判的三次里过两次才算过</td>
+<td><a href="../economics-business/alis/look-for-work/3-9-11-resume-checklists.html">alis, 3.9.11: Work History or Experience（List job titles, employer names, dates of employment）</a>；<a href="../economics-business/job-bank/job-search/1-9-2-write-a-good-resume.html">Job Bank, 1.9.2: Proofread your resume numerous times（no spelling or grammar mistakes）</a>；<a href="../economics-business/job-bank/job-search/1-9-2-write-a-good-resume.html">Job Bank, 1.9.2: Don't include unnecessary personal information</a>；<a href="../economics-business/alis/look-for-work/3-9-1-how-to-write-a-great-resume.html">alis, 3.9.1: Proofread（a typo or inconsistent formatting）</a>；<a href="../economics-business/job-bank/job-search/1-9-2-write-a-good-resume.html">Job Bank, 1.9.2: Tailor your resume to suit the position you are applying for</a></td>
+<td>已完成（12-05 凌晨验收，结果见验收行）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>求职信按点计，满 5 点：点了这个岗位与这家公司 1 点，三到五段、没有清单 1 点，120 到 320 词 1 点，具体讲了与这个岗位最接近的经历 2 点（模型判，三过二；转行的人讲手上最接近的那段经历算过，写给别的岗位或别家公司的信不算）；出现简历与帖子里都没有的数字倒扣 2 点。站上默认模板那两句话得 1 点；没有信得 0</td>
+<td>Frank 12-05「加重」「不够,再加重」；<a href="../economics-business/alis/look-for-work/3-2-1-cover-letters-open-the-door-to-an-interview.html">alis, 3.2.1: Job Reference Number and Position Name、One Page at Most、Short Paragraphs、Don’t Simply Repeat Your Resumé</a>；<a href="../economics-business/alis/look-for-work/3-2-2-cover-letter-outline.html">alis, 3.2.2: Reply to a Job Posting（Explain how your skills and experience match those described in the posting）</a></td>
+<td>已完成（12-05 凌晨验收，结果见验收行）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>分数卡只出总分一个数：改写后的总分、涨幅、「改写前 N」，形态与现在一样；三块各多少、没过的检查项不给用户看（留在后台与运维页）。对照屏的序号改从这份要求清单来</td>
+<td>Frank 12-05「用户不需要知道总发怎么来的，用户填信息改写之前就应该补充完整，后期再加，我不得花模💶吗 这个不应该事一锤子买卖没」「如果一直补充经历那就没玩了」（原话照录，意思是：总分怎么来的不用给用户看；缺的改写前补完；改写只做一次）</td>
+<td>已完成（12-05 凌晨验收，结果见验收行）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>旧的匹配分撤干净：只取帖子一部分的要求清单、逐条同等分量的算法、改写后另判一次的那几处，连同只测它们的测试一并删掉，全站只留这一套分</td>
+<td>Frank 12-02「不要打补丁的修法」</td>
+<td>已完成（12-05 凌晨验收，结果见验收行）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>对照屏右栏按字面找要求的那一步，短名只认整词：要求名的最后一个词不足 5 个字母时，只认整词或多一个复数 s（与按词根找那一步是同一条规矩），不再往后补三个字母。起因：12-05 凌晨验收，软件开发那份的要求清单里有「R」（R 语言），① 号标到了帖子第一句「The role involves…」上（R 被补成了 role）；新的要求清单把帖子勾选的每样工具都列进来，单字母和两三个字母的名字比旧清单多</td>
+<td>Frank 11-29「所有序号 内容 要完全对应 不要漏内容」；Frank 11-27 总表 #52（「LAN」标到了「Language of work」上，短名只认整词）；<a href="../programming/swebok/software-requirements/3-requirements-analysis.html">SWEBOK, Requirements Analysis: Internally Consistent</a></td>
+<td>已完成（12-05 凌晨验收，结果见验收行）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>对照屏右栏找要求位置时，名字长的要求先占位：同一行里两条要求的写法互相包含（一条是另一条的前半句，或一条是另一条里的一个词）时，长的那条先标，短的那条用它的下一处，没有下一处就照旧列到末尾那一节。起因：12-05 凌晨验收，软件开发那份的要求清单里同时有「Write, modify, integrate and test software code」与带着后半句「for e-commerce and other Internet applications」的那一条，还有「Development」与「Development of computer applications」；原先按清单先后找，短的先把位置占了，长的那两条在帖子里没有自己的序号（分数卡上是 22、23 号，帖子里那两句标的是 1 号与 10 号）</td>
+<td>Frank 11-29「所有序号 内容 要完全对应 不要漏内容」；<a href="../programming/swebok/software-requirements/3-requirements-analysis.html">SWEBOK, Requirements Analysis: Internally Consistent</a></td>
+<td>已完成（12-05 凌晨验收，结果见验收行）</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>13</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>18 份（五份测试副本、13 份真人简历的副本）用上线后的代码各算一次：总分与线下脚本定稿那一遍相差不超过 3 分；主会话直接判过的 13 份，符合要求与直接判的相差不超过 7 分<br>怎么验：脚本拿同一批输入调上线的函数，逐份对表<br>结果（12-05 凌晨）：前半做了：18 份拿站上代码的函数线下算，总分与定稿那一遍全部一致，最大差 0。后半没重比：「与主会话直接判的相差不超过 7 分」是在线下脚本较早那一版核的，定稿那一版没有再比</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>关闭（Frank 12-07「按默认定」：写的是 #371 换成一次调用之前的做法，不照原样补跑）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>五份测试副本各从投递框传简历真改写一次：改写前答题框里问到了该问的缺项（缺证书的问证书、缺职位名的问职位名），分数卡上改写后总分比改写前至少高 20 分，卡上只有总分一个数<br>怎么验：新测试号真点，桌面与 375 每步截图<br>结果（12-05 凌晨）：五份里真跑了三份（1647、1649、1650），另有一份真人简历的副本跑了两遍。答题框问到了该问的：缺证书的问了证书，有一段工作缺职位名与雇主的那份问到了这一题，软件开发那份问的六样技能与线下那一遍相同。改写后比改写前高 24 到 43 分（49→88、49→78、50→93、63→89、66→90）。卡上只有总分、涨幅与「改写前 N」。没做的：1648、1651 两份没跑</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>关闭（Frank 12-07「按默认定」：写的是 #371 换成一次调用之前的做法，不照原样补跑）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>同一份申请把对照屏关掉再打开三次，分数一分不变；整个申请从传简历到出分数，贵的那个模型只调一次改写（简历与求职信），之后手动改字、再打开都不调模型<br>怎么验：测试号真点，查模型用量账本里这一份申请的调用条数<br>结果（12-05 凌晨）：同一份申请开三次都是 88 分；五份申请每份贵的模型只调两次（简历一次、求职信一次）；手改简历与求职信、再打开、切到中文，模型用量账本都没有新增</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>答题时补一张证书，改写后的总分比不补时高、只有那一条要求变；答一句空话，分不变<br>怎么验：两个测试号同一份简历同一个岗，一个补一个不补，截图对比<br>结果（12-05 凌晨）：同一份简历同一个岗两个测试号：补了证书的改写后 88，不补的 78，改写前都是 49。「只改那一条」「空话不并入」由第 5 条的测试管，没有另在屏上比</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>先写测试：模型回了坏格式时自动重取、用户看不到报错；答「有」并写了说明的只改那一条要求、别的一条不动；只答「有」不写说明的不并入；答「没有」的分不变<br>怎么验：先红后绿，故意改坏能抓出来<br>结果（12-05 凌晨）：先红后绿：坏回包、截断、连不上各重取，三次都坏给空并留痕；答「有」带说明只改那一条，只答「有」、空白说明、答「没有」都不动</td>
+<td><a href="../programming/swebok/software-requirements/4-requirements-specification.html">SWEBOK, Requirements Specification: Test Driven Development (TDD)</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>全量测试全绿；代码里搜不到旧匹配分的残留调用；库里一份旧申请打开分数卡照常显示<br>怎么验：跑全量测试；搜代码；测试号打开旧申请截图<br>结果（12-05 凌晨）：全量 2391 条过、8 条红，红的都在付费概率页（7 条）与申请步骤卡（1 条）两个测试文件里，就是排队里的 #289，这两个文件和它们测的代码本批没动；代码里搜不到旧匹配分的调用；旧申请两份（测试号）：已发出的照常显示「已投递」；12-04 的旧草稿分数卡出标题与要求胶囊，不出分数（旧分已撤，这份没存过新分，照 #249「取不到就不出数」），记成排队里的 #333</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>先写测试：「R」不标到「The role involves」上，标到并列清单里单独的「R」上；「LAN」照旧标「LANs」；「data model」照旧标「data models」<br>怎么验：先红后绿；改完重开五个验收号的对照屏逐屏核序号（只重开，不重跑改写）<br>结果（12-05 凌晨）：先红后绿（故意改回去第一条红）；五个验收号重开对照屏：「R」的序号标在并列清单里单独的那个「R」上，模型用量账本没有新增</td>
+<td><a href="../programming/swebok/software-requirements/4-requirements-specification.html">SWEBOK, Requirements Specification: Test Driven Development (TDD)</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>先写测试：一条要求是另一条的前半句时，那一行标的是长的那条的序号；「Development of computer applications, Development」这样并列时两条各标各的<br>怎么验：先红后绿；改完重开五个验收号的对照屏，分数卡上每个序号在帖子里都找得到同号的一处（只重开，不重跑改写）<br>结果（12-05 凌晨）：先红后绿（故意改回按清单先后找，两条都红）；五个验收号重开对照屏：分数卡上每个序号在帖子里都找得到同号的一处，模型用量账本没有新增。简历没写、帖子里也没有原话的要求（如换了说法的经验一条）照旧列在帖子末尾那一节，记成排队里的 #332</td>
+<td><a href="../programming/swebok/software-requirements/4-requirements-specification.html">SWEBOK, Requirements Specification: Test Driven Development (TDD)</a></td>
+<td>完成</td>
+</tr>
+</tbody>
+</table>
+<p>线下脚本结果（18 份，12-05 定稿那一遍）：改写前按站上默认模板信算，改写后总分涨 24 到 31 分、平均 26.4 分；带格式约束后 54 次打分回答全部读得出来，同一份判三遍之间平均差 2.1 分、18 份里 16 份在 5 分以内、最多差 10 分（帖子只有五条要求时一条就是 10 分）；补事实重判四份各三遍全部只改了该改的那一条；写给别家的信这一块得 0。和主会话直接读着打的分比：18 份里 15 份在 5 分以内，差得最多的一份高了 21 分（帖子列的「经验类型」原先有时算硬条件，现在一律算职责）。代价：符合要求只占一半。改写后仍没过的检查都是原件里的事实（某段工作没写职位名、雇主只写了行业、职位名本身拼错、地名拼错），分数卡要把这几条告诉用户。这一块取代 #310 的「改写前后同一套判定」；与 #324 同批上线。</p>
+<h3 id="325-求职信逐条列雇主要求信的质量绑在帖子写得认不认真上最对口的经历讲不深">325 求职信逐条列雇主要求，信的质量绑在帖子写得认不认真上，最对口的经历讲不深</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>求职信逐条列雇主要求这种形，信的质量绑在帖子写得认不认真上：Job Bank 的帖子里技术要求是雇主在选项里勾的，投递 2793 那个岗勾了 Android、iOS、Jira、R、机器学习、JavaScript、React、TypeScript 八项，帖子里写了干什么活的那几句（写和测试互联网应用的代码、维护现有程序、写文档）反而没进清单；每条要求只配一句，本人最对口的经历讲不深。要改成：按这个岗的要求与本人的信息，只挑两三件最对口的事往深了写（两三段），不再逐条列；对照屏的序号对应跟着改，是新形态，先出方案表与效果图。有多少帖子是勾选出来的没量过<br>提出：Frank 12-04「逐条列确实 有些雇主也是瞎写的」「根据这个职位要求，根据用户信息 往神乐些呢」（主会话读作「往深了写些」，Frank 同日确认「是这个意思」）；推翻 Frank 11-28「求职信要不就一项一项列雇主要求」与 12-04 上午「保留逐条列的形」；同日对比测试见 #324 ⑦；知识库来源 alis 3.2.2 Cover Letter Outline: Middle Paragraphs「Focus on highlights and leave the facts for your resumé」<br>12-04 主会话摸底：逐条列这个形牵着约 30 个函数、14 个源文件、对照屏 4 处、约 20 个测试文件（其中分数卡只数信里的行、补充经历只会往清单里加行、「整理格式」钮只整理清单）。方案表 12-04 在对话里交 Frank，Frank 同日「可以，开工」。界面组件不新增，对照屏还是三栏，不出效果图，验收时交改前改后截图。第 11 批里专为清单做的两小块（年限行只写一句、清单行的大小写）到这一批被换掉。库里带清单的旧稿照常显示和发送，不回头改<br>12-04 下午 Frank「我觉得改写求职信 是不是也要先 写脚本 测试一下」：子会话交回的代码没提交，主会话先写脚本在线下试（不调写信的模型），拿五份测试副本看程序给每份挑了哪几段经历。结果程序挑法不行：按「匹配引的原话落在哪一段经历里」数，五份里匹配引的 30 句有 23 句落不进任何一段（引的多半是技能栏、摘要、学历，或「职位名加起止日期」那一行）。做过三段景观设计的人投景观规划、在护理院做过护理员的人投护理员，两份都一段没挑中，交给模型的只剩一个学位或一张高中文凭；另一份只挑中读乱的那一段。同一份材料改让 Haiku 读帖子和各段经历来挑（五份合计 0.0016 美元），五份都挑中了对口的工作，每段带一句对得上帖子哪一条的理由。结论：下面「由程序挑」那一行要改成由模型挑，开头段写哪一段也用同一份结果（现在开头与中间段是两套挑法，同一段工作会被写两遍）；改之前等 Frank 点头。写信那一步的线下试验（约 0.03 美元一封）等当天模型花费的线过了零点再跑<br>12-04 下午 Frank「不是用脚本 测全不行吗」「肯定要 用脚本测全啊」：主会话只测了挑经历这一环就让子会话改代码，顺序错了，已叫子会话停手。改成一个脚本测整条链（Haiku 挑经历、Sonnet 按新的段落规矩写信、程序检查，不走网站、不改线上代码），五份测试副本各写一封，合计 0.078 美元：五封都是段落、没有清单行、挑中的经历都写到了、没有简历里找不到的数字；长度 146 到 252 个词。与主会话直接写的那一封（只写了测试号 1649 一份）对照，差三处：一、开头被定成「挑中的第一段工作」，1649 开头写了 2012 年的旧工作，直接写的开头是现在在做的项目；二、每段只是把经历复述一遍，没有接到帖子要的事上（直接写的会点出帖子的技术栈、帖子要的机器学习）；三、五封里两封是五段（规矩是三到四段）、三封有超过三句的段，学历单独成了一句话的段。对比文件在本机，已发 Frank。<br>12-04 下午 Frank「可以，按这三处调提示词」「这部分 很重要，不需要等 直接 测 清楚」：只在脚本里调，又跑了三轮（每轮五封，约 0.085 美元；当天脚本合计约 0.34 美元，全站当天约 2.24 美元，Frank 同意超线）。第二轮按三处调：开头写最对口的那一段（可以是项目）、每个中间段第一句从雇主那头说起、全信三到四段且学历不单独成段，另把「相关经验几年」接上。第三轮再调：挑经历那一次调用同时给出「帖子要的学历或证书」（五份都给对了：景观那份给了硕士而不是本科，两份护理员给了护理员证书与急救证书），中间段只深写前两件、第三件至多一句。第四轮收紧「接到帖子上的那一句只许用帖子的话」，结果变得刻板、同一句雇主介绍说两遍，不如第三轮。主会话的判断：第三轮最接近直接写的那一栏；还差的是接帖子的那一句偶尔替帖子多说了它没写的事、只有一段工作的人中间段挤成七句、「6 years of related experience」这句发硬、帖子要的东西只在别的条目里有时（如机器学习对上人工智能证书）不会去接。脚本没覆盖的：网站写完信之后程序删句去重那一道（可能把接帖子的那一句当成无出处删掉）、答题里的话。四栏对比已发 Frank，等他看过定用哪一轮；代码在他点头前不动<br>12-04 下午三点前后 Frank「第三轮不是还有问题吗」「简历也同时测呢」：第三轮剩下的四处先在脚本里修，不带着问题搬进代码；又跑了三轮（第五轮 0.088、第六轮 0.059、第七轮 0.180 美元）。第五轮：挑经历那一次调用再给两样，「这类工作叫什么」和「帖子列了、挑中的几段都没体现、别的条目里有的一样」；开头写哪一段改由程序定（挑中的几段里现在在做的，没有就取最近的），因为模型给的先后两次调用不一样。结果：「这类工作叫什么」五份里错了一份（大数据与 Java 的几段工作被叫成企业网站开发），写错等于替本人说假话，所以年限那句仍写「N years of related experience」，这一处不改；别的条目里有的那一样写进去了（测试号 1649 的信写到了帖子要的那张证书与做报表的那一段）；超过四句的段还有三封，模型不照「一段至多四句」做。第六轮：程序数句子，超了的把信连同「第几段、几句」退回重写一次（网站现有的硬检查就是这样重试的），三封退回后都过。逐句对帖子时又查到：两封护理员的信，中间段「从雇主那头说起」的那一句写的是帖子没有的话（居民需要有尊严的照护之类）。那个帖子一条职责都没列，只有学历、证书、体检这几栏，模型没东西可接就写了行业套话。第七轮：程序看帖子有没有职责这一栏，没有的就告诉模型「帖子没列职责，不写这份工作要做什么、雇主或居民需要什么，中间段直接从经历写起」；检查与退回并进同一次运行；五封重新整套写一遍。结果五封全部三到四段、每段至多四句、没有清单行、没有简历里找不到的数字、挑中的前两段都写到，两封护理员的信不再有帖子没写的话。第七轮顺带查出两处要带进代码的：一、退回重写那一次用了 853 个输出 token，网站写信的上限是 800，照搬会把信截掉半句（脚本里第一次就是这样截断的，放到 1600 后正常），上限要提高，并且信没有落款就算没写成；二、数句子不能见到「Ltd.」后面的空格就断句。还剩两处小的，要不要再修由 Frank 定：一、测试号 1651 只有一段工作，证书那句单独成了一句话的段；二、挑中的第三段有时整段不写（规矩写的是至多一句或不写）。脚本仍没覆盖：网站写完信之后程序删句去重那一道、答题里的话，这两样只能到网站上整套真改写时验。七栏对比（含主会话直接写的一栏）已发 Frank，等他说过了才把这些搬进代码：挑经历那一次调用多给学历证书与别的条目里有的一样、开头由程序定、帖子没列职责的那一行、超长段退回一次、提示词的逐字改动。当天脚本直接调模型合计约 0.74 美元（信七轮与挑经历约 0.67，简历约 0.07），加上全站账本当天约 2.64 美元</td>
+<td></td>
+<td>由 #324 取代（12-05 凌晨）：信的写法整套换成 #324 那一份，清单与「整理格式」钮已撤；下面的验收行没有照原样跑，要不要关掉等 Frank 定</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>信改成段落：开头、中间一到两段、请求面试的结尾，不再有「Your posting asks for:」清单；全信不超过一页，段落短。改写的信和基础简历的信用同一份规矩，一起改。结尾只写请求面试，不写「我会再联系」（那是替用户许诺，主会话的取舍）</td>
+<td><a href="../economics-business/alis/look-for-work/3-2-2-cover-letter-outline.html">alis, 3.2.2 Cover Letter Outline: Middle Paragraphs、Last Paragraph</a>；<a href="../economics-business/alis/look-for-work/3-2-1-cover-letters-open-the-door-to-an-interview.html">alis, 3.2.1 Cover Letters Open the Door to an Interview: One Page at Most、Short Paragraphs</a></td>
+<td>关闭（由 #324 取代；Frank 12-07「按默认定」）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>中间段写哪几件事由模型挑（12-04 下午改；原先写的是由程序按匹配引句数挑，线下试验五份里两份一段没挑中，见问题行）：一次 Haiku 调用读帖子与草稿里各段工作、项目、志愿经历，给出最对口的一到三段、最对口的在前，每段带一句对上帖子哪一条；没有一段对口时（转行、在读）给最对口的一项学历或证书。每份投递只挑一次并存下来；开头段写哪一段工作也取这一份结果，不再另有一套挑法。程序核挑中的每一段确实在草稿里、至多三段。每次改写多约 0.0003 美元。按匹配引句数挑的旧做法撤干净</td>
+<td>Frank 12-04「可以，改成模型挑」；<a href="../economics-business/alis/look-for-work/3-2-1-cover-letters-open-the-door-to-an-interview.html">alis, 3.2.1: Tailor Each Cover Letter</a>；<a href="../economics-business/alis/look-for-work/3-2-2-cover-letter-outline.html">alis, 3.2.2: Reply to a Job Posting</a></td>
+<td>关闭（由 #324 取代；Frank 12-07「按默认定」）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>每件事写两三句：做了什么、怎么做的、简历里现成的数字；只用简历与答题里的事实，不替人写心得和议论；以 I 开头的句子只占少数；简历写得薄，信就短，不硬撑</td>
+<td><a href="../economics-business/alis/look-for-work/3-2-2-cover-letter-outline.html">alis, 3.2.2: Middle Paragraphs</a>；<a href="../economics-business/alis/look-for-work/3-2-1-cover-letters-open-the-door-to-an-interview.html">alis, 3.2.1: Don’t Simply Repeat Your Resumé、Few Sentences Starting with “I”</a>；<a href="../economics-business/job-bank/job-search/1-9-2-write-a-good-resume.html">Job Bank, 1.9.2 Write a good resume: Be honest</a></td>
+<td>关闭（由 #324 取代；Frank 12-07「按默认定」）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>年限、学历、证书不再各占一行：合计年数由程序算好（#252 的口径），写进开头一句；学历与证书只在帖子要求时写一句</td>
+<td><a href="../economics-business/alis/look-for-work/3-2-1-cover-letters-open-the-door-to-an-interview.html">alis, 3.2.1: Don’t Simply Repeat Your Resumé</a></td>
+<td>关闭（由 #324 取代；Frank 12-07「按默认定」）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>重写的条件改掉：不再要求「每条要求都点到名」，改成「挑中的每件事都写到了、没有无出处的句子」；重写次数上限不变</td>
+<td>Frank 12-04「逐条列确实 有些雇主也是瞎写的」；<a href="../economics-business/job-bank/job-search/1-9-2-write-a-good-resume.html">Job Bank, 1.9.2: Be honest</a></td>
+<td>关闭（由 #324 取代；Frank 12-07「按默认定」）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>对照屏信这一栏的序号标在句子上（用现成的句子高亮与序号）；信没讲到的要求，信这一栏不标，简历那一栏照旧逐条标</td>
+<td>Frank 12-04「往深了写」，改掉 11-29「两边完全对应」里信的那一半；<a href="../economics-business/alis/look-for-work/3-2-2-cover-letter-outline.html">alis, 3.2.2: Middle Paragraphs</a></td>
+<td>关闭（由 #324 取代；Frank 12-07「按默认定」）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>撤掉对照屏的「整理格式」钮（没有清单可整理）</td>
+<td>Frank 12-04 定的形；Frank 12-02「不要打补丁的修法」</td>
+<td>关闭（由 #324 取代；Frank 12-07「按默认定」）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>用户补充的一句话的落点改成讲那段经历的段落（原先只会往清单里加行）；放不进时右上提示，不丢用户的话。「补充经历」入口照旧关着（Frank 11-30 #241「补充经历 先去掉」），这一批不重开，只把落点改对</td>
+<td>Frank 11-28「用户补充的放对位置」；<a href="../economics-business/alis/look-for-work/3-2-2-cover-letter-outline.html">alis, 3.2.2: Middle Paragraphs</a></td>
+<td>关闭（由 #324 取代；Frank 12-07「按默认定」）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>旧做法撤干净，不留第二来源：清单的生成、排序、合并、补行、认行等函数与只测它们的测试一并删掉</td>
+<td>Frank 12-02「不要打补丁的修法」</td>
+<td>关闭（由 #324 取代；Frank 12-07「按默认定」）</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>15</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>交给写信模型的材料里带着挑出的一到三段经历（挑的那一次调用回了草稿里没有的段、超过三段、或有工作经历却只回学历的，程序接得住，不会原样交下去），提示词写的是段落的规矩、没有清单的规矩；写出的信漏了一件挑中的事会被打回重写，没点名某条要求不会；信里出现清单行会被打回<br>怎么验：先写测试，先红后绿，故意改坏能抓出来</td>
+<td><a href="../programming/swebok/software-requirements/4-requirements-specification.html">SWEBOK, Requirements Specification: Test Driven Development (TDD)</a></td>
+<td>关闭（由 #324 取代；Frank 12-07「按默认定」）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>11-20 起真人的改写稿取 30 份，各让模型挑一遍「写哪几段经历」：每份挑出一到三段，挑中的每一段都确实在草稿里；草稿里有工作、项目或志愿经历却只挑了学历或证书的，逐份看原因<br>怎么验：连正式库只读，每份一次 Haiku（合计约 0.01 美元）；报份数与各档的数。12-04 下午已先在五份测试副本上试过（五份都挑中对口的工作，合计 0.0016 美元）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>关闭（由 #324 取代；Frank 12-07「按默认定」）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>有十年对口工作的人用投递 2793 那份简历的副本投同一个岗：信是三到四段、没有清单行、不超过一页；中间段写的是对口的工作经历并带简历里现成的数字，不是个人知识库；年限只出现一次；每一句都能在简历或答题里找到出处；对照屏信里每个序号点开对得上帖子那一条<br>怎么验：测试副本从投递框真改写一次，桌面与 375 截图，与第 11 批那封信并排</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>关闭（由 #324 取代；Frank 12-07「按默认定」）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>仓库工、景观规划、转行拿护理证书、原件全大写的护理员四份简历各投原来的岗：每封信三到四段、没有清单行；转行那份中间段写最近的证书或课程；简历薄的那份信比别的短，没有凑出来的句子；讲公司的话只在公司有简介时出现<br>怎么验：四份测试副本从投递框各真改写一次，桌面与 375 截图</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>关闭（由 #324 取代；Frank 12-07「按默认定」）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>用户选「发送基础简历」、岗位要求附求职信：生成的信同样是段落、没有清单行<br>怎么验：测试号真点一次，截图</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>关闭（由 #324 取代；Frank 12-07「按默认定」）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>对照屏上没有「整理格式」钮；对照屏上现在点得到的每个修、改按钮真点一遍都能完成；补一句话的落点（入口关着，用户点不到）用测试验：补的那一句进了讲那段经历的段落，放不进时给出提示、输入的话还在<br>怎么验：测试号逐个真点，每步截图；落点先写测试，先红后绿</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>关闭（由 #324 取代；Frank 12-07「按默认定」）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>全量测试全绿，代码里搜不到清单标记的残留调用；库里一份带清单的旧稿打开对照屏照常显示、能走到发送<br>怎么验：跑全量测试；搜代码；测试号打开一份旧稿截图</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>关闭（由 #324 取代；Frank 12-07「按默认定」）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="310-改写后匹配分反而掉了改写前后用的是两套判法">310 改写后匹配分反而掉了：改写前后用的是两套判法</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>改写后匹配分反而掉了：user 11 投 BetterPro 的 software developer（职位 109418207，投递 2793），改写前 67、改写后 61。「改写前」按基础简历的匹配档位算，「改写后」凡信里有一行回应的，改按核对逐行判的档位算，两种判法宽严不同，所以改写只会往下掉、不会往上涨<br>提出：Frank 12-03 截图「这个分怎么低了」「先记录日志」「先不要开发」；主会话只读查库：9 组里 Android、iOS、Jira 三组信里那行被判对不上（Android、iOS 那行写的是网页项目，Jira 那行写的是等保评估，都和要求不沾，像是硬凑出来的行）；Machine Learning 那行被判「部分」得半分；用 67 与 61 反推，基础简历那组应是满分，改写后少的正是这半分（推算，基础简历的逐条档位没取出来核）；存下的要求表里 JavaScript 一行对到 React.js 那句、React.js 一行对到 TypeScript 那句，信里编号与要求是否错位还没查。与 #208（同一简历同一岗分数不一样）相关，原因不同<br>12-04 第 11 批上线后线上实测（测试号 1658，同一份简历同一个岗）：改写前 67、改写后 67，没涨。Frank 12-04「同时打分逻辑也要改吧」「可以，开工」：信改成段落后（#325）分数卡不能再数信里的行，这一条并进同一批一次改对</td>
+<td></td>
+<td>由 #330 取代（12-05 凌晨）：改写前后的分换成 #330 那一套；下面的验收行没有照原样跑，要不要关掉等 Frank 定</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>改写前后的得分用同一套判法：改写后的得分 = 基础简历的匹配并上改写稿简历的匹配（改写只换说法、不删事实，取两者里对上的），再并上本人在答题里答过的；年限照旧由程序算。不再按核对逐行判的档位算，不再数信里的行，信里写到的也不再抬档。分数卡与服务端取同一份数。不加模型调用（改写稿那一次匹配现在就在跑）。<br>12-04 子会话读代码后的更正：这一行原先写「拿改写稿（简历加信）再走一遍匹配」，与下面验收「信里写不写不影响得分」打架。主会话定信不进匹配：信是模型写的转述，事实只许出自简历与答题，这两头都已算进去；拿信当依据会让「原词在简历里才算」（11-28）失效。推翻 Frank 11-30 #249「只算 cover letter 和职位描述比」（Frank 12-04「同时打分逻辑也要改吧」）</td>
+<td>Frank 12-03「这个分怎么低了」；Frank 12-04「同时打分逻辑也要改吧」；<a href="../programming/swebok/software-requirements/3-requirements-analysis.html">SWEBOK, Requirements Analysis: Internally Consistent</a></td>
+<td>关闭（由 #330 取代；Frank 12-07「按默认定」）</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>2</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>同一份简历同一个岗：改写稿里的事实与原简历相同时，改写后得分不低于改写前；用户在答题里补了一条对得上要求的内容时，改写后得分高于改写前；信里写不写某条要求不影响得分<br>怎么验：先写测试，先红后绿，故意改坏能抓出来</td>
+<td><a href="../programming/swebok/software-requirements/4-requirements-specification.html">SWEBOK, Requirements Specification: Test Driven Development (TDD)</a></td>
+<td>关闭（由 #330 取代；Frank 12-07「按默认定」）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>近两周真人的改写稿取 20 份，按新判法重算改写后得分：没有一份低于改写前<br>怎么验：连正式库只读重算（每份一次 Haiku，合计约 0.04 美元），报高于、等于、低于各几份</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>关闭（由 #330 取代；Frank 12-07「按默认定」）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>用投递 2793 那份简历的副本投同一个岗，分数卡上改写后得分不低于改写前（改写前 67）<br>怎么验：与 #325 第 3 条同一次真改写，截图</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>关闭（由 #330 取代；Frank 12-07「按默认定」）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="清排队时关闭的">清排队时关闭的</h3>
+<p>Frank 12-05 夜「不是最近刚上线的工作，这些问题不是解决了吗」「清一遍」「昨天或者今天刚上线的」：主会话把排队里的 69 条问题对着 12-04、12-05 上线的各批、现在的代码和线上库（只读）核了一遍，28 条关闭或并到别的编号，连同它们的功能、验收标准从排队移到这里；剩下 41 条留在排队里。关闭的理由写在各条「问题」一行的状态里：写「没有重放」「没核实」的，是只核了做法已经换掉、没有拿当时的原例再跑一遍。功能与验收标准的行都没有做、没有验。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>部分</th>
+<th>内容</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>326</td>
+<td>问题</td>
+<td>读简历把原件「Skills」下的一整行丢了：仓库工那份原件技能下有 5 行，读出来只有 4 行，少的是「可全职排班」那一行；改写稿跟着少一行。#254 上线后改写这一步不再删技能，但读简历读漏的它补不回来；提出：主会话 12-04 第 11 批第四次整套重跑时拿改写稿对原件 PDF 看到的（此前只对了读取结果）。只读查库：同一份原件的 5 份测试副本（12-04 读，读取版本 11）都少这一行，目录树里那一行还在；这位用户 11 月读的那份（版本 9）带着它。读代码：通读由模型读，程序的补回只补「模型读到了一行里的几项、漏了同一行另几项」的那种（#286 照 Resume Matcher 的做法），整行没读到的不补。量不出真人里有多少：库里按现在的读法（版本 10、11）读的真人简历只有 11 份，粗比没有少行的；其余 70 多份是旧读法，重读要花模型钱。可能的修法（没定）：目录树里技能节的行，读取结果里哪一格都找不到的，整行补进技能；要先重放看会不会把折行的半句、页眉带进去<br>清排队之前的状态：只记了问题，功能未写；等 Frank 定排不排</td>
+<td>随 #324 关闭（12-05 上线，c94a4b15a）：改写改读原件全文，不再经过读取表，读取时丢的那一行不再带进改写稿（提示词写明不是职责的行照留）；读取表本身读丢、读错的留在 #328</td>
+</tr>
+<tr>
+<td>316</td>
+<td>问题</td>
+<td>原件里单独成节的经历说明（「Relevant production experience」下三条，各说一类生产规模与年数）被读成三段工作：没有起止时间，单位一格填的是规模描述；成稿里在真实的那一段工作后面多出三段不带日期的「工作」（投递 2778，没发出）；提出：主会话 12-03 核当天三份真人改写稿时看到（Frank「改写质量怎么样」）<br>清排队之前的状态：12-03 新记，没排</td>
+<td>随 #324 关闭（12-05 上线，c94a4b15a）：改写改读原件全文，先通读再判每一行是什么，不再照读取表里多出来的「工作」排；线下 13 份读错的真人简历工作清单都对（见 #324 的记录），线上的 324.2 没跑；读取表本身留在 #328</td>
+</tr>
+<tr>
+<td>317</td>
+<td>问题</td>
+<td>原件一条内容折成两行时，成稿把后半行当成另一条：一句工作许可说明的最后两个词单独成了一条（投递 2778）；与 #292 同一类，都是按行切；提出：主会话 12-03 核当天三份真人改写稿时看到（Frank「改写质量怎么样」）<br>清排队之前的状态：12-03 新记，没排</td>
+<td>随 #324 关闭（12-05 上线，c94a4b15a）：改写改读原件全文，提示词写明折行的内容要接回一条；没有拿投递 2778 的原件重放；读取表本身留在 #328</td>
+</tr>
+<tr>
+<td>284</td>
+<td>问题</td>
+<td>一份真人简历读错：学历一节里学位与学校错开一行（第二个学位配上了第三个学位的名字，第二个学位的学校成了奖学金那一行），下一家公司的名字成了上一段工作的要点，一条要点从中间断成两条，姓名少了姓，职位名残缺（「… &amp; Research Analyst」只剩「Analyst」）；改写稿与信照错的写，等于写了假学历；提出：主会话 12-02 做 #283 的真改写时看到（921 号的简历）；用现在的读取程序重读一遍（不调模型），仍这样错；原因一：这份 PDF 取出的字每个词之间夹着制表符，程序当成分栏，换成空格后姓名与三个职位名读对；学历错行、公司名进要点、要点断开是另外的原因，没查；83 份有读取结果的真人简历里只有这 1 份这样；本人当时投的是基础简历，错的没有发给雇主；答题框会问几处（9 题），没核实会不会问到学历这几处；12-02 #286 换读法后重读这一类排法：591 号的学历、姓名、公司名、职位名都对了；本条自己的测试还没跑<br>清排队之前的状态：功能、来源已写，可排批</td>
+<td>随 #324 关闭（12-05 上线，c94a4b15a）：改写改读原件全文，读取表读错的不再带进改写稿与信；没有拿 921 号的原件重放；读取表本身读错的留在 #328</td>
+</tr>
+<tr>
+<td>284</td>
+<td>功能</td>
+<td>词与词之间的制表符当空格；学历按「学位、学校、日期、奖项」成组读，奖项行不当学校；下一段的公司名不进上一段的要点；折行的要点接回；职位名不截短；拿不准的进答题框问本人；5；<a href="../economics-business/alis/look-for-work/3-9-8-chronological-resume-outline.html">alis, Chronological Resumé Outline: Work Entry</a></td>
+<td>没做：随问题关闭（清之前：未做）</td>
+</tr>
+<tr>
+<td>284.1</td>
+<td>验收标准</td>
+<td>照这种排法写的简历（词与词之间是制表符、学历带奖项行、要点折行）读出来：学位、学校、日期、奖项各归各格，奖项行不当学校，下一段的公司名不进上一段的要点，折行的要点接成一条，职位名不截短；库里其他真人简历读出的结果没有被改坏<br>怎么验：照这份简历的写法（姓名、学校、公司换成虚构的）先写测试；全库真人简历改前改后逐份比</td>
+<td>没验：随问题关闭</td>
+</tr>
+<tr>
+<td>265</td>
+<td>问题</td>
+<td>读简历认「职位」靠自己凑的职位词表，碰到职位词打头的公司名（Baker Hughes）、词表里没有的职位就读反或读空：12-01 粗量 71 位真人里 24 位至少一段工作的职位或雇主读错或读空（275 段里 48 段）；提出：Frank 12-01「这种小问题是不是多了去了」「分两步走」：#261 先按职位词收尾止血，改用 NOC 官方职位名索引另做<br>清排队之前的状态：只记了问题，功能未写</td>
+<td>随 #286、#287 关闭（12-02、12-03 上线）：读简历换成模型通读，旧规则读的那份已撤，职位不再靠词表认；12-05 在代码里按三种名字搜词表没有搜到，没有逐个文件看。改写又随 #324 不再读这张表</td>
+</tr>
+<tr>
+<td>256</td>
+<td>问题</td>
+<td>上传的文件里带求职信没认出来：PDF 第 1 页是用户自己写给第一家的求职信，第 2 页才是简历，两页都被当成简历读；两封信都照抄了那一封，没有用站上的列表格式，第二封只换了公司名；信里他原话的一句态度句被标成「没有依据」；提出：主会话 11-30 查当天付费用户的两份投递（2667、2668）；Frank 11-30「怎么这么多问题」「先加到问题吧」<br>清排队之前的状态：只记了问题，功能未写</td>
+<td>随 #324 关闭（12-05 上线，c94a4b15a）：改写的提示词写明同一个文件里的求职信不算简历；求职信不再照抄用户的原信、没有列表；逐条核对与「没有依据」标记已撤。没有拿投递 2667、2668 的原件重放</td>
+</tr>
+<tr>
+<td>329</td>
+<td>问题</td>
+<td>求职信里两处读着不对的句子：① 已经结束的工作写成现在时（「I provide resident care at …」，那份兼职两个月前就结束了）；核对只拦带「currently」字样的在职说法（#271），拦不住单纯的现在时；② 列表后面那段去掉重复的学历句之后，剩下一句以「The program included …」起头，前面没有交代是哪个课程（#319 的去重带出来的）；提出：主会话 12-04 第 11 批第四次整套重跑，测试号 1650。① 这一次是读简历读乱了日期连带出来的（见 #328），日期读对的简历会不会也这样，没测<br>清排队之前的状态：只记了问题，功能未写</td>
+<td>随 #324 关闭（12-05 上线，c94a4b15a）：求职信换成新写法，提示词写明已结束的工作一律用过去时；列表和列表后面那一段都没有了。没有拿测试号 1650 那份重放</td>
+</tr>
+<tr>
+<td>296</td>
+<td>问题</td>
+<td>求职信的要求列表里，「Valid driver's license」那一条（6 号）配的是「做了一个全国的日更职位板」，答非所问；证书、执照类要求排在列表最后；提出：Frank 12-03 截图「我觉得这个，加拿大的招聘 还是 先看 证书比较多吧」；求职信与改写归另一个会话（Frank 12-02），本会话只记<br>清排队之前的状态：只记了问题，功能未写</td>
+<td>随 #324 关闭（12-05 上线，c94a4b15a）：求职信不再逐条列雇主要求，没有列表；对照屏三栏怎么对应见 #352</td>
+</tr>
+<tr>
+<td>291</td>
+<td>问题</td>
+<td>对照屏上有序号 8（一张证书），求职信里却没有这一条，其余九条都在；提出：主会话 12-03 测 #287 投递框时看到：原件把证书列在教育一节，这次读进学历，摘要里写了这张证书，信里没写；同一天上一次读进证书栏时信里有这条。同一天 506 号也有一处：信里把 8、9、10 号的要求并成一行，只标了 9 和 10。原因没查<br>清排队之前的状态：只记了问题，功能未写</td>
+<td>随 #324 关闭（12-05 上线，c94a4b15a）：求职信不再逐条列雇主要求，没有序号；对照屏的序号与信里的句子怎么对应见 #352</td>
+</tr>
+<tr>
+<td>219</td>
+<td>问题</td>
+<td>求职信列表的序号跳过了 3；提出：主会话看 Frank 11-29 的截图；查库（投递 2613）：3 号是证书 MCTS，当天早些时候定的是证书不写行<br>清排队之前的状态：等 Frank 定</td>
+<td>随 #324 关闭（12-05 上线，c94a4b15a）：求职信不再逐条列雇主要求，没有序号可跳</td>
+</tr>
+<tr>
+<td>219</td>
+<td>功能</td>
+<td>证书类要求在对照屏上也占一个序号（建议：屏上留一行占位，不进发出去的信）；2；知识库里还没有</td>
+<td>没做：随问题关闭（清之前：等 Frank 定）</td>
+</tr>
+<tr>
+<td>219.1</td>
+<td>验收标准</td>
+<td>用户在对照屏上看到的要求序号从 1 到 10 连续，证书类要求也占一个序号</td>
+<td>没验：随问题关闭</td>
+</tr>
+<tr>
+<td>272</td>
+<td>问题</td>
+<td>摘要只是把下面要点的原句串起来，三句又长又和要点重复；提出：主会话 12-01（投递 2667，11-30 付费用户）；12-01 晚量：11-24 起真人改写稿 42 份摘要，19 份至少一句八成五以上的词出自要点，2 份两句以上，但词形一变（move / moves）就量不出，2667 那份本身没被量到，程序判不准<br>清排队之前的状态：功能、来源已写，可排批</td>
+<td>随 #324 关闭（12-05 上线，c94a4b15a）：摘要的规矩改了：本人写的摘要对口就照抄，不对口才新写，不再拿要点的原句串</td>
+</tr>
+<tr>
+<td>272</td>
+<td>功能</td>
+<td>摘要三到五句，写擅长什么、能给这个岗带来什么，不照抄要点原句；2；<a href="../economics-business/job-bank/job-search/1-5-1-2-professional-summary.html">Job Bank, Professional Summary: Short and powerful; What you have to offer</a></td>
+<td>没做：随问题关闭（清之前：未做）</td>
+</tr>
+<tr>
+<td>272.1</td>
+<td>验收标准</td>
+<td>用户按仓库工岗改写后，摘要有三到五句，没有和要点一字不差的句子<br>怎么验：用仓库工简历的测试副本真改写一次</td>
+<td>没验：随问题关闭</td>
+</tr>
+<tr>
+<td>285</td>
+<td>问题</td>
+<td>信里有一句从逗号开始（「, I used ArcGIS …」），前半句没了；提出：主会话 12-02 做 #283 的真改写时看到，线上代码写的信；原因没查，猜是删公司名或删前一句时切断的<br>清排队之前的状态：功能已写，来源未补</td>
+<td>随 #324 关闭（12-05 上线，c94a4b15a）：信写完之后删句的那一串程序已删（#324 第 6 条功能）</td>
+</tr>
+<tr>
+<td>285</td>
+<td>功能</td>
+<td>程序删字之后检查每一句：不以逗号开头，缺了前半句的整句重接或删掉；2；知识库里还没有</td>
+<td>没做：随问题关闭（清之前：未做）</td>
+</tr>
+<tr>
+<td>285.1</td>
+<td>验收标准</td>
+<td>程序删字之后，求职信里没有以逗号开头的句子，也没有缺了前半句的句子<br>怎么验：用那封信的原稿重放程序那几步，找到切断的一步；改后再放一遍</td>
+<td>没验：随问题关闭</td>
+</tr>
+<tr>
+<td>212</td>
+<td>问题</td>
+<td>Objective 那一节读起来还是个人简介的写法；提出：「补充信息与简历排版功能」会话的交接，11-29<br>清排队之前的状态：等 Frank 定</td>
+<td>随 #324 关闭（12-05 上线，c94a4b15a）：原件自己的 Objective 一段对口就照本人写的抄，不再另写一段；Frank 没有单独定过这一条</td>
+</tr>
+<tr>
+<td>212</td>
+<td>功能</td>
+<td>Objective 标题下的内容照求职目标的写法；2；<a href="../economics-business/job-bank/job-search/1-5-2-2-objective.html">Job Bank, Objective: Objective</a>; <a href="../economics-business/job-bank/job-search/1-5-1-2-professional-summary.html">Job Bank, Professional Summary: Professional Summary</a></td>
+<td>没做：随问题关闭（清之前：等 Frank 定）</td>
+</tr>
+<tr>
+<td>212.1</td>
+<td>验收标准</td>
+<td>（等 Frank 定了 Objective 的写法之后再写）</td>
+<td>没验：随问题关闭</td>
+</tr>
+<tr>
+<td>324</td>
+<td>问题</td>
+<td>对照「把简历直接发给 Claude 改」和 Claude 目录里的简历插件，本站的改写少三样：① 不改写要点的句子（按 11-28 的核对只改时态，12-04 没重新核），直接对话会把要点改成「做了什么、结果是多少」；② 改动不能逐处保留或撤销（Enhancv 的连接器把每处改动标出来，由本人逐处留或撤）；③ 要点里缺数字时不问本人（Enhancv 写明缺的数字向本人要，不编）。已经有的不算：只用简历里的事实、对不上的要求列成缺口不硬写（#320）、改的是副本不动原件、先判合不合适再改写（#194）；提出：Frank 12-04「如果是直接发给你的简历你怎么优化」「claude 的 indeed插件或者 resume 改写插件」「有哪些借鉴」；主会话 12-04 查：Claude 的 Indeed 连接器只有搜职位、取职位详情两个工具（Indeed 开发文档另列读本人档案、取公司数据），不改简历、不代投；Enhancv 官网两页；Claude 插件目录里 JD Resume Tailor、Career Desk、Career Compass 等只读了一句话介绍，没装、没看内部写法；同日主会话拿投递 2793 的原件与同一个岗直接改了一版，与本站改写稿并排比（只放本地），又看到两样：④ 帖子列了技术名词时，信里的列表只按技术名词列，帖子写的职责（写与测试互联网应用的代码、维护现有程序、写文档）不进清单，而本人的经历正好对得上这些职责；⑤ 岗位在外省、只能到岗，本站没问本人愿不愿意搬，信里也没提；Frank 12-04 贴来四个开源项目（Resume Matcher、ResumeLM、OpenApply、jobjob）并说「你可以不着急写代码，你可以先测试」，主会话同日读了前三个与 jobjob 的提示词原文，拿 Resume Matcher（读简历、抽岗位要求、Full tailor、求职信四步）与 jobjob（求职信一步）的原版提示词对投递 2793 的同一份简历、同一个岗各真跑一遍（Sonnet 5.5，5 次调用，约 0.18 美元，姓名邮箱电话先换成假的，结果只放本地）：⑥ Resume Matcher 的简历：技能 49 项改后仍是 49 项、没有多的，只调了先后（它的规矩原文「NEVER remove existing skills, certifications, languages, or awards. You may reorder by relevance」，与 #254 定的一致），但它把分了组的技能拍平成一串、组名没了；16 条要点改了 4 条，改法都是在句尾接一截帖子里的话，其中 1 条接的是简历里没有的结果；摘要加了「细心、能赶工期」这类照抄帖子的话。⑦ 两封求职信都是三四段，开头从帖子里一件具体的事写起，中间只挑两三件最对口的经历，读起来比本站逐条列的那封像人写的；但都写了简历与帖子里没有的话：Resume Matcher 那封 4 处（把已读完的证书写成在读、替本人说愿意到外省到岗、把 2012 年的技术写到现在的项目上、照抄帖子的「能赶工期」），jobjob 那封 6 处（替本人编的心得与议论 5 处、把 27,000+ 写成几千）。它的提示词明写要「加简历说不出的东西：观点、心得」，这与本站「信里只写简历、答题、帖子里有的」相抵。⑧ 可借的三样：改动按「位置、原文照抄、改后、理由」逐条交回再由程序核原文（Resume Matcher 的 diff 写法，对上 ②）；一张「像机器写的词」清单由程序替换（spearheaded 换 led 之类）；缺口分三档（硬门槛、够得着、锦上添花，jobjob），对上 ⑤ 与告诉本人缺什么。不借的：ResumeLM 改要点的示例自己就在加原文没有的数字（「15+」「40%」）；各家的 ATS 打分<br>12-04 下午 Frank 问「如果你改简历 你会怎么改，比如拿我的简历 为例子」「你建议呢」，主会话的建议分两步，Frank「先加到 开发日志」「先测试 通过之后 在加到线上代码上面」：第一步做不碰要点、不推翻 11-28 规矩的三样（约 8 到 10 点）：⑧ 对口的经历（含项目）提到最前，由程序按帖子定先后、不调模型；⑨ 摘要按这个岗重写（现在只调了句子先后）；⑩ 答题里问帖子职责对应的缺口（写过测试吗、收过需求吗），本人答了的才写进去。第二步等第一步上线后看付费概率页再定：放开要点按职责换说法、不对口的压短，必须同时带上「每处改动本人点留或撤」，否则不做（主会话拿开源提示词实测：改了 4 条要点，1 条接上了简历里没有的结果）。主会话的判断（没有数据）：用户七成落在低 TEER 的岗、简历多半一页，三样里 ⑩ 最值<br>清排队之前的状态：方案已记，功能未写。Frank 12-04「先测试 通过之后 在加到线上代码上面」：第一步三样先在线下拿真人简历的测试副本试（不进线上代码），试的结果过了再写进代码；排在第 12 批上线之后<br>12-04 下午试验脚本空跑（没调模型，五份测试副本）：⑧「对口的经历挪到最前」按匹配引句归段来排，不可靠 —— 过半的引句归不到任何一段，一份把 2012 年的那段排到了最前、最近的一段掉到第五，一份两份匹配缓存给出相反的先后；五份里四份没有同领域的职业码可用（两份没读出职业码，两份只差在前三位不同，即 #327）。同一天 #325 的试验里让 Haiku 读帖子来挑对口的经历，五份都挑对了，⑧ 的先后改用同一份结果。⑨ 重写摘要、⑩ 追问缺口两样的提示词与估价已出（五份合计约 0.06 美元），还没真跑<br>12-04 下午三点前后真跑（Frank「简历也同时测呢」，五份测试副本，合计约 0.07 美元，对比页只放本机）：⑨ 摘要两轮。先查到上面「现在只调了句子先后」写错了：五份的原件摘要与线上改写稿的摘要内容都不一样，线上已经在按岗位重写，这一样不是新功能。脚本写的比线上的短（线上 56 到 98 个词，脚本第二轮 51 到 63 个词），内容差不多；第一轮有一份拿更早的工作开头，第二轮加「先写最近的对口工作」后改对。查摘要里专有名词的那个程序把带斜杠、括号的词误报成「简历里没有」（两轮共七处，都是词被拆开后的误报），要用得先修。⑩ 追问两轮。第一轮有一份问了「用没用过 Windows、Outlook」，加一条「人人都会的办公软件不问」后，五份问的都是帖子要、简历没写的具体事（开叉车、驾照、估价、Android、急救证书、无犯罪记录这一类），每份一到三题。⑧ 经历先后。让 Haiku 判每段工作算不算相关再据此排，五份里两份排错（一份把二十年前的旧工作排到现在这份上面，一份把 2012 到 2017 年的两段排到 2018 到 2022 年的两段上面），只有转行的那一份排对；挑的最对口三段两次调用也不一样。来源：知识库 alis 3.9.1 Step 2，按时间的简历是「from most recent to oldest」。主会话的判断，等 Frank 看过对比页定：⑧ 不做（程序排、模型排都不可靠，工作经历照时间倒排）；⑨ 不单做，只把「至多 75 个词、先写最近的对口工作」两句并进现有的摘要提示词；⑩ 值得做<br>12-04 下午 Frank 问「简历 和 你直接写有哪些不一样」：主会话把五份测试副本的原件与线上改写稿逐条比，要点共 80 条，70 条一字不差，其余 10 条只是时态或语序；各节先后在代码里是固定的（摘要、工作、项目、学历、技能，只有「学历技能放前面」一个开关）。所以与直接改的差别是三处：要点不改、项目不会放到工作前面、动笔前不按帖子问缺口；摘要与技能栏两边做法一样。Frank「可以，试一轮」：第二步「改要点」也先在脚本里试（Sonnet，每份最多改四条，每处交回「原句、改后、对上帖子哪一条」，程序查原句在不在、多没多数字与专有名词、新词出自哪里），两轮共约 0.07 美元。第一轮规矩严（新句子里的事实只许出自原来那一条）：五份共改 7 条；第二轮放松（可以用同一段经历里别的要点、可以合并两条、可以用帖子的词说同一件事）：五份共改 8 条。两轮 15 处改动，没有一处多出数字、工具、公司名或原文没有的事；只有一处用了帖子的词（把「接手并成为唯一负责人」写成 maintained），模型一次也没合并两条。帖子没列职责的那个岗（两份护理员）两轮都一条没改，这是对的。但改动的用处不大：15 处里多半只是把句子前后半截对调或调了词序，读起来有差别的约三分之一，仓库工那份的两处几乎看不出差别。主会话直接改的那一版之所以显得改得多，是因为做了脚本不许做的事（把别的要点里的数字并进来、合并两条、换形容词），当时自查出的六处毛病也正出在这些地方。主会话的判断，等 Frank 定：「改要点」照这样做是安全的，但对多数用户（要点本来就短的低技能岗）几乎没有可见的变化，不值得现在做；真要做得放开合并与并入别处的事实，那就必须带「每处改动本人点留或撤」<br>12-04 下午 Frank「我是说和你直接弄差多少」「你在找几个改一下」：主会话拿另外四份测试副本的原件 PDF 各直接改一版（不调模型），与网站的改写稿和网站生成的 PDF 逐项比（对比页只放本机）。连同前一天那份共五份：四份差得小，一份差得大。仓库工：差两处，网站重写的摘要有一句缺主语（where helped unload），原件技能栏的最后一行「可全职」读丢了（同 #326）。在护理院做过的护理员：各节先后、要点两边一样，差在摘要没写护理院的名字和起止月份、多了半句原件没有的评语，原件里多余的空格和整行全大写原样印了出来。景观规划：摘要 98 个词太长（直接改 57 个词），同一个奖项印了两遍（原件写在学位下面，读成了两处），要点句子两边都没改。转行拿证的护理员：差得大。网站的 PDF 两页，加工厂的工作排最前，实习、学历、证书都在第二页；现在在做的那份工作没有日期、排在最后，两段工作的职位名印成了一句职责（#328 的读法问题）；37 条要点全留，护理员证书印了三处。直接改的把证书和两段照护经历放前面、加工厂的两段单列在后，要点留 20 条，估计一页。结论：差距大的不在「改写」这一步，而在读原件读乱了之后没有人把它理顺；对读得对的简历，网站的改写稿与直接改的差别只在摘要和几处格式。新看到、还没编号的三处：摘要里缺主语的句子、同一奖项印两遍、原件多余的空格与全大写原样印出；要不要各记一条等 Frank 定<br>12-04 傍晚 Frank「你改写简历的时候 怎么改的」「按你的这套写脚本 测试」：主会话把自己直接改的做法写成脚本（没动网站代码）。做法：帖子和原件全文一次交给 Sonnet，中间不先填表；先说「这个人投这个岗靠什么」，再定各节先后与篇幅、写摘要、要点照抄只改时态与格式、同一项只印一次、列出要问本人的事和要提醒本人的硬伤；写完由程序对原件核，不用模型打分。查过代码：网站写简历那一步看的是读原件时填好的表，原件全文只在最后核对那一步用到，所以表填错了后面没人发现。五份测试副本跑了两轮：第一轮有一份摘要写成第三人称、日期照原件的乱格式印、没问「原件没写的职位名」，第二轮把这三样写进规矩后都没再出现。第二轮结果：转行那份排成「证书、学历、照护两段在前，加工厂两段单列在后」，起止日期、至今、兼职都对，没有职位名的留空并问本人，要点 29 条（删 14 条），与主会话直接改的排法一样（直接改留 20 条）；仓库工那份「可全职」留着、摘要没有缺主语的句子；景观那份奖项只印一次、摘要 40 个词；在护理院做过的那份空格与全大写整理掉。程序核对五份合计：印出的要点 73 条里 59 条一字不差、14 条只改时态且都申报了，原件没有的数字 0、找不到的雇主学校 0，删掉的 16 条都能在原件找到原话。没做到的：没排成 PDF、页数没量（网站排 PDF 的程序各节先后写死，没有分两节的经历和「兼职」一格，搬进代码要跟着改）；每份每轮只跑一次，两轮细处不一样；只有 5 份，库里读错的 13 份真人简历没跑；没接答题、档案、匹配分、求职信和最后的核对；「提醒本人」里有废话。花费两轮十次 Sonnet 共 0.38 美元，第二轮平均每份 0.04 美元。对比页已发。Frank 12-04 傍晚连着定了方向：「跑这 13 份」「你别考虑网站现在了」「你就用脚本 然后改到 和你 自己改的完全一样，然后 直接替换线上的代码，简历和求职信的 重写」。同日晚调到定稿（前后八轮）：① 总原则定为「能不动就不动」：各节先后、摘要、要点都从本人写的出发，说得出理由才动（刚拿证且对口工作不满一年；对口与不对口的工作混着且不对口的更近，分成两节；对口的项目比最后一份工作新；帖子点名要的证书本人有），动了的逐条列出；本人写的摘要对口就照抄，否则才新写；② 字数由程序数，不超过 450 词的直接告诉模型一行都不许删；③ 求职信改成同一份读法的第二次调用：三到四段，开头写岗位与公司，中间讲最对口的经历，帖子写了职责时先用一句说这份工作做什么，不自己算时长，不替人说合适。结果：五份测试副本同一套规矩连跑四遍，四份的各节先后与摘要每遍一样，一份五遍里四遍一样；定稿这一遍五份印出的要点 70 条里 60 条一字不差、10 条只改时态且都列出，原件没有的数字与雇主都是 0，五封信都是四段、没有多出的数字；库里读错的 13 份真人简历工作清单都对（没有把节标题、姓名、电话读成工作），要点 233 条里 214 条一字不差、18 条改了并列出、1 条改了没列出，原件没有的数字与雇主都是 0。没守住的：背景离岗位很远、原件又乱的一份两遍结果差得大（一遍删 21 行、一遍删 4 行）；求职信约 30 封里 2 封自己算了时长（程序的数字检查都查到，上线要留这道检查）、4 封有一段写到 5 句；问本人的话里偶尔有不该问的；一封信的公司名带街道地址（库里公司名那一格带的）。没覆盖的：排 PDF 与页数、答题里用户补的话、匹配分、三屏对照、最后的核对。「高」档试过一遍，贵六成、没有更守规矩，定稿用「中」档。花费：定稿每份简历约 0.03 到 0.07 美元、每封信约 0.01 到 0.02 美元；12-04 脚本直接调合计约 5.00 美元（全站账本另有 1.90 美元）。结果页已发 Frank，条目已写进「正在处理」。Frank 12-04 夜又定：「那不行啊。脚本要都测完啊」「整套的功能，都要用脚本测吧」，改代码的子会话开了即停、没动文件。整条链的脚本（t324x，拿存好的稿与信用网站自己的函数往后跑）结果：20 份稿照新先后排成 PDF 后每一项都在、先后都对，信都是一页并过现有的硬检查；18 份里 16 份页数不超过原件，2 份由一页变成两页；同一份稿走网站现在的排版会丢内容（转行那份 58 项只印出 36 项），所以排版、稿的白名单、打开对照屏时的自动刷新、手改这几处必须跟着改，否则新稿一打开就被旧排法盖掉；技能节改了节名后分组的粗体与压紧失效、分两节的工作经历会被「没有工作经历」的软检查误报、改前改后的标记接不上现有的格式。带模型的两项（匹配分、最后的核对）只跑了五份测试副本，花 0.12 美元；匹配分的问题另记 #330。12-04 深夜补：两份由一页变两页的查清了，内容没变多，是本站版式比原件松。脚本里加了「不超过原件页数」的三步：先用现有的收紧行距；再换不丢内容的紧排法（没有要点的条目把名称与机构并成一行，全是短行的一节用竖线连成一行）；还超才按模型事先排好的先后去掉最不要紧的行，去掉的记进删减清单。结果一份靠紧排法回到一页、一行没丢，另一份紧排后再去掉一行回到一页。18 份现在页数都不超过原件。花 0.07 美元。还没给 Frank 看<br>12-05 脚本又补的规则与结果：改写稿不写出生日期、国籍、性别这类个人信息，不留推荐人与无关的爱好（来源 Job Bank 1.9.2 三条 Don't include）；已结束的工作每一行都改成过去时（以 -ing 开头的也算没改）；拼写错连地名、菜名一起改（拿不准的不动）；只有一行名字且是角色名的工作（看孩子、自由职业）当职位名、雇主留空；只有四种理由能挪动整节。压回原页数再加一步兜底：备删清单用完还超页，就从文末往上逐行删（每段工作至少留一行）。真人一份原先三遍结果不一样的简历，规则补完后连跑三遍：节的先后、分节、每段工作的职位名与日期完全一样，只剩概述用原话还是新写、背景工作多留一两行的差别；页数回到一页。</td>
+<td>重复行：这一条已在首页「正在处理」的 324 一块里做完并上线（c94a4b15a），一个编号只留一处（规矩第 4 条）。这一行原来提的三样（改写要点的句子、逐处留或撤、缺数字时问本人）没有照做：12-04 线下试过后定的是「能不动就不动」，要点照抄只改时态，缺的信息改写前一次问完</td>
+</tr>
+<tr>
+<td>255</td>
+<td>问题</td>
+<td>帖子短的时候要求读错：仓库工的帖子只读出 4 条设备名（手推车、叉车等），唯一的职责「装卸、搬运货物」没算进去，用户的经历正好对得上这一条，匹配分给了 0（与 #195 相近：那一条是装备、证件被列成技能）；提出：主会话 11-30 查当天付费用户的两份投递（2667、2668）；Frank 11-30「怎么这么多问题」「先加到问题吧」<br>清排队之前的状态：只记了问题，功能未写</td>
+<td>随 #330 关闭（12-05 上线，c94a4b15a）：匹配分改成一次读完整份帖子，硬条件、工具、职责一起判，不再只取帖子的一部分</td>
+</tr>
+<tr>
+<td>327</td>
+<td>问题</td>
+<td>「同领域」认得太窄，明显相近的职业不算：景观设计师投景观规划（职业码 22114 对 21201）、护理员投护理助理（44101 对 33102）前三位不同，同领域月数算成 0。后果两处：① 求职信年限一行写不出「几年相关经验」，退回逐段列工作（#314 想去掉的写法）；② 投递匹配分里的经验年限按 0 算（#252 同一个数）；提出：主会话 12-04 第 11 批整套重跑：五份实跑里三份的同领域月数是 0，三份都是明显相近的职业。口径是 #252 定的「职业码前三位相同」。没量真人里有多少份受影响（不花模型钱就能量：把真人投过的岗与简历各段工作的职业码重算一遍）<br>清排队之前的状态：只记了问题，功能未写；动口径之前先量数</td>
+<td>随 #330 关闭（12-05 上线，c94a4b15a）：匹配分里的经验改由模型读着按起止日期算月数，不再用「职业码前三位相同」；改写稿的求职信不再写年限行（#324）。仍按职业码认同一行的是筛选题预填，见 #304、#347；基础简历那条路自动带的信还用不用这个数，没核实</td>
+</tr>
+<tr>
+<td>208</td>
+<td>问题</td>
+<td>同一份简历对同一个岗，分数不一样；提出：交接 11-29：加一句无关的话，分数 31 变 38；另一版提示词下 1/10 变 5/10<br>12-03 又见：591 号同一个岗，对照屏改写后 30（改写前 40），前一天同一份是 50<br>清排队之前的状态：功能、来源已写，可排批（第 7 批）</td>
+<td>随 #330 关闭（12-05 上线，c94a4b15a）：同样的输入判三次取中间值；线下同样输入打五遍，三次合起来最多差 4 分（见 #330 的记录）</td>
+</tr>
+<tr>
+<td>208</td>
+<td>功能</td>
+<td>同一份材料分数稳定；5；<a href="../economics-business/assessment-decision-guide/evaluating-and-implementing-assessment-tools/2-1-reliability.html">OPM, Assessment Decision Guide, 2.1 Reliability: Acceptable reliability</a></td>
+<td>没做：随问题关闭（清之前：未做）</td>
+</tr>
+<tr>
+<td>208.1</td>
+<td>验收标准</td>
+<td>同一份简历对同一个岗连算 5 次，分数稳定（容许相差多少还没定，先量再定）<br>怎么验：连算 5 次，记下波动</td>
+<td>没验：随问题关闭</td>
+</tr>
+<tr>
+<td>209</td>
+<td>问题</td>
+<td>11-29 列出的十条算分问题，一条都没修；提出：Frank 11-29「定稿，转给它」；清单在「求职信弱项标记与修改」会话里<br>清排队之前的状态：功能已写，来源未补（十条还没拆成行）</td>
+<td>随 #330 关闭（12-05 上线，c94a4b15a）：十条针对的旧算分整个撤掉了；没有拿这十条逐条对新算法再核</td>
+</tr>
+<tr>
+<td>209</td>
+<td>功能</td>
+<td>算分十条；8；知识库里还没有</td>
+<td>没做：随问题关闭（清之前：未做）</td>
+</tr>
+<tr>
+<td>209.1</td>
+<td>验收标准</td>
+<td>算分十条拆成十行功能之后，每行各配一条验收标准（现在还没拆）</td>
+<td>没验：随问题关闭</td>
+</tr>
+<tr>
+<td>330</td>
+<td>问题</td>
+<td>匹配分和主会话直接读帖子、读简历打的分对不上。五份测试副本逐条对过（12-04 夜，脚本 t324x 用网站自己的判法重算）：① 仓库工：网站 25 分（只数帖子「Tasks」8 条里对上 2 条），直接判约 70 分（帖子不要学历、不要经验、写明会培训，本人现在就在超市夜班理货）；② 在护理院做过的那份：同样的事实，按原件的文字判 38、按网站现有改写稿判 63、按新稿判 100，直接判约 90；改写前「经验」一条判没有，本人明明写着 12 个月护理员（#327 同领域认得太窄）；③ 景观规划：清单是雇主勾的 7 个软件加驾照、学历、经验，其中 Adobe Acrobat Reader、MS Outlook、MS Windows 各占一条，与「三到五年经验」同等分量；帖子的工作语言是法语、简历没有法语，这条硬门槛不在清单里；④ 转行拿证那份 50 对 50、软件开发那份 67 对约 75，这两份对得上。根子四处：清单只取帖子的一部分（有时只取职责、有时只取勾选的软件，语言不取）；每条同等分量、全有或全无；同样的事实换一种排版分就不同；没有「规范」这一块（格式、时态、重复、缺的职位名、有没有求职信），改写修掉的毛病在分里看不见；提出：Frank 12-04「结果就是 和 你直接改写 直接打分 保持一致」「我给他规范简历，规范求职信 不算涨分吗」<br>清排队之前的状态：只记了问题，功能未写。Frank 12-04 深夜又定「只有分上去了，用户才可能付费」。线下脚本（t324s 打分、t324f 规范检查，五份测试副本加 13 份真人简历的副本，改写前后各一遍）：① 分成两块：「符合要求」一次读完整份帖子与简历，逐条判语言、学历、经验（按日期算月数）、证书、工具、职责，硬条件占六成、工具与职责占四成；「规范」十条，其中六条由程序查（日期写法是否统一、整行全大写与逗号空格、同一句印了两遍、文件里混着别的东西、有没有信并点了岗位与公司、信的段数与清单），四条由模型判（每段工作有没有职位名雇主日期、时态、对口的在不在前面、拼写语法）；总分里符合要求占七成、规范占三成（比例是主会话定的，Frank 可改）；② 与主会话直接读着打的分对照，判过的 13 份都差在 7 分以内；③ 18 份改写后总分全都涨，涨 3 到 16 分（符合要求按原简历判的那一次算），原件越乱涨得越多；④ 同一份事实改写前后各判一次，「符合要求」最多差 10 分（证书同不同级这类判断会摇摆），所以上线时这一块只在原简历上判一次存下来，用户补了事实才重判；⑤ 程序查的六条与模型判的对过 72 次，不一致处多数是模型自己两遍不同或把「摘要里提到证书」当成重复，程序的更稳。改了三条规则才对上：帖子写「有经验更好」的不算要求、大专与学位盖过高中、职责换个说法也算做过。没稳住的：一份的学历要求被拆成两行；「符合要求」单判一次会摇摆；后来同样输入打了五遍量过（脚本 t324v）：单判一次同一份最多差 9 分、平均差 3 分，三次合起来（分取中间值、模型判的检查项三过二）最多差 4 分、18 份里 17 份在 3 分以内，改写后涨分在任何三次组合下都不少于 3 分；124 次调用里有 2 次回的 JSON 是坏的，上线要用带格式约束的输出并在坏的时候重取；Frank 12-05 凌晨又定求职信「加重」、「改写要让用户觉得明显涨分 用户才能付钱」：分改成三块，符合要求 60、简历规范 20（八条）、求职信 20（五条：点了岗位与公司、三到五段无清单、120 到 320 词、数字都有出处，这四条程序查；讲的是不是与本岗最接近的经历，模型判，三过二）；脚本 t324t 重算 18 份：原件按没有信算，改写后涨 17 到 31 分、平均 22 分；但站上基础投递带的是默认模板那两句话（按五条算得 40，即 8 分），按这个算实际涨 9 到 23 分、平均 14 分；拿写给别家的信换上去测了三份，信这一块从 100 掉到 40；另查出一份改写稿里日期写法不统一（改写的毛病，要修）；Frank 看了平均涨 14 分说「不够,再加重」「求职信应该算是很重要的一部分吧」：比例改成符合要求 50、简历规范 20、求职信 30；信的五条改成计点（点了岗位与公司 1、三到五段 1、120 到 320 词 1、具体讲了最接近的经历 2；出现没出处的数字倒扣 2），默认模板那两句话只得 1 点即 6 分；重算 18 份：改写后涨 22 到 34 分、平均 26 分，写给别家的信这一块得 0；代价是符合要求只占一半，硬条件只有一半的人改写后也能到 73 分；对照屏的序号怎么从这份清单来还没设计。今晚花 0.25 美元。Frank 12-05 凌晨看过并定了比例 50/20/30，功能与验收条目已写进「正在处理」的 330 一块</td>
+<td>重复行：这一条已在首页「正在处理」的 330 一块里做完并上线（c94a4b15a），一个编号只留一处（规矩第 4 条）；线下试验的记录原样留在这一行</td>
+</tr>
+<tr>
+<td>309</td>
+<td>问题</td>
+<td>对照屏三颗「修改」开出两种东西：修改求职信、修改邮件正文是右侧栏，修改简历却是可拖的窗口弹框，同一屏里形态不统一；提出：Frank 12-03 截图「这个修改简历不应该是 sidebar 吗 怎么变成 弹框了」「那不统一 不是问题吗」「改成右侧栏」；主会话读代码：11-26（#26）把修改简历从侧栏改成窗口形，理由是 Fluent 2 Drawer 页「更长的流程用更专注的界面」；Frank 12-03 说「先不要开发」，没动代码<br>清排队之前的状态：功能、来源已写；Frank 12-03「先不要开发」</td>
+<td>随 #334 关闭（12-05 上线，40635ff4e）：修改简历已改走右侧栏，与修改求职信、修改邮件正文同形</td>
+</tr>
+<tr>
+<td>309</td>
+<td>功能</td>
+<td>修改简历改走通用 drawer 桶的右侧栏，与修改求职信、修改邮件正文同形；简历内容多，默认宽度开大（Fluent 2 有 small、medium、large、full 四档宽，先用 large），仍能拖宽，640px 及以下铺满；底栏「取消」「保存」右下，主钮最右；改过未存时关前提醒；2；<a href="../ui-ux/fluent-2/components-react/6-13-drawer.html">Microsoft, n.d., Fluent 2 Drawer: Size（原文缓存 references/official-docs/cache/md/fluent2-components-web-react-core-drawer-usage.md 第 121 到 125 行，知识库 6-13-drawer 还没收这一节，开发前先补）</a>; Frank 11-09 定「查看用弹框，修改用右侧栏」</td>
+<td>没做：随问题关闭（清之前：未做）</td>
+</tr>
+<tr>
+<td>309.1</td>
+<td>验收标准</td>
+<td>用户在对照屏依次点简历、求职信、邮件正文的「修改」：三处都从右边拉出侧栏，简历那一栏默认比另两个宽、能拖宽；改一处点「保存」，简历栏刷新成改后的；点「取消」或再点「修改」只关侧栏<br>怎么验：三颗钮逐个真点，桌面与 375、中英文截图</td>
+<td>没验：随问题关闭</td>
+</tr>
+<tr>
+<td>210</td>
+<td>问题</td>
+<td>对照屏上看不出哪些能点、怎么补充经历、颜色是什么意思，预览的字也小；提出：Frank 11-29 四问：哪些能点、补充经历怎么填、预览字太小、颜色符号看不懂；同晚再截「补充经历」侧栏问「这个怎么补充经历」（他对着话筒说的就是这句，被当成要补的内容，报「请说明是哪一条要求的经历」）<br>清排队之前的状态：等 Frank 定</td>
+<td>随 #324、#330、#335 关闭（12-05 上线）：对照屏的「补充经历」侧栏已撤，缺的信息改到改写前的答题框一次问完；分数卡的胶囊点了在三栏里高亮（#335）。「预览的字小」没有再量</td>
+</tr>
+<tr>
+<td>210</td>
+<td>功能</td>
+<td>对照屏四处改动：两栏加页签、胶囊能点、一次只补一条、颜色的意思减少（其中颜色一处已由 #227 定）；8；<a href="../ui-ux/fluent-2/components-react/6-39-tablist.html">Fluent 2, Tablist: Tablist</a>; <a href="../ui-ux/wcag-2-2/perceivable/distinguishable.html">WCAG 2.2, Distinguishable: 1.4.1 Use of Color</a></td>
+<td>没做：随问题关闭（清之前：等 Frank 定）</td>
+</tr>
+<tr>
+<td>210.1</td>
+<td>验收标准</td>
+<td>对照屏四处改动的效果图里，每个元素都写明它在 Fluent 2 的哪一页</td>
+<td>没验：随问题关闭</td>
+</tr>
+<tr>
+<td>234</td>
+<td>问题</td>
+<td>「补充经历」不知道怎么用：文本框是空的，系统猜不出是哪条要求就报错；用户习惯的是像用 ChatGPT 那样说一句就改；提出：Frank 11-29 截图「这个怎么补充经历」「现在用户补充经历 方便吗」「但是现在改东西 大家都习惯用 gpt 沟通然后生成啊」「补充经历 这部分做完善」「这个不能一次性修完吗」<br>清排队之前的状态：功能已写，来源未补（新界面，要先出效果图）</td>
+<td>随 #324、#330 关闭（12-05 上线）：对照屏的「补充经历」侧栏连同按住说话已撤，缺的信息改到改写前的答题框一次问完，改写只调一次模型</td>
+</tr>
+<tr>
+<td>234</td>
+<td>功能</td>
+<td>「补充经历」改成对话式，一次做完整：猜不出是哪条就反问并列出几条让人点；文本框有例句；留着这次说过的话，可以接着说；能接受修改指令（改某一行、缩短、换一段经历来回应）；每次摆出改前改后，点了才换；数字、时长、专有名词只能出自用户的话或简历（下一批；新界面，先核知识库来源、出效果图）；13；知识库里还没有</td>
+<td>没做：随问题关闭（清之前：未做）</td>
+</tr>
+<tr>
+<td>234.1</td>
+<td>验收标准</td>
+<td>用户在「补充经历」里说一句对不上任何要求的话：不报错，反问是哪一条并列出几条，点一条后继续</td>
+<td>没验：随问题关闭</td>
+</tr>
+<tr>
+<td>234.2</td>
+<td>验收标准</td>
+<td>用户说「第 3 行短一点」「把 Java 换成我做网站的经历」：摆出改前改后，点了才换</td>
+<td>没验：随问题关闭</td>
+</tr>
+<tr>
+<td>234.3</td>
+<td>验收标准</td>
+<td>用户说「把我写得厉害点」：只改措辞，改后不出现简历和这句话里没有的数字、时长、专有名词</td>
+<td>没验：随问题关闭</td>
+</tr>
+<tr>
+<td>234.4</td>
+<td>验收标准</td>
+<td>用户连着说三句：前面说过的话还在，能接着改</td>
+<td>没验：随问题关闭</td>
+</tr>
+<tr>
+<td>234.5</td>
+<td>验收标准</td>
+<td>用户在桌面与手机（375）、中英文四种屏上都能走完「补充经历」；按住说话照旧能用<br>怎么验：四种屏每步截图</td>
+<td>没验：随问题关闭</td>
+</tr>
+<tr>
+<td>211</td>
+<td>问题</td>
+<td>补充信息的第二批还没做；提出：11-29 功能清单第 7、8、10、11、12 条<br>清排队之前的状态：功能已写，来源未补</td>
+<td>随 #324、#330 关闭（12-05 上线）：补充信息改到改写前的答题框一次问完，原来的第二批不再需要</td>
+</tr>
+<tr>
+<td>211</td>
+<td>功能</td>
+<td>补充信息第二批；8；知识库里还没有</td>
+<td>没做：随问题关闭（清之前：未做）</td>
+</tr>
+<tr>
+<td>211.1</td>
+<td>验收标准</td>
+<td>补充信息第二批各条拆成行之后，每行各配一条验收标准（现在还没拆）</td>
+<td>没验：随问题关闭</td>
+</tr>
+<tr>
+<td>207</td>
+<td>问题</td>
+<td>旧草稿点替换失败，只说「生成失败」；提出：「求职信弱项标记与修改」会话的交接，11-29<br>清排队之前的状态：功能、来源已写，可排批（第 7 批）</td>
+<td>关闭：界面上已经没有草稿的「替换」（12-05 查词条，只剩简历文件的替换）；旧草稿再打开的事由 #333 处理</td>
+</tr>
+<tr>
+<td>207</td>
+<td>功能</td>
+<td>旧草稿替换失败时说清原因；1；<a href="../ui-ux/hax-toolkit/guidelines-for-human-ai-interaction/when-wrong/1-3-5-make-clear-why-the-system-did-what-it-did.html">HAX Toolkit, G11: Make clear why the system did what it did</a>; <a href="../ui-ux/fluent-2/components-react/6-44-toast.html">Fluent 2, Toast: Confirmation toast</a></td>
+<td>没做：随问题关闭（清之前：未做）</td>
+</tr>
+<tr>
+<td>207.1</td>
+<td>验收标准</td>
+<td>用户用旧草稿点替换而替换失败时，提示里写明失败的原因<br>怎么验：用旧草稿点替换</td>
+<td>没验：随问题关闭</td>
+</tr>
+<tr>
+<td>280</td>
+<td>问题</td>
+<td>推荐信里的链接有没有人点，看不出来：库里 1784 条推荐信记录，点击是 0，还没核实信里的链接会不会记点击；提出：主会话 12-02 查库<br>清排队之前的状态：等 Frank 点头</td>
+<td>关闭：已经在记。12-05 夜只读查库，推荐信那几行 12-03 有 5 次点击、12-05 有 7 次；是哪一次上线带上的没有查</td>
+</tr>
+<tr>
+<td>280</td>
+<td>功能</td>
+<td>推荐信里的链接记点击，记到那一天那一岗；2；<a href="../ai/recommendation-systems/7-evaluation-metrics.html">Google, Machine Learning Glossary, 7. Evaluation Metrics: Precision at k</a></td>
+<td>没做：随问题关闭（清之前：等 Frank 点头）</td>
+</tr>
+<tr>
+<td>280.1</td>
+<td>验收标准</td>
+<td>用户点推荐信里的一个岗之后，库里那一天那一岗记下点击时刻<br>怎么验：测试号收一封信，点一个岗，查库</td>
+<td>没验：随问题关闭</td>
+</tr>
+<tr>
+<td>187</td>
+<td>问题</td>
+<td>有些帖子没有整理版，用户改写时用的是原帖；提出：Frank 11-29「如果某个职位没整理，是不是可以先整理」<br>清排队之前的状态：等 Frank 定（建议不加）</td>
+<td>并入 #337：同一件事（没有整理版的岗）；#337 12-05 量到在招的岗里没有整理版的 46 个</td>
+</tr>
+<tr>
+<td>187</td>
+<td>功能</td>
+<td>没整理的帖子先整理再改写（建议不加：批量整理修好后，在招没有整理版的已从 243 条降到 77 条）；3；知识库里还没有</td>
+<td>没做：随问题关闭（清之前：等 Frank 定）</td>
+</tr>
+<tr>
+<td>187.1</td>
+<td>验收标准</td>
+<td>（如果要做）用户对没有整理版的帖子点改写时，先出整理版，再改写</td>
+<td>没验：随问题关闭</td>
+</tr>
+<tr>
+<td>220</td>
+<td>问题</td>
+<td>上线时没跑的测试（11-29 五笔）；提出：日记规矩第 1 条；Frank 11-29「测了吗」<br>清排队之前的状态：功能已写，来源未补</td>
+<td>关闭：这些验收针对的是 11-29 那一版的改写、求职信列表与「补充经历」，12-05 随 #324、#330 整个换掉，照原样已经没法验；新做法的验收在 #324、#330、#340 各块。其中看「画面只变一次」的三条（220.5、220.9、220.10）在新流程上没有再量</td>
+</tr>
+<tr>
+<td>220</td>
+<td>功能</td>
+<td>把上线时没跑的测试补完（真改写要花模型钱，当天用量已过上限）；3；知识库里还没有</td>
+<td>没做：随问题关闭（清之前：未做）</td>
+</tr>
+<tr>
+<td>220.1</td>
+<td>验收标准</td>
+<td>（#199）用户在线上用真麦克风按住说话：点一下开始、再点一下就停，不会一直红着停不下来<br>怎么验：在线上对着真麦克风说一句</td>
+<td>没验：随问题关闭</td>
+</tr>
+<tr>
+<td>220.2</td>
+<td>验收标准</td>
+<td>（#200）用户走一遍「补充经历」之后，库里有 say-open、say-gen、say-apply 三个埋点</td>
+<td>没验：随问题关闭</td>
+</tr>
+<tr>
+<td>220.3</td>
+<td>验收标准</td>
+<td>（#201）用户改写后的求职信里，学历行不重复列培训名<br>怎么验：真改写一次</td>
+<td>没验：随问题关闭</td>
+</tr>
+<tr>
+<td>220.4</td>
+<td>验收标准</td>
+<td>（#203）有多年相关经历的人改写后，PDF 里工作经历排在教育前面<br>怎么验：投递 2608 真改写一次，看 PDF 里各节的先后</td>
+<td>没验：随问题关闭</td>
+</tr>
+<tr>
+<td>220.5</td>
+<td>验收标准</td>
+<td>（#218）改写跑完的那一刻，求职信那一栏只画一遍<br>怎么验：真改写一次</td>
+<td>没验：随问题关闭</td>
+</tr>
+<tr>
+<td>220.6</td>
+<td>验收标准</td>
+<td>（#222）在读云专业的人改写后，技能栏里有 Cloud 那一行<br>怎么验：真改写一次</td>
+<td>没验：随问题关闭</td>
+</tr>
+<tr>
+<td>220.7</td>
+<td>验收标准</td>
+<td>（#225）用户按那个用户支持岗改写后，Projects 里有 Offer2PR<br>怎么验：真改写一次</td>
+<td>没验：随问题关闭</td>
+</tr>
+<tr>
+<td>220.8</td>
+<td>验收标准</td>
+<td>（#223）用户把改写到一半的岗再打开：直接进改写屏并从缺的那一步接着跑；手机（375）与英文界面也一样<br>怎么验：真的改写到一半再开</td>
+<td>没验：随问题关闭</td>
+</tr>
+<tr>
+<td>220.9</td>
+<td>验收标准</td>
+<td>（#221）文件版本变了之后重画对照屏，各块只变一次</td>
+<td>没验：随问题关闭</td>
+</tr>
+<tr>
+<td>220.10</td>
+<td>验收标准</td>
+<td>（#221）用户真改写一轮，从进度框到对照屏只变一次</td>
+<td>没验：随问题关闭</td>
+</tr>
+<tr>
+<td>220.11</td>
+<td>验收标准</td>
+<td>（#227）用户在手机（375）英文界面真改写一轮：对照屏各条要求同一种样式；「补充经历」侧栏里每一枚胶囊都点得动<br>怎么验：375 英文真改写一轮，胶囊逐个点</td>
+<td>没验：随问题关闭</td>
+</tr>
+<tr>
+<td>220.12</td>
+<td>验收标准</td>
+<td>（6aa290ed5 这一批）#244 核对还没完时重开，求职信栏不出「预览失败」；#242 手机（375）上确认框一出来就是全文，高度不再变；#246 求职信 PDF 的列表行折行后与第一行的字对齐<br>怎么验：在浏览器里各看一遍。#244 要真改写到一半才造得出；#242 桌面英文已验（确认框一出来就是全文，4 秒内高度不变）；#246 手上的改写稿是整段写的，没有列表，要另找一份</td>
+<td>没验：随问题关闭</td>
+</tr>
+<tr>
+<td>220.13</td>
+<td>验收标准</td>
+<td>（6aa290ed5 这一批：#238、#233、#245、#240、#239、#235）真改写出的成稿里：列表去了主语、3 号并成一行、每条要求都有行、学历只写一段、技能栏有 Cloud 与 AI、结尾没有 ask for<br>结果：11-30 凌晨在 Go Auto 那个岗真改写过一次，以上各项都成立</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>220.14</td>
+<td>验收标准</td>
+<td>（#235）用户按那个用户支持岗改写后，技能栏里有 Cloud 与 AI<br>怎么验：在用户支持岗上真改写一次（Go Auto 岗已验，用户支持岗没跑）</td>
+<td>没验：随问题关闭</td>
+</tr>
+<tr>
+<td>213</td>
+<td>问题</td>
+<td>有 9 条测试在干净的代码上也是红的；提出：交接 11-29；主会话在与线上一致的干净目录里跑过，同样红：付费概率 7 条、同类岗 1 条、申请步骤 1 条<br>清排队之前的状态：功能已写，来源未补；与 #289 大半是同一件事</td>
+<td>并入 #289：同一件事。12-05 夜重跑：同类岗那 1 条已经绿，付费概率 7 条与申请步骤 1 条仍红</td>
+</tr>
+<tr>
+<td>213</td>
+<td>功能</td>
+<td>这三个测试文件恢复全绿；3；知识库里还没有</td>
+<td>没做：随问题关闭（清之前：未做）</td>
+</tr>
+<tr>
+<td>213.1</td>
+<td>验收标准</td>
+<td>那三个测试文件全绿；改了期望的，每条写明为什么改</td>
+<td>没验：随问题关闭</td>
+</tr>
+</tbody>
+</table>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-12-08 02:43:51-05:00">12/08/2026 02:43:51</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

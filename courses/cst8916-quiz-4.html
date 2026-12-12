@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>CST8916 Quiz 4: Stream Analytics | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="CST8916 Quiz 4 review as one tree: the Week 11 lecture on Stream Analytics, grouped by topic, with the instructor&#39;s pictures. Local review page, not for publishing.">
+      <link rel="icon" href="../favicon.svg">
+      <link rel="stylesheet" href="../public/atlas.min.css">
+      <link rel="stylesheet" href="../public/kb.css">
+      <meta name="kb:rel" content="../">
+      <meta name="kb:navrel" content="../toc.html">
+      <meta name="kb:tocrel" content="toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../index.html" aria-label="Peng Wang">
+          <img src="../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="cst8916-quiz-4-stream-analytics">CST8916 Quiz 4: Stream Analytics</h1>
+
+<h2 id="quiz-tree">Quiz Tree</h2>
+<div class="kb-numbered">
+<h3 id="1-data-streaming">1 Data Streaming</h3>
+<h4 id="11-streaming-data">1.1 Streaming data</h4>
+<p><strong>Question:</strong> What is <strong>streaming data</strong>?</p>
+<ul>
+<li>Real-time applications often process streaming data</li>
+<li>Data <strong>continuously generated</strong> and transmitted in <strong>near real-time</strong></li>
+<li>Often from various data sources</li>
+<li>Processed and consumed in real-time or near real-time</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>streaming data</strong></td>
+<td>data that keeps being generated and sent</td>
+<td>流数据：不断产生、不断发送的数据</td>
+</tr>
+<tr>
+<td><strong>continuously</strong></td>
+<td>without stopping</td>
+<td>持续地</td>
+</tr>
+<tr>
+<td><strong>near real-time</strong></td>
+<td>almost at once, with a very short delay</td>
+<td>近实时：几乎马上，延迟很短</td>
+</tr>
+<tr>
+<td><strong>consume</strong></td>
+<td>to use</td>
+<td>使用</td>
+</tr>
+</tbody>
+</table>
+<h4 id="12-key-concepts">1.2 Key concepts</h4>
+<p><strong>Question:</strong> What are the <strong>stream</strong>, <strong>stream source</strong>, <strong>stream processor</strong> and <strong>stream sink</strong>?</p>
+<ul>
+<li><strong>Stream</strong>
+<ul>
+<li>A river of data, continually flowing and updating</li>
+</ul>
+</li>
+<li><strong>Stream Source</strong>
+<ul>
+<li>The origin of the data stream</li>
+<li>IoT devices, application logs, social media feeds</li>
+</ul>
+</li>
+<li><strong>Stream Processor</strong>
+<ul>
+<li>Processes and analyzes the <strong>data in motion</strong></li>
+</ul>
+</li>
+<li><strong>Stream Sink</strong>
+<ul>
+<li>The <strong>destination</strong> where processed data is stored or visualized</li>
+<li>A database or a dashboard</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>stream</strong></td>
+<td>a flow of data that never stops</td>
+<td>流：不停流动的数据</td>
+</tr>
+<tr>
+<td><strong>stream source</strong></td>
+<td>where the data comes from</td>
+<td>流来源：数据从哪里来</td>
+</tr>
+<tr>
+<td><strong>stream processor</strong></td>
+<td>the system that handles data as it flows</td>
+<td>流处理器：在数据流动中处理它</td>
+</tr>
+<tr>
+<td><strong>data in motion</strong></td>
+<td>data still flowing, not yet stored</td>
+<td>流动中的数据：还没存下来的数据</td>
+</tr>
+<tr>
+<td><strong>stream sink</strong></td>
+<td>where the results go</td>
+<td>流接收端：结果去的地方</td>
+</tr>
+<tr>
+<td><strong>dashboard</strong></td>
+<td>a screen of live charts</td>
+<td>仪表板：显示实时图表的页面</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2-azure-event-hubs-recap-of-week-10">2 Azure Event Hubs (recap of Week 10)</h3>
+<h4 id="21-definition">2.1 Definition</h4>
+<p><strong>Question:</strong> What is <strong>Azure Event Hubs</strong>, and where does it sit?</p>
+<p><img src="media/cst8916/w11-06.png" alt="Event Hubs between event sources and processing (Week 11, slide 6)"></p>
+<ul>
+<li>A fully managed, real-time <strong>data ingestion</strong> service</li>
+<li>Receives and processes <strong>millions of events per second</strong></li>
+<li>For big data streaming
+<ul>
+<li>Telemetry collection</li>
+<li>Log aggregation</li>
+<li>Live analytics pipelines</li>
+</ul>
+</li>
+<li>The <strong>front door</strong> for an event pipeline</li>
+<li>Sits between <strong>event producers</strong> and <strong>event consumers</strong>
+<ul>
+<li>Producers: sensors, apps, services</li>
+<li>Consumers: analytics, storage, processing</li>
+</ul>
+</li>
+<li>The picture
+<ul>
+<li>Event Sources, Ingest, Process, Model and Serve</li>
+<li>Ingest through AMQP, Kafka and HTTPS, with a Schema Registry</li>
+<li>Process: Azure Stream Analytics for real-time stream processing, Azure Databricks for batch analytics</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>fully managed</strong></td>
+<td>Azure runs the servers for you</td>
+<td>全托管：服务器由 Azure 管理</td>
+</tr>
+<tr>
+<td><strong>data ingestion</strong></td>
+<td>taking data in</td>
+<td>数据采集：把数据接收进来</td>
+</tr>
+<tr>
+<td><strong>telemetry</strong></td>
+<td>measurements sent from devices</td>
+<td>遥测数据：设备发回的测量值</td>
+</tr>
+<tr>
+<td><strong>log aggregation</strong></td>
+<td>collecting logs in one place</td>
+<td>日志汇聚：把日志集中到一处</td>
+</tr>
+<tr>
+<td><strong>pipeline</strong></td>
+<td>a chain of steps that data passes through</td>
+<td>管道：数据依次经过的一串步骤</td>
+</tr>
+<tr>
+<td><strong>event producer</strong></td>
+<td>sends events</td>
+<td>事件生产者：发送事件的一方</td>
+</tr>
+<tr>
+<td><strong>event consumer</strong></td>
+<td>reads events</td>
+<td>事件消费者：读取事件的一方</td>
+</tr>
+</tbody>
+</table>
+<h4 id="22-key-features">2.2 Key features</h4>
+<p><strong>Question:</strong> What are the <strong>key features</strong> of Azure Event Hubs?</p>
+<ul>
+<li><strong>Massive Throughput</strong>
+<ul>
+<li>Millions of events per second, low latency</li>
+</ul>
+</li>
+<li><strong>Partitioned Architecture</strong>
+<ul>
+<li>Events spread across partitions for parallel processing</li>
+<li>Each partition is an <strong>ordered sequence</strong> of events</li>
+</ul>
+</li>
+<li><strong>Consumer Groups</strong>
+<ul>
+<li>Many consumers read the same stream independently, at their own pace</li>
+</ul>
+</li>
+<li><strong>Event Retention</strong>
+<ul>
+<li>Configurable, <strong>1 to 90 days</strong></li>
+<li>Consumers can replay or catch up on missed events</li>
+</ul>
+</li>
+<li><strong>Protocol Support</strong>
+<ul>
+<li>AMQP, HTTPS, Apache Kafka</li>
+</ul>
+</li>
+<li><strong>Capture</strong>
+<ul>
+<li>Saves streaming data automatically to Azure Blob Storage or Data Lake</li>
+<li>For long-term storage and batch analytics</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>throughput</strong></td>
+<td>how much data passes per second</td>
+<td>吞吐量：每秒处理的数据量</td>
+</tr>
+<tr>
+<td><strong>latency</strong></td>
+<td>the delay before data arrives</td>
+<td>延迟</td>
+</tr>
+<tr>
+<td><strong>partition</strong></td>
+<td>one ordered lane of events</td>
+<td>分区：一条有序的事件通道</td>
+</tr>
+<tr>
+<td><strong>parallel processing</strong></td>
+<td>many parts handled at the same time</td>
+<td>并行处理：同时处理多份</td>
+</tr>
+<tr>
+<td><strong>consumer group</strong></td>
+<td>one independent view of the stream for one app</td>
+<td>消费者组：给一个应用的独立读取视图</td>
+</tr>
+<tr>
+<td><strong>retention</strong></td>
+<td>how long events are kept</td>
+<td>保留期：事件保存多久</td>
+</tr>
+<tr>
+<td><strong>replay</strong></td>
+<td>read old events again</td>
+<td>重放：重新读取旧事件</td>
+</tr>
+<tr>
+<td><strong>AMQP</strong></td>
+<td>Advanced Message Queuing Protocol</td>
+<td>高级消息队列协议</td>
+</tr>
+<tr>
+<td><strong>Capture</strong></td>
+<td>automatic saving of the stream to storage</td>
+<td>捕获：自动把数据流存进存储</td>
+</tr>
+</tbody>
+</table>
+<h4 id="23-when-to-use">2.3 When to use</h4>
+<p><strong>Question:</strong> <strong>When</strong> do you use Azure Event Hubs?</p>
+<ul>
+<li><strong>IoT Telemetry Ingestion</strong>
+<ul>
+<li>Temperature, humidity and motion data from thousands of sensors</li>
+</ul>
+</li>
+<li><strong>Log and Metrics Aggregation</strong>
+<ul>
+<li>Logs and performance metrics from many microservices</li>
+</ul>
+</li>
+<li><strong>Clickstream Analytics</strong>
+<ul>
+<li>User interactions on a website</li>
+</ul>
+</li>
+<li><strong>Live Data Pipelines</strong>
+<ul>
+<li>Real-time stock prices into Stream Analytics</li>
+</ul>
+</li>
+<li><strong>Event Sourcing</strong>
+<ul>
+<li>Every state change recorded as an immutable stream of events</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>metrics</strong></td>
+<td>numbers that measure performance</td>
+<td>指标：衡量性能的数字</td>
+</tr>
+<tr>
+<td><strong>clickstream</strong></td>
+<td>the record of where users click</td>
+<td>点击流：用户点击的记录</td>
+</tr>
+<tr>
+<td><strong>event sourcing</strong></td>
+<td>storing every change as an event</td>
+<td>事件溯源：把每次变化存成事件</td>
+</tr>
+<tr>
+<td><strong>immutable</strong></td>
+<td>cannot be changed</td>
+<td>不可变的</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3-real-time-analytics">3 Real-time Analytics</h3>
+<h4 id="31-definition">3.1 Definition</h4>
+<p><strong>Question:</strong> What is <strong>real-time analytics</strong>, and how is it different from <strong>batch processing</strong>?</p>
+<ul>
+<li>Analyzing data <strong>as soon as it is generated</strong></li>
+<li>Also called stream analytics</li>
+<li><strong>Batch processing</strong>: data collected first, analyzed later</li>
+<li>Real-time analytics: processed immediately, so businesses act on insights instantly</li>
+<li>Use cases
+<ul>
+<li>Dashboard updates</li>
+<li>Monitoring systems</li>
+<li>Trend analysis</li>
+<li>Alert generation</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>real-time analytics</strong></td>
+<td>analysis the moment data arrives</td>
+<td>实时分析：数据一到就分析</td>
+</tr>
+<tr>
+<td><strong>batch processing</strong></td>
+<td>collect first, process later in one go</td>
+<td>批处理：先收集，之后一次处理</td>
+</tr>
+<tr>
+<td><strong>insight</strong></td>
+<td>something useful learned from data</td>
+<td>洞察：从数据中得到的有用信息</td>
+</tr>
+<tr>
+<td><strong>alert</strong></td>
+<td>a warning sent when something happens</td>
+<td>告警</td>
+</tr>
+</tbody>
+</table>
+<h4 id="32-from-ingestion-to-intelligence">3.2 From Ingestion to Intelligence</h4>
+<p><strong>Question:</strong> Collecting data is not enough. What must happen to <strong>raw events</strong>?</p>
+<ul>
+<li><strong>Filtered</strong>
+<ul>
+<li>Remove noise and irrelevant data</li>
+</ul>
+</li>
+<li><strong>Aggregated</strong>
+<ul>
+<li>Summarize over time windows, such as average temperature per minute</li>
+</ul>
+</li>
+<li><strong>Enriched</strong>
+<ul>
+<li>Join streaming data with reference data, such as device metadata</li>
+</ul>
+</li>
+<li><strong>Transformed</strong>
+<ul>
+<li>Reshape into the format downstream systems expect</li>
+</ul>
+</li>
+<li><strong>Acted upon</strong>
+<ul>
+<li>Trigger alerts, update dashboards, store results</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>raw event</strong></td>
+<td>an event as it arrives, not yet processed</td>
+<td>原始事件：刚到、还没处理的事件</td>
+</tr>
+<tr>
+<td><strong>filter</strong></td>
+<td>keep only what matters</td>
+<td>过滤</td>
+</tr>
+<tr>
+<td><strong>noise</strong></td>
+<td>data with no value</td>
+<td>噪声：没有价值的数据</td>
+</tr>
+<tr>
+<td><strong>aggregate</strong></td>
+<td>summarize many events into one value</td>
+<td>聚合：把多条事件汇总成一个值</td>
+</tr>
+<tr>
+<td><strong>time window</strong></td>
+<td>a period of time, such as one minute</td>
+<td>时间窗口：一段时间，如一分钟</td>
+</tr>
+<tr>
+<td><strong>enrich</strong></td>
+<td>add information from another source</td>
+<td>丰富：从别处补充信息</td>
+</tr>
+<tr>
+<td><strong>metadata</strong></td>
+<td>data that describes other data</td>
+<td>元数据：描述数据的数据</td>
+</tr>
+<tr>
+<td><strong>transform</strong></td>
+<td>change the shape or format</td>
+<td>转换：改变结构或格式</td>
+</tr>
+<tr>
+<td><strong>downstream</strong></td>
+<td>the systems that receive the data next</td>
+<td>下游：接着接收数据的系统</td>
+</tr>
+</tbody>
+</table>
+<h3 id="4-azure-stream-analytics">4 Azure Stream Analytics</h3>
+<h4 id="41-definition">4.1 Definition</h4>
+<p><strong>Question:</strong> What is <strong>Azure Stream Analytics</strong>, and where does it sit?</p>
+<ul>
+<li>A <strong>fully managed, real-time analytics</strong> service that processes streaming data <strong>on the fly</strong></li>
+<li>A familiar <strong>SQL-like query language</strong> to filter, aggregate, join and transform data</li>
+<li>Sits between a <strong>streaming input</strong> and an <strong>output</strong>
+<ul>
+<li>Input: Event Hubs, IoT Hub</li>
+<li>Output: database, dashboard, storage</li>
+</ul>
+</li>
+<li>Together they make a real-time data processing pipeline</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Azure Stream Analytics</strong></td>
+<td>Azure's managed service for analyzing streams with SQL</td>
+<td>Azure 流分析：用 SQL 分析数据流的托管服务</td>
+</tr>
+<tr>
+<td><strong>on the fly</strong></td>
+<td>while the data is flowing</td>
+<td>即时：在数据流动的同时</td>
+</tr>
+<tr>
+<td><strong>SQL-like</strong></td>
+<td>looks and works like SQL</td>
+<td>类 SQL 的</td>
+</tr>
+<tr>
+<td><strong>join</strong></td>
+<td>combine two data sources on a shared field</td>
+<td>关联：按共同字段把两份数据合起来</td>
+</tr>
+</tbody>
+</table>
+<h4 id="42-how-it-works">4.2 How it works</h4>
+<p><strong>Question:</strong> What is the <strong>Input, Query, Output</strong> model?</p>
+<p><img src="media/cst8916/w11-14.png" alt="Ingest, Analyze, Deliver with Stream Analytics (Week 11, slide 14)"></p>
+<ul>
+<li><strong>Input → Query → Output</strong></li>
+<li><strong>Input</strong>
+<ul>
+<li>Streaming data source: Event Hub, IoT Hub</li>
+<li>Or reference data: Blob Storage</li>
+</ul>
+</li>
+<li><strong>Query</strong>
+<ul>
+<li>SQL-like transformation logic that <strong>runs continuously</strong></li>
+</ul>
+</li>
+<li><strong>Output</strong>
+<ul>
+<li>One or more destinations for the processed results</li>
+</ul>
+</li>
+<li>The picture
+<ul>
+<li>Ingest: Event Hubs, Azure Blob Storage, IoT Hub</li>
+<li>Analyze: Stream Analytics, with Reference Data (SQL DB, Blob store) and Real-time scoring (Azure ML service)</li>
+<li>Deliver
+<ul>
+<li>Alerts and actions: Event Hubs, Service Bus, Azure Functions</li>
+<li>Dynamic Dashboarding: Power BI</li>
+<li>Data Warehousing: Azure Synapse Analytics</li>
+<li>Storage and Archival: SQL DB, Azure Data Lake, Cosmos DB, Blob storage</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>input</strong></td>
+<td>where the job reads data from</td>
+<td>输入：作业读取数据的来源</td>
+</tr>
+<tr>
+<td><strong>query</strong></td>
+<td>the SQL logic the job runs</td>
+<td>查询：作业运行的 SQL 逻辑</td>
+</tr>
+<tr>
+<td><strong>output</strong></td>
+<td>where the job writes results</td>
+<td>输出：作业写结果的地方</td>
+</tr>
+<tr>
+<td><strong>real-time scoring</strong></td>
+<td>running an ML model on each event as it arrives</td>
+<td>实时评分：事件一到就用 ML 模型打分</td>
+</tr>
+<tr>
+<td><strong>data warehousing</strong></td>
+<td>storing data for reports and analysis</td>
+<td>数据仓库</td>
+</tr>
+<tr>
+<td><strong>archival</strong></td>
+<td>keeping data long term</td>
+<td>归档：长期保存</td>
+</tr>
+</tbody>
+</table>
+<h4 id="43-input-types">4.3 Input types</h4>
+<p><strong>Question:</strong> What are the <strong>two input types</strong>?</p>
+<ul>
+<li><strong>Streaming Input</strong>
+<ul>
+<li>Data that flows continuously in real-time</li>
+<li>Sources
+<ul>
+<li>Azure Event Hubs</li>
+<li>Azure IoT Hub</li>
+<li>Azure Blob Storage, for streaming files</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Reference Input</strong>
+<ul>
+<li><strong>Static or slowly changing</strong> data used to <strong>enrich</strong> streaming data</li>
+<li>Sources
+<ul>
+<li>Azure Blob Storage</li>
+<li>Azure SQL Database</li>
+</ul>
+</li>
+<li>Example: a <strong>lookup table</strong> of device IDs to device names</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>streaming input</strong></td>
+<td>the live flow of events</td>
+<td>流输入：实时流入的事件</td>
+</tr>
+<tr>
+<td><strong>reference input</strong></td>
+<td>a table that rarely changes, joined to the stream</td>
+<td>参考输入：很少变的表，和数据流关联</td>
+</tr>
+<tr>
+<td><strong>static</strong></td>
+<td>does not change</td>
+<td>静态的</td>
+</tr>
+<tr>
+<td><strong>lookup table</strong></td>
+<td>a table you look values up in, such as ID to name</td>
+<td>查找表：按编号查名称的表</td>
+</tr>
+</tbody>
+</table>
+<h4 id="44-key-features">4.4 Key features</h4>
+<p><strong>Question:</strong> What are the <strong>key features</strong> of Azure Stream Analytics?</p>
+<ul>
+<li><strong>SQL-Like Query Language</strong>
+<ul>
+<li>Familiar SQL syntax, no new programming language</li>
+</ul>
+</li>
+<li><strong>Windowing Functions</strong>
+<ul>
+<li>Time-based windows to group and aggregate events</li>
+<li>Tumbling, Hopping, Sliding, Session</li>
+</ul>
+</li>
+<li><strong>Real-Time + Reference Data Joins</strong>
+<ul>
+<li>Live data with static reference data, for enrichment and context</li>
+</ul>
+</li>
+<li><strong>Built-In Machine Learning</strong>
+<ul>
+<li>Azure Machine Learning models score streaming data, such as anomaly detection</li>
+</ul>
+</li>
+<li><strong>Guaranteed Event Processing</strong>
+<ul>
+<li><strong>Exactly-once</strong> delivery and built-in <strong>fault tolerance</strong></li>
+<li>No events lost or duplicated</li>
+</ul>
+</li>
+<li><strong>Auto-Scaling</strong>
+<ul>
+<li>Handles varying data volumes without manual intervention</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>windowing function</strong></td>
+<td>groups events by time period</td>
+<td>窗口函数：按时间段给事件分组</td>
+</tr>
+<tr>
+<td><strong>tumbling window</strong></td>
+<td>fixed periods that do not overlap</td>
+<td>翻滚窗口：固定长度、互不重叠</td>
+</tr>
+<tr>
+<td><strong>hopping window</strong></td>
+<td>fixed periods that overlap</td>
+<td>跳跃窗口：固定长度、可以重叠</td>
+</tr>
+<tr>
+<td><strong>sliding window</strong></td>
+<td>moves with each event</td>
+<td>滑动窗口：随事件移动</td>
+</tr>
+<tr>
+<td><strong>session window</strong></td>
+<td>groups events that arrive close together</td>
+<td>会话窗口：把挨得近的事件归为一组</td>
+</tr>
+<tr>
+<td><strong>anomaly detection</strong></td>
+<td>finding unusual values</td>
+<td>异常检测：找出不正常的值</td>
+</tr>
+<tr>
+<td><strong>exactly-once</strong></td>
+<td>each event processed one time, no more, no less</td>
+<td>恰好一次：每个事件只处理一次</td>
+</tr>
+<tr>
+<td><strong>fault tolerance</strong></td>
+<td>keeps working when something fails</td>
+<td>容错</td>
+</tr>
+<tr>
+<td><strong>auto-scaling</strong></td>
+<td>adds or removes capacity by itself</td>
+<td>自动扩缩</td>
+</tr>
+</tbody>
+</table>
+<h4 id="45-when-to-use">4.5 When to use</h4>
+<p><strong>Question:</strong> <strong>When</strong> do you use Azure Stream Analytics?</p>
+<ul>
+<li><strong>Real-Time Dashboards</strong>
+<ul>
+<li>IoT sensor data aggregated every 30 seconds, pushed to a Power BI dashboard</li>
+</ul>
+</li>
+<li><strong>Anomaly Detection</strong>
+<ul>
+<li>Unusual temperature spikes in a manufacturing plant trigger alerts</li>
+</ul>
+</li>
+<li><strong>Fraud Detection</strong>
+<ul>
+<li>Financial transactions flagged as suspicious in real-time</li>
+</ul>
+</li>
+<li><strong>Geospatial Analytics</strong>
+<ul>
+<li>Fleet vehicle locations and their proximity to geofences</li>
+</ul>
+</li>
+<li><strong>Log Monitoring</strong>
+<ul>
+<li>Application logs filtered and aggregated to surface errors and performance issues</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Power BI</strong></td>
+<td>Microsoft's dashboard and report tool</td>
+<td>微软的仪表板和报表工具</td>
+</tr>
+<tr>
+<td><strong>spike</strong></td>
+<td>a sudden jump in a value</td>
+<td>突增：数值突然升高</td>
+</tr>
+<tr>
+<td><strong>fraud detection</strong></td>
+<td>finding cheating transactions</td>
+<td>欺诈检测</td>
+</tr>
+<tr>
+<td><strong>geospatial</strong></td>
+<td>about locations on a map</td>
+<td>地理空间的</td>
+</tr>
+<tr>
+<td><strong>geofence</strong></td>
+<td>a virtual border around a place on a map</td>
+<td>地理围栏：地图上一块区域的虚拟边界</td>
+</tr>
+</tbody>
+</table>
+<h4 id="46-example-pipeline">4.6 Example pipeline</h4>
+<p><strong>Question:</strong> How do the services connect in the <strong>example</strong> of real-time streaming and analytics?</p>
+<p><img src="media/cst8916/w11-17.png" alt="Machine temperature data through Event Hubs and Stream Analytics to Power BI (Week 11, slide 17)"></p>
+<ul>
+<li>Streaming Machine Temperature Data
+<ul>
+<li>Sends <code>{ &quot;temp&quot;: &quot;21.25&quot; }</code> every second</li>
+</ul>
+</li>
+<li>Azure Event Hubs</li>
+<li>Stream Analytics</li>
+<li>Power BI</li>
+</ul>
+<h3 id="5-stream-analytics-query-language-saql">5 Stream Analytics Query Language (SAQL)</h3>
+<h4 id="51-basic-syntax">5.1 Basic syntax</h4>
+<p><strong>Question:</strong> What is <strong>SAQL</strong>, and what is its basic syntax?</p>
+<ul>
+<li>A <strong>SQL-like</strong> language designed for <strong>querying data streams</strong></li>
+<li>If you know SQL, you already know most of SAQL</li>
+<li>Basic syntax
+<ul>
+<li><code>SELECT column1, column2, ...</code></li>
+<li><code>FROM InputName</code></li>
+<li><code>WHERE condition</code></li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SAQL</strong></td>
+<td>Stream Analytics Query Language</td>
+<td>流分析查询语言</td>
+</tr>
+<tr>
+<td><strong>InputName</strong></td>
+<td>the name of the job's input, not a table</td>
+<td>作业输入的名字，不是表名</td>
+</tr>
+</tbody>
+</table>
+<h4 id="52-saql-vs-regular-sql">5.2 SAQL vs regular SQL</h4>
+<p><strong>Question:</strong> What are the <strong>key differences</strong> between SAQL and regular SQL?</p>
+<ul>
+<li><strong>Data source</strong>
+<ul>
+<li>SQL: database tables</li>
+<li>SAQL: streaming inputs</li>
+</ul>
+</li>
+<li><strong>Execution</strong>
+<ul>
+<li>SQL: runs once, returns results</li>
+<li>SAQL: <strong>runs continuously</strong></li>
+</ul>
+</li>
+<li><strong>Time</strong>
+<ul>
+<li>SQL: optional</li>
+<li>SAQL: central concept, every event has a <strong>timestamp</strong></li>
+</ul>
+</li>
+<li><strong>Windows</strong>
+<ul>
+<li>SQL: not built-in</li>
+<li>SAQL: built-in windowing functions</li>
+</ul>
+</li>
+<li><strong>Result</strong>
+<ul>
+<li>SQL: static result set</li>
+<li>SAQL: continuous output stream</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>execution</strong></td>
+<td>running the query</td>
+<td>执行</td>
+</tr>
+<tr>
+<td><strong>timestamp</strong></td>
+<td>the time an event happened</td>
+<td>时间戳</td>
+</tr>
+<tr>
+<td><strong>result set</strong></td>
+<td>the rows a query returns</td>
+<td>结果集</td>
+</tr>
+</tbody>
+</table>
+<h3 id="6-choosing-a-service">6 Choosing a Service</h3>
+<h4 id="61-stream-analytics-vs-azure-functions-vs-azure-databricks">6.1 Stream Analytics vs Azure Functions vs Azure Databricks</h4>
+<p><strong>Question:</strong> How does Stream Analytics compare with <strong>Azure Functions</strong> and <strong>Azure Databricks</strong>?</p>
+<ul>
+<li><strong>Stream Analytics</strong>
+<ul>
+<li>Stream processing</li>
+<li>SQL-like (SAQL)</li>
+<li>Continuous real-time queries</li>
+<li><strong>Sub-second</strong> latency</li>
+<li>Low complexity, fully managed</li>
+</ul>
+</li>
+<li><strong>Azure Functions</strong>
+<ul>
+<li>Event-driven compute</li>
+<li>Code: C#, Python, JS</li>
+<li>Reacting to <strong>individual events</strong></li>
+<li>Seconds</li>
+<li>Medium complexity, fully managed</li>
+</ul>
+</li>
+<li><strong>Azure Databricks</strong>
+<ul>
+<li>Big data analytics</li>
+<li>Spark SQL, Python, Scala</li>
+<li>Complex analytics, <strong>ML on streams</strong></li>
+<li>Seconds to minutes</li>
+<li>High complexity, managed Spark clusters</li>
+</ul>
+</li>
+<li>Rule of thumb: logic expressible in <strong>SQL</strong> → Stream Analytics; <strong>custom code</strong> or complex logic → Azure Functions or Databricks</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Azure Functions</strong></td>
+<td>runs small pieces of code when an event happens</td>
+<td>Azure 函数：事件发生时运行一小段代码</td>
+</tr>
+<tr>
+<td><strong>event-driven</strong></td>
+<td>runs when something happens</td>
+<td>事件驱动</td>
+</tr>
+<tr>
+<td><strong>sub-second</strong></td>
+<td>less than one second</td>
+<td>亚秒级：不到一秒</td>
+</tr>
+<tr>
+<td><strong>rule of thumb</strong></td>
+<td>a simple practical rule</td>
+<td>经验法则</td>
+</tr>
+</tbody>
+</table>
+<h4 id="62-azure-databricks">6.2 Azure Databricks</h4>
+<p><strong>Question:</strong> What is <strong>Azure Databricks</strong>?</p>
+<ul>
+<li>A <strong>managed Apache Spark</strong> platform for big data analytics and machine learning</li>
+<li>Apache Spark
+<ul>
+<li>Open-source, <strong>distributed</strong> processing engine for large-scale data</li>
+<li>Processes data across a cluster of machines in parallel</li>
+<li>Batch processing, stream processing, machine learning, graph analytics</li>
+</ul>
+</li>
+<li>Databricks: managed, cloud-optimized Spark, no manual cluster setup</li>
+<li>Key capabilities
+<ul>
+<li><strong>Structured Streaming</strong>: the same DataFrame and SQL API as batch</li>
+<li><strong>Delta Lake</strong>: reliable data lake storage</li>
+<li><strong>MLflow</strong>: track, train and deploy ML models</li>
+<li><strong>Collaborative Notebooks</strong>: Python, SQL, Scala and R</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Apache Spark</strong></td>
+<td>open-source engine that processes data on many machines</td>
+<td>开源的分布式数据处理引擎</td>
+</tr>
+<tr>
+<td><strong>distributed</strong></td>
+<td>spread across many machines</td>
+<td>分布式的</td>
+</tr>
+<tr>
+<td><strong>cluster</strong></td>
+<td>a group of machines working together</td>
+<td>集群</td>
+</tr>
+<tr>
+<td><strong>Structured Streaming</strong></td>
+<td>Spark's stream processing with the batch API</td>
+<td>Spark 的流处理，用法和批处理相同</td>
+</tr>
+<tr>
+<td><strong>Delta Lake</strong></td>
+<td>reliable storage layer for a data lake</td>
+<td>数据湖的可靠存储层</td>
+</tr>
+<tr>
+<td><strong>MLflow</strong></td>
+<td>tool to track, train and deploy ML models</td>
+<td>管理机器学习模型的工具</td>
+</tr>
+<tr>
+<td><strong>notebook</strong></td>
+<td>a page mixing code, results and notes</td>
+<td>笔记本：代码、结果和说明在同一页</td>
+</tr>
+</tbody>
+</table>
+<h4 id="63-databricks-vs-stream-analytics">6.3 Databricks vs Stream Analytics</h4>
+<p><strong>Question:</strong> How do <strong>Databricks</strong> and <strong>Stream Analytics</strong> differ?</p>
+<ul>
+<li><strong>Learning curve</strong>
+<ul>
+<li>Stream Analytics: low, SQL-like</li>
+<li>Databricks: higher, Spark, Python or Scala</li>
+</ul>
+</li>
+<li><strong>Stream + Batch</strong>
+<ul>
+<li>Stream Analytics: stream only</li>
+<li>Databricks: both in <strong>one platform</strong></li>
+</ul>
+</li>
+<li><strong>Machine Learning</strong>
+<ul>
+<li>Stream Analytics: not fully supported</li>
+<li>Databricks: built-in, MLflow and Spark ML</li>
+</ul>
+</li>
+<li><strong>Data volume</strong>
+<ul>
+<li>Stream Analytics: moderate streaming workloads</li>
+<li>Databricks: massive, <strong>petabyte</strong> scale</li>
+</ul>
+</li>
+<li><strong>Custom logic</strong>
+<ul>
+<li>Stream Analytics: limited to SAQL</li>
+<li>Databricks: full programming languages</li>
+</ul>
+</li>
+<li><strong>Cost model</strong>
+<ul>
+<li>Stream Analytics: per <strong>Streaming Unit</strong> per hour</li>
+<li>Databricks: per cluster per hour (<strong>DBUs</strong>)</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>learning curve</strong></td>
+<td>how hard it is to learn</td>
+<td>学习曲线：学起来的难度</td>
+</tr>
+<tr>
+<td><strong>petabyte</strong></td>
+<td>one million gigabytes</td>
+<td>拍字节：一百万 GB</td>
+</tr>
+<tr>
+<td><strong>DBU</strong></td>
+<td>Databricks Unit, the billing unit of Databricks</td>
+<td>Databricks 单位：Databricks 的计费单位</td>
+</tr>
+</tbody>
+</table>
+<h4 id="64-when-to-use-databricks">6.4 When to use Databricks</h4>
+<p><strong>Question:</strong> <strong>When</strong> do you use Azure Databricks?</p>
+<ul>
+<li><strong>Advanced stream processing</strong>
+<ul>
+<li>Complex event processing with custom Python or Scala logic</li>
+</ul>
+</li>
+<li><strong>Unified batch + stream</strong>
+<ul>
+<li>One pipeline for historical and live data</li>
+</ul>
+</li>
+<li><strong>Machine learning on streams</strong>
+<ul>
+<li>Real-time fraud scoring with a trained ML model</li>
+</ul>
+</li>
+<li><strong>Data lake analytics</strong>
+<ul>
+<li>Petabytes of data in Delta Lake</li>
+</ul>
+</li>
+<li><strong>ETL at scale</strong>
+<ul>
+<li>Ingest, clean and transform data from dozens of sources</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>unified</strong></td>
+<td>one system for both</td>
+<td>统一的</td>
+</tr>
+<tr>
+<td><strong>historical data</strong></td>
+<td>old data already stored</td>
+<td>历史数据</td>
+</tr>
+<tr>
+<td><strong>ETL</strong></td>
+<td>Extract, Transform, Load</td>
+<td>抽取、转换、加载</td>
+</tr>
+</tbody>
+</table>
+<h4 id="65-scenarios">6.5 Scenarios</h4>
+<p><strong>Question:</strong> Which service fits each <strong>scenario</strong>, and why?</p>
+<ul>
+<li><strong>Scenario 1: Smart Building Temperature Monitoring → Stream Analytics</strong>
+<ul>
+<li>500 sensors in 10 office buildings</li>
+<li>Live dashboard, alert when a room exceeds 28°C</li>
+<li>Why
+<ul>
+<li>Simple logic: filter temperature &gt; 28, average per room per minute</li>
+<li>A few lines of SQL, no custom code</li>
+<li>Low cost, a few Streaming Units</li>
+<li>The team has no Spark or Python expertise</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Scenario 2: E-commerce Fraud Detection → Azure Databricks</strong>
+<ul>
+<li>50,000 transactions per minute, each scored by an ML model</li>
+<li>Why
+<ul>
+<li>Needs a trained ML model; Stream Analytics cannot run <strong>ML inference</strong></li>
+<li>Joins millions of past purchases in Delta Lake</li>
+<li>Custom Python for device fingerprinting and geo-distance</li>
+<li>Same platform retrains the model nightly on batch data</li>
+<li>The data science team already works in Python notebooks</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ML inference</strong></td>
+<td>using a trained model to make a prediction</td>
+<td>机器学习推理：用训练好的模型做预测</td>
+</tr>
+<tr>
+<td><strong>device fingerprinting</strong></td>
+<td>identifying a device by its traits</td>
+<td>设备指纹：按特征识别设备</td>
+</tr>
+<tr>
+<td><strong>retrain</strong></td>
+<td>train the model again on new data</td>
+<td>重新训练</td>
+</tr>
+</tbody>
+</table>
+<h3 id="7-pricing-and-setup">7 Pricing and Setup</h3>
+<h4 id="71-pricing">7.1 Pricing</h4>
+<p><strong>Question:</strong> How is Azure Stream Analytics <strong>priced</strong>?</p>
+<ul>
+<li><strong>Streaming Units (SUs)</strong>: the compute and memory allocated to the job</li>
+<li>Pay <strong>per SU per hour</strong> while the job runs</li>
+<li>Start small, scale up from monitoring metrics</li>
+<li><strong>Serverless option</strong>: auto-scales, charges <strong>per event processed</strong></li>
+<li>Sizing
+<ul>
+<li>1 to 3 SUs: simple filtering and pass-through queries</li>
+<li>6 to 12 SUs: moderate aggregation with multiple inputs and outputs</li>
+<li>12+ SUs: complex queries with multiple JOINs, large reference data</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Streaming Unit</strong></td>
+<td>the compute and memory given to a job</td>
+<td>流单元：分给作业的计算和内存</td>
+</tr>
+<tr>
+<td><strong>serverless</strong></td>
+<td>no capacity to choose; pay for what you use</td>
+<td>无服务器：不用选容量，按用量付费</td>
+</tr>
+<tr>
+<td><strong>pass-through</strong></td>
+<td>data passed on unchanged</td>
+<td>直通：数据原样传过去</td>
+</tr>
+</tbody>
+</table>
+<h4 id="72-creating-a-job">7.2 Creating a job</h4>
+<p><strong>Question:</strong> What are the <strong>steps</strong> to create a Stream Analytics job in the Azure portal?</p>
+<ul>
+<li><strong>Create the job</strong>
+<ul>
+<li>Create a resource → Stream Analytics Job</li>
+</ul>
+</li>
+<li><strong>Configure input</strong>
+<ul>
+<li>Event Hub or IoT Hub</li>
+</ul>
+</li>
+<li><strong>Write the query</strong>
+<ul>
+<li>SAQL in the built-in query editor</li>
+</ul>
+</li>
+<li><strong>Configure output</strong>
+<ul>
+<li>Power BI, Blob Storage, SQL Database</li>
+</ul>
+</li>
+<li><strong>Start the job</strong>
+<ul>
+<li>Runs continuously, processing events as they arrive</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>job</strong></td>
+<td>one running Stream Analytics pipeline</td>
+<td>作业：一个运行中的流分析管道</td>
+</tr>
+<tr>
+<td><strong>query editor</strong></td>
+<td>where you write the query in the portal</td>
+<td>查询编辑器</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-12-04 17:07:34-05:00">12/04/2026 17:07:34</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

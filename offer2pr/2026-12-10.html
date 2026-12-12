@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>2026-12-10 | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="Offer2PR development diary, record of December 10, 2026: commit 6cd3564aa removes the block that refused a rewrite when the job was judged unrelated to the person&#39;s work experience, so everyone can tailor a resume to any job; commit b21135255 remembers in the browser the jobs where someone chose to send the base resume, so the not-related block does not come back, and shows a progress bar with the elapsed time while the resume is being rewritten; commit 957b203c3 keeps the two apply choices disabled and grey until the field check is back, and every button that cannot be clicked is grey; commit afb006552 writes every rewrite&#39;s raw model reply (each requirement&#39;s verdict and the line it points to) into tailor_runs again; commit d2139da00 colours the review screen by the number shown on screen, with fifteen colours and no gray.">
+      <link rel="icon" href="../favicon.svg">
+      <link rel="stylesheet" href="../public/atlas.min.css">
+      <link rel="stylesheet" href="../public/kb.css">
+      <meta name="kb:rel" content="../">
+      <meta name="kb:navrel" content="../toc.html">
+      <meta name="kb:tocrel" content="toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../index.html" aria-label="Peng Wang">
+          <img src="../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="2026-12-10">2026-12-10</h1>
+
+<p>这一天做完的记录：问题、回应它的功能、验过的验收标准。最后做完的排在最前面。</p>
+<h2 id="上线">上线</h2>
+<p>最近的一次排在最前面。时间是提交的时间（多伦多）。</p>
+<table>
+<thead>
+<tr>
+<th>提交</th>
+<th>时间</th>
+<th>带的功能</th>
+<th>故事点</th>
+<th>上线时没验的验收标准</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6cd3564aa</td>
+<td>21:19</td>
+<td>#429</td>
+<td>5（Frank 点名撤掉，「提交并推上线」）</td>
+<td>0。21:26 线上换到这一版。推送钩子的日记闸、eslint、裸构建都过（头一次推被日记闸拦：说明里带井号提到了排队里不做的 426、427，去掉井号后重推）；<code>/api/version</code> 核到 6cd3564aa；首页、厨师岗职位页、雇主板都回 200；没登录调改写接口回 401（照旧）。线上登录后的点测没做（主会话不在正式站登录），等 Frank 用自己的号点一遍</td>
+</tr>
+<tr>
+<td>b21135255</td>
+<td>16:24</td>
+<td>#425、#402</td>
+<td>4（Frank 点名先做，「提交并推上线」）</td>
+<td>0。16:31 线上换到这一版。推送钩子的日记闸、eslint、裸构建都过（头一次推被日记闸拦：说明里提到了没做的 #426，去掉后重推）；<code>/api/version</code> 核到 b21135255；首页、职位页、雇主板回 200；线上样式表里加载行带进度条那一块是居中的三行竖排，前端代码里有记岗的键 o2p.apply.base.v1（只读取样式表与脚本）。线上没真点过：拦截框点过之后再开、改写等待屏都没在线上走</td>
+</tr>
+<tr>
+<td>957b203c3</td>
+<td>12:50</td>
+<td>#424</td>
+<td>3（Frank 点名现在修，「提交并推上线」）</td>
+<td>0。12:57 线上换到这一版。推送钩子的日记闸、eslint、裸构建都过；<code>/api/version</code> 核到 957b203c3；首页、职位页、雇主板都回 200；线上样式表里主钮、次要钮、「邮箱投递」不可点都是浅灰底灰字。线上没真点过选择屏</td>
+</tr>
+<tr>
+<td>afb006552</td>
+<td>03:00</td>
+<td>#423</td>
+<td>2（Frank 点名现在接回，「推上线」）</td>
+<td>0。03:06 线上换到这一版。推送钩子的日记闸、eslint、裸构建都过；<code>/api/version</code> 核到 afb006552；首页、职位页回 200。线上换版后到 03:10 还没有人改写过，tailor_runs 线上写的行要等下一次真人改写才看得到（本地写过一行，报告 1）。上线后要看：线上第一行写进来没有、原文截没截、行里有没有邮箱电话</td>
+</tr>
+<tr>
+<td>d2139da00</td>
+<td>00:31</td>
+<td>#411</td>
+<td>1（Frank 点名现在做，「推上线」）</td>
+<td>0。00:38 线上换到这一版。推送钩子的日记闸、eslint、裸构建都过；<code>/api/version</code> 核到 d2139da00；首页、职位页回 200；线上发出的样式表里对照屏的第 12 种已是 #8cd7fa、有第 13 到 15 种（只读取样式表）。线上登录重开一份存稿（12-10 凌晨，Frank 在主会话连着的 Chrome 里登好 user 11，电脑中文，岗 99876201，12-09 #422 线上那份，不调模型）：分数卡 4 枚胶囊 1 蓝、2 绿、3 黄、4 紫，四种不同（改之前显示 1 和 4 都是黄）；逐枚点过，简历栏与职位描述栏亮的都是同一种颜色，其余变淡；职位描述栏两条都是序号 1 的同为蓝色；网址不变、没有横向溢出；没有点「发送投递」。没验的：韩文界面；第 12 到 15 种在真存稿上没见到（存稿最多亮 9 枚），只靠测试与色卡</td>
+</tr>
+</tbody>
+</table>
+<h2 id="记录">记录</h2>
+<h3 id="429-职位与您的工作经历不相关拦着不给改写被拦的人付费的可能是零按职业码划的线又划错了相近的工种">429 「职位与您的工作经历不相关」拦着不给改写：被拦的人付费的可能是零，按职业码划的线又划错了相近的工种</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>职业码判成不相关的岗，开框出「职位与您的工作经历不相关」，改写接口照拒，只能投基础简历或换简历（12-05 #345）。付费买的是改写，被拦的人没见过改写。12-10 只读重放：12-05 以来真人 55 对「人、岗」里 13 对（9 人）被判不相关，9 人付费 0；其中 3 人是相近的工种被划错（1810 重型设备操作员投卡车司机 4 个岗、1822 工业缝纫机操作工投锁具装配工、1764 零售店经理投收银员），判定只看职业码前三位相同或官方相近职业。12-10 当天传了简历的 3 人里 2 人被拦，其中唯一点了「按这个职位改写」的 1823 被拦。付过钱的 3 人里 2 人是在本行里反复投（厨师投 30 个厨师岗、记账员投 4 个记账岗），第 3 人库里没有职业码；1810 五分钟投 4 个同类岗，是同一种样子。按职业码划线已经冒出两种划错（相邻工种 #427、经理投同行业基层），围着这个拦截框 12-10 一天修了 #424、#425，还排着 #426、#427<br>提出：Frank 12-10「不让他们改写合理吗？检查一下」「撤掉」</td>
+<td>Frank 12-10</td>
+<td>在做</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>撤掉「职业不相关不给改写」这一道：开框不再出这个拦截框，改写接口不再因为职业不相关拒绝，基础简历屏的「按职位改写」与求职信的「生成」对所有人都出；选择屏两颗钮照旧等简历读好才能点（不再多等一次重判）。连带一起撤：服务端判定子桶与取事实的语句、拦截框里「上传相关简历」那一颗钮与它的传简历、读好后重取、第二颗钮，简历读好后的重判与「判完了」事件，对应的三语词条与测试。不撤：点过「直接投基础简历」记在浏览器里（#425，会员当期额度用完那一种拦截框还在用）；不能点的钮一律灰（#424）。改写怎么写不动：只用原简历与本人在答题框里答的，不编。#426、#427 随之不用做</td>
+<td>按所投的每个职位调整简历，不分职业：<a href="../economics-business/job-bank/job-search/1-9-2-write-a-good-resume.html">Job Bank, 1.9.2 Write a Good Resume</a>（Tailor your resume to suit the position you are applying for；Be honest）、<a href="../economics-business/job-bank/job-search/1-5-1-2-professional-summary.html">1.5.1.2 Professional Summary</a>（Tailor this section to each job you apply to）；一生会换职业：<a href="../economics-business/alis/explore-education-and-training/2-9-retraining-how-to-launch-a-new-career.html">alis, 2.9 Retraining: How to Launch a New Career</a>；撤掉：Frank 12-10「撤掉」；同一处冒出第二个特例改根因：Frank 12-02「不要打补丁的修法」</td>
+<td>在做</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>429.1 一位做过的职业与岗位职业码不相关的用户（如做过销售经理、岗是采收工）：起始态不带「职业不相关」的拦截码，拦截归类不出这一种，改写接口不因为职业拒绝；简历读好那一刻「读取中」就结束<br>怎么验：先写测试（改前红、改后绿）；相关测试、类型检查、eslint 全过<br>结果（12-10）：新测试 applyNoFieldBlock 10 条，改前红 9 条、改后全绿；跟着改的旧测试：applyField 整份删（测的就是被撤的判定），applyFieldDone 删掉重判与「判完了」两组，applyBlock 从十种改九种，applyBegun 删掉职业不相关那一条；相关测试 243 个文件 2,568 条全过，类型检查 0 错，改动文件 eslint 0 错</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>429.2 新测试号从投递框传一份 IT 简历副本投厨师岗（12-10 #424 被拦的那一对）：简历读好后两颗钮能点，点「按这个职位改写」开答题框、答题框不被顶掉，答完改写出对照屏；没有出现「职位与您的工作经历不相关」；网址不变<br>怎么验：本地 3000 playwright，电脑中文真改写一次（约 0.14 美元），375 英文走到答题框打开为止；每步截图；不发送<br>结果（12-10）：过。用的是一份护理员（PSW）简历副本投厨师岗 113421271（不是 IT 简历；线下照原判定重放，这一对原先会被拦）。电脑中文（测试号 1831）：两颗钮先灰、14 秒后能点，点改写开答题框、10 秒后还在，7 项全过；另一个测试号 1832 答完 10 题（要求题全答「否」）真改写一次，15 秒写完出对照屏，匹配分 50 到 80，稿里没有编出厨房经历，运行记录多一行（第 387 行），没发送；375 英文（测试号 1833）走到答题框打开，7 项全过。全程没有出现「职位与您的工作经历不相关」，网址不变。借用的旧脚本另有两条检查不适用这个岗（查的是 IT 岗的技工证书题、要求有一份新判定），不算</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>429.3 同一个测试号在选择屏点「基础简历」：基础简历屏底栏有「按职位改写」，求职信一栏有「生成」（改前职业不相关的人这两颗不出）<br>怎么验：本地 3000 playwright 截图<br>结果（12-10）：过。测试号 1831（电脑中文）、1833（375 英文）在厨师岗选择屏点「直接投基础简历」，答完身份一题进基础简历屏，底栏有「按这个职位改写」；厨师岗不要求求职信，这一屏本来没有求职信栏，「生成」换到要求求职信的制图技师岗 112902072（原先同样会被拦）上看：求职信栏有「生成」「上传」，底栏有「按这个职位改写」，两个号各 5 项全过</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>上线后要数</td>
+<td>上线满 7 天，按职业码把真人分成对口与跨行两组（线下只读脚本照原判定重放）：各组传了简历的人里点改写的、改写完的、发出改写稿的、换回基础简历的、点开付费的、付费的各多少人。跨行那组一直没人付再议要不要管。不挡这次推送</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>5（服务端判定与改写接口 1、拦截框与传简历那一套 2、外壳的等待与基础简历屏 1、测试 1；Frank 12-10 点名「撤掉」）</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>运行报告（12-10 晚，本地 3000，新建测试号从投递框里传简历，不发送）：</p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>测试号</th>
+<th>岗</th>
+<th>界面</th>
+<th>看到的</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1831</td>
+<td>厨师 113421271</td>
+<td>电脑中文</td>
+<td>传完简历，选择屏两颗钮灰着，14 秒后能点</td>
+<td>过</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1831</td>
+<td>同上</td>
+<td>电脑中文</td>
+<td>点「按这个职位改写」，答题框打开（第 1 题，共 10 题），10 秒后还在</td>
+<td>过</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1832</td>
+<td>同上</td>
+<td>电脑中文</td>
+<td>答完 10 题点最后一颗钮，15 秒后出对照屏：匹配分 80、改写前 50，亮 1 枚胶囊（高中学历）</td>
+<td>过</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1833</td>
+<td>同上</td>
+<td>375 英文</td>
+<td>同第 1、2 步，7.6 秒后能点，答题框打开、10 秒后还在</td>
+<td>过</td>
+</tr>
+<tr>
+<td>5</td>
+<td>1831、1833</td>
+<td>同上</td>
+<td>电脑中文、375 英文</td>
+<td>选择屏点「直接投基础简历」，基础简历屏底栏有「按这个职位改写」</td>
+<td>过</td>
+</tr>
+<tr>
+<td>6</td>
+<td>1831、1833</td>
+<td>制图技师 112902072（要求求职信）</td>
+<td>电脑中文、375 英文</td>
+<td>基础简历屏求职信栏有「生成」，底栏有「按这个职位改写」</td>
+<td>过</td>
+</tr>
+<tr>
+<td>7</td>
+<td>1834</td>
+<td>厨师 113421271、制图技师 112902072</td>
+<td>电脑韩文</td>
+<td>第 1、2、5、6 步在韩文界面各走一遍：钮 8.5 秒后能点，答题框打开、10 秒后还在；基础简历屏两颗钮都在</td>
+<td>过</td>
+</tr>
+<tr>
+<td>8</td>
+<td>1831、1833</td>
+<td>已下架的岗 113421256</td>
+<td>电脑中文、375 英文</td>
+<td>别的拦截框照常：标题「这个职位已下架」，右下一颗「查看相似职位」，没有第二颗钮</td>
+<td>过</td>
+</tr>
+<tr>
+<td>9</td>
+<td>1834（临时设成会员、当期 60 个改写记满，走完已恢复）</td>
+<td>厨师 113421271</td>
+<td>电脑中文、375 英文</td>
+<td>开框出「本期改写额度已用完」「12 月 31 日恢复」，右下只有一颗「直接投基础简历」；点了进基础简历屏，网址不变；刷新再开不再拦（#425 记在浏览器里那一套还在）</td>
+<td>过</td>
+</tr>
+<tr>
+<td>10</td>
+<td>1835</td>
+<td>IT 支持技术员 110105696（对口的一对，原规矩也不拦）</td>
+<td>375 中文</td>
+<td>传完简历两颗钮先灰、17.6 秒后能点，点改写后答题框打开、10 秒后还在；基础简历屏底栏有「按这个职位改写」</td>
+<td>过</td>
+</tr>
+</tbody>
+</table>
+<p>花费：真改写 1 次（Sonnet，实际约 0.05 美元），判要求与读简历若干次（Haiku）；当天模型花费合计约 0.35 美元。没验的：线上没点过（推上线后才能点）；真改写只在电脑中文走了一次，375 与英文、韩文只走到答题框打开；发送没点（测试一律不发）；只用了一份简历、两个岗，改写稿好不好只看了这一份（没有编厨房经历）。截图在仓库外的本机目录，含真人简历副本，不公开。</p>
+<h3 id="425-拦截框里点过直接投基础简历关掉投递框再开职位与您的工作经历不相关又出来">425 拦截框里点过「直接投基础简历」，关掉投递框再开，「职位与您的工作经历不相关」又出来</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>「职位与您的工作经历不相关」拦截框里点过「直接投基础简历」，关掉投递框再开，拦截框又出来：点过没有只记在这一次打开的投递框里。12-10 两人：1823 八分钟里重开 5 次、点了 5 次「直接投基础简历」；1822 三分钟里关了拦截框 3 次、重开 4 次。两人最后都投出了<br>原因：点过「直接投基础简历」只记在这一次打开的投递框里（apply 桶 useApplyGate 的 base 一格），关框就丢；重开时起始态还是「职业不相关」，又出拦截框<br>提出：主会话 12-10 查今日用户时看到；Frank 12-10「先做 #425、#426、#402」</td>
+<td>Frank 12-10</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>在一个岗的拦截框里点过「直接投基础简历」，这个浏览器记住这一岗：之后关框再开、刷新页面再开，都不再出这个拦截框，直接进基础简历那条路（与点过之后同一屏）；别的岗照旧会拦。只记最近 100 个岗（多了删最旧的）。不改判定，不改拦截框的样子，不建表</td>
+<td>点过之后不再出这个框：开发日记 #345（Frank 12-05「只是提醒……要么投原始简历，要么重新上传相关简历」；apply 子桶 block 的 blockKindOf 注释）；浏览器本地存一份：Ponytail 阶梯 ③ 原生平台特性（CLAUDE.md 原则 2）；上限写明、满了删最旧的：CLAUDE.md「进程内缓存一律写明上限」（Frank 11-21）</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>425.1 先写测试（先红后绿）与变异探针：记住一岗后再读得到、别的岗读不到；超过 100 个删最旧的；坏数据（不是数组、不是数字）当没有；投递框外壳挂上时读本地，点「直接投基础简历」时写本地。相关测试、类型检查、eslint 全过<br>怎么验：新测试文件；探针改一处跑一遍<br>结果（12-10）：新测试 applyBaseKept 9 条，先红后绿；变异探针 15 个全被抓、文件逐字节还原；本批改动牵到的相关测试 117 个文件 1,328 条全过，类型检查 0 错，eslint 0 错</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>425.2 本地真走（测试号 1825，已有一份 IT 简历，厨师岗）：开框出拦截框 → 点「直接投基础简历」进基础简历屏 → 关框再开，直接是基础简历屏、没有拦截框 → 刷新页面再开，同上 → 换另一个厨师岗，照旧出拦截框；电脑中文与 375 英文各一遍，每步截图；不发送<br>怎么验：本地 3000 playwright<br>结果（12-10，本地，没发送、没调改写）：电脑中文（测试号 1825，厨师岗 113421271，Playwright）：开框出拦截框 → 点「直接投基础简历」进基础简历屏 → 关框再开直接是基础简历屏，三步都对；往下「刷新再开」那步测试浏览器被掐（见下）没跑完。英文（测试号 1827，同一岗，应用内置浏览器，宽 560）：开框出拦截框 → 点「Send base resume」进基础简历屏，本地记下 113421271 → 整页刷新再开，直接是基础简历屏、没有拦截框 → 换护理院经理岗 113447066，照旧出拦截框，四步都对，每步截图。没按原计划做的：375 宽没截成 —— 本机 Playwright 起的测试浏览器 12-10 13:40 以后一分钟上下就被结束（网络、GPU、页面几个子进程同时退出，退出码 143；把这批改动全撤掉照样被结束，与代码无关，谁结束的没查到），内置浏览器在 375 宽截图只截到左半边，所以改用 560 宽；这一批不动版式，拦截框与基础简历屏的样子不变</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>2（与 #402 同一批，Frank 12-10 点名先做，不凑 8 点）</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="402-改写要等一分多钟等待屏只有转圈和一句话不知道要等多久已经等了多久">402 改写要等一分多钟，等待屏只有转圈和一句话，不知道要等多久、已经等了多久</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>点「按职位改写」后的等待屏，简历栏转圈写「正在改写简历 …」、求职信栏写「撰写求职信 …」，没有预计时间，也看不出已经等了多久。12-07 几次真改写模型用 61 到 74 秒，屏幕上等约 86 秒<br>提出：Frank 12-07 截等待屏「现在这个时间比较长啊，是不是给用户一个预计时间，好一些」「还要加一个计时器，让用户知道自己已经花了多久吧」</td>
+<td>Frank 12-07</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>改写那一步在跑时，简历栏三行居中：上面「正在改写简历 …」，中间一条进度条（按两分钟走，走到 95% 停住等结果，不倒退），下面「已用 分:秒」（每秒走一格，读屏不逐秒播报）；带条时不再转圈。求职信栏照旧只转圈。已用时间从这一屏进入改写那一步时起算；打开已有草稿、没有在跑的步骤时没有这一块。不写预计时间。进度条用通用 progress 桶，加载行（通用 loading 桶）加一个可选的「带进度条」形，别处不受影响。版式改过三次：第一版转圈下面一行灰字「已用 1:15，预计 1 到 2 分钟」（Frank 12-10「这个时间放这里 太难看了吧」）；第二版时间放在同一行右端（Frank「参考下 知识库呢？」，查原页后知识库补了 Layout、Content 两节）；第三版照知识库标签在上、状态在下，不留预计时间（Frank「不留，照知识库」），字居中（Frank「文字应该居中吧」）。没做的一处：关掉投递框再打开、改写还在跑时，已用时间从 0 重新数（开始的时刻服务端有记，要带给页面得动别的会话正在改的查询文件，先不带）</td>
+<td>耗时长的任务能用确定性进度条就用、光转圈只适合短任务；标签在条上方、状态字在条下方；状态字避免时间单位：<a href="../ui-ux/fluent-2/components-react/6-29-progress-bar.html">Fluent 2, 6.29 Progress bar</a>（Determinate、Indeterminate、Combining steps、Label above、Status text、Time units 六行，后三行 12-10 补）；字居中：<a href="../ui-ux/fluent-2/components-react/6-37-spinner.html">Fluent 2, 6.37 Spinner</a>（Layout：居中放在正在加载的那一块）与 Frank 12-10；计时的元素用 timer 角色、默认不播报：<a href="../ui-ux/wai-aria/the-roles-model/categorization-of-roles/live-region-roles.html">WAI-ARIA, Live Region Roles</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>用户点「按职位改写」后等待时，简历栏居中三行：「正在改写简历 …」、一条往前走的进度条、「已用 分:秒」每秒在走；求职信栏没有这一块；打开已有草稿时没有；中文、英文、韩文，手机与电脑<br>怎么验：先写测试（先红后绿）与探针；本地用测试号截等待屏（真改写一次约 0.14 美元，要 Frank 点头才跑；不跑就在页面里把改写那一步的请求拦住不发）<br>结果（12-10，本地）：新测试 reviewElapsed 10 条，先红后绿；变异探针 8 个全被抓、文件逐字节还原；相关测试 117 个文件 1,328 条全过，类型检查 0 错，eslint 0 错。测试号 1826、1828，岗 110105696，答完题点「改写简历」，页面里把改写那一步的请求拦住（读要求那一步不调模型、照常放行）：电脑中文与 375 中文都看到三行，0:05 走到 0:43，进度条跟着往前，求职信栏只转圈；第三版居中在 560 宽又截了一张。Playwright 中文电脑端那一趟（第一版）8 项全过。意外：截图中途代码热更新整页刷新，投递框带着网址自动重开，测试号 1826 那份草稿的改写那一步没被拦住，真改写了一次（Sonnet 一次，约 0.14 美元），之后改为先拦再开、截完即退出测试号离开那一页。没验的：英文、韩文界面没截（词条三语都有，测试查过三语带 {time}、不带预计时间）；Playwright 那条路本机 13:40 后用不了（见 #425）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>2</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="424-选择屏的钮在职业相不相关判完之前就能点答题框打开不到-1-秒被拦截框顶掉全站不可点的钮样子不一">424 选择屏的钮在「职业相不相关」判完之前就能点：答题框打开不到 1 秒被拦截框顶掉；全站不可点的钮样子不一</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>在投递框里传完简历，选择屏马上出来、两颗钮能点；点了先记下，等简历读好就放行（11-22 晚的做法）。简历读好那一刻同时开始「职业相不相关」的重判（#194），要再问一次服务端、0.5 到 2 秒，钮不等它：答题框先开，重判回来是不相关时整框换成「职位与您的工作经历不相关」。12-01 以来打开过答题框的真人 59 人里 5 人答题框不到 1 秒就没了（1657、1770、1799、1810、1823），其中 3 人换成了拦截框；本地复现过一次（测试号 1824，IT 简历投厨师岗：点改写后等 15 秒，答题框开 0.4 秒被顶掉）。1657、1770 没看到拦截框，原因没核实<br>另：全站不可点的钮样子不一 —— 主钮与资讯页发送钮变浅蓝，会员钮、AI 钮、危险钮、幽灵钮、表格小钮不可点时和能点时一模一样；只有次要钮（11-19）、答题框「下一题」、翻页箭头、选择卡是灰的<br>另：职位页底栏「邮箱投递」在职位正文还没整理完时点不了（#337），挂的是「转圈」的样子（蓝底、字前转圈），这一批改灰后它仍是蓝的 —— 它等的不是用户点了之后的回包，是页面自己在整理，算不可点<br>提出：主会话 12-10 查今日用户时从 1823 的事件看到；Frank「查一下」「截图看下问题」「职位没有整理完和没有判断完是不是不相关，不是不让点投递吗 怎么会先弹框」「现在修,判完才放行」「全站风格，不让点时，设置成灰色」「不是 不应该邮箱投递那个按钮变灰色吗」</td>
+<td>Frank 12-10</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>① 简历读好之后，「职业相不相关」的重判回来（不管相关、不相关还是没取到）才算读完；选择屏两颗钮等到这一刻<br>② 选择屏两颗钮在等的时候不可点、变灰（原先能点、点了转圈记下），等完才能点；判出不相关的直接出拦截框，不经过答题框<br>③ 全站的钮不可点时一律变灰（浅灰底、灰字，同 11-19 次要钮那一种）：通用按钮桶一处改，主钮、会员钮、AI 钮、危险钮、幽灵钮、表格小钮都照此；资讯页发送钮同样改灰。点了正在等回包的（字前转圈）不算不可点，照旧不变灰<br>④ 职位页底栏「邮箱投递」在正文整理完之前改成不可点、变灰（原先蓝底转圈）；整理好、失败或等满上限照旧放开<br>不做：不改判定规矩（相邻工种见 #427）；拦截框重开又出（#425）、拦截框中间空白（#426）不在这一批；Fluent 2 说禁用的钮要有提示说明为什么，这一批不加，要加再问</td>
+<td>Frank 12-10「现在修,判完才放行」「全站风格，不让点时，设置成灰色」「不是 不应该邮箱投递那个按钮变灰色吗」；CLAUDE.md「拦截要在用户动手之前说」（Frank 11-18：与填写有关的检查在填的那一刻查，查完才往下走）；<a href="../ui-ux/fluent-2/components-react/6-6-button.html">Fluent 2, 6.6 Button: Disabled button</a>（禁用的钮不可交互，不需要达到对比度）</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>424.1 先写测试（先红后绿）与变异探针：重判在相关、不相关、取不到三种情形下回来后都报「判完了」，不相关时先换起始态再报；投递框的「读取中」在「判完了」才结束，「简历读好了」不再结束它；选择屏两颗钮在等的时候不可点；通用按钮桶每一种钮不可点时是灰的、等回包的不灰；资讯页发送钮不可点时是灰的。相关测试、类型检查、eslint 全过<br>怎么验：<code>vitest related</code> 加新测试文件；探针改一处跑一遍<br>结果：新测试 applyFieldDone 13 条，先红后绿（第 12 条是取样式实测撞到后补的：主钮等回包时字跟着禁用态变灰，补一行白字；第 13 条是「邮箱投递」，同样先红后绿）；变异探针 15 个全被抓；相关测试 11 个文件 148 条、投递栏相关 5 个文件 48 条全过，类型检查 0 错，eslint 0 错</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>424.2 本地真走（新测试号从投递框传真人简历副本，只读简历、判要求，不改写，约 0.1 美元）：① IT 简历投厨师岗：传完简历选择屏两颗钮是灰的、点不动，之后直接出「职位与您的工作经历不相关」，中间没有答题框；② 同一份简历投 IT 岗：两颗钮先灰、读完判完变回能点，点「按职位改写」后答题框打开、10 秒内不消失；①② 电脑中文与 375 英文各一遍，每步截图；③ 页面上每一种钮设成不可点时取到的底色与字色是同一种灰，等回包的不变<br>怎么验：本地 3000，playwright 截图与取样式<br>结果：四趟 28 项、取样式 14 项全过，见下面的报告</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>424.3 职位页底栏「邮箱投递」：测试钉住正文整理期间是不可点（不是转圈）、不可点时浅灰底灰字；本地开一个库里还没有整理版的在架岗（电脑中文、375 英文各一遍）：整理期间「邮箱投递」是灰的、点了不开投递框，整理好后变回蓝色、点了开投递框，每步截图<br>怎么验：新测试加条目先红后绿；本地 3000 playwright<br>结果：两趟 20 项全过，见下面的报告</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>3（Frank 12-10 点名现在修，不凑 8 点）</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="424-跑的报告12-10本地-3000新测试号只读简历判要求没改写没发送">424 跑的报告（12-10，本地 3000，新测试号，只读简历、判要求，没改写、没发送）</h4>
+<table>
+<thead>
+<tr>
+<th>趟</th>
+<th>测试号</th>
+<th>岗</th>
+<th>界面</th>
+<th>看到的先后</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>①</td>
+<td>1825</td>
+<td>厨师岗 113421271</td>
+<td>电脑中文</td>
+<td>传完 1.5 秒出选择屏，两颗钮灰（底 #f3f4f6、卡名 #9ca3af）、强点两次不动；18.0 秒出「职位与您的工作经历不相关」</td>
+<td>7 项全过，中间没有答题框</td>
+</tr>
+<tr>
+<td>①</td>
+<td>1827</td>
+<td>厨师岗 113421271</td>
+<td>375 英文</td>
+<td>0.9 秒选择屏两颗钮灰；15.3 秒出拦截框</td>
+<td>7 项全过，中间没有答题框</td>
+</tr>
+<tr>
+<td>②</td>
+<td>1826</td>
+<td>IT 岗 110105696</td>
+<td>电脑中文</td>
+<td>1.0 秒选择屏两颗钮灰；18.0 秒两颗钮变回能点；点「按这个职位改写」0.6 秒后答题框打开，10 秒后还在</td>
+<td>7 项全过</td>
+</tr>
+<tr>
+<td>②</td>
+<td>1828</td>
+<td>IT 岗 110105696</td>
+<td>375 英文</td>
+<td>0.9 秒两颗钮灰；17.1 秒变回能点；点改写后答题框打开，10 秒后还在</td>
+<td>7 项全过</td>
+</tr>
+<tr>
+<td>③</td>
+<td>未登录</td>
+<td>厨师岗页面</td>
+<td>电脑中文</td>
+<td>照页面上的主钮造出七种钮（主钮、会员、次要、AI、危险、幽灵、表格小钮），各取能点、不可点、等回包三态的底色与字色</td>
+<td>14 项全过：不可点的底都是 #f3f4f6（幽灵钮无底）、字都是 #9ca3af；等回包的与能点时同色</td>
+</tr>
+<tr>
+<td>④</td>
+<td>1825</td>
+<td>还没整理过的岗 113447066</td>
+<td>电脑中文</td>
+<td>开页 10 秒「邮箱投递」灰（#f3f4f6 底、#9ca3af 字、不转圈），强点不开框；22.6 秒后整理好，变回蓝色，点了开投递框；库里存下了整理版</td>
+<td>10 项全过</td>
+</tr>
+<tr>
+<td>④</td>
+<td>1828</td>
+<td>还没整理过的岗 113447065</td>
+<td>375 英文</td>
+<td>同上，灰了 13.7 秒</td>
+<td>10 项全过</td>
+</tr>
+</tbody>
+</table>
+<p>这一次跑撞到一处：主钮等回包时也是不可点，禁用态改灰后字跟着变灰（蓝底灰字），已补一行白字、测试加一条。</p>
+<h3 id="423-改写那一次模型每条要求判了什么指了哪一句没进库漏指的查不出原因">423 改写那一次模型每条要求判了什么、指了哪一句没进库：漏指的查不出原因</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>改写那一次调用（Sonnet）对每条要求回「直接 / 相近 / 没有」和它指的那一句，库里没存；日志只记了指了哪几条。12-10 只读对照 #418 起存下的 11 对评分表（真人 4 份、测试号 5 份、user 11 两份）并进答题的答案：应该亮的 48 条（开框判符合，或本人答了「是」）亮了 42 条，6 条没亮，其中真人 3 条（要高中毕业、简历写着 PSW 课程已结业；要 1 到 7 个月经验、简历有一段 2026 年 1 到 4 月的 PSW 工作；本人答了「是」的一条职责）。模型为什么没指查不出来<br>原因：改写运行记录表 <code>tailor_runs</code>（#257，12-01 立）12-01 到 12-05 记了 383 次，存每次调模型的原文、改写稿、信与核对结果；12-05 改写换成一次调用的那一笔（c94a4b15a）把写它的子桶 <code>tailor/trace</code> 和它的测试整个删了，之后一行没写。本地 5 次真改写的日志里模型指了几条就亮了几条，逐字核对一条没丢<br>提出：Frank 12-10「那模型漏指 的原因是什么」「每次怎么判的是不是要落表格」「现在接回」</td>
+<td>Frank 12-10</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>① 子桶 <code>tailor/trace</code> 照删前的样子接回：每调一次模型记一段（功能名、起止时刻、模型原文；失败的记错误后照旧抛出），进记录前邮箱、电话换成占位字；只接回有人用的两样（包一层调模型、写一行），删前另有一样记程序检查的现在没人用，不接<br>② 一段原文的上限从 2 万字改成 4 万字：改写一次调用的回包 12-05 到 12-10 最长 18,194 字、中位 6,522 字，每条要求的判定在回包末尾，截断就丢<br>③ 改写那一步调模型经这一层；路由跑完这一步、这一次调过模型就写一行 <code>tailor_runs</code>（稿、信、核对结果照删前那条语句从投递行取，稿里联系方式两格去掉，信里邮箱电话换成占位字），模型失败也写一行带错误码；写库失败不挡改写，留日志<br>不做：不建新表、不改表结构；开框的判定已经存着，不动；表注释里「一轮从 plan 那一步起」是旧步骤的读法，线上表注释不改，读的时候按时刻排；不做看记录的页面</td>
+<td>Frank 12-10「现在接回」；<a href="../ai/microsoft-foundry/9-3-tracing.html">Microsoft Foundry, 9.3 Tracing: Glossary, Spans</a>（一次操作一段，记起止时刻与属性）；<a href="../ai/microsoft-foundry/9-3-tracing.html">同页 Redact Sensitive Content</a>（进记录前去掉个人信息）；<a href="2026-12-01.html">#257</a>（Frank 12-01「靠猜吗」「知识库 建议怎么弄」「照这个顺序做」）</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>423.1 先写测试（先红后绿）与变异探针：包一层后返回值不变、每调一次记一段（功能名、起止时刻、原文），失败的记错误并照旧抛出；邮箱、电话换成占位字，年份段不动；4 万字以内的原文不截；写库只发一条语句、参数里是去过的各段；改写路由里调模型经这一层、跑完写一行、失败也写、写库失败不挡。相关测试、类型检查、eslint 全过<br>怎么验：<code>vitest related</code> 加新测试文件；探针改一处跑一遍<br>结果（12-10 凌晨）：新测试 tailorTrace 8 条，改前整份跑不起来（子桶不在），接回子桶后红 2 条（路由没接线、4 万字那条），改完全绿；变异探针 15 个全被抓（头一轮漏「错误码不进参数」，测试补了带错误码的一条后抓到）；相关测试 235 个文件 2,525 条全过，类型检查 0 错，eslint 0 错</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>423.2 本地真改写一次（测试号，Sonnet 一次，约 0.1 到 0.2 美元）：<code>tailor_runs</code> 多一行，版本号记 local，各段里有一段是改写那一次、原文里每条要求的判定与指的那一句都在、没被截断；这一行里没有邮箱和电话；核对结果与这份稿对照屏上的要求清单一致；原文里判「直接」的条数与日志记的一致；对照屏、分数卡与改之前一样<br>怎么验：本地 3000，只读查库，截图<br>结果（12-10 凌晨）：过（报告 1）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>2（Frank 12-10「现在接回」，不凑 8 点）</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h5 id="423-报告-1本地真改写一次看-tailor_runs-那一行12-10-凌晨sonnet-一次">423 报告 1：本地真改写一次，看 tailor_runs 那一行（12-10 凌晨，Sonnet 一次）</h5>
+<p>走法：照 #422 的真走脚本 <code>.claude/verify/m418/acc422.mjs full</code>，新建测试号 1821，从投递框传一份真人简历的副本，岗 110105696，电脑中文，答题两题都答「是」并点第一段工作，最后一颗钮之后改写一次（24 秒）。真走 23 项全过，分数卡 75、改写前 51，学历那枚胶囊亮。截图在 <code>.claude/verify/m418/acc422/</code>，带简历的不公开。</p>
+<p>只读查库（<code>.claude/verify/a401/run423.mts</code>）：</p>
+<table>
+<thead>
+<tr>
+<th>查什么</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tailor_runs</code> 多一行</td>
+<td>有，第 384 行（上一行是 12-05），测试号 1821、岗 110105696，版本号 local，错误码空</td>
+</tr>
+<tr>
+<td>各段</td>
+<td>1 段，改写那一次（tailor-whole），起止相隔 20 秒</td>
+</tr>
+<tr>
+<td>原文截没截</td>
+<td>9,706 字，没截，整段读得成 JSON</td>
+</tr>
+<tr>
+<td>每条要求的判定在不在</td>
+<td>回包里 2 条要求各有判定、证据与指的位置</td>
+</tr>
+<tr>
+<td>邮箱、电话</td>
+<td>这一行里都没有</td>
+</tr>
+<tr>
+<td>核对结果</td>
+<td>与投递行上这份稿的要求清单一字不差</td>
+</tr>
+<tr>
+<td>指了位置的条数与亮的胶囊</td>
+<td>1 条与 1 枚，一致</td>
+</tr>
+</tbody>
+</table>
+<p>这一行头一回看得到漏指的原因：经验那一条（1 到 2 年 IT 支持）本人答了「是」并点了第一段工作，模型判「部分」、没给位置，所以没亮；学历那一条模型判「部分」但给了位置（教育一节第 1 条），本人答了「是」，按 #422 算符合，亮了。经验那条答「是」之后改写该不该指，没在这一批改。</p>
+<h3 id="411-对照屏颜色只有十二种按要求编号循环同一屏两枚胶囊同色第-12-种是灰的">411 对照屏颜色只有十二种、按要求编号循环：同一屏两枚胶囊同色，第 12 种是灰的</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>对照屏的分数卡胶囊、简历栏与求职信栏的高亮、职位描述栏的底色共用十二种颜色，按要求在判定里的编号循环（编号除以 12 取余），第 12 种是浅灰 <code>#e5e7eb</code>，看着像没选中。屏上显示的序号是另排的（按职位描述从上到下，#34/37），颜色却跟判定里的编号走，所以显示 1 到 4 的四枚胶囊也会撞色。12-09 线上（岗 99876201，15 条要求）：亮着的 4 枚里显示 1 的那枚编号 15、显示 4 的那枚编号 3，同是第 3 种黄色<br>量：12-09 只读查库，存下的 120 份判定里 16 份正好 15 条，13 份超过 15 条（最多 29 条）；12-08 排队时写的「一份判定最多 15 条」不对。Frank 12-10 问这些是不是上线之前的：是，13 份超过 15 条的都判在 12-03 到 12-07（按同一个岗的投递记录），在 #393、#418 上线之前；不过判定版本号从 12-05 起没换，判要求的说明里也没有条数上限，所以新判的照样可能超过 15 条，上线后的还没有数<br>提出：Frank 12-08 看 #401 实测截图「最好别用灰色高亮吧。」；12-09 看线上截图「1 和 4 怎么一个颜色」「现在做」</td>
+<td>Frank 12-08、12-09、12-10</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>① 颜色改成跟屏上显示的序号走（序号 1 是第 1 种，序号相同的几条同色）：同一屏显示的序号不超过 15 个就一个序号一种颜色；分数卡胶囊、简历栏与求职信栏的高亮与页边序号、职位描述栏、对照屏手改时页边的点，五处一起改，取色只有一处<br>② 颜色从十二种改成十五种：保留现有十一种、去掉灰色，加 <code>#8cd7fa</code>、<code>#ffbea5</code>、<code>#8cff9b</code>（12-08 算出的三种）与 <code>#ffb9dc</code>（12-08 候选里偏灰的 <code>#c3d2a5</code> 换掉：12-09 线下在彩度不低于 30 的浅色里重挑，绿色一带已有四种，只在非绿色里找，离其余十四种最近的色差 9.3，现有十一种里最像的一对只有 4.2；深色字压在上面对比度 11.2）；排序让相邻两个序号不是相近的颜色<br>不做：判定里的编号、显示的序号怎么排、胶囊与高亮的样子；超过 15 个序号的照样循环</td>
+<td>Frank 12-08「定成 15 种」；Frank 12-09「1 和 4 怎么一个颜色」「现在做」；<a href="../ui-ux/wcag-2-2/perceivable/distinguishable.html">WCAG 2.2, 1.4.1 Use of Color</a>（颜色不是唯一的区分手段：序号照留）；<a href="../ui-ux/wcag-2-2/perceivable/distinguishable.html">WCAG 2.2, 1.4.3 Contrast (Minimum)</a>（深色字压在每种颜色上对比度不低于 4.5:1）</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>411.1 先写测试（先红后绿）与变异探针：样式表里正好十五种颜色类、没有灰色、两两不同；取色常量是 15；显示序号 1 到 15 取到十五个不同的类，16 与 1 同类；序号相同的两条同类；五处取色都按显示的序号取。相关测试、类型检查、eslint 全过<br>怎么验：<code>vitest related</code> 加新测试文件；探针改一处跑一遍<br>结果（12-09 夜）：新测试 reviewColor15 9 条，改前红 8 条（对比度那条本来就过）、改后全绿；变异探针 12 个全被抓；相关测试 26 个文件 220 条全过，类型检查 0 错，eslint 0 错</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>411.2 本地真看：一份存下的改写稿（要求超过 12 条的）在电脑中文、375 英文各开一遍，分数卡胶囊两两不同色、没有灰色；点一枚胶囊，简历栏与职位描述栏亮的颜色与胶囊一致；网址不变、没有横向溢出；每步截图（带简历的图只给 Frank）<br>怎么验：本地 3000，不调模型，只重开存稿<br>结果（12-09 夜）：过（报告 1）。职位描述栏有的胶囊点了不亮，改前改后一样，是排队里的 #369，不在这一条里</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>1（Frank 12-09「现在做」，不凑 8 点）</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h5 id="411-报告-1本地重开存稿看颜色12-09-夜不调模型">411 报告 1：本地重开存稿看颜色（12-09 夜，不调模型）</h5>
+<p>脚本 <code>.claude/verify/a401/color411.mjs</code>：登测试号、开投递框重开存下的改写稿，读每枚胶囊的底色，逐枚点一遍，看简历栏与职位描述栏亮的颜色是不是同一种。截图在 <code>.claude/verify/a401/acc411/</code>，带简历的不公开。</p>
+<table>
+<thead>
+<tr>
+<th>存稿</th>
+<th>界面</th>
+<th>胶囊</th>
+<th>颜色</th>
+<th>点了以后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>测试号 1804，岗 110993398（判定 13 条）</td>
+<td>改之前，电脑中文</td>
+<td>7 枚</td>
+<td>6 种：显示 3 和 4 的两枚都是蓝色</td>
+<td></td>
+</tr>
+<tr>
+<td>同上</td>
+<td>改之后，电脑中文</td>
+<td>7 枚</td>
+<td>7 种，没有灰色</td>
+<td>7 枚的简历栏都亮同色；职位描述栏亮了 3 枚，都同色</td>
+</tr>
+<tr>
+<td>同上</td>
+<td>改之后，375 英文</td>
+<td>7 枚</td>
+<td>7 种，没有灰色</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>测试号 1794，岗 107384286（判定 15 条）</td>
+<td>改之后，电脑中文</td>
+<td>9 枚</td>
+<td>9 种，没有灰色</td>
+<td>9 枚的简历栏都亮同色；职位描述栏亮了 7 枚，都同色</td>
+</tr>
+<tr>
+<td>同上</td>
+<td>改之后，375 英文</td>
+<td>9 枚</td>
+<td>9 种，没有灰色</td>
+<td>同上</td>
+</tr>
+</tbody>
+</table>
+<p>每遍都没有改写请求，网址不变，没有横向溢出，没有页面报错。</p>
+<p>职位描述栏有的胶囊点了不亮（1804 那份 7 枚里 4 枚）：把 #411 的改动临时撤掉跑同一份存稿也是这 4 枚不亮，是原来就有的；右栏显示的是整理版，这几条要求的原句在整理版里找不到，就是排队里的 #369。</p>
+<p>真实存稿最多亮到 9 枚，看不到第 12 到 15 种；另出一张色卡 <code>swatch-15.png</code>，十五种颜色照样式表现在的样子排在一起。</p>
+<h3 id="上线后关掉的排队行">上线后关掉的排队行</h3>
+<p>下面一行是首页排队表里的原样。#411 的问题、功能、验收标准在上面那一块里。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>问题</th>
+<th>提出</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>411</td>
+<td>对照屏有的要求用灰色高亮：分数卡的胶囊、简历栏与求职信栏的高亮、帖子栏的底色共用十二种颜色，按要求编号循环，第 12 种是浅灰（<code>#e5e7eb</code>，<code>components/apply/review/review.module.css</code> 的 <code>.c12</code>）。编号是 12、24 的要求就是灰的，看着像没选中或没覆盖（11-23 到 11-29 灰色在这一屏表示「没覆盖」，11-29 撤了）。别的十一种都是彩色</td>
+<td>Frank 12-08 看 #401 实测截图（测试号 1788，第 1 枚胶囊「Bathe, dress and groom patients」是灰的）说「最好别用灰色高亮吧。」；主会话当场读了样式表核实。12-08 线下算过（色差用 CIEDE2000，脚本 <code>.claude/verify/a401/color15.py</code>，没改站上文件）：能凑出 15 种。现有十一种里最像的两对色差只有 4.2（<code>#e9d5ff</code> 与 <code>#f5d0fe</code>）和 6.6（<code>#bfdbfe</code> 与 <code>#c7d2fe</code>）；保留十一种、再加 <code>#ffbea5</code>、<code>#c3d2a5</code>、<code>#8cff9b</code>、<code>#8cd7fa</code> 四种，四种各自离最近的颜色 10.4 到 12.2，深色字压在上面的对比度都不低于 11；十五种全部重挑，最小色差能到 9.9，但绿色一带有五六种，眼睛看着挤。主会话先前说「浅色凑不出 15 种」是错的</td>
+<td>Frank 12-08「定成 15 种」：保留现有十一种、去掉灰色、再加四种，共 15 种，一条要求一种颜色（一份判定最多 15 条）；候选里的 <code>#c3d2a5</code> 偏灰要另挑。Frank 同日「不是现在换」，没排批、没动代码；动手前要先查别的页面用没用这套颜色、有没有测试写死十二，并在站上真实页面截图看过（约 1 点）</td>
+</tr>
+</tbody>
+</table>
+<p>下面两行随 #429 上线关掉（12-10 晚），是首页排队表里的原样：那一种拦截框撤了，426 说的空白不存在了；判定撤了，427 说的放宽不用做。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>问题</th>
+<th>提出</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>426</td>
+<td>「职位与您的工作经历不相关」拦截框只有标题和两颗钮，中间空一大块（这一种按设计不写正文，空白是正文那一格留下的）</td>
+<td>主会话 12-10 复现 #424 的截图里看到；12-10 Frank「先做 #425、#426、#402」，动手时查到这一行空白是 12-05 #340 定的形（通用 modal 桶 BlockModal：正文没有就空一行，各种拦截框一样高），改它要推翻那次的定，先问 Frank</td>
+<td>等 Frank 定</td>
+</tr>
+<tr>
+<td>427</td>
+<td>相邻工种被判不相关、不给改写：现行判定只认职业码前三位（子大组）相同或官方相近职业。12-05 以来真人 55 对「人、岗」按现在的档案重判，13 对（9 人）不相关，其中 5 对（2 人）与岗位同一大组、只是子大组不同：1810 做过 Heavy equipment operators（73400）投 Transport truck drivers（73300）4 个岗，1822 做过 Industrial sewing machine operators（94132）投 Other products assemblers, finishers and inspectors（94219）1 个岗，都用基础简历投出。放宽之前要先测这类相邻工种的改写质量，改写没问题放宽才有意义；被拦的人仍能投自己的简历，不是完全拦住</td>
+<td>主会话 12-10 查今日用户时看到 1822 被拦，Frank「先数一下」；Frank「这种放宽的 需要测改写质量 改写没问题 放宽才有意义，而且可以投自己的简历 也不是完全拦住用户」</td>
+<td>只记了问题（放宽前先测改写质量）</td>
+</tr>
+</tbody>
+</table>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-12-10 21:26:53-05:00">12/10/2026 21:26:53</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

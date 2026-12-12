@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>4.3 Advantages &amp; Disadvantages | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="Recommendation Systems: 4.3 Advantages &amp; Disadvantages, part of 4. Collaborative Filtering and Matrix Factorization; 6 terms.">
+      <link rel="icon" href="../../favicon.svg">
+      <link rel="stylesheet" href="../../public/atlas.min.css">
+      <link rel="stylesheet" href="../../public/kb.css">
+      <meta name="kb:rel" content="../../">
+      <meta name="kb:navrel" content="../../toc.html">
+      <meta name="kb:tocrel" content="../toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../../index.html" aria-label="Peng Wang">
+          <img src="../../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="43-advantages--disadvantages">4.3 Advantages &amp; Disadvantages</h1>
+
+<h2 id="glossary">Glossary</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>4.3 Advantages &amp; Disadvantages</strong><br>优点与缺点</td>
+<td>(context) &quot;We <strong>don't need domain knowledge</strong> because the embeddings are <strong>automatically learned</strong>.&quot;</td>
+<td>（语境）我们<strong>不需要领域知识</strong>，因为嵌入是<strong>自动学出来的</strong>。</td>
+<td><a href="https://developers.google.com/machine-learning/recommendation/collaborative/summary#:%7E:text=We%20don%27t%20need%20domain%20knowledge%20because">Google, 2025, &quot;Collaborative filtering advantages &amp; disadvantages&quot;, &quot;Advantages&quot;, &quot;No domain knowledge necessary&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Serendipity</strong><br>意外发现</td>
+<td>&quot;The model can help users <strong>discover new interests</strong>. In isolation, the ML system may not know the user is interested in a given item, but the model might still recommend it because <strong>similar users are interested in that item</strong>.&quot;</td>
+<td>模型能帮助用户<strong>发现新的兴趣</strong>。单独来看，机器学习系统也许不知道用户对某个物品感兴趣，但模型仍可能推荐它，因为<strong>相似的用户对它感兴趣</strong>。</td>
+<td><a href="https://developers.google.com/machine-learning/recommendation/collaborative/summary#:%7E:text=The%20model%20can%20help%20users%20discover%20new">Google, 2025, &quot;Collaborative filtering advantages &amp; disadvantages&quot;, &quot;Advantages&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Great starting point</strong><br>很好的起点</td>
+<td>&quot;To some extent, the system <strong>needs only the feedback matrix</strong> to <strong>train a matrix factorization model</strong>.&quot;</td>
+<td>在一定程度上，系统<strong>只需要反馈矩阵</strong>就能<strong>训练一个矩阵分解模型</strong>。</td>
+<td><a href="https://developers.google.com/machine-learning/recommendation/collaborative/summary#:%7E:text=To%20some%20extent%2C%20the%20system%20needs%20only">Google, 2025, &quot;Collaborative filtering advantages &amp; disadvantages&quot;, &quot;Advantages&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Cold-start problem</strong><br>冷启动问题</td>
+<td>&quot;So, if an item is <strong>not seen during training</strong>, the system can't create an embedding for it and <strong>can't query the model with this item</strong>. This issue is often called the cold-start problem.&quot;</td>
+<td>因此，如果某个物品<strong>在训练时没有出现过</strong>，系统就无法为它生成嵌入，也<strong>无法用它来查询模型</strong>。这个问题常被称为冷启动问题。</td>
+<td><a href="https://developers.google.com/machine-learning/recommendation/collaborative/summary#:%7E:text=So%2C%20if%20an%20item%20is%20not%20seen">Google, 2025, &quot;Collaborative filtering advantages &amp; disadvantages&quot;, &quot;Disadvantages&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Projection in WALS</strong><br>WALS 中的投影</td>
+<td>&quot;Given a <strong>new item</strong> <span class="math">\(i_0\)</span> not seen in training, if the system has a <strong>few interactions with users</strong>, then the system can easily compute an embedding <span class="math">\(v_{i_0}\)</span> for this item <strong>without having to retrain the whole model</strong>.&quot;</td>
+<td>给定一个训练时没有出现过的<strong>新物品</strong> <span class="math">\(i_0\)</span>，如果系统已有它与<strong>用户的少量互动</strong>，就能轻松算出它的嵌入 <span class="math">\(v_{i_0}\)</span>，而<strong>不必重新训练整个模型</strong>。</td>
+<td><a href="https://developers.google.com/machine-learning/recommendation/collaborative/summary#:%7E:text=Given%20a%20new%20item">Google, 2025, &quot;Collaborative filtering advantages &amp; disadvantages&quot;, &quot;Disadvantages&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Heuristics to generate embeddings of fresh items</strong><br>为新物品生成嵌入的启发式方法</td>
+<td>&quot;If the system <strong>does not have interactions</strong>, the system can approximate its embedding by <strong>averaging the embeddings of items from the same category</strong>, from the same uploader (in YouTube), and so on.&quot;</td>
+<td>如果系统<strong>没有互动数据</strong>，可以通过<strong>对同一类别物品的嵌入取平均</strong>来近似它的嵌入，也可以取同一上传者（在 YouTube 中）的物品，等等。</td>
+<td><a href="https://developers.google.com/machine-learning/recommendation/collaborative/summary#:%7E:text=If%20the%20system%20does%20not%20have%20interactions">Google, 2025, &quot;Collaborative filtering advantages &amp; disadvantages&quot;, &quot;Disadvantages&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Side features</strong><br>附加特征</td>
+<td>&quot;Side features are <strong>any features</strong> beyond the <strong>query or item ID</strong>.&quot;</td>
+<td>附加特征指<strong>任何其他特征</strong>，即<strong>查询或物品 ID</strong> 以外的特征。</td>
+<td><a href="https://developers.google.com/machine-learning/recommendation/collaborative/summary#:%7E:text=Side%20features%20are%20any%20features%20beyond%20the">Google, 2025, &quot;Collaborative filtering advantages &amp; disadvantages&quot;, &quot;Disadvantages&quot;</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="references">References</h2>
+<p>Google. (2025, August 25). <em>Collaborative filtering advantages &amp; disadvantages</em>. Recommendation Systems, Google for Developers. Retrieved November 29, 2026, from <a href="https://developers.google.com/machine-learning/recommendation/collaborative/summary">https://developers.google.com/machine-learning/recommendation/collaborative/summary</a></p>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-12-03 14:18:24-05:00">12/03/2026 14:18:24</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

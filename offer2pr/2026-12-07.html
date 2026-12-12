@@ -1,0 +1,1815 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>2026-12-07 | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="Offer2PR development diary, record of December 7, 2026: commit bc590af51 makes the resume rewrite one model call that returns the resume, the cover letter, the verdicts and the highlights, and lets the score follow the draft; commit 9e0bcf740 lets the employer page stack immigration program, industry and province, pick an occupation and a city, and count only jobs in a program&#39;s designated places. Commit 1d1af876c removes the typing from the quiz before the rewrite: after answering yes the applicant picks one of the jobs read from the resume, and the optional note accepts any language (#388); the gray line under each question is a full translation (#386); an education entry without dates can be highlighted (#385); twelve stored judgments made before the cap were deleted (#387). Commit 932b3a81f makes the score card on the review screen list only the requirements that have a line in the resume (#390), scrolls the resume to that line when a chip is tapped on a phone (#391), labels the cover letter pane while the rewrite runs (#392), and reloads the quiz once the resume has been read so the work choices appear (#400).">
+      <link rel="icon" href="../favicon.svg">
+      <link rel="stylesheet" href="../public/atlas.min.css">
+      <link rel="stylesheet" href="../public/kb.css">
+      <meta name="kb:rel" content="../">
+      <meta name="kb:navrel" content="../toc.html">
+      <meta name="kb:tocrel" content="toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../index.html" aria-label="Peng Wang">
+          <img src="../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="2026-12-07">2026-12-07</h1>
+
+<p>这一天做完的记录：问题、回应它的功能、验过的验收标准。最后做完的排在最前面。</p>
+<h2 id="上线">上线</h2>
+<p>最近的一次排在最前面。时间是提交的时间（多伦多）。</p>
+<table>
+<thead>
+<tr>
+<th>提交</th>
+<th>时间</th>
+<th>带的功能</th>
+<th>故事点</th>
+<th>上线时没验的验收标准</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>bcf2fa560</td>
+<td>22:58</td>
+<td>#379、#380、#381、#382、#383</td>
+<td>9</td>
+<td>0。23:05 线上换到这一版（<code>/api/version</code>）；不登录看线上雇主页首屏（中英文）：Petro-Canada、Chevron、Circle K 显示零售批发，Sonu Hair Cut 显示生活服务，没有 Quantum、Private household，没有全大写的名字；线上库只读，雇主池 51,678 行里按名字定了分类的 11,439 行。加列语句 12-07 上午已在线上库执行；推送前经本地服务只灌过一次雇主池三张表。线上没有用测试号登录再点</td>
+</tr>
+<tr>
+<td>932b3a81f</td>
+<td>20:15</td>
+<td>#390、#391、#392、#400</td>
+<td>9</td>
+<td>0。20:22 线上换到这一版（<code>/api/version</code>），首页回 200；线上没有用测试号登录再点。如实记两处：新说明下「点了一段工作的职责仍写在那段工作下面」只在线下脚本验过，没在页面真流程里验；帖子栏的序号在手机上有没有没核实（脚本认不出帖子栏的标记，电脑截图上有）</td>
+</tr>
+<tr>
+<td>1d1af876c</td>
+<td>13:36</td>
+<td>#385、#386、#387、#388</td>
+<td>8</td>
+<td>0。13:43 线上换到这一版（<code>/api/version</code>）；不登录看了两样：取题接口回 401（没有报错）、职位页回 200；线上没有用测试号登录再点。上线前删掉 12 份封顶前存下的旧判定（Frank 12-07「上线，先删旧判定」）。如实记两处：答题屏点「其他」又不写补充的那条职责不会写进简历（没说在哪段工作做的）；点选的工作与那条职责搭不搭，程序不判断，照本人点的写</td>
+</tr>
+<tr>
+<td>bc590af51</td>
+<td>02:58</td>
+<td>#368、#371、#377、#378</td>
+<td>25</td>
+<td>0。03:08 线上换到这一版（<code>/api/version</code>），首页、雇主页回 200；线上没有用测试号登录再点。推上线后本地同一份代码再真改写两份别的行业（会计 0.112 美元 55 秒、食品加工短简历 0.044 美元 12 秒），都只调 1 次 Sonnet、掐断后自己走到对照屏。当天（多伦多 0 点到 03:05）没有人付款，新注册 1 人，还没有真人走过新的改写</td>
+</tr>
+<tr>
+<td>9e0bcf740</td>
+<td>01:09</td>
+<td>#372、#373、#374</td>
+<td>8</td>
+<td>0。生产库建表语句在本地验收前先跑（Frank 12-07「A，建新表，跑吧」），新表用本地新代码先灌一次（25,554 行）；推送前一笔 etl 形制闸修正（同批）</td>
+</tr>
+</tbody>
+</table>
+<p>推送后线上换版约 3 分钟（不登录看 /employers?program=AIP 第一名不再是 McDonald's）。线上不登录看了三个视图：AIP 3,360 家，前五 Tim Hortons、Kindred Home Care、COMPASSION HOMECARE、Subway、Mary Brown's；AIP + 医疗 + NB 7 家，第一 Kindred Home Care；餐饮零售 + Cooks 1,658 家，前五 Boston Pizza、Denny's、Restaurant Normandin、A&amp;W、Ricky's All Day Grill。三个都与本地验收一致。跑雇主数据的 etl 容器推送后已重启，下一轮整点更新用新代码重算新表。</p>
+<h2 id="记录">记录</h2>
+<h3 id="383-公司名全大写">383 公司名全大写</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>雇主页上在招的 18,359 家里 3,130 家名字全大写（A&amp;W RESTAURANT、BOSTON PIZZA、COMPASSION HOMECARE、MARY BROWN'S RESTAURANT），排在前面的一屏就有四五个，和同屏别的名字不是一种写法<br>提出：主会话 12-06 走查；Frank 12-07「先做数据清理那批」</td>
+<td></td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>名字里所有字母都是大写、且有一个不少于四个字母的词时，按专有名词改成每个词首字母大写：A&amp;W RESTAURANT → A&amp;W Restaurant，MARY BROWN'S RESTAURANT → Mary Brown's Restaurant；不多于三个字母的段当缩写原样（KFC、RV、A&amp;W、A.R.L.），三个字母以内的常见词与姓（Inc、Ltd、Bar、Inn、Spa、Dry、Toy、Lee、Liu）改首字母大写，名字中间的虚词小写（of、and、de、les）；整个名字只有一个词的原样（NCCI、YMCA 是缩写还是词看不出）。只改显示的名字，公司页网址不变</td>
+<td><a href="../ui-ux/fluent-2/design-language/1-9-typography.html">Fluent 2, Typography: Casing</a>：“Don't use all caps … because it's difficult to read”；<a href="../ui-ux/fluent-2/ux-frameworks-and-guidelines/2-2-content-design.html">Fluent 2, Content design</a>：“Capitalize only the first word of a sentence or phrase and proper nouns”</td>
+<td>已上线（12-07 22:58 提交，23:05 线上换到 bcf2fa560）</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>2</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>383.1 雇主页前 50 名里没有全大写的名字（缩写本身除外，如 KFC、IGA）；全部改过的名字里抽 50 个逐个看，缩写没被改坏<br>怎么验：线下抽样表；本地截图<br>线下结果（12-07）：companies 表 86,468 个名字里改写 11,560 个；抽 60 个看，Boston Pizza、Denny's Restaurants、Mary Brown's Restaurant、Granits la Rochelle Inc. 对；已知的代价是四个字母以上的缩写夹在名字里会被改成首字母大写（「Pro-MEC Elite」那种三个字母的不受影响）<br>结果（12-07 夜）：线上库只读，雇主池在招的 18,209 家里全大写、多于一个词的名字 0 家；本地服务连线上库，电脑与 375、中英文四遍，雇主页首屏 50 行没有全大写的名字，A&amp;W Restaurant、Boston Pizza、Mary Brown's Restaurant、McDonald's 都对，KFC 原样。抽样 50 个（被改写的名字里原先全大写的 46 个、只补 Mc 姓前缀的 4 个）：45 个对；3 个是四个字母以上的缩写被改成首字母大写（TWRC Inc 成了 Twrc Inc、Modern HVAC 成了 Modern Hvac、AAGL Carwash 成了 Aagl Carwash）；2 个是法文小词的大小写（D'Animaux、A Prix Modique）。收口时补一条规则：一段字母里一个元音都没有的当缩写、保留大写（TWRC、KPMG、CHSLD；线下数 25 个名字因此留住大写），补完后 50 个里缩写被改坏的剩 2 个，都是带元音的（HVAC、AAGL），从名字上分不出是词还是缩写。没改的：名字里夹着小写的 o/a、Ltd. 这类、其余全大写的 41 家（如 DC VENTURES INC o/a MARY BROWNS CHICKEN），不在「所有字母都是大写」的范围里。「缩写没被改坏」这半句照字面没全过（50 个里 2 个）；Frank 12-07 夜看过这个数：「接受，提交推送」</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+</tbody>
+</table>
+<h3 id="382-公司地址是邮政信箱">382 公司地址是邮政信箱</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>在架岗的公司里 34 家帖子上抄来的地址、66 家官网上找来的总部地址带邮政信箱：KRM Farms 是「PO BOX 1180 Tisdale, SK」，Petro Canada 的总部是「PO Box 2844 150 6 Ave SW」，Eaglekids 是「38380 Buckley Avenue, PO BOX 538 Squamish」。邮政信箱不是上班的地方，按它点开地图找不到店<br>提出：主会话 12-06 走查；Frank 12-07「先做数据清理那批」</td>
+<td></td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>地址里的邮政信箱那一段（PO Box、P.O. Box、Box 加数字、Case postale、C.P. 加数字，连同后面的 Station 某某）去掉；去掉后还有街号的留街址，没有街号的地址留空（页面退回显示市和省，照 CLAUDE.md「精确地址需含街号否则留空」）</td>
+<td><a href="../cloud/google-search-central/job-posting.html">Google, Job posting structured data: jobLocation</a>：“The physical location(s) of the business where the employee will report to work”</td>
+<td>已上线（12-07 22:58 提交，23:05 线上换到 bcf2fa560）</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>382.1 雇主页与公司页上 KRM Farms 地址只显示 Tisdale, SK，Eaglekids 显示 38380 Buckley Avenue, Squamish；线上在架岗的公司里地址带邮政信箱的为 0<br>怎么验：线下跑汇装后数；本地截图<br>线下结果（12-07）：companies 表的地址与总部街址里带邮政信箱的 629 格，去掉信箱后 402 格留下街址（「PO Box 2844 150 6 Ave SW」→「150 6 Ave SW」、「725, rue du Collège」留住），227 格只有信箱或去完没有街号，留空<br>结果（12-07 夜，本地服务连线上库，电脑与 375、中英文四遍）：雇主页 KRM Farms Ltd. 地址显示 Tisdale, SK，Eaglekids Learning Centre 显示 Squamish, BC；Eaglekids 公司页正文里没有邮政信箱字样，Petro-Canada 公司页总部显示 150 6 Ave SW, Calgary, AB。线上库只读：在架岗的公司里地址或总部街址带邮政信箱的 0 家，Eaglekids 的地址是 38380 Buckley Avenue, Squamish, BC V8B 0E4</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+</tbody>
+</table>
+<h3 id="381-公司分类分错理发店加油站便利店分进餐饮住宿或能源">381 公司分类分错：理发店、加油站、便利店分进餐饮住宿或能源</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>私营公司的分类先用盒子上本地模型只看名字判的，判不出才用在招岗反推的。模型判错的直接上了页面：Sonu Hair Cut、First Choice Haircutters、SmartStyle、Tommy Guns Original Barbershop 是理发店，分进「餐饮住宿」；Circle K 是便利店，分进「餐饮住宿」；Petro Canada、Chevron、Esso、Shell 的岗都在加油站，分进「能源矿业」；Canac 是建材店，分进「金融保险」（名字里没有行业词，本条管不到，归 #384 模型那一类问题）。线上在招的私营公司里模型判过的 12,933 家，和反推的不一样的 1,761 家<br>提出：主会话 12-06 走查；Frank 12-07「先做数据清理那批」</td>
+<td></td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>私营公司先按名字里的行业词定分类，定不了再用模型判的、再用反推的：hair、barber、salon、coiffure、nails、spa → 生活服务；gas station、gas bar、convenience、dépanneur 与加油站牌子（Petro-Canada、Esso、Shell、Chevron、Husky、Co-op Gas）→ 零售批发；restaurant、pizza、café、grill、hotel、inn、resort → 餐饮住宿；trucking、transport、logistics → 运输物流；construction、contracting、roofing、plumbing、electric → 建筑工程；farm、greenhouse、vineyard → 农林渔；dental、clinic、pharmacy、home care、nursing → 医疗健康；daycare、CPE、montessori → 教育。名字里有 supply、wholesale、distribution、realty、animal、auto、car、equipment、manufacturing 的不按名字定（Nguyen Nail Supply 是卖货的、DS Car Clinic 是修车的）；bakery、ranch、poultry 不收（NAICS 面包房、肉禽加工属制造业，Back at the Ranch 是餐馆）。规则住数据层 names 叶，雇主池多存一列「按名字定的分类」（生产库加一列，建表语句先给 Frank 看），雇主页、相似雇主取分类时它排第一</td>
+<td><a href="../projects/81-other-services-except-public-administration/index.html">NAICS Canada 2022, 8121 Personal care services</a>：“hair care and esthetic services”；<a href="../projects/44-45-retail-trade/index.html">NAICS Canada 2022, 457 Gasoline stations and fuel vendors</a>：“retailing motor fuels, whether or not the gasoline station is operated in conjunction with a convenience store”</td>
+<td>已上线（12-07 22:58 提交，23:05 线上换到 bcf2fa560）</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>3</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>381.1 雇主页上 Sonu Hair Cut、First Choice Haircutters、SmartStyle 显示生活服务，Circle K、Petro Canada、Esso、Shell 显示零售批发；按名字定了分类的公司里抽 30 家逐家看对不对<br>怎么验：线下数按名字定了分类的家数与和原先不一样的家数，抽样表给 Frank；本地截图<br>线下结果（12-07）：雇主池 51,196 行里按名字定了分类的 11,287 行；有在架岗的 17,790 家里分类和原先不一样的 215 家，变化按「原先 → 现在」看：酒店由生活服务改回餐饮住宿 27 家、理发店与 spa 由餐饮住宿改回生活服务 20 家、加油站由能源改回零售 17 家、便利店与加油站由餐饮住宿改回零售 16 家、原先没有分类的施工队 31 家与货运 10 家有了分类；改坏的几种（面包房、guest ranch、肉禽加工厂、设备厂）当场收窄规则后不再出现，剩 STOVE BUILDER INTERNATIONAL 一家（造炉子的，归成建筑工程）<br>结果（12-07 夜）：加列语句 12-07 上午已在线上库执行（纯加列）；收口时经本地服务只灌雇主池三张表，线上库雇主池 51,678 行里按名字定了分类的 11,439 行。本地服务连线上库，电脑中英文两遍：Sonu Hair Cut、First Choice Haircutters、SmartStyle 显示生活服务，Circle K、Petro-Canada、Esso、Shell 显示零售批发。SmartStyle 名字里没有行业词，收口时照加油站牌子的写法把这个牌子加进生活服务一行。抽样 30 家（在招且按名字定了分类的 5,528 家里，与原先不同的 226 家取 15 家、相同的取 15 家）：29 家对，1 家两边都说得通（MJC Massage &amp; Spa 由医疗健康改成生活服务）。线上页面要等这一批的页面代码上线、下一轮灌库后才读新列；上线前每小时那一轮灌库会把这一列清空，上线后再核一次</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+</tbody>
+</table>
+<h3 id="380-私人家庭被当成一家雇主列在雇主页上">380 「私人家庭」被当成一家雇主列在雇主页上</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>Job Bank 上保姆、看护这类岗的雇主栏写「Private household」「Private Home」，雇主页把它们当成一家公司列出来：Private household 在招 88 个排第 6，Private Home 24 个；点进去没有官网、简介，是几十户不同人家拼成的一行。站上已有判私人家庭的规则（11-12，找官网时不搜它们），雇主池没用<br>提出：主会话 12-06 走查；Frank 12-07「先做数据清理那批」</td>
+<td></td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>雇主池不收私人家庭（用 11-12 那条规则判），雇主页上不出现；这些岗照旧在职位板上</td>
+<td><a href="../cloud/google-search-central/job-posting.html">Google, Job posting structured data: hiringOrganization</a>：“If the organization is hiring anonymously … use the confidential value”</td>
+<td>已上线（12-07 22:58 提交，23:05 线上换到 bcf2fa560）</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>380.1 雇主页全部雇主前 20 名里没有 Private household、Private Home，搜 Private 也搜不到这两行；职位板上这些看护岗还在<br>怎么验：本地截图；库里只读数职位板上的岗数不变<br>结果（12-07 夜，本地服务连线上库，电脑与 375、中英文四遍）：雇主页首屏 50 行里没有 Private household、Private Home；搜 Private 出的是 Atlantic Private Protection Service、Manji Private Care 这类公司，没有那两行。线上库只读：雇主池里名字带 Private household、Private Home 的 0 行，这些岗在职位板上仍在架 110 个。收口时补一处：线上还剩一行拼错的「Private houshold」（1 个岗），判私人家庭的规则加认漏字母的拼法，重建雇主池后这一行不在了。没按名字判的：「某某 Residence」「Home Child Employer」这类从名字看不出是不是私人家庭，照旧列出</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+</tbody>
+</table>
+<h3 id="379-职业中介没被滤掉quantum-排在全部雇主第-5">379 职业中介没被滤掉：Quantum 排在全部雇主第 5</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>中介只按公司名里的英文词（recruit、staffing、personnel、placement 等十一个）和 Job Bank 帖上的中介提示句滤。法文名、名字里不带这些词的中介都漏了：Services de Gestion Quantum Ltée 在架 113 个岗（Jobboom 来的），雇主页全部雇主里排第 5；Galaxy Human Resources 8 个、RM Recrutement 6 个、NT Temps 6 个、Aplin 4 个、Supertemp 3 个。这几家公司档里的简介本身写着 recruitment and staffing、temporary staffing agency<br>提出：主会话 12-06 走查；Frank 12-07「先做数据清理那批」</td>
+<td></td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>中介判定多两条：① 公司名里有法文的 recrut（recrutement、recruteur）、单独一个词 temps（NT Temps；连字符后的不算，L'Antre-Temps 是托儿所）、或就叫「某某 Human Resources Inc」（Galaxy Human Resources Inc，没有简介）；② 公司简介第一节（这家公司做什么）自称职业中介：「is a … staffing / recruitment / recruiting / placement / employment / labour supply / temporary help / headhunting agency（firm、company）」，或「provides / offers … staffing / recruitment services（solutions）」。判成中介的帖子和公司名命中的一样整条滤掉（12-07 的规矩不变）。简介说的是别的生意、只是顺带提到 staffing 的（Coastal Lifting 吊车出租、MeganMae Catering）不算</td>
+<td><a href="../projects/56-administrative-and-support-waste-management-and-remediation-services/index.html">NAICS Canada 2022, 5613 Employment services</a>：“listing employment vacancies and selecting, referring and placing applicants in employment”</td>
+<td>已上线（12-07 22:58 提交，23:05 线上换到 bcf2fa560）</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>2</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>379.1 雇主页与职位板都搜不到 Quantum、Galaxy Human Resources、RM Recrutement、NT Temps 的岗；Kognitive Sales Solutions、Coastal Lifting、MeganMae Catering 的岗还在<br>怎么验：线下跑汇装后数被滤的公司与岗数，逐家看名单；本地截图<br>线下结果（12-07）：线上简介 15,913 份里命中 54 份；现在在架的 26,192 个岗里新规则滤掉 16 家、152 个岗（Quantum 111、Galaxy Human Resources 8、NT Temps 6、RM Recrutement 6、Aplin 4、Supertemp 3 …），名单逐家看过都是招聘、派遣公司；Kognitive Sales Solutions 36 个、Coastal Lifting 2 个、MeganMae Catering 2 个、Nunez Construction 1 个照旧在<br>结果（12-07 夜，本地服务连线上库，测试号，电脑与 375、中英文四遍）：雇主页搜 Galaxy Human、RM Recrutement、NT Temps 都是 0 行；搜 Quantum 只出别的公司（Quantum Freight Systems 等 4 家），Services de Gestion Quantum 不在；Kognitive Sales Solutions（36 个岗）、Coastal Lifting Solutions、MeganMae Catering 都在。职位板搜 Galaxy Human Resources 是「无匹配职位」，搜 Quantum 只有 Quantum Freight Systems 的 1 个岗，搜 Kognitive 有岗。线上库只读：六家中介的在架岗都是 0</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+</tbody>
+</table>
+<h3 id="400-新号在投递框刚传完简历就答题职责题点是后不出工作经历那一组选项">400 新号在投递框刚传完简历就答题，职责题点「是」后不出「工作经历」那一组选项</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>12-07 晚新测试号 1768 从投递框传简历走真流程：职责题点「是」之后只有一个「补充」框，没有 #388 的「工作经历」那一组单选，两条职责都只能空着走。原因查实：这一组的选项（简历里读出的各段工作）跟着题一起取，选择屏一出来就取一次、之后不再取；简历传完到读好约 9 秒（本地日志：存文件 00:42:22，读好 00:42:32），这一岗的判定是存下的、取题不到 1 秒就回来，那时简历里的工作还没存下，取到的是空列；读好之后用同一个号再取一次，回来 3 段（只读脚本 <code>.claude/verify/quizget390.mjs</code>）。判定要现判的时候（三次模型调用）取题比读简历慢，所以 #388 验收时没撞上。答题屏里电话、所在地那几格 11-25 已经会在「简历读好了」时重取，工作清单没接上<br>提出：Frank 12-07 看答题屏截图「选项没出来啊」</td>
+<td>Frank 12-07</td>
+<td>12-07 20:22 上线（932b3a81f）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>答题用的题与工作清单在「简历读好了」那一刻重取一次（与补充信息同一个信号）；第一次还没取完时不重取（那一次会在判定之后才读工作清单）。重取不调模型：判定与译文读存下的。已经答到一半的题不受影响（题号不变）</td>
+<td>预设选项供人挑：<a href="../economics-business/job-bank/job-search/1-5-resume-builder.html">Job Bank, 1.5 Resume Builder</a>；单选组：<a href="../ui-ux/fluent-2/components-react/6-30-radio-group.html">Fluent 2, 6.30 Radio group</a></td>
+<td>12-07 20:22 上线（932b3a81f）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>新用户在投递框传完简历马上答题，职责、工具、经验三类题点「是」后出「工作经历」那一组，选项是本人简历里的各段工作加「其他」<br>怎么验：先写测试（先红后绿）；新测试号用同一份简历、同一岗（判定是存下的，最容易撞上）从投递框走到答题屏，截图；不点改写、不花改写的钱<br>结果（12-07 晚）：新测试 <code>tests/int/applyScoreQuizReload.int.spec.ts</code> 4 条，改之前「读好之后重取」那条红、改之后全绿；探针 3 个全部被抓（<code>.claude/verify/probe400.py</code>）；类型检查与 lint 无错。新测试号 1769 用同一份简历、同一岗从投递框走到答题屏（英文 375，11 张截图）：两条职责题点「是」后都出了「工作经历」那一组，各 4 项（3 段工作加「其他」），一条点第一段工作、一条点「其他」空着，都能点「下一题」，走到汇总屏；没点改写，账本只有 3 次 Haiku（合计不到 0.003 美元）。见「400 报告 1」</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="400-报告-1答题屏的工作清单12-07-晚测试号-17681769">400 报告 1：答题屏的工作清单（12-07 晚，测试号 1768、1769）</h4>
+<table>
+<thead>
+<tr>
+<th>做了什么</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>查原因：测试号 1768 答题当时的截图</td>
+<td>职责题点「是」后只有「补充」框</td>
+</tr>
+<tr>
+<td>查原因：本地日志里传简历到读好的时刻</td>
+<td>存文件 00:42:22，读好 00:42:32，隔约 9 秒</td>
+</tr>
+<tr>
+<td>查原因：读好之后用 1768 再取一次题（<code>.claude/verify/quizget390.mjs</code>，只读）</td>
+<td>0.7 秒回来，工作清单 3 段</td>
+</tr>
+<tr>
+<td>新测试 <code>applyScoreQuizReload</code> 4 条（没有信号只取一次、读好之后重取、没取完不另取、卸下之后不取）</td>
+<td>改之前 1 条红，改之后 4 条全绿</td>
+</tr>
+<tr>
+<td>探针 3 个（不听信号、没取完也重取、卸下不摘监听）</td>
+<td>3 个全部被抓</td>
+</tr>
+<tr>
+<td>新测试号 1769 走到答题屏（<code>q390.mjs quiz</code>，英文 375，同一份简历、同一岗）</td>
+<td>两条职责题点「是」后都出「工作经历」那一组，各 4 项；3 项检查全过</td>
+</tr>
+</tbody>
+</table>
+<p>改动两处：<code>components/apply/quiz/hooks.ts</code> 的 <code>useScoreQuiz</code> 多听一个「简历读好了」的页面信号，<code>quiz/constants.ts</code> 加这个信号的名字。服务端没动。</p>
+<p>没验的：真人的号里这一种（判定是存下的、又刚传完简历）有多少没查；判定现判的那条路（取题比读简历慢）靠测试第三条，没有另起一个新岗去真跑。</p>
+<h3 id="392-改写等待时求职信一栏只有骨架看不出也在写">392 改写等待时求职信一栏只有骨架，看不出也在写</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>改写等待的那一屏，简历栏转圈写「Tailoring resume …」，求职信栏只放骨架。12-01 #237 定这个形时，简历与求职信是先后两步；12-07 起改写是一次调用，两份一起写，求职信栏仍只有骨架<br>提出：Frank 12-07 看等待屏截图「下面是不是也同时叫 tailoring cover letter... 啊」</td>
+<td>Frank 12-07</td>
+<td>12-07 20:22 上线（932b3a81f）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>改写在跑时两栏同时各出一行转圈与这一栏在做什么：简历栏「Tailoring resume …」，求职信栏「Writing cover letter …」（词条已有）；12-01 #237「另一栏放骨架」在改写这一步作废。没有在跑的步骤时（打开已有草稿）两栏照旧写通用的加载<br><strong>12-07 下午做到哪</strong>：代码已改、没提交（<code>reviewlive.tsx</code>）；<code>tests/int/reviewLiveWait.int.spec.ts</code> 第一条改成新口径，先红后绿。探针没跑完，真流程等待屏的截图没做</td>
+<td>Frank 12-07；超过三秒的加载配一句话、尽量具体：<a href="../ui-ux/fluent-2/components-react/6-37-spinner.html">Fluent 2, 6.37 Spinner</a>（Spinner Label、Specific Label）</td>
+<td>12-07 20:22 上线（932b3a81f）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>用户点「按职位改写」后等待时，简历栏与求职信栏各有一行转圈，分别写着改简历与写求职信，中英文、手机与电脑<br>怎么验：先写测试（先红后绿）；真流程那一次改写的等待屏截图<br>结果（12-07 晚）：新测试号 1768 点改写后 5 秒截等待屏（英文 375）：简历栏一行转圈写「Tailoring resume …」，求职信栏一行转圈写「Writing cover letter …」，两栏同时在；86 秒后出对照屏。中文与电脑的等待屏靠测试（<code>reviewLiveWait</code>）与探针，没有再花一次改写去截。见「390 报告 4」</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="391-手机上点分数卡的胶囊简历不会滑到那一行">391 手机上点分数卡的胶囊，简历不会滑到那一行</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>对照屏点一枚胶囊，简历栏滑到那一行这一步只在宽屏（三栏并排）上有；窗口 1100 像素及以下（三栏竖排，手机都在内）点了不滑，用户得自己在缩小的两页简历里找那条细色带。读代码看到的（<code>components/apply/review/hooks.ts</code> 的 useReviewPdf），主会话 12-07 先前对 Frank 说「点了跳到那一行」说错了<br>提出：Frank 12-07「只要高亮，用户一检查是对的，就行了呗」</td>
+<td>Frank 12-07；主会话同日读代码</td>
+<td>12-07 20:22 上线（932b3a81f）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>窄屏上点胶囊也滑到简历里那一行：那一行滑进屏幕里看得见的位置，分数卡不必留在屏幕里；再点同一枚取消选中时不滑。宽屏照旧<br><strong>12-07 下午做到哪</strong>：代码已改、没提交（pick 子桶加 jumpToFirst，useJump 窄屏走它）；<code>tests/int/reviewJumpNarrow.int.spec.ts</code> 8 条，改代码前红 6 条、改完全绿。探针没跑完，375 上逐枚点的实测没做</td>
+<td>Frank 12-07；胶囊能点开更多信息才用可点的形：<a href="../ui-ux/fluent-2/components-react/6-40-tag.html">Fluent 2, 6.40 Tag</a>（Interaction tag）</td>
+<td>12-07 20:22 上线（932b3a81f）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>用户在手机（375）上点一枚胶囊，简历里同色的那一行出现在屏幕里；点另一枚，滑到另一行<br>怎么验：测试号在 375 宽的窗口里逐枚点，脚本量那一行的位置在不在窗口里，每枚截图<br>结果（12-07 晚）：测试号 1763（3 枚）与 1762（5 枚）在 375 宽、英文与中文各点一遍，共 16 次：点完后那一行的序号都在窗口里（窗口高 812，位置在 344 到 674 之间，不在标题栏与底栏底下）；再点一次已选中的那一枚，页面不动。见「390 报告 3」。新改写的稿上还没点过，等真流程那一次<br>补（12-07 晚）：新改写的稿（测试号 1768，4 枚）在 375 宽英文与中文各点一遍，8 次点完后那一行都在窗口里（窗口高 812，位置在 318 到 451 之间）；再点已选中的那一枚页面不动。见「390 报告 4」</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>2</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="390-对照屏带颜色的胶囊多数在简历里找不到对应的一行">390 对照屏带颜色的胶囊多数在简历里找不到对应的一行</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>改写改成一次调用（bc590af51）之后，对照屏分数卡的胶囊仍是每条要求一枚、都带颜色，简历里标出来的行却少了一半以上。只读查库（脚本 <code>.claude/verify/hl1207b.mjs</code>）：12-06 下午旧做法的稿，符合几条就标几行（3 对 3、13 对 13、24 对 24）；12-07 一次调用后的 8 份稿，符合 7 到 13 条，只标了 0 到 5 行。测试号 1763 那一份：7 枚胶囊，简历标 3 行。本地日志里的四关账（模型指了、换成稿里原文、PDF 里核到、信里半句）：模型指了的行全都存下了，一行没丢。少在三处：① 答了「是」、没点哪段工作、也没写补充的职责，改写说明第 10 条不让写进简历（一份稿 13 条里有 6 条这样）；② 答了「否」的要求照样出带颜色的胶囊；③ 英语、「不要求学历」「不要求经验」这类没有哪一行可指<br>提出：Frank 12-07「现在基本找不到 高亮了是么」「找不到变灰 和 分数 也 对不上行啊」「只要高亮，用户一检查是对的，就行了呗」「就是所有高亮都有匹配，都对应相应的分数，就完事了呗」「胶囊别变灰啊。匹配不上的胶囊没必要列出来都」</td>
+<td>Frank 12-07；主会话同日只读脚本 <code>.claude/verify/hl1207.mjs</code>、<code>hl1207b.mjs</code> 与本地日志</td>
+<td>12-07 20:22 上线（932b3a81f）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>① 改写稿的对照屏只列简历里有对应行的要求：改写后存下了简历那一行（模型指了、将发出的 PDF 里逐字找得到）的才出胶囊，没有的不列出来、不变灰；序号按列出来的几条照帖子里的先后从 1 连着排；帖子栏、简历栏、求职信栏的序号与颜色都跟这一份清单。11-29 #227「每条要求一枚胶囊」、11-26「胶囊数等于职位要求条数」在这一屏作废；为没有对应行的要求补「有依据」的两处旧判（匹配分判对上的、没写时长的经验条）随之撤掉。基础简历屏不动<br>② 答了「是」的职责没说在哪段工作做的：写进技能一节，用帖子的说法写成一个短语，不编是哪段工作；简历没有技能一节的新开一节。改写说明第 10 条里「没点名工作、又不是证书技能职位名的不写进简历」那一句换掉。写进去的那一行模型要指出来，有了行就出胶囊、算分（算分照 #377：将发出的简历里核对得到一行才算「符合」）<br>③ 分数公式不动。英语这类原简历上就判符合、没有行可指的，照旧算分，只是不出胶囊（选择屏的分与对照屏的「之前」要是同一个数，所以不从分数里拿掉）<br><strong>12-07 下午做到哪</strong>：① 代码已改、没提交（<code>components/apply/review</code> 的 after 子桶加 matchedReviewOf，撤 keptReviewOf、answeredReviewOf、loadNoneJds 与只给它们用的常量、类型、两格状态；分数块改看总条数 reqTotal）；② 改写说明第 10 条没动，要先在线下脚本测（花模型钱，12-07 已花约 1.75 美元，当天上限 2）；③ 不用改代码</td>
+<td>Frank 12-07 五句原话；胶囊能点开更多信息才用可点的形：<a href="../ui-ux/fluent-2/components-react/6-40-tag.html">Fluent 2, 6.40 Tag</a>（Interaction tag：more information or actions related to what the tag represents）；技能一节写与职位相关的关键词或短语、用招聘启事上的词：<a href="../economics-business/job-bank/job-search/1-5-1-5-skills.html">Job Bank, 1.5.1.5 Skills</a></td>
+<td>12-07 20:22 上线（932b3a81f）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>一份改写稿的要求清单里有的存了简历那一行、有的没存：分数卡只出存了行的那几条，序号从 1 连着排，没存行的不出现<br>怎么验：先写单元测试（先红后绿），加变异探针<br>结果（12-07 下午）：<code>tests/int/reviewMatched.int.spec.ts</code> 7 条，改代码前红 6 条、改完全绿；两份旧测试改到新口径（<code>reviewScore</code>、<code>reviewAnswered</code>）；类型检查、eslint 过，相关测试 25 个文件 204 条全绿。变异探针 12 个写好（<code>.claude/verify/probe390.py</code>，#390 五个、#391 五个、#392 两个），跑到一半被停下<br>结果（12-07 晚）：探针整套重跑，12 个全部被抓，每个跑完文件与原样逐字节一致；随后在没改坏的工作区重跑五个测试文件 27 条全绿。逐个探针见下面「390 报告 1」</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>答了「是」的职责没点工作、没写补充，改写后这条职责在简历的技能一节里有一行，将发出的 PDF 里逐字找得到，对照屏有它的胶囊与同色的高亮<br>怎么验：先在线下脚本上拿测试号 1763 的原件与回答真改写一次（估 0.13 美元），结果给 Frank 看；过了再改线上的改写说明，新测试号从投递框走真流程再验一次（估 0.14 美元）<br>结果（12-07 晚，线下一段）：脚本 <code>.claude/verify/s390.mts</code>（只读连库，走线上的 writeWholeOf，只换第 10 条那一句）真改写一次：量血压、体温、脉搏那一条（答「是」、没点工作、没写补充）写进了新开的技能一节，模型指了这一行，将发出的 PDF 里逐字找得到，判定「符合」；存了行的要求 3 条 → 4 条，符合要求分 80；1 次 Sonnet、61 秒、0.164 美元（预估 0.13）；程序核对 0 条、2 页。逐条见下面「390 报告 2」。线上的改写说明还没改，等 Frank 看过；真流程那一次没跑<br>12-07 晚 Frank 看过三种处理的代价（维持现状、选「其他」必须写一句、空着也收并写进技能一节）后定「按 C 改」：改写说明第 10 条那一句已换成线下测过的那一句（<code>lib/tailor/whole/prompts.ts</code>，没提交）；改写相关测试 61 条全过、类型检查无错。答题屏核过：职责、工具、经验三类题点「是」后「工作经历」那一组必须选，这种情形只出在选了「其他」而补充空着，或简历没读出工作。新测试号真流程那一次还没跑（要花模型钱，12-07 已到 2 美元线）<br>结果（12-07 晚，Frank「现在就跑」）：新测试号 1768 真改写一次，两条答了「是」、没点工作也没写补充的职责都写进新开的技能一节（各一行、照帖子的说法、不带时间地点雇主），都出了胶囊，求职信里也各带一句；程序核对没有打回。账本只有 1 次 Sonnet（0.133 美元、74 秒）。这一次本来安排一条职责点第一段工作，因为 #400 的缺陷那组选项没出来，两条都成了空着的；「点了工作的职责仍写在那段工作下面」在新说明下只有线下那一次（报告 2）验过。见「390 报告 4」</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>新用户在手机（375）与电脑上打开改写稿的对照屏，中英文：分数卡上每一枚胶囊在简历栏里都找得到同色同序号的一行，胶囊数等于简历栏的序号数；答了「否」的要求与英语不出胶囊<br>怎么验：新测试号从投递框走真流程，每步截图；脚本数胶囊数与简历栏序号数<br>结果（12-07 晚，只做了旧稿一段）：测试号 1763、1762 存下的改写稿在英文与中文、375 与电脑四种组合下打开，胶囊数都等于简历栏的序号数（3 对 3、5 对 5），序号从 1 连着排，答「否」的要求与英语不出胶囊，见「390 报告 3」。新测试号从投递框走真流程那一次还没跑<br>结果（12-07 晚，真流程）：新测试号 1768 从投递框传简历、答题、真改写一次，英文 375 每步截图 19 张、17 项检查全过：帖子 9 条要求，简历里有对应行的 4 条，分数卡 4 枚胶囊、简历栏序号 1 到 4，总分 92（改写前 50）。同一份稿再用中文 375、英文电脑、中文电脑各开一遍，34 项检查全过。见「390 报告 4」</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>12-07 之前存下的改写稿再打开：只出存了行的胶囊，不报错；一条都没存行的稿分数卡只有分数<br>怎么验：测试号 1750（一行没存）与 1762（存了 5 行）的旧稿各开一次截图<br>结果（12-07 晚）：1750 的旧稿打开只有分数（68，改写前 52），没有胶囊，页面没有报错；1762 的旧稿出 5 枚胶囊，简历栏 5 个序号，逐枚点都对得上；打开旧稿没有触发改写，账本没有新增调用。见「390 报告 3」</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>5</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="390-报告-1变异探针12-07-晚">390 报告 1：变异探针（12-07 晚）</h4>
+<p>每次跑的报告放在这一块下面（Frank 12-07「每次跑的报告 应该放到知识库吧」）；只写数与帖子里的原句，不写简历内容。</p>
+<p>脚本 <code>.claude/verify/probe390.py</code>：每个探针把代码改坏一处，跑对应的测试文件，测试变红算被抓；跑完把文件按原字节还原并核对。</p>
+<table>
+<thead>
+<tr>
+<th>探针</th>
+<th>编号</th>
+<th>改坏的是什么</th>
+<th>对应的测试文件</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>#390</td>
+<td>清单不过滤，没存行的要求也留下</td>
+<td><code>reviewMatched</code></td>
+<td>被抓</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>#390</td>
+<td>按「有依据」过滤，不按存没存行</td>
+<td><code>reviewMatched</code></td>
+<td>被抓</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>#390</td>
+<td>只在求职信里有一句的要求也留下</td>
+<td><code>reviewMatched</code></td>
+<td>被抓</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>#390</td>
+<td>「帖子没列要求」按屏上的胶囊数判，不按总条数</td>
+<td><code>reviewMatched</code></td>
+<td>被抓</td>
+</tr>
+<tr>
+<td>P5</td>
+<td>#390</td>
+<td>一枚胶囊都没有时把分数藏起来</td>
+<td><code>reviewMatched</code></td>
+<td>被抓</td>
+</tr>
+<tr>
+<td>P6</td>
+<td>#391</td>
+<td>窄屏点胶囊不滑</td>
+<td><code>reviewJumpNarrow</code></td>
+<td>被抓</td>
+</tr>
+<tr>
+<td>P7</td>
+<td>#391</td>
+<td>那一行已经看得见也照滑</td>
+<td><code>reviewJumpNarrow</code></td>
+<td>被抓</td>
+</tr>
+<tr>
+<td>P8</td>
+<td>#391</td>
+<td>滑到最后一处，不是最靠前的一处</td>
+<td><code>reviewJumpNarrow</code></td>
+<td>被抓</td>
+</tr>
+<tr>
+<td>P9</td>
+<td>#391</td>
+<td>贴着屏幕上下沿也算看得见</td>
+<td><code>reviewJumpNarrow</code></td>
+<td>被抓</td>
+</tr>
+<tr>
+<td>P10</td>
+<td>#391</td>
+<td>滑到刚露出来就停，不停在屏幕中间</td>
+<td><code>reviewJumpNarrow</code></td>
+<td>被抓</td>
+</tr>
+<tr>
+<td>P11</td>
+<td>#392</td>
+<td>求职信栏退回骨架</td>
+<td><code>reviewLiveWait</code></td>
+<td>被抓</td>
+</tr>
+<tr>
+<td>P12</td>
+<td>#392</td>
+<td>两栏写同一句</td>
+<td><code>reviewLiveWait</code></td>
+<td>被抓</td>
+</tr>
+</tbody>
+</table>
+<p>合计 12 个里被抓 12 个。</p>
+<h4 id="390-报告-2第--件线下改写12-07-晚测试号-1763">390 报告 2：第 ② 件线下改写（12-07 晚，测试号 1763）</h4>
+<p>脚本 <code>.claude/verify/s390.mts</code>：只读连库取测试号 1763 那一岗存下的判定、回答、原件与帖子，走线上的改写函数真改写一次，不写库、不改线上代码。改写说明只换第 10 条里的一句，别的一字不动。</p>
+<table>
+<thead>
+<tr>
+<th>版本</th>
+<th>那一句</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>线上现在</td>
+<td>A statement that names no job and is not a credential, a skill or a title is left out of the resume.</td>
+</tr>
+<tr>
+<td>线下换成</td>
+<td>A duty the candidate answered yes to without naming a job goes into the skills section, as one short phrase of its own in the posting's wording (open a skills section when the resume has none): never under a job, and never with a place, an employer or a date the candidate did not give. That line shows its requirement: when you mark where the requirements are shown, point at it.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>条</th>
+<th>种类</th>
+<th>帖子里的要求</th>
+<th>答题</th>
+<th>改写后判定</th>
+<th>存了行（出胶囊）</th>
+<th>行在稿里哪一节</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>语言</td>
+<td>English</td>
+<td>没问</td>
+<td>符合</td>
+<td>否</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>学历</td>
+<td>Secondary (high) school graduation certificate or equivalent experience</td>
+<td>没问</td>
+<td>符合</td>
+<td>是</td>
+<td>教育一节，条目的标题行</td>
+</tr>
+<tr>
+<td>3</td>
+<td>经验</td>
+<td>7 months to less than 1 year of experience in personal care or nursing home work</td>
+<td>是，点了一段工作</td>
+<td>符合</td>
+<td>是</td>
+<td>工作经历一节，所点那段工作的标题行</td>
+</tr>
+<tr>
+<td>4</td>
+<td>职责</td>
+<td>Supply and empty bed pans</td>
+<td>是，点了一段工作</td>
+<td>符合</td>
+<td>是</td>
+<td>工作经历一节，所点那段工作下面新加的一行</td>
+</tr>
+<tr>
+<td>5</td>
+<td>职责</td>
+<td>Take patients' blood pressure, temperature and pulse</td>
+<td>是，没点工作，没写补充</td>
+<td>符合</td>
+<td>是</td>
+<td>技能一节（新开的），一行「Taking patients' blood pressure, temperature and pulse.」</td>
+</tr>
+<tr>
+<td>6</td>
+<td>职责</td>
+<td>Serve meal trays and feed patients</td>
+<td>否</td>
+<td>没写</td>
+<td>否</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>职责</td>
+<td>Weigh, lift, turn and position patients</td>
+<td>否</td>
+<td>没写</td>
+<td>否</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>量的什么</th>
+<th>线上现在的说法（库里存下的那份稿）</th>
+<th>线下换了那一句</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>存了行的要求（对照屏出几枚胶囊）</td>
+<td>7 条里 3 条</td>
+<td>7 条里 4 条</td>
+</tr>
+<tr>
+<td>第 5 条（要测的那一条）</td>
+<td>没写进简历，没有行</td>
+<td>写进技能一节，模型指了，将发出的 PDF 里逐字找得到</td>
+</tr>
+<tr>
+<td>符合要求分</td>
+<td></td>
+<td>答题前 50，改写后 80</td>
+</tr>
+<tr>
+<td>程序核对（编造的数字、雇主、职位名）</td>
+<td></td>
+<td>0 条，头一稿就过，没有重做</td>
+</tr>
+<tr>
+<td>页数</td>
+<td></td>
+<td>2 页，原件 2 页，没有为压页去掉的行</td>
+</tr>
+<tr>
+<td>模型调用</td>
+<td></td>
+<td>1 次 Sonnet 5.5，61 秒，输入 13,531、输出 8,247 token，0.164 美元（预估 0.13）</td>
+</tr>
+</tbody>
+</table>
+<p>看到的两处：技能一节是新开的，里面只有这一行；第 4 条的便盆写在仓库那段工作下面，是答题时点的那段工作（点选的工作与职责搭不搭，程序不判断，12-07 上线 #388 时已记）。只跑了这一份稿一遍。</p>
+<h4 id="390-报告-3旧稿打开对照屏12-07-晚测试号-176317621750390-与-391-共用">390 报告 3：旧稿打开对照屏（12-07 晚，测试号 1763、1762、1750；#390 与 #391 共用）</h4>
+<p>脚本 <code>.claude/verify/q390.mjs view</code>：用现成的测试号登录本地，打开这一岗存下的改写稿，数分数卡的胶囊与简历栏页边的序号，逐枚点胶囊并截图；不调模型、不点发送。截图在本机 <code>.claude/verify/v390/old/</code>（含简历内容，不放这里）。</p>
+<table>
+<thead>
+<tr>
+<th>测试号</th>
+<th>存下的稿</th>
+<th>语言</th>
+<th>窗口</th>
+<th>胶囊数</th>
+<th>简历栏序号数</th>
+<th>序号 1 起连着</th>
+<th>逐枚点后那一行在窗口里</th>
+<th>再点一次不滑</th>
+<th>页面报错</th>
+<th>触发改写</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1763</td>
+<td>7 条要求，存了 3 行</td>
+<td>英文</td>
+<td>375</td>
+<td>3</td>
+<td>3</td>
+<td>是</td>
+<td>3 枚里 3 枚</td>
+<td>是</td>
+<td>无</td>
+<td>无</td>
+</tr>
+<tr>
+<td>1763</td>
+<td>同上</td>
+<td>中文</td>
+<td>375</td>
+<td>3</td>
+<td>3</td>
+<td>是</td>
+<td>3 枚里 3 枚</td>
+<td>是</td>
+<td>无</td>
+<td>无</td>
+</tr>
+<tr>
+<td>1763</td>
+<td>同上</td>
+<td>英文</td>
+<td>电脑</td>
+<td>3</td>
+<td>3</td>
+<td>是</td>
+<td>电脑上不量</td>
+<td>是</td>
+<td>无</td>
+<td>无</td>
+</tr>
+<tr>
+<td>1763</td>
+<td>同上</td>
+<td>中文</td>
+<td>电脑</td>
+<td>3</td>
+<td>3</td>
+<td>是</td>
+<td>电脑上不量</td>
+<td>是</td>
+<td>无</td>
+<td>无</td>
+</tr>
+<tr>
+<td>1762</td>
+<td>存了 5 行</td>
+<td>英文</td>
+<td>375</td>
+<td>5</td>
+<td>5</td>
+<td>是</td>
+<td>5 枚里 5 枚</td>
+<td>是</td>
+<td>无</td>
+<td>无</td>
+</tr>
+<tr>
+<td>1762</td>
+<td>同上</td>
+<td>中文</td>
+<td>375</td>
+<td>5</td>
+<td>5</td>
+<td>是</td>
+<td>5 枚里 5 枚</td>
+<td>是</td>
+<td>无</td>
+<td>无</td>
+</tr>
+<tr>
+<td>1762</td>
+<td>同上</td>
+<td>英文</td>
+<td>电脑</td>
+<td>5</td>
+<td>5</td>
+<td>是</td>
+<td>电脑上不量</td>
+<td>是</td>
+<td>无</td>
+<td>无</td>
+</tr>
+<tr>
+<td>1762</td>
+<td>同上</td>
+<td>中文</td>
+<td>电脑</td>
+<td>5</td>
+<td>5</td>
+<td>是</td>
+<td>电脑上不量</td>
+<td>是</td>
+<td>无</td>
+<td>无</td>
+</tr>
+<tr>
+<td>1750</td>
+<td>一行没存</td>
+<td>英文</td>
+<td>375</td>
+<td>0</td>
+<td>0</td>
+<td></td>
+<td></td>
+<td></td>
+<td>无</td>
+<td>无</td>
+</tr>
+<tr>
+<td>1750</td>
+<td>同上</td>
+<td>中文</td>
+<td>电脑</td>
+<td>0</td>
+<td>0</td>
+<td></td>
+<td></td>
+<td></td>
+<td>无</td>
+<td>无</td>
+</tr>
+</tbody>
+</table>
+<p>测试号 1763 那一份为什么是 3 枚（帖子列了 7 条）：</p>
+<table>
+<thead>
+<tr>
+<th>条</th>
+<th>帖子里的要求</th>
+<th>出不出胶囊</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>English</td>
+<td>不出</td>
+<td>判符合，简历里没有哪一行可指，照算分</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Secondary (high) school graduation certificate or equivalent experience</td>
+<td>出</td>
+<td>教育一节有行</td>
+</tr>
+<tr>
+<td>3</td>
+<td>7 months to less than 1 year of experience in personal care or nursing home work</td>
+<td>出</td>
+<td>答「是」并点了一段工作</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Supply and empty bed pans</td>
+<td>出</td>
+<td>答「是」并点了一段工作</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Take patients' blood pressure, temperature and pulse</td>
+<td>不出</td>
+<td>答「是」但没点工作、没写补充，线上的改写说明不写进简历（第 ② 件要修的，见报告 2）</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Serve meal trays and feed patients</td>
+<td>不出</td>
+<td>答的「否」</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Weigh, lift, turn and position patients</td>
+<td>不出</td>
+<td>答的「否」</td>
+</tr>
+</tbody>
+</table>
+<p>这一份的总分 85 怎么来的（Frank 12-07「只有 三点 匹配 85 分 高分？」）：总分三块，符合要求 50、简历规范 20、求职信 30。符合要求 35：硬条件三条（英语、学历、经验）都符合，占六成；职责四条只符合一条，占四成里的四分之一，合 70 分，折半 35。简历规范 20、求职信 30 都是满的。改写前 47 是 25 加 16 加 6（没有信，按默认模板算）。</p>
+<p>脚本第一遍报过 4 条不过，是脚本认错了：胶囊上的序号是重排后的 1、2、3，页面元素上记的是要求自己的编号；改成按页边印的序号找之后全过，页面代码没动。</p>
+<p>看到的一处（不在这三块里，没动）：帖子栏里「Experience: 7 months to less than 1 year」那一行没有标序号 3（整理版的写法和要求原句对不上），排队 #360 管帖子栏的位置。</p>
+<h4 id="390-报告-4新测试号真流程12-07-晚测试号-1768390391392-共用">390 报告 4：新测试号真流程（12-07 晚，测试号 1768；#390、#391、#392 共用）</h4>
+<p>脚本 <code>.claude/verify/q390.mjs go</code>：新建 <code>@test.local</code> 号，简历是测试号 1747 那份的副本，从投递框里传；岗 25284794；英文、375 宽；答题后真改写一次，发送请求一律拦掉。截图在本机 <code>.claude/verify/v390/flow1/</code>（含简历内容，不放这里）。</p>
+<table>
+<thead>
+<tr>
+<th>步</th>
+<th>做了什么</th>
+<th>看到的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 到 2</td>
+<td>新号开投递框、传简历</td>
+<td>出选择屏</td>
+</tr>
+<tr>
+<td>3 到 5</td>
+<td>答前三题（不是要求题）</td>
+<td>照常</td>
+</tr>
+<tr>
+<td>6</td>
+<td>证书题「Basic Cardiac Life Support (BCLS) Certificate」答「是」、补充空着</td>
+<td>能走</td>
+</tr>
+<tr>
+<td>7</td>
+<td>证书题「CPR Certificate」答「否」</td>
+<td>能走</td>
+</tr>
+<tr>
+<td>8</td>
+<td>职责题「Accompany patients on outdoor recreational activities」答「是」</td>
+<td>只出「补充」框，没有「工作经历」那一组（#400 的缺陷），空着走</td>
+</tr>
+<tr>
+<td>9</td>
+<td>职责题「Assist with cleaning, sterilizing, setting up and assembling of medical equipment」答「是」</td>
+<td>同上，空着走</td>
+</tr>
+<tr>
+<td>10 到 11</td>
+<td>最后一题、汇总屏</td>
+<td>有「改写」主钮</td>
+</tr>
+<tr>
+<td>12 到 13</td>
+<td>点改写，5 秒后截等待屏</td>
+<td>简历栏「Tailoring resume …」、求职信栏「Writing cover letter …」同时在（#392）</td>
+</tr>
+<tr>
+<td>14</td>
+<td>86 秒后出对照屏</td>
+<td>总分 92，改写前 50；4 枚胶囊；简历栏序号 1 到 4；求职信栏序号 1 到 4</td>
+</tr>
+<tr>
+<td>15 到 18</td>
+<td>逐枚点胶囊</td>
+<td>点完后简历里那一行都在窗口里（位置 318 到 446，窗口高 812）（#391）</td>
+</tr>
+<tr>
+<td>19</td>
+<td>再点已选中的那一枚</td>
+<td>页面不动</td>
+</tr>
+</tbody>
+</table>
+<p>帖子 9 条要求里出胶囊的 4 条：</p>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>帖子里的要求</th>
+<th>简历里对应的一行在哪</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Accompany patients on outdoor recreational activities</td>
+<td>新开的技能一节（答「是」、空着）</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Assist with cleaning, sterilizing, setting up and assembling of medical equipment</td>
+<td>新开的技能一节（答「是」、空着）</td>
+</tr>
+<tr>
+<td>3</td>
+<td>College, CEGEP or other non-university certificate or diploma</td>
+<td>教育一节</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Basic Cardiac Life Support (BCLS) Certificate</td>
+<td>证书一节</td>
+</tr>
+</tbody>
+</table>
+<p>不出胶囊的 5 条：English（判符合，没有哪一行可指）、Experience an asset、Perform other duties related to patient care and comfort、答「否」的 CPR Certificate、简历里没有的 Health Care Aide Certificate。</p>
+<p>同一份稿再开三遍（<code>q390.mjs view</code>，不调模型）：</p>
+<table>
+<thead>
+<tr>
+<th>语言</th>
+<th>窗口</th>
+<th>胶囊数</th>
+<th>简历栏序号数</th>
+<th>检查项</th>
+<th>不过的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>英文</td>
+<td>375</td>
+<td>4</td>
+<td>4</td>
+<td>17（含真流程）</td>
+<td>0</td>
+</tr>
+<tr>
+<td>中文</td>
+<td>375</td>
+<td>4</td>
+<td>4</td>
+<td>14</td>
+<td>0</td>
+</tr>
+<tr>
+<td>英文</td>
+<td>电脑</td>
+<td>4</td>
+<td>4</td>
+<td>10</td>
+<td>0</td>
+</tr>
+<tr>
+<td>中文</td>
+<td>电脑</td>
+<td>4</td>
+<td>4</td>
+<td>10</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>账本（这一次真流程）：Haiku 3 次（查简历 2 次、填档案 1 次，合计 0.0026 美元），Sonnet 1 次改写 0.1330 美元、74 秒；改写之后没有新增调用。12-07 全天约 2.05 美元，超 2 美元线约 0.05（Frank「现在就跑」）。</p>
+<p>看到的两处：① 职责题点「是」后没出「工作经历」那一组，记成 #400，当晚已改；② 脚本数序号的写法认不出帖子栏的标记（电脑截图上帖子栏标着序号 1、2），帖子栏没有计入这几遍检查；帖子栏的位置归排队 #360，没动。</p>
+<h3 id="388-答题屏点是之后要手打一句英文手机上不方便">388 答题屏点「是」之后要手打一句英文，手机上不方便</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>改写前的答题屏，点「是」就出一个「说明」框：必须写，只收英文，打中文报「请用英文填写」，不写「下一题」点不了。线上 4 位真人答过 20 题，16 题答「是」，等于每人在手机上打约 5 句英文；16 条说明里 5 条不到 10 个字符，是为了过关凑的字。答题排在第一次免费改写之前，卡在这里的人看不到改写结果。有多少人打开答题没答完没有数（答完才存）。<br>提出：Frank 12-07</td>
+<td>Frank 12-07「如果点事的时候，是让用户 手动输入内容吗？手机会不会不方便？这种会不会影响用户 付费。」</td>
+<td>12-07 13:43 上线（1d1af876c）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>① 职责、工具、经验三类题，点「是」后下面出一组单选「工作经历」：选项是简历里读出的工作，每项写「职位名, 雇主（起止年）」，照简历里的先后、至多 5 段，末项「其他」；点一项即可「下一题」，不用打字。程序把「所选那段工作 + 这条要求的原句」拼成一句英文交给改写（改写提示词第 10 条本来就要求「a duty as one row under the job it names」）。简历里读不出工作的不出这一组，只出下面的选填框。选项不由模型现编：现编的句子会带本人没做过的数字与工具，手机上不细看就点，简历里就多了假话。</td>
+<td>Frank 12-07「给用户一些预先准备好的句子呢？」「按这张表做」；预设选项供人挑、按职位名导入职责：<a href="../economics-business/job-bank/job-search/1-5-resume-builder.html">Employment and Social Development Canada, Job Bank, 1.5 Resume Builder</a> Pre-defined options、Job duties 两行；单选竖排、至多五项：<a href="../ui-ux/fluent-2/components-react/6-30-radio-group.html">Microsoft, Fluent 2, 6.30 Radio Group</a> Radio group、Vertical alignment 两行</td>
+<td>12-07 13:43 上线（1d1af876c）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>② 说明框改成选填、任何语言都收：证书、语言、学历三类题与选了「其他」时出「补充」框，不带红星、没有占位句，空着也能「下一题」；写了的连同要求原句交给改写，由改写那一次写成英文（提示词第 10 条加一句：本人的话不是英文的，照意思写成英文）；空着的只交要求原句。「请用英文填写」撤掉。缺职位名或雇主那一题（编号 0）照旧必须写。不加模型调用。</td>
+<td>Frank 12-07「啥语言都行啊」「按这张表做」；自由文本用多行输入框：<a href="../ui-ux/fluent-2/components-react/6-43-textarea.html">Microsoft, Fluent 2, 6.43 Textarea</a> Textarea 一行；必填才标红星、选填不标：<a href="../ui-ux/fluent-2/components-react/6-15-field.html">Microsoft, Fluent 2, 6.15 Field</a> Required entries 一行</td>
+<td>12-07 13:43 上线（1d1af876c）</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>3</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>388.1 线下脚本先测（不改线上代码）：同一份测试简历同一个岗改写一次（Sonnet，估 0.13 美元），本人的话三种各一条：点选了一段工作的职责、空着说明的证书、用中文写的补充；逐条看写到了改写稿的哪里、程序的防编造核对过不过<br>怎么验：脚本放 <code>.claude/verify/</code>，默认空跑，结果给 Frank 看<br>结果（12-07）：脚本 <code>.claude/verify/s388.mts</code>，固定稿 3055（护理岗，简历里四段工作），走线上的改写函数真调 1 次 Sonnet，46 秒，0.10 美元，程序核对 0 条没过、没有重做。交给改写的四句都照「帖子要求原句 + 本人答是 + 所选的工作 + 本人的补充」拼成：① 点选了实习那段工作的职责，改写稿在那段工作下面多一行「Accompanied residents on outdoor recreational activities.」；② 空着说明的证书（BCLS），进了证书栏；③ 证书加中文补充（哪年在哪考的、证书上的名字），证书栏写成「General Duty Assistant Certificate (India, 2024)」；④ 点选了现在那段工作的职责加中文补充（带中文数词「二十分钟」），那段工作下面多一行现在时的英文，数词写成 twenty-minute；稿里没有留下中文。模型自己报的「加了什么、放在哪」四条与稿一致，没有给本人的提醒。提示词只在第 10 条末尾接了一句「本人的话不是英文的，照意思写成英文」。结果全文 <code>.claude/verify/v388/offline-result.md</code>（含真人简历副本的内容，只给 Frank）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a>；Frank 12-04「复杂功能先写脚本在线下测完」</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>388.2 先红后绿：答「是」空着说明照收并算「符合」；交给改写的那一句带要求原句、所选的工作、本人写的补充；编号 0 那一题空着不收；工作清单至多 5 段、职位名与雇主都空的不出；答题屏三类题没选工作「下一题」不可点、选了即可；证书类空着可点；打中文不再报错<br>怎么验：单元测试加变异探针<br>结果（12-07）：新测试文件 <code>applyScoreWork.int.spec.ts</code> 24 条（十组性质）先红后绿；连同改过口径的 <code>applyScore</code>、<code>applyScoreWire</code>、<code>tailorLocate</code>、<code>applyScoreNative</code> 五份共 94 条全绿；变异探针 15 个全部被抓（空着的「是」又不收、交给改写的那句掉了要求原句或所选工作、编号 0 空着也收、工作清单不封顶、同名出两次、三类题不选也能走、证书空着被拦、缺职位名空着能走、简历没读出工作也出那一组、证书题也出那一组、选了工作还带旧补充、「其他」当成工作交上去、请求体丢了所选工作、「其他」不在最后）；<code>tsc</code> 0 错；<code>eslint</code> 0 错；改动文件的相关测试 2,294 条里红 8 条，就是排队第 358 条记着的那 8 条旧红。</td>
+<td><a href="../programming/swebok/software-requirements/4-requirements-specification.html">SWEBOK, Requirements Specification: Test Driven Development (TDD)</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>388.3 新测试号从投递框传一份有几段工作的简历走真流程：375 中文与英文、电脑，全程不打字答完走到改写；改写稿里答「是」的职责写在所选那段工作下面；另走一遍在「补充」里打中文、一遍空着，都走到改写；账本里改写仍只有 1 次 Sonnet，没有新增调用<br>怎么验：独立浏览器逐屏截图，查 ai_usage；改写稿与原件并排<br>结果（12-07）：新测试号 1761（中文 375、英文电脑，两遍走到汇总屏不改写）与 1762（英文 375，走完真改写一次），简历是测试号 1747 那份三段工作的副本，岗是 health care aide（25284794）；每遍 8 题，要求题 4 道：证书两道（一道在「补充」里打中文、一道空着）、职责两道（一道点第二段工作、一道点「其他」空着）；三遍共 56 项页面检查全过（点「是」后出「工作经历」那一组、4 个选项、没有输入框、没选时「下一题」不可点、选了一段即可点；证书题出选填的「补充」、没有占位句、空着可点、打中文不报错），42 张图；真改写那一遍账本只有 1 次 Sonnet（0.118 美元、61 秒），没有新增调用，总分 50 → 93；改写稿里点了第二段工作的那条职责写在第二段工作下面，打中文的证书写成英文带地点与年份进了证书一节，空着的证书也进了证书一节，稿里没有中文；点「其他」又没写补充的那条职责没有写进简历（没说在哪段工作做的，改写规则不替人安排）；没有发送；另出一张「基础简历对改写稿」并排图。图在 <code>.claude/verify/v388/flow1</code>、<code>flow2</code>、<code>cmp</code>。</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+</tbody>
+</table>
+<h3 id="387-封顶之前存下的判定还是十几二十条分数卡一屏胶囊答题问满-6-题">387 封顶之前存下的判定还是十几二十条：分数卡一屏胶囊、答题问满 6 题</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>Frank 12-07 凌晨在线上对一个 IT 安全顾问岗改写，分数卡 19 枚胶囊，改写前被问满 6 题、全答「否」。判定按「职位 + 简历文件 + 帖子」存一份、之后不重判，#370 的封顶只对新判的生效；这一份是封顶上线前存的（payload_kv 第 2307 行，19 条里 12 条没对上）。库里 59 份判定有 37 份是这种，按封顶重算后要问的题数中位数从 6 降到 2。<br>提出：Frank 12-07</td>
+<td>Frank 12-07「我这个怎么多了19，而且点改写为什么要问你一堆问题呢」；Frank 12-06「要点还是太多了 用户能看清明白吗」</td>
+<td>12-07 13:43 上线（1d1af876c）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>一次性清数据，不加代码分支：超过封顶、而且没人答过题、没存过改写后总分、这一岗也没有改写草稿的旧判定，从 payload_kv 删掉，下次打开按封顶重新判（一次约 0.4 美分）。空跑数出 12 份可删；有人答过或改写过的 25 份不动（删了答案与高亮的序号会对不上），Frank 那一份已改写过，保持 19 条。</td>
+<td>Frank 12-07（同上）；Frank 12-02「不要打补丁的修法」（旧数据的毛病清数据，不在代码里留特例）</td>
+<td>12-07 13:43 上线（1d1af876c）</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>387.1 空跑列出要删的行与不动的行，逐行可查<br>怎么验：脚本 <code>.claude/verify/clean387.mjs</code>（默认只读）<br>结果（12-07）：59 份判定，超过封顶 37 份，有人答过或存过改写后总分的 20 份、这一岗有改写草稿的 5 份不动，可删 12 份</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>387.2 Frank 点头后带 <code>--go</code> 跑一次：删掉的行数等于空跑列出的；再空跑可删 0 份；随手开其中一个岗，新判定不超过封顶<br>怎么验：同一脚本，删后再空跑<br>结果（12-07）：Frank 12-07「上线，先删旧判定」。空跑列 12 份，带 <code>--go</code> 删掉 12 份，行数一致；再空跑可删 0 份（存下的判定 60 → 48，超封顶而留着的 25 份都是有人答过题或已有改写稿的）；用测试号 1761 开其中一个岗（29398195，原先存的是 13 条），新判定 7 条、硬条件 4 条、封顶 7 条，没有超；重判花 3 次 Haiku，共 0.006 美元。</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+</tbody>
+</table>
+<h3 id="386-答题屏题目下面那行灰字半中文半英文">386 答题屏题目下面那行灰字半中文半英文</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>中文界面下，改写前的答题屏标题是英文原句，下面那行灰字是「是否从事过:Conduct reviews to assess quality assurance practices…」：前半句中文、后半句照搬帖子的英文原句，等于没翻。韩文界面同样。要求原句只有英文：数据层的译名表（skill_terms）只收短词，库里存下的判定中没对上的要求 269 句里只对得上 44 句，长句都没有。<br>提出：Frank 12-07 凌晨在线上自己的号上看到</td>
+<td>Frank 12-07「下面的灰字能改成 中文灰字吗」「第一次 出题的同时 加上翻译呢？」</td>
+<td>12-07 13:43 上线（1d1af876c）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>中文、韩文界面取题时（选择屏一出来后台就取的那一次请求），服务端把要问的那几句（至多 6 句，中位数 2 句）交给 Haiku 翻一次，按「判定 + 语言」存进 payload_kv，之后都读存下的；答题屏与汇总屏的灰字用译文套原来的题面模板（「是否从事过:审查质量保证做法…」）。英文界面不翻、不花钱。专有名词、工具名、证书名、缩写照写英文。缺职位名或雇主那一题（引的是简历原文）不翻。翻不成（模型连不上、回包不对形）留痕，灰字照旧用原句，不拦用户。新子桶 <code>lib/apply/score/native</code>。<br>第一次判定那次调用不带翻译：那一次要列出帖子里全部要求（存下的旧判定中位数 13 条），程序之后才裁到 7 条、挑出要问的，全翻一遍开框要多等、用到的只有两句（Frank 问过，12-07 答复后照此做）。</td>
+<td>Frank 12-07（同上）；Frank 12-07「可以」（中文、韩文界面多一次小调用）；一行里只用一种语言：<a href="../ui-ux/wcag-2-2/understandable/readable.html">World Wide Web Consortium, WCAG 2.2, 3.1 Readable: 3.1.2 Language of Parts</a>；按用户的语言习惯给内容：<a href="../ui-ux/hax-toolkit/guidelines-for-human-ai-interaction/during-interaction/1-2-3-match-relevant-social-norms.html">Microsoft, HAX Toolkit, 1.2.3 G5 Match relevant social norms</a>；Frank 10-08「名字一律英文在上、译名灰字在下」</td>
+<td>12-07 13:43 上线（1d1af876c）</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>3</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>386.1 线下脚本先测翻译（不改线上代码）：从库里存下的判定里取 20 句真实要问的要求，Haiku 各翻成中文与韩文，逐句读：意思不走样、不添字、专有名词照写、能直接接在「是否从事过:」后面；报花费<br>怎么验：脚本 <code>.claude/verify/native386.mts</code>，结果给 Frank 看<br>结果（12-07）：库里存下的判定按封顶重放，要问的要求去重后 111 句，按种类轮着取 20 句（证书、职责、学历、经验、语言、工具都有），5 句一批、中文与韩文各 4 次调用。第一遍 20 句中韩都翻出来了、回包没有坏的，逐句读有两句添了字（「清晰传达」多了「清晰」，韩文多了「능력」）；提示词第 1 条补上「不添形容词、副词、名词」后重跑，两句都改对，其余意思不走样、证书名翻成中文而缩写（CPR、CEGEP、HTML、Unix）照写、数字照写、都是短语不是问句。8 次调用共 0.0018 美元（一次约 0.02 到 0.06 美分），最慢一次 4.0 秒（第一遍最慢 5.8 秒）。结果表在仓库外 <code>.claude/verify/v386/native-result.md</code>（改提示词前那一遍是 <code>native-result-v1.md</code>）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a>；Frank 12-04「复杂功能先写脚本在线下测完」</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>386.2 先红后绿：英文界面不调模型、给空；存过的不再调；没存过调一次并存下；回包不对形或抛错给空并留痕；编号 0 那一题不送去翻；答题屏灰字有译文用译文、没有用原句、英文界面只出一行<br>怎么验：单元测试加变异探针<br>结果（12-07）：新测试文件 <code>applyScoreNative.int.spec.ts</code> 11 条，先于实现写成、第一次跑全红（子桶不存在），实现后全绿；实测发现投递框一打开同时取两次题、同一门语言翻了两次，补一条「同时来两次只翻一次」先红后绿；探针六个都红（英文也翻、编号 0 也送去翻、存过不先读、同时来两次各翻各的、少一题也收、前端不看语言一律用译文），跑完还原。类型检查 0 错，改动文件 eslint 干净，相关测试 87 个文件 839 条全过</td>
+<td><a href="../programming/swebok/software-requirements/4-requirements-specification.html">SWEBOK, Requirements Specification: Test Driven Development (TDD)</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>386.3 新测试号从投递框传简历走真流程：中文界面 375 与电脑，每一题灰字整行中文（专有名词除外），汇总屏同；韩文界面灰字韩文；英文界面只有一行、账本里没有翻译调用；中文那一次账本只多 1 次 Haiku 翻译，关框重开不再调<br>怎么验：独立浏览器逐屏截图，查 ai_usage<br>结果（12-07）：两个新测试号各走一遍四趟（中文 375、中文电脑、韩文 375、英文电脑），每趟每屏一张图，共 64 张，在 <code>.claude/verify/v386/quiz2/</code> 与 <code>quiz3/</code>（另有改之前的图在 <code>quiz/</code>）。第一个号（1758，换了一个没判过的保洁岗）：中文、韩文取题各回 4 题、其中 3 题带译文（另一题是缺职位名那一题，不翻），英文 0 题带译文；账本：读简历 2 次、判要点 3 次、翻译中文 1 次（0.00025 美元，2.8 秒）、韩文 1 次（0.00029 美元，3.1 秒），英文 0 次；投递框一打开同时取两次题也只翻一次，中文第二趟（电脑）直接用存下的。第二个号（1759，同一份简历同一个岗，折行与类型名改完之后跑）：判要点与翻译都是 0 次，四趟灰字与第一个号一致。逐张看过：中文 375 与电脑每题灰字整行中文（Swiffer 这类产品名照写），汇总屏每行中文；韩文 375 灰字整行韩文；英文只有一行</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a>；Frank 11-18「实测一律截图，每步配说明」</td>
+<td>完成</td>
+</tr>
+</tbody>
+</table>
+<h3 id="385-条目没写起止日期时对照屏标不上学历那一行">385 条目没写起止日期时，对照屏标不上学历那一行</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>新测试号 1750（保洁岗，真人简历的副本）12-07 上线后在本地真改写一次：7 条要求，对照屏简历栏与求职信栏一条高亮也没有。日志里模型指了学历那一条（教育一节第 1 条的标题行），程序把它换成稿里的原文时给了空：标题行固定拼成「名称 起止」，这份简历的学历没写年份，起止是空的就不给。线下存着的回包里，指标题行的 24 条有 4 条是这种（两份简历，学历都没写年份）。分数不受影响，只是该标的没标。<br>提出：主会话 12-07 上线后补测时发现</td>
+<td>Frank 12-07「我吐了为什么还有欠着的，截图 几个人改写得看看效果」；Frank 11-29「所有序号 内容 要完全对应 不要漏内容」</td>
+<td>12-07 13:43 上线（1d1af876c）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>模型指条目的标题行、而这一条没有起止日期时，改用「名称 机构」当那一行（版式里机构排在名称的下一行，PDF 里读出来紧跟在名称后面）；机构也空着的仍不标（只有名称时会在概述里先找到同一个词）。有起止的照旧是「名称 起止」。逐字核对不变：将发出的 PDF 里找不到就不标。</td>
+<td>Frank 11-29（同上）；按序号标出依据：<a href="../ui-ux/hax-toolkit/guidelines-for-human-ai-interaction/when-wrong/1-3-5-make-clear-why-the-system-did-what-it-did.html">Microsoft, HAX Toolkit, 1.3.5 G11 Make clear why the system did what it did</a></td>
+<td>12-07 13:43 上线（1d1af876c）</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>385.1 先红后绿（<code>tailorOnce.int.spec.ts</code>）：指标题行、没有起止、有机构 → 给「名称 机构」；起止与机构都没有 → 不标；有起止 → 照旧「名称 起止」<br>怎么验：单元测试加变异探针<br>结果（12-07）：新加 1 条先红后绿，<code>tailorOnce.int.spec.ts</code> 共 19 条全过；探针三个都红（不给机构、机构空着也给名称、有起止也给机构）。类型检查 0 错，改动文件 eslint 干净，相关测试 73 条全过</td>
+<td><a href="../programming/swebok/software-requirements/4-requirements-specification.html">SWEBOK, Requirements Specification: Test Driven Development (TDD)</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>385.2 线下不花钱：存着的八份回包（Sonnet 加五条那一栏）走线上同一条路，固定稿 2950、3054 的学历那一条改前标不上、改后在 PDF 里标上；其余各条标没标上与改前逐条相同<br>怎么验：脚本 <code>.claude/verify/a386.mts</code>，改前改后各跑一遍对比，不调模型<br>结果（12-07）：改前八份标上 20 条，2950 与 3054 的学历那一条都报「指的节、条、行在稿里对不上（标题行）」；改后标上 22 条，这两条都在 PDF 里标上，其余各行与改前逐行相同（<code>.claude/verify/v378/a386-before.txt</code>、<code>a386-after.txt</code>）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>385.3 新测试号用保洁那份简历的副本真改写一次（约 0.03 美元）：对照屏学历那一条标在教育一节那一行；电脑与 375、英文与中文点这枚胶囊，三栏亮在对的地方<br>怎么验：独立浏览器走真流程，每步截图；查账本只有 1 次改写调用<br>结果（12-07）：新测试号 1753（改前同一份简历是 1750，一条高亮也没有）真改写一次，账本只有 1 次 Sonnet、0.038 美元、10 秒；学历那一条标在教育一节「名称 + 学校」两行上，电脑与 375、英文与中文四组点第 7 枚胶囊，简历栏那一行与帖子栏那一条都亮；求职信栏不亮（模型没给半句）。截图在仓库外 <code>.claude/verify/v352/shots/</code>（文件名带 fix385）。实测后只补了一处类型声明（条目的机构一格），运行时的代码没再动</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a>；Frank 11-18「实测一律截图，每步配说明」</td>
+<td>完成</td>
+</tr>
+</tbody>
+</table>
+<h3 id="376-同一家连锁的门店还拆成很多行带门店号地名restaurants-of-某地的没并进总的那一行">376 同一家连锁的门店还拆成很多行：带门店号、地名、「Restaurants of 某地」的没并进总的那一行</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>#362 只并「只差法律后缀、Restaurant、标点、大小写」的名字，明确写了「Tim Hortons」与「Tim Hortons Kitchener」不合。雇主页上同一家连锁的门店因此各占一行：线下用 12-07 的雇主池数，名字以一家连锁（在招不少于 10 个、跨两个省以上）开头、后面多出门店号的 45 行（Tim Hortons #1570、Canadian Tire #642、Boston Pizza (910)、Shoppers Drug Mart 2424），多出地名的 115 行（McDonalds Hope、Dairy Queen Camrose、Wendy's Edson），多出其他词的 144 行（McDonald's Restaurants of Canada、Dairy Queen Grill &amp; Chill、Circle K convenience Store、Canadian Tire Slave Lake AB），合计约 300 行、在招约 360 个<br>提出：子会话 12-07 报、主会话 12-06 走查；Frank 12-07「先做数据清理那批」</td>
+<td></td>
+<td>撤回</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>一家连锁（合并后在招不少于 10 个、在两个省以上有岗、私营）的合并键是另一个名字合并键的开头时，那个名字并进这家连锁：门店号、地名、店型（Grill &amp; Chill、convenience Store）、「of 某地」都算门店；后面接的是「&amp;」或「and」的不并（Suzanne's &amp; Jenny's 是另一个名字）；名字以另一家连锁开头的连锁（Dairy Queen Grill &amp; Chill）并进那家（Dairy Queen），它名下的门店跟着走。#362「名字还差别的词就不是同一家」那一句对连锁门店作废，非连锁照旧<br>12-07 撤回：Frank 看到 AIP 下 Tim Hortons 一行只写 Miramichi 一个地址，说「就是每家店一行，每家店 情况肯定是不一样的」「用户怎么找雇主 肯定是 一家一家找啊」「你都合并到一起 用户怎么分」。方向反过来，并门店的代码整段删掉（不留第二份），雇主页退回并之前；每家店一行另开第 389 条</td>
+<td><a href="../cloud/google-search-central/job-posting.html">Google, Job posting structured data: hiringOrganization</a>：“This must be the name of the company (for example, &quot;Starbucks, Inc&quot;), and not the specific location that is hiring”</td>
+<td>撤回</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>2</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>376.1 访客在雇主页搜 Tim Hortons、Dairy Queen、Shoppers Drug Mart、Boston Pizza、McDonald's，每个只出一行，在招数等于并进来的各行之和；Suzanne's &amp; Jenny's 仍是自己一行<br>怎么验：线下脚本数并前并后的行数与在招数；本地截图<br>线下结果（12-07，仓外检出跑雇主池，读 12-07 凌晨的汇装数据）：26 家连锁并进 237 行、在招 383 个，在招总数不变；Tim Hortons 300 → 366、Subway 121 → 174、Boston Pizza 44 → 85、Canadian Tire 22 → 62、Dairy Queen 37 → 87（连 Grill &amp; Chill 那家）、McDonald's 326 → 354；并进来的名单逐家看过，带别家牌子的两行（Dairy Queen-Papa Johns-Joeys…、Petro-Canada / A&amp;W）跟着第一个牌子走。12-07 12:18 起随每小时一轮上了线上；同日撤回，不再验</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>撤回</td>
+</tr>
+</tbody>
+</table>
+<h3 id="378-改写一次约-025-美元模型换成-sonnet-并加五条规则">378 改写一次约 0.25 美元：模型换成 Sonnet 并加五条规则</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>#371 改成 Opus 一次调用后，长简历一趟 0.25 到 0.29 美元、79 到 100 秒（贴着网关 100 秒的线），旧链约 0.09 美元；近两周每天 13 到 30 次改写，换 Opus 后每天约 3 到 7 美元。线下八份稿对比（12-06 夜，<code>/rewrite-eval</code>）：Sonnet 加五条规则平均 0.085 美元、39 秒，Opus 平均 0.179 美元、53 秒。<br>提出：Frank 12-07 凌晨「改写一次要0.2吗 这么贵么」</td>
+<td>Frank 12-07「模型可以换」「按这个顺序做，先做 377 再换 Sonnet」</td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>改写那一次调用的模型从 Opus 5.5 换成 Sonnet 5.5，线上说明末尾接上线下测过的那五条规则（做完的条目一律过去时、每行是通顺的英文、行尾句号统一、雇主与学校名照抄不调序、学历与年限类要求指到那一行）；五条的原文搬进线上说明，固定脚本的附加文件不再是第二来源。其余（一次调用、程序核对、至多重做一次、掐断后等结果）不变。</td>
+<td>Frank 12-07（同上）；先用便宜的、能力够再不升：<a href="../ai/claude/claude-platform-docs/models-and-pricing/guides/5-4-1-choosing-a-model.html">Anthropic, Claude Platform Docs, 5.4.1 Choosing a Model</a>（官方原句：starting with a faster, more cost-effective model … Upgrade only if necessary for specific capability gaps；知识库这一页还是骨架，原文在本地缓存）</td>
+<td>已上线</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>378.1 说明里有这五条、模型常量是 Sonnet；相关测试、类型检查、eslint 全过<br>怎么验：先红后绿（说明含五条的标题、模型名）；跑闸<br>结果（12-07，<code>tailorOnce.int.spec.ts</code> 新加 2 条，共 18 条）：说明末尾那一段的指纹与线下测过的附加文件逐字相同（生成脚本读回逐字比过，附加文件已删），模型常量是 Sonnet；类型检查 0 错，改动文件 eslint 干净，相关测试 87 个文件 855 条全过；全量 2,588 条里红 8 条，就是 #358 记着的那 8 条</td>
+<td><a href="../programming/swebok/software-requirements/4-requirements-specification.html">SWEBOK, Requirements Specification: Test Driven Development (TDD)</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>378.2 新测试号真改写一次（约 0.1 美元）：账本这一趟只有 1 次 Sonnet，记下钱与秒数；稿里做完的条目是过去时、雇主与学校名和原件一字不差、学历那条标得出；对照屏电脑与 375、中英文点胶囊三栏亮在对的那一行，日期不亮；改写请求掐断后自己走到对照屏；修改简历、修改求职信、改投基础简历再回来、发送前检查到确认框（不真发）各点一遍；重开不调模型<br>怎么验：独立浏览器，每步截图；查账本<br>结果（12-07，新测试号 1747）：账本这一趟是上传时 2 次 Haiku（简历检查）加改写 1 次 Sonnet，改写 0.1227 美元、62 秒（输入 13,974、输出 9,473 token；同一份简历 Opus 是 0.25 到 0.29 美元、79 到 100 秒），头一稿程序核对就过、没有重做。稿里做完的条目（实习、两份旧工作、项目）都是过去时，在职的那份是现在时；雇主与学校名和原件一字不差（原件里同一家机构两种写法，各在原处）；学历那条标在毕业证书项目的标题行。改写请求掐断（回一页 524）后界面一直是「Tailoring resume …」、自己走到对照屏。9 枚胶囊逐个点、修改简历保存、修改求职信保存（分数 87 不变）、改投基础简历再回来、点发送过发送前检查到「Send this email?」确认框（真发的调用在浏览器里接住，没有发出）、关掉再开三次分数都是 87；改写之后账本没有新增调用。日期不亮。截图在仓库外 <code>.claude/verify/v377/flow/</code>、<code>v377/click/</code>、<code>v377/send/</code>、<code>v352/shots/</code>（文件名带 acc377）。只跑了这一份长简历一遍；短简历的钱与秒数以线下八份的数为准（平均 0.085 美元、39 秒）<br>推上线后本地同一份代码再真改写两份别的行业（Frank 12-07 推上线时说推完再测一两个；新测试号、真人简历的副本，不真发）：会计岗（测试号 1748）改写 1 次 Sonnet、0.112 美元、55 秒，总分 93（改写前 64），7 条要求简历栏标上 5 条、信里 4 条；食品加工岗、一页的短简历（测试号 1749）改写 1 次 Sonnet、0.044 美元、12 秒，总分 83（改写前 59），13 条要求里只有食品安全一条有依据、标上 1 条（答题答了有、说明打「3」的几条职责不标不算；这一岗的 13 条是以前存下的判定，封顶只对新判的生效）。两份的改写请求都掐断过，都自己走到对照屏；稿里的起止日期与原件一致。截图在仓库外 <code>.claude/verify/v378/acct/</code>、<code>v378/food/</code><br>同日再补（Frank「我吐了为什么还有欠着的，截图 几个人改写得看看效果」）：居家护理岗（测试号 1752）1 次 Sonnet、0.091 美元、41 秒，总分 90（改写前 64），7 条要求简历栏标上 3 条、信里 2 条；保洁岗、没有工作经历的一页简历（测试号 1750）1 次 Sonnet、0.037 美元、9 秒，总分 68（改写前 52），一条高亮也没有，原因与修法记成 #385；农场岗（测试号 1751）开框就是「职位与您的工作经历不相关」，不给改写（#345 的规则）。程序核对没过、整次重写那条路真跑一次（线下脚本 <code>.claude/verify/redo378.mts</code>，固定稿 2980 的回包里塞一个原件没有的数字当第一稿）：线上的函数核出这一条、带着它重做，第二次真调 Sonnet 0.056 美元、22 秒，重做的稿核对全过、塞的数字没有了。六个人的「原件、改写稿」并排图在仓库外 <code>.claude/verify/v378/cmp/</code></td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+</tbody>
+</table>
+<h3 id="377-改写后的总分与稿子对不上答了有的要求没写进简历也算符合">377 改写后的总分与稿子对不上：答了「有」的要求没写进简历也算符合</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>答题答「有」并写了说明的要求一律算「符合」，说明没写进简历时分数照样算它符合。测试号 1744：9 条要求里答题问了 4 条、4 条都答了有、说明全是「3」，模型一条没写（这是对的），简历里只标得出学历 1 条，分数 100。真人打「yes」「ok」会是同一个结果；分数、高亮、回答三样对不上。<br>提出：Frank 12-07 凌晨「然后分数是100 ？」</td>
+<td>Frank 12-07「是不是把 要点 高亮 匹配 和 用户的回答 先对」「按这个顺序做，先做 377 再换 Sonnet」</td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>改写后的总分跟着稿子走：靠本人答「有」才算「符合」的那几条，改写后将发出的简历里核对得到对应的一行（就是对照屏上标出来的那一行：模型指了、程序在 PDF 里逐字找到）才留着「符合」；核对不到的退回答题前的那一档（没写，或原来判的部分）。不靠答案、原简历上本来就判「符合」「部分」的各条不变。不另调模型；规则只有一处（三块分的新子桶 shown），改写那一步与旧稿再打开补分那条路都过它。胶囊的样子不变（#227 定的只有一种样子），变的只是总分。</td>
+<td>Frank 12-07（同上）；Frank 11-28「有把握才算对上」；单凭这一行就能支持这条要求才算：<a href="../ai/llm-evaluation/ais.html">Rashkin et al., 2023, Attributable to Identified Sources</a>；分数与标出来的依据一致：<a href="../ui-ux/hax-toolkit/guidelines-for-human-ai-interaction/when-wrong/1-3-5-make-clear-why-the-system-did-what-it-did.html">Microsoft, HAX Toolkit, 1.3.5 G11 Make clear why the system did what it did</a></td>
+<td>已上线</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>2</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>377.1 先红后绿（新测试 <code>applyScoreShown.int.spec.ts</code>）：答了有、稿里有对应一行的留「符合」；答了有、稿里没有的退回答题前那一档（没写的回没写、部分的回部分）；不是靠答案的各条不管有没有行都不变；入参不改；穷举 4 条要求的各种组合，新清单的符合要求分不高于并过答案的、不低于答题前的<br>怎么验：单元测试加变异探针<br>结果（12-07，<code>applyScoreShown.int.spec.ts</code> 7 条，含一条金标与 4 条要求的 20,736 种组合）：先红后绿；探针两个：核对不到也留着「符合」→ 4 条红，一律退成「没写」→ 3 条红。另有一个探针一直绿（多传的「哪几条靠答案」那一格），查明是多余的入参：并过答案的清单与答题前的只在答了有的那几条上不同，已把这一格删掉</td>
+<td><a href="../programming/swebok/software-requirements/4-requirements-specification.html">SWEBOK, Requirements Specification: Test Driven Development (TDD)</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>377.2 线下不花钱：三个测试号（1744、1745、1746）存下的稿只读重放，列出每个号答了有的几条、稿里标上的几条、符合要求分改前改后各是多少；1744 改后只剩学历那一条算数<br>怎么验：只读脚本，不调模型<br>结果（12-07，只读脚本 <code>.claude/verify/replay377.mts</code>，不调模型）：三个号都是 9 条要求、答了有 4 条，答题前符合要求分 57、旧口径 100。1744（说明全是「3」）：稿里标上 1 条（学历），答了有的 4 条一条没标上，新口径 57，总分 100 → 约 79；1745：标上 3 条，答了有的留 2 条、退 2 条，新口径 77，总分约 89；1746：标上 5 条，答了有的 4 条都留，新口径 100，总分不变</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>377.3 新测试号从投递框传简历副本，答题时两条写真人式的说明、其余打「3」，真改写一次（与 #378 同一次，约 0.1 美元）：对照屏的总分等于按新口径手算的数，不是 100；写了真说明的两条在简历栏标得出、算了分；打「3」的不标也不算；电脑与 375、中英文截图<br>怎么验：独立浏览器走真流程，查库里存下的清单手算<br>结果（12-07，新测试号 1747，同一份护理简历副本、同一个护理岗，与 #378 同一次改写）：答题 4 条都答有，急救证（BCLS）与陪同户外活动两条写了真人式的说明，心肺复苏证与器械消毒两条只打「3」。对照屏总分 87（改写前 50）：符合要求分 78（旧口径会是 100）× 一半 = 39，加简历规范与求职信 48；写了真说明的两条在简历栏标得出、算了分，打「3」的两条不标也不算（模型在后台说明里写了没写进简历）。电脑与 375、英文与中文四组点胶囊截图三栏都亮在对的那一行。截图在仓库外 <code>.claude/verify/v377/flow/</code>、<code>v352/shots/</code>（文件名带 acc377）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+</tbody>
+</table>
+<h3 id="371-改写一步调-7-次模型胶囊分数高亮出自不同的调用改成-opus-一次调用出齐">371 改写一步调 7 次模型、胶囊分数高亮出自不同的调用：改成 Opus 一次调用出齐</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>改写这一步现在调 7 次模型（Sonnet 写简历 1 次、写信 2 次，改写后 Haiku 打分 3 次、定位 1 次，合计约 0.09 美元、约 90 秒），胶囊、分数、高亮出自不同的调用；想改成一次调用同时交出简历、求职信、逐条判定与高亮。线下先测了两轮（脚本 <code>.claude/verify/m370.mts</code>、<code>m371.mts</code>、截图 <code>s371.mjs</code>，四份手标过的测试稿共 83 条要求，都不写库）：① 写简历的那一次顺带标高亮（Sonnet），对着独立从严标的一遍：两边都标 22 条（同一行 19），只有写的人标 1 条，只有独立标 2 条，回的字找不到 0 条 —— 写的人给自己标并不松。② 一次调用出齐，三方各做一遍，以主会话直接做的为标准：Sonnet 判定与标准一致 66/83（17 条判得更低、0 条更高），简历行标 20 条（标准 26 条，多标 0 条），程序核对没过 2 条（都是雇主名的括号换了位置），每份 48 秒、0.098 美元；Haiku 一致 63/83（17 条更低、3 条更高），简历行标 20 条（多标 0 条），核对没过 0 条，每份 101 秒、0.014 美元，输出 2 万到 2.7 万 token（上限 2 万时四份里三份被截断）；标准那份自己打 82 分、线上打分独立判 80 分，Sonnet 自己打 70、独立判 77，Haiku 自己打 74、独立判 79。Sonnet 判低的 17 条里 4 条是「English」（测试提示词漏了语言那条规则），其余多是相近的职责判「没有」而标准判「部分」、护理证书判「部分」而标准判「有」。局限：只有四份、都是护理岗、每方只跑一遍；清单是封顶前的 15 到 29 条；信没带雇主简介；模型有时只抄条目标题不抄整行，真做要让它回行号。③ 第二轮（12-06 夜，Frank「现在就测」）：八份稿（四份护理测试稿，加养殖、食品加工、会计、保洁各一份真实改写稿，只读），清单用封顶后的共 62 条，提示词补上语言那条规则，高亮改成回「哪一节、第几条、哪一行」由程序对到印出来的那一行。Sonnet 判定与标准一致 57/62（4 条更低、1 条更高），简历行与标准同标 16 条、多标 0 条、少标 6 条，信句同标 13 条、多标 0 条、少标 8 条，指的行对不上 0 条，程序核对没过 1 份（又是雇主名的括号换了位置），自己打 81 分、独立判 80 分，每份 30 秒（9 到 48）、0.070 美元（0.035 到 0.10）；Haiku 一致 56/62（4 条更低、2 条更高），简历行同标 16 条、多标 0 条、少标 6 条，信句同标 14 条、多标 0 条、少标 7 条，对不上 0 条，核对没过 0 份，自己打 80 分、独立判 77 分，每份 73 秒（33 到 112）、0.010 美元；标准自己打 83 分、独立判 81 分。少标的多是学历与年限：两个模型判「有」但没指到教育那一行或那份工作的标题行。读图：三方简历内容接近，Sonnet 的概述更短、会删几条不相关的要点；Haiku 在一份没有工作经历的保洁稿里把概述写成「还没有正式工作经验」。④ 这套测试已写成固定脚本与技能（<code>.claude/skills/rewrite-eval/</code>，命令 prep、go、check、shots；材料与结果在 <code>.claude/verify/rewrite-eval/</code>，不进仓库），用它重跑第二轮的数与原脚本一致。另：线上写简历的提示词自相矛盾 —— 用户消息的 LENGTH 一行写 cut 为空，系统提示第 7 条又要求把删掉的推荐人那一行记进 cut，三个子代理都报了，没改。⑤ 第三轮（同夜，Frank「你不用提示词也能改好是吧」「测」）：标准与 Sonnet 用的是同一份提示词，差距在模型；同八份稿再加两栏，都对着标准比。Sonnet 在说明后面接五条写死的规则（<code>.claude/skills/rewrite-eval/extra/strict-20261206.txt</code>：凡有结束日期的条目都用过去时、病句必须改、句末标点统一、雇主名照抄不换括号位置、学历与年限指到标题行）：判定一致 58/62，简历行与标准同标 21 条、多标 1 条、少标 1 条（原先 16 / 0 / 6），信句同标 16 条、多标 0 条、少标 5 条，程序核对没过 0 份（原先 1 份），与标准一字不差的行 235/274（原先 229/275），每份 39 秒、0.085 美元；实习那几条的时态都改成过去时了，但「enabled through coordinating」那句病句两份都没改，还把一行标签「Challenge: Create ...」错改成「Created」。Opus 5.5 用原提示词不动：判定一致 58/62，简历行同标 20 条、多标 1 条、少标 2 条，信句同标 19 条、多标 1 条、少标 2 条，核对没过 0 份，与标准一字不差的行 244/269，信平均 199 词（标准 198，Sonnet 约 172），每份 53 秒、0.18 美元（比估的 0.14 高）；时态不用提醒就改了，那句病句两份里改了一份。更正：上一轮说「标准删了 GPA、Sonnet 没删」不对，标准只是把 GPA 写在学校那一行末尾，而且标准自己两份稿的写法也不一致；删哪几条无关工作的要点，标准两份稿也不一致，这两样不算差距。固定脚本加了 Opus 一栏、<code>--label</code> 与 <code>--extra</code>（试新规则，标准不变）、<code>near</code>（各栏印出来的简历与标准逐行比）、截图栏数随各栏变。这一轮花 2.17 美元。局限：每方每份只跑一遍；信没带雇主简介。<br>提出：Frank 12-06 夜（原话见来源）</td>
+<td>Frank 12-06 夜「你不用提示词也能改好是吧」「测」「现在就测」「就指着这个改写 挣钱了」「这个写成固定脚本，以后随时想测 随时都能测」「改写，改写后重新打分，改写后标高亮，这个可以一次性弄完吗」「大模型的话就只调用三次吧，上传简历一次，然后开投递框判要点一次，改写一次」「最后的标准以你直接改写的那种最终形态为准，然后上个截图对比」「线下全部用脚本」；<a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>改写那一步改成一次调用，模型换成 Opus 5.5（中档）：一次交出改写的简历、求职信、逐条判定（有、部分、没写）、每条要求在简历里的位置（哪一节、第几条、哪一行）与信里回应它的半句、五条规范检查。说明就是线下三轮测的那一份：线上写简历、写信、定位三份规则原样拼起来，加打分规则里判定与规范检查的几条；规则只住原来各自的地方，拼的时候取，不抄第二份。写信时带公司简介、帖子没写职责时带官方职责这两种情形照旧。</td>
+<td>Frank 12-06 夜「大模型的话就只调用三次吧，上传简历一次，然后开投递框判要点一次，改写一次，改写里面分改写、打分和高亮」「用 Opus，改吧」；线下第三轮（上一行 ⑤）</td>
+<td>已上线</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>程序核对照旧是防编造的最后一关：简历里原件没有的数字、雇主、学校、职位名，信里的长段、清单行、没出处的数字、禁用说法、带官方职责时的漏话，模型按日期算的时长由程序去掉。没过就带着没过的几条整次重做，至多重做 1 次（原先简历与信各自至多重做 2 次；现在重做一次是一整次 Opus，约 0.18 美元，线下八份 Opus 头一稿全过）；重做后仍没过的照现在的做法处理，用户看到的不变。</td>
+<td>Frank 11-24「编造用程序查」；Frank 12-03「额度、队列、重试是内部的事，不给用户看」</td>
+<td>已上线</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>改写后的总分不再另调模型：符合要求那一块照旧用改写前并过答案的清单；简历规范与求职信两块里原先由便宜的模型判三次的那五条，改用这一次调用自己答的；程序查的各条照旧。算好在改写那一步存下，对照屏的分数卡照旧只出总分。</td>
+<td>Frank 12-05「改写只调一次模型，之后不再花模型钱」（记在 #330）；Frank 12-06 夜「改写里面分改写、打分和高亮」</td>
+<td>已上线</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>对照屏的高亮不再另调模型：模型指的位置由程序对到将发出的那份 PDF 里的一行，逐字找得到才存；信里的半句照旧要恰好出现一次、不在说雇主的句子里；没依据的要求、模型没指的要求两格都空着（#365 的从严不变）。排版时为了不超页被去掉的那一行，标它的要求自动不标。</td>
+<td>Frank 12-06 夜「从严，不亮」（#365）；Frank 11-29「所有序号 内容 要完全对应 不要漏内容」</td>
+<td>已上线</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>旧的撤干净，不留第二来源：写信的两次调用、改写后打分的三次、定位的一次，连同只测它们的测试删掉。留下的：定位那份规则与逐字核对（现在由这一次调用用）、旧草稿再打开补分（#333）那条路。固定脚本 <code>/rewrite-eval</code> 的说明改成直接取线上这一份。</td>
+<td>Frank 12-02「不要打补丁的修法」「换实现要把旧的撤干净」</td>
+<td>已上线</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>改写那一步的请求被网关掐断时前端不报错、等结果：线上的请求经 Cloudflare，回源约 100 秒没回就断（回的是一页 HTML）；Opus 一次 32 到 80 秒，重做一次至多约 160 秒，再加排版，会越过这条线，而服务端其实还在跑。现状接口多回一格「这一岗此刻有没有一步在跑」；前端改写那一步遇到请求断了或回包不是 JSON 时，每 5 秒取一次现状、至多等 5 分钟，等到不在跑：稿和总分都在就接着走后面的步骤，否则照旧报错。等待时界面仍是改写那一步的加载态，不出现重试、排队、超时这类字。服务端自己回的失败照旧立刻报。<br>实测补记：12-07 实测改过一次：先做的「这一岗此刻有没有一步在跑」读的是进程内存，新测试号 1745 掐断后 5 秒就报了错 —— 「跑一步」与「取现状」两条路由各装一份模块，取现状那边永远看到空表（两处临时打的实例号不同）。改成跑一步开始时在库里记一条（通用键值表，键是用户与职位）、跑完删掉，取现状读这一条，开始超过 6 分钟的不算；与进程、打包、几个实例都无关</td>
+<td>Frank 12-03「额度、队列、重试是内部的事，不给用户看」「用户看到的与正常情形一字不差」；Frank 11-24「新用户进来不能遇到任何问题」；<a href="../cloud/kubernetes/workloads/controllers/cron-jobs.html">The Kubernetes Authors, 4.2.7 CronJob, Job creation: Jobs should be idempotent</a></td>
+<td>已上线</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>逐字核对时逗号当空白：证书、奖项这类一行一条的，排版把行尾「, 2026」的年份挪到这一行的右端，PDF 里读出来没有那个逗号；测试号 1745 答题补的两张证书模型指了、稿里也有，就差这个逗号没标上。词与词的先后仍要一字不差。</td>
+<td>Frank 12-07 凌晨「所以只对上一个4是么」；Frank 11-29「所有序号 内容 要完全对应 不要漏内容」</td>
+<td>已上线</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>改写那一步多留一行日志（只记要求的编号，不记原文）：模型指了位置的、换成稿里原文对得上的、逐字核对后存下简历那一行的、存下信里半句的，各是哪几条。回包不留存，没有它分不清高亮是模型没指还是程序丢的。</td>
+<td>Frank 12-07 凌晨「所以只对上一个4是么」；Frank 12-06「改到没有问题这个最重要」</td>
+<td>已上线</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>对照屏简历栏的高亮不带右端的日期：存下的那一行连着右端的日期（证书行的年份「2026」、教育与工作那一行的起止「Jan 2026 – Aug 2026」），显示时整段照标，测试号 1746 的两张证书与学历那一行右端的日期都亮着。改成引文跨了同一行左右两段（中间隔着一大段空白）时，只标它起头的那一段，右端那一段不标；只改显示这一处（子桶 text 的 pdfSentOf），存下的字不动，所以已存的旧稿打开也不再标日期。引文本身就落在右端那一段里的照原样标。</td>
+<td>Frank 12-07「日期不用高亮吧，用户一眼就看出来了」；标到支持这条要求的最小一段：<a href="../ai/claude/claude-platform-docs/messages/model-capabilities/1-3-5-citations.html">Anthropic, Claude Platform Docs, 1.3.5 Citations</a>（Chunking 一行：the smallest unit a citation can point to）；按序号标出依据：<a href="../ui-ux/hax-toolkit/guidelines-for-human-ai-interaction/when-wrong/1-3-5-make-clear-why-the-system-did-what-it-did.html">Microsoft, HAX Toolkit, 1.3.5 G11 Make clear why the system did what it did</a></td>
+<td>已上线</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>19</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>371.1 线下不花钱：第三轮存下的 Opus 八份原始回包过线上新代码的后处理（解析、排 PDF、对位置、算分），八份都读得出、都算得出总分；模型指的简历行在 PDF 里对得上的不少于 18 条（线下按印出来的文字是 21 条），对不上的逐条列出原因<br>怎么验：脚本，不调模型<br>结果（12-07，<code>.claude/verify/a371.mts</code>）：八份都读得出、都算得出总分，指到稿里的行 19、PDF 里标上 19、信里标上 18；没标上的 3 处原因：两处模型指的标题行在稿里对不上，一处没给半句</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>371.2 程序核对那一关的测试：稿里放一个原件没有的数字，整次重做一次；重做后干净就用重做的那份；回包读不出按写不成处理；信里算出来的时长被去掉；位置指到不存在的节、条、行时那一条不标<br>怎么验：先红后绿<br>结果（<code>tailorOnce.int.spec.ts</code> 16 条；这一份是代码之后写的，靠变异探针补）</td>
+<td><a href="../programming/swebok/software-requirements/4-requirements-specification.html">SWEBOK, Requirements Specification: Test Driven Development (TDD)</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>371.3 新测试号从投递框传一份护理简历副本，对一个护理岗真改写一次（约 0.2 美元）：账本里这一趟改写只记 1 次 Opus，没有改写后打分、没有定位的调用；对照屏出胶囊、分数卡有改写后总分；点一条有依据的胶囊，帖子、简历、求职信三栏都亮在对的那一行；记下等待秒数与这一次的钱<br>怎么验：独立浏览器从注册走到对照屏，桌面与 375、英文与中文每步截图；查 <code>llm_calls</code><br>结果（12-07 凌晨，三个新测试号各真改写一次，同一份简历副本、同一个护理岗）：改写那一趟账本里都只有 1 次 Opus，没有改写后打分与定位的调用。1744（答题的说明只打了「3」）：0.25 美元、79 秒，9 条要求只标出 1 条（学历），模型在后台说明里写了「补的话只有 3，没写进简历」；1745（说明写成真人会写的句子）：模型指了 5 条、标上 3 条，两张证书差一个逗号没标上（已修，见上）；1746（修后）：0.29 美元、100 秒，指了 5 条、5 条都标上（学历、两条职责、两张证书），信里 5 条都标上；电脑与 375、英文与中文点胶囊三栏都亮在对的那一行。截图在仓库外 <code>.claude/verify/v352/shots/</code>（文件名带 new371、fin371）与 <code>v371/flow/</code>、<code>v371/cut/</code>。注意：这份简历长，Opus 一次 79 到 100 秒，贴着网关 100 秒的线</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a>；Frank 12-06 夜「改完测一下给我截个图」；Frank 11-18「实测一律截图，每步配说明」</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>371.4 对照屏上点得到的钮各真点一遍都能完成：修改简历保存、修改求职信保存（保存后分数不变、不调模型）、改投基础简历再回到改写稿、发送前的检查走到确认发送（不真发）；关掉再打开对照屏不调模型；一份 12-06 的旧改写稿（测试号 1742）打开照常显示<br>怎么验：同一个测试号真点，每步截图；查 <code>llm_calls</code><br>结果（测试号 1746）：9 枚胶囊逐个点、修改简历保存、修改求职信保存（库里是改后的字，分数 100 不变）、改投基础简历再回到改写稿、点发送过发送前检查到「Send this email?」确认框（真发的调用在浏览器里接住，0 次）、关掉再开三次，全程账本没有新增调用；12-06 的旧稿（测试号 1742）打开照常显示两条标注。截图在 <code>.claude/verify/v371/click/</code>、<code>v371/send/</code>、<code>v371/base/</code></td>
+<td>Frank 11-26「付费路径上每个修、补按钮真点一遍」；<a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>371.5 改写那一步的请求在浏览器这头被掐断（服务端照常跑完）：界面一直是改写的加载态，没有报错，服务端写完后自动出对照屏，账本里这一趟仍只有 1 次 Opus<br>怎么验：先写单元测试（假的请求：断了之后现状先在跑、再不在跑且有总分 → 接着发后一步；不在跑但没有总分 → 报错；服务端自己回的失败 → 立刻报错）；再用独立浏览器把改写那一步的回包换成一页 524 的 HTML（请求照常发到本地服务端），截图<br>结果（测试号 1746，<code>.claude/verify/e371c.mjs</code>）：改写那一步的请求由脚本发到本地服务端、20 秒后真断开，浏览器这头收到一页 524；界面一直是「Tailoring resume …」，每 5 秒取一次现状，服务端 100 秒后写完，界面自己走到对照屏，账本这一趟仍只有 1 次 Opus。头一次实测（1745）没过，原因与修法见上面那条功能；单测 <code>reviewWaitStep.int.spec.ts</code> 5 条、<code>tailorStepOnce.int.spec.ts</code> 6 条（记一条、删一条、读一条，探针两个都红）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>371.6 类型检查、改动文件的 eslint、相关测试全过；全量测试没有新增的红；代码里搜不到写信两次调用、改写后打分三次、定位一次那几路的调用<br>怎么验：跑闸；搜代码<br>结果：类型检查 0 错，改动文件 eslint 干净，全量 2,574 条里红 8 条，就是 #358 记着的那 8 条；代码里搜不到写信两次、改写后打分三次、定位一次那几路的调用</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>371.7 先红后绿（<code>reviewPdfSent.int.spec.ts</code>）：引文是「职位 + 右端起止」→ 只标职位；引文是「证书, 机构 + 右端年份」→ 不带年份；引文只落在右端的起止里 → 照原样标；原有七条不变。再用测试号 1746 已有的改写稿开对照屏（不调模型）：电脑与 375、英文与中文，第 4、5、6 条的日期都不亮，左边正文照亮，序号还在行首；点胶囊三栏仍亮在对的那一行<br>怎么验：单元测试加变异探针；独立浏览器截图，查账本这一段没有新增调用<br>结果（12-07）：新加的第 ⑧⑨ 条先红后绿，共 12 条全过；探针两个：不收右端那一段 → ⑧⑨ 红，不看是不是同一行 → ⑫ 红。测试号 1746 的已有改写稿四组截图（电脑英文点第 4 条、电脑中文点第 5 条、375 英文点第 6 条、375 中文点第 4 条）：两张证书行的「2026」、学历行的「Jan 2026 – Aug 2026」都不亮，左边正文照亮，序号在行首，三栏仍亮在对的那一行；12-06 的旧稿（测试号 1742）学历行的起止同样不亮。这一段账本没有新增调用。截图在仓库外 <code>.claude/verify/v352/shots/</code>（文件名带 nodate）。改动文件的相关测试 205 条全过，类型检查 0 错，eslint 干净</td>
+<td><a href="../programming/swebok/software-requirements/4-requirements-specification.html">SWEBOK, Requirements Specification: Test Driven Development (TDD)</a>；<a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+</tbody>
+</table>
+<h3 id="368-同一份改写同时跑了两遍两遍互相覆盖存下的信和标注不是同一遍的还多花一倍钱">368 同一份改写同时跑了两遍：两遍互相覆盖，存下的信和标注不是同一遍的，还多花一倍钱</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>12-06 夜查 Frank 自己号上那份稿（投递 3060）时看到：这一行在 12-07 01:07（UTC）同时有两套改写调用，起点相差 3.7 秒（写简历 2 次、写信 4 次、定位 2 次，约 0.24 美元；正常一遍约 0.12）。两遍各写各的，最后存下的信是一遍的、要求清单的标注是另一遍的：标注里信的那几句在存下的信里找不到，重开后求职信栏一处不标；Frank 当时屏上是自己那一遍的回包，重开后序号的位置变了。近 14 天写简历的大调用 31 次里这样重叠的有 2 对，都在 Frank 的号上（另一次 12-06 00:41，投递 3001）。界面上对照屏每挂载一次就发起一轮（只防同一个组件实例发两次），服务端对同一人同一岗正在跑的改写不设防。哪一步让对照屏挂了两次还没查到。#366（发出的信里套着第二封信）会不会是同一个原因，没核实<br>提出：主会话 12-06 夜查 #365 时发现</td>
+<td>主会话 12-06 夜查模型用量账本与投递行（只读，脚本 <code>.claude/verify/f365b.mjs</code>、<code>f365d.mjs</code>）</td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>同一人同一岗的改写，同一时刻只跑一遍：服务端收到某一步时，这个人这个岗已有一步在跑，就不再起第二遍、回「正在生成」；界面收到后不报错、不重发，等正在跑的那一遍写完再取现状显示。用户看到的与只跑一遍时一样<br>实测补记：同一步同时来两次只调一次模型、两次拿同一份结果（<code>tailorStepOnce.int.spec.ts</code> ①到④，探针都红）；与 #371 同批</td>
+<td><a href="../cloud/kubernetes/workloads/controllers/cron-jobs.html">The Kubernetes Authors, 4.2.7 CronJob, Job creation: Jobs should be idempotent</a>；额度、重试是内部的事，用户看到的与正常情形一字不差（Frank 12-03）</td>
+<td>已上线</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>368.1 同一人同一岗的两个改写请求同时到服务端，模型只被调一遍；后到的那个不报错，等先到的写完后显示同一份稿<br>怎么验：单元测试，先写测试；本地用脚本把改写那几步的接口换成假的（不调模型），让对照屏挂两次，数接口调用次数<br>结果：本地做完测完（12-07 凌晨），12-07 已提交到本地（bc590af51），没推上线，等 Frank 点头：同一步同时来两次只调一次模型、两次拿同一份结果（<code>tailorStepOnce.int.spec.ts</code> ①到④，探针都红）；与 #371 同批</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>3</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="374-雇主页只能选到行业大类选不到具体职业和城市">374 雇主页只能选到行业大类，选不到具体职业和城市</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>侧栏行业只有 9 个大类：厨师只能选「餐饮零售」，按整个大类的岗数排（柜台员、店员都算）；IT 只能选「STEM」，前排全是工程公司；搜索框只搜公司名和地点，打 cook 搜出 Cooke Aquaculture，打 developer 一家都没有；也选不到城市<br>提出：Frank 12-06「比如我是干it的 aip 有哪些雇主」「我是感觉厨师的」「行业也是需要的」「先选行业再选职业」「需要加地址 省 市 吧」</td>
+<td></td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>选了行业后，搜索框前出一个职业下拉（可打字过滤，列这个大类里有在招岗的职业，每项带在招数），选了只剩招这个职业的雇主、按这个职业的在招岗排；选了省后再出一个城市下拉（同形，城市英文在上、中文灰字在下），选了在招只算这个市；换行业清空职业，换省清空城市；手机上两个下拉在搜索框上方一行一个铺满。侧栏只能嵌一层，职业与城市放不进侧栏，所以放页面里。数据层多算一份「每家公司 × 职业 × 省 × 市」的在招数（在架约 2.6 万岗）</td>
+<td><a href="../ui-ux/fluent-2/components-react/6-26-nav.html">Fluent 2, Nav</a>：“Nav only supports one level of nesting”；<a href="../ui-ux/fluent-2/components-react/6-10-combobox.html">Fluent 2, Combobox</a>：“Entering text will filter options”；<a href="../economics-business/job-bank/job-search/1-1-search.html">Job Bank, Search</a>：“search jobs by selecting a specific location”</td>
+<td>已上线</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>3</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>374.1 访客选「餐饮零售」再选 Cooks（厨师），表里每家都有厨师岗在招、按厨师岗数排；选 STEM 再选软件开发类职业，前排是招开发岗的公司<br>怎么验：本地截图，库里只读数对照前 5 家<br>结果（12-07，本地）：电脑中英韩与 375 中英：选「餐饮零售」后搜索框前出职业下拉，打 Cook 选「Cooks 厨师 1832」，网址 <code>?group=food&amp;noc=63200</code>，命中 1658 家，前五 BOSTON PIZZA 20、DENNY'S 11、Restaurant Normandin 10、A&amp;W 7、Ricky's 6，按厨师岗数排；与库直数比 4 家一致，Normandin 库直数 11（多的 1 个是上面说的库里 open、mart 里没有的岗）。换 STEM 后职业格清空，选「Software developers and programmers 26」，前五是 Nord Quantique、Insurance Systems 等招开发岗的公司，与库直数一致。截图在 <code>.claude/verify/b14/shots/</code> <code>*-09</code>、<code>10</code></td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>374.2 访客选 Nova Scotia 再选 Halifax，每家的在招数只算 Halifax 的岗；与 AIP、医疗叠加时数字三样一起算<br>怎么验：本地截图，库里只读数对照<br>结果（12-07，本地）：电脑中英韩与 375 中英：选新斯科舍省后出城市下拉，选「Halifax 哈利法克斯 169」，命中 138 家，前六 FireGuard 4、Chefs House 4、Tim Hortons 3 等，与库里只数 Halifax 的岗逐家一致；再叠 AIP 与医疗，三项高亮加 Halifax，剩 1 家 Saint Vincent's Nursing Home 1，与库直数一致（换省清城市这一步没单独截图）。截图在 <code>.claude/verify/b14/shots/</code> <code>*-11</code>、<code>12</code><br>结果补（12-07，主会话核截图）：375 上两个下拉铺满、搜索框只有 260 宽，三块左右不齐，改成手机上搜索框也铺满；本批筛选行换了样式类，搜索框与列表贴在一起（电脑 3px、手机 2px），补回原来的 12px，同时删掉同名重复的一份定义；电脑与 375 量过都是 12px</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+</tbody>
+</table>
+<h3 id="373-雇主页侧栏一次只能选一项不能aip--医疗--nb这样叠加也没有按省选">373 雇主页侧栏一次只能选一项，不能「AIP + 医疗 + NB」这样叠加，也没有按省选</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>#361 做的侧栏一次只选一项：选了 AIP 再点医疗，AIP 就取消了；用户的问法是「我是干某某的，AIP 有哪些雇主」，要两样一起筛；侧栏也没有省份<br>提出：Frank 12-06「移民资格和行业 同步筛选吧」「需要加地址 省 市 吧」</td>
+<td></td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>侧栏三组：移民资格、行业、省份（新加，13 个省和地区，用全名），每组单选、几组可同时选中；点同组另一项替换，点已选项取消，点「全部雇主」全清；网址带全部参数，刷新不丢；组合后 0 家出空态与「清除筛选」钮；手机上三组在左边拉出的抽屉里，顶上横条写当前选的几项（照 11-21 手机二级侧栏的形）</td>
+<td>Frank 12-06 两句原话见问题行；<a href="../economics-business/job-bank/job-search/1-1-search.html">Job Bank, Search</a>：“search jobs by selecting a specific location”</td>
+<td>已上线</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>2</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>373.1 访客在电脑上依次点 AIP、医疗、New Brunswick，三项同时高亮，表里家数与库里一致，刷新后三项还在；再点医疗取消，只剩 AIP 与 NB；点「全部雇主」全清<br>怎么验：本地中英韩截图<br>结果（12-07，本地）：电脑中英韩：依次点 AIP、医疗、新不伦瑞克省，三项同时高亮，网址 <code>?group=health&amp;prov=NB&amp;program=AIP</code>，命中 7 家，前 6 家与库直数逐家一致（Kindred Home Care 36 等）；刷新后三项仍高亮、仍 7 家；再点医疗，只剩 AIP 与新不伦瑞克省（1065 家）；点「全部雇主」全清（50802 家）。筛到 0 家时出「清除筛选」，点了回到全部。截图在 <code>.claude/verify/b14/shots/</code> <code>desk-zh/en/ko-04</code>～<code>08</code>、<code>13</code>、<code>14</code></td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>373.2 访客在手机（375）上从抽屉里选同样三项，抽屉关上、横条写出三项、页面不横向溢出<br>怎么验：本地 375 中英截图<br>结果（12-07，本地）：375 中英：从抽屉里依次选同样三项，每选一项抽屉关上；横条写「AIP 指定雇主、医疗、新不伦瑞克省」（英文「AIP designated, Healthcare, New Brunswick」），页面宽度没有超出屏宽；省名都是全名。截图在 <code>.claude/verify/b14/shots/</code> <code>375-zh-05</code>、<code>375-en-04</code></td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+</tbody>
+</table>
+<h3 id="372-选了移民项目雇主页还按全国在招排前排全是快餐连锁">372 选了移民项目，雇主页还按全国在招排，前排全是快餐连锁</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>雇主页侧栏点 AIP（RCIP、FCIP 同样），表按全国在招岗排、地址显示总部：AIP 前排是 McDonald's 326、Tim Hortons 300、Wendy's 123、Subway 121，McDonald's 地址是多伦多总部；线上库只读数，McDonald's 在 AIP 四省在招只有 2 个（都在 NL），按四省在招排的前几名是 Tim Hortons 65、Kindred Home Care 36、COMPASSION HOMECARE 28、Subway 24<br>提出：Frank 12-06「不能什么第一都是麦当劳吧」「你不可能所有人都去麦当劳 aip 吧」</td>
+<td></td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>选了移民项目时，在招数与排序只算这个项目指定地点里的岗（AIP = 大西洋四省；RCIP、FCIP = 指定社区所在的城市；「办过 LMIA」不分地点照算全国），地址一格换成这家在这些地点岗最多的城市；叠了行业、职业、省、市时一起算；指定地点里 0 岗的排在最后</td>
+<td><a href="../social-sciences-humanities/ircc/atlantic-immigration-program.html">IRCC, Atlantic Immigration Program</a>：“work and live in 1 of Canada's 4 Atlantic provinces”</td>
+<td>已上线</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>3</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>372.1 访客在雇主页（电脑与 375）点 AIP，McDonald's 在招显示 2、排在 Tim Hortons 之后，地址不是多伦多；RCIP、FCIP 各抽两家，在招数与库里按指定社区数的一致<br>怎么验：本地截图，库里只读数对照<br>结果（12-07，本地）：电脑与 375，中英韩（@test.local 号登录；访客点站内会先弹注册框）：点 AIP 后命中 3360 家，第一是 Tim Hortons 63；AIP 里搜 McDonald，McDonald's 在招 2、地址 Labrador City, NL；AIP 全名单里它排第 50，在 Tim Hortons 之后；第 275 家起都是 0 岗，排在最后。RCIP 抽 McDonald's、Wendy's，页面都是 15，库里按 jobs.pilot 含 RCIP 数也都是 15；FCIP 抽 Subway、Tim Hortons，页面 4 和 2，库里也是 4 和 2。另：库里有 101 个岗状态是 open 却不在 mart 里（以前就有，雇主池原有的在招数同样按 mart 数），按库直数会多 1 到 2 个（如 McDonald's FCIP 页面 4、库直数 6）。截图在 <code>.claude/verify/b14/shots/</code> <code>desk-*-02</code>、<code>03</code></td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+</tbody>
+</table>
+<h3 id="清排队时关闭的">清排队时关闭的</h3>
+<p>Frank 12-07「按默认定」（封版 B 第 ② 步：「等 Frank 定」的合成一张表一次定完）：下面一条关闭，其余几条改了状态留在首页排队里。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>部分</th>
+<th>内容</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>323</td>
+<td>问题</td>
+<td>提醒信 12-04 凌晨恢复后留下三件没做完：① 第一轮（多伦多 12-04 早 8 点后，按排期只有会员匹配信，至多 3 封）发了几封、有没有退信，还没看；② 投过信、但从没设过推送的 69 位非会员发不发（现在不发）；③ 每周的信按用户号定一天，46 人分到七天是 6、5、8、2、10、7、8，做不到每天相差不超过一（要改成按名次排，人进出名单时会换天）<br>提出：主会话 12-04 把 #300 挪到当天页面时，从它的验收结果里摘出来的三件</td>
+<td>关闭（Frank 12-07「按默认定」：② 不发，没开推送的人没同意收信；③ 不改；① 12-05 已查）</td>
+</tr>
+</tbody>
+</table>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-12-07 23:07:05-05:00">12/07/2026 23:07:05</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

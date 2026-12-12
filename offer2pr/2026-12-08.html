@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>2026-12-08 | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      
+      <link rel="icon" href="../favicon.svg">
+      <link rel="stylesheet" href="../public/atlas.min.css">
+      <link rel="stylesheet" href="../public/kb.css">
+      <meta name="kb:rel" content="../">
+      <meta name="kb:navrel" content="../toc.html">
+      <meta name="kb:tocrel" content="toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../index.html" aria-label="Peng Wang">
+          <img src="../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="2026-12-08">2026-12-08</h1>
+
+<p>这一天做完的记录：问题、回应它的功能、验过的验收标准。最后做完的排在最前面。</p>
+<h2 id="上线">上线</h2>
+<p>最近的一次排在最前面。时间是提交的时间（多伦多）。</p>
+<table>
+<thead>
+<tr>
+<th>提交</th>
+<th>时间</th>
+<th>带的功能</th>
+<th>故事点</th>
+<th>上线时没验的验收标准</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3d7e732df</td>
+<td>18:38</td>
+<td>#414</td>
+<td>3</td>
+<td>0。21:41 线上换到这一版（<code>/api/version</code>）。改写那条路没有真调模型跑一遍；线上没有登录点过</td>
+</tr>
+<tr>
+<td>470a47a73</td>
+<td>17:54</td>
+<td>#412</td>
+<td>3</td>
+<td>0。18:02 线上换到这一版（<code>/api/version</code>），首页与一个职位页回 200，没登录取题的接口回 401（照旧）。线上没有用测试号登录再点（不在线上用密码登录），三个入口只在本地连线上库真点过；韩文界面没看。上线后要数：真人改写前有答题这一步的占比</td>
+</tr>
+<tr>
+<td>0e67ee3e0</td>
+<td>14:40</td>
+<td>#401</td>
+<td>5</td>
+<td>0。14:48 线上换到这一版（<code>/api/version</code>），首页与一个职位页回 200。线上没有用测试号登录再点（不在线上用密码登录）；七种身份里只真跑了开放工签，其余六种只有单元测试；韩文格名没有母语者核过。上线后要数：新存下的改写稿里联系方式下面有那一行的占多少（12-06 到上线前 55 份里 0 份）</td>
+</tr>
+<tr>
+<td>0f20f69f4</td>
+<td>13:14</td>
+<td>#403</td>
+<td>1</td>
+<td>0。13:22 线上换到这一版（<code>/api/version</code>）。线上没有用测试号登录再点（不在线上用密码登录）；改动只对新判的清单生效，线上哪一份新判定先留到 7 条以上还没数</td>
+</tr>
+<tr>
+<td>e6fb01823</td>
+<td>12:14</td>
+<td>#407</td>
+<td>1</td>
+<td>0。12:22 线上换到这一版（<code>/api/version</code>）。线上不登录打开职位页复核，电脑与 375、中英文四遍，每遍 11 项全过：也收持有效工签者的岗、不限身份的岗各有「谁能投」一行且写的是对应那一句，原帖没有这一项的岗没有这一行。线上没有用测试号登录开职位窗口（窗口与职位页用的是同一张卡，本地验过）；只收公民与永久居民那一句库里没有这种岗，只有测试验过</td>
+</tr>
+<tr>
+<td>412672aea</td>
+<td>11:24</td>
+<td>#406</td>
+<td>3</td>
+<td>0。11:30 线上换到这一版（<code>/api/version</code>），首页、雇主页回 200，没登录取今日推荐的接口回 401（照旧）。线上没有用测试号登录再点；推荐信没有真发</td>
+</tr>
+<tr>
+<td>d8fdb6aa6</td>
+<td>02:17</td>
+<td>#394（394.6 登录框标固定名）</td>
+<td>0</td>
+<td>0。02:23 线上换到这一版；线上不登录再点一遍，Esc 关记 <code>home~auth~esc</code>，关闭钮关记 <code>home~auth~x</code></td>
+</tr>
+<tr>
+<td>b4c5a6972</td>
+<td>02:05</td>
+<td>#394、#395、#405</td>
+<td>12</td>
+<td>0。02:12 线上换到这一版（<code>/api/version</code>）。加宽语句推送前已在线上库执行（user_steps.prop 32 字放宽到 96 字，已有 1,750 行不变）。线上不登录实测（电脑与 375，英文）：点顶栏「登录」记 <code>home~~nav.login</code>，Esc 与关闭钮关框各记一笔 ui-close，服务端都回 204，没有一笔发给 Umami；线上库只读看到这几笔。同一次实测看到登录框的框名记成「?」，见下一笔提交。线上没有用测试号登录再点：侧栏叠在确认框上面（#405）、按身份拦的那一屏（#395）只在本地连线上库真点过；拦截屏那一笔本地每开一次记两笔，线下核过是开发模式下组件挂两次造成的（不开这个模式挂一次记一笔，开了记两笔），线上是一笔</td>
+</tr>
+</tbody>
+</table>
+<h2 id="记录">记录</h2>
+<h3 id="414-改写稿的技能一节都是短项条数又多时连成一段逗号串不好读">414 改写稿的技能一节都是短项、条数又多时，连成一段逗号串，不好读</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>按职位改写出的简历，技能一节都是一两个词的短项、条数超过 7 条时（#338 的一行一条只管 2 到 7 条、多数是三个词以上的），用逗号连成一段，几项挤在一起，读的人要自己找每一项从哪开始。12-08 真人 1789（投递 3199、3200）原件技能是三栏要点 12 项，改写稿连成三行逗号串，稿子下半页空着；他两份改写后点到了 Stripe 结账页，没有付款</td>
+<td>主会话 12-08 晚查 1789 的改写时看到（只读查库，三栏并排图 <code>.claude/verify/v1789/side-3199.png</code>）；Frank 12-08「这种情况是不是 skills 变成 bullets 好一些」</td>
+<td>12-08 21:41 核到已上线（3d7e732df）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>按职位改写（<code>skillsPdfOf</code>）与对照屏手改保存后重排（<code>skillsDrawOf</code>）两处：技能一节不分组、排不成 #338 的一行一条、至少 4 项、每一项一行放得下的，排成多栏要点 —— 三栏放得下就三栏，否则两栏，再放不下照旧连成一行；项按原来的先后从左到右、从上到下排（复制出来的文字与读回的文字先后不变）；排成多栏后页数比原排法多就退回原排法。基础简历、在线填写、网页预览不动（同 #338）。实现：<code>cv/functions.ts</code> 已 999 行，第 1 段「草稿」（查写不进 PDF 的字）原样搬进子桶，腾出行数；版式的分区多一格「排几栏」，画行时多栏的分区按栏排</td>
+<td>技能用要点列出：<a href="../economics-business/job-bank/job-search/1-5-1-5-skills.html">Job Bank, 1.5.1.5 Skills</a>（“Present your skills in a bulleted list”）；相关的放前面、不改先后：同页（“placing these relevant skills first”）；Frank 12-08 看了现在与三栏并排的效果图（<code>.claude/verify/v1789/skills-2.png</code>）后「这个先修吧」</td>
+<td>12-08 21:41 核到已上线（3d7e732df）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>414.1 技能 12 个短项、不分组的，排成三栏要点；有一项三栏放不下、两栏放得下的排两栏；两栏也放不下的、分组的、不到 4 项的、#338 能排一行一条的，都和改前一样；多栏后页数变多的退回原排法；读回的文字里各项先后与原来一致<br>怎么验：先写单元测试（改前红、改后绿），变异探针<br>结果（12-08 晚，本地）：新测试 cvSkillsGrid 18 条，改前红 15 条、改后全绿；变异探针 10 个全被抓（至少几项、#338 优先、短项判定、行尾标点、两栏退路、放不下连成一行、字与记号位置、栏数传递两处、父桶画行），改坏的文件跑完逐字节还原；cv 相关测试 51 个文件 485 条全过（旧测试三处按整个分区深比较的补了「排几栏」这一格），类型检查 0 错，eslint 0 错；<code>cv/functions.ts</code> 从 999 行降到 951 行</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>414.2 拿 1789 的两份改写稿与当天别的改写稿，用站上排版程序线下重排：技能一节排成多栏，页数不变，别的分区与改前逐字一致；改前改后 PDF 并排截图<br>怎么验：线下脚本只读连库、不调模型、不写库，每份出并排图<br>结果（12-08 晚，本地，只读连线上库，走对照屏手改保存那条路 <code>skillsDrawOf</code>）：当天真人存下的改写稿 4 份。1789 的两份（3199、3200）技能 12 项排成三栏四行，页数 1 页不变，读回的字里 12 项先后与稿子一致，别的分区与线上那份一字不差（只差技能一节的逗号与要点记号）；另两份（1774 的 3151 是 #338 一行一条的 5 项、1783 的 3166 技能只有一行）重排后读回的字与线上那份完全一样。并排图只留本机（<code>.claude/verify/v414/</code>，含个人信息）。没验的：改写那条路（<code>skillsPdfOf</code> 外面还套着按页数删行）没有真调模型跑一遍；线上没点过</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>3（Frank 12-08「这个先修吧」，不到 8 点；做完测完后 Frank 同日「现在单独上」，随 3d7e732df 推送，21:41 核到线上换版）</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="412-答过身份的人点按这个职位改写不被问要求题改写直接开始">412 答过身份的人点「按这个职位改写」不被问要求题，改写直接开始</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>12-05 定的是缺的信息在改写之前一次问完（#330）。实际上只有两种情形会出答题框：档案与答题框都没有身份，或这个岗带雇主的筛选题。身份答过、岗位没有筛选题时，在选择屏点「按这个职位改写」不出任何题，直接开始改写；在架能邮箱投的 25,964 个岗里 16,332 个（63%）没有筛选题。基础简历屏底栏的「按这个职位改写」与求职信卡头的「生成」，确认后也直接开始改写，谁点都不问。没被问到的人，改写拿不到本人的补充，稿子与原件差不多。12-08 的真人：用户 1783 在 03:02 点选择屏的改写，同一秒改写开始，中间没有开答题框的记录，改写完改投了基础简历；用户 1789 在 17:06 从基础简历屏点改写并确认，3 秒后改写开始，中间没有开答题框的记录。原因：选择屏把「这一岗有要求题，或要求题还没取回来」交给了开答题框的那道门，那道门自己再判一次时只看身份、姓名、筛选题与必须附上的项，不看要求题；基础简历屏那两颗钮不过这道门<br>提出：Frank 12-08「1783 为什么放弃改写稿」「所以是问题 没问明白是么」「开始试」「现在修」；主会话 12-08 本地用测试号 1790 复现（改写与发送请求都拦住，没有真改写）：没答身份时点改写出 3 题，第 2 题是要求题；身份答过后同一岗、第二个岗各点一次，2.6 秒、1.0 秒后改写请求发出，没有题（这两岗服务端各存着 2 道要求题）；带 3 道筛选题的第三个岗出 5 题</td>
+<td><a href="2026-12-05.html">12-05 的页面，#330</a>（功能「缺的东西在改写之前一次问完」）</td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>一、选择屏：点「按这个职位改写」时，这一岗有要求题，或要求题还没取回来，就先开答题框（现有的那一个，一屏一题），不管身份答没答过、岗位有没有筛选题；要求题取回来是 0 道的照旧直接改写。这一条并进开答题框的那道门（多收一格），选择屏不另判一次。二、基础简历屏：底栏「按这个职位改写」与求职信卡头「生成」，确认后回到选择屏并接着走「按这个职位改写」那一张（过同一道门：有题先答，没有题直接改写）；改写开始过的岗点「改回本职位简历」照旧直接回改写屏。三、答题框里的题、先后、保存，改写怎么用答案，「直接投基础简历」那条路，都不动</td>
+<td><a href="2026-12-05.html">12-05 的页面，#330</a>（功能「缺的东西在改写之前一次问完」）；答题框的形：<a href="../ui-ux/fluent-2/components-react/6-11-dialog.html">Fluent 2, 6.11 Dialog</a>；Frank 12-08「现在修」</td>
+<td>已上线（12-08 17:54 提交，18:02 线上换到 470a47a73）</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>3（线上缺陷，Frank 12-08「现在修」单独上）</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>412.1 身份答过、岗位没有筛选题的人点「按这个职位改写」：这一岗有要求题时开答题框，不直接改写；要求题还没取回来时同样先开；要求题是 0 道时直接改写；点「直接投基础简历」不因要求题开答题框<br>怎么验：先写测试（先红后绿），再逐条改坏跑变异探针<br>结果（12-08）：新测试 applyAskFirst 13 条，改前红 10 条（绿的 3 条是没变的行为：要求题 0 道时直接改写、点「直接投基础简历」不开要求题这几条）、改后全绿；变异探针 13 个全被抓</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>412.2 身份答过的用户在没有筛选题的岗点「按这个职位改写」，看到要求题（一屏一题），答完点最后一颗钮后改写开始；答「是」的那条要求出现在改写稿里；网址不变；手机（375）与电脑、中英文<br>怎么验：新测试号从投递框传简历，在第一个岗答完身份，换第二个岗真点；375 英文那一遍真改写一次（约 0.1 到 0.2 美元），其余几遍拦住改写请求，只验到答完后请求发出；每步截图<br>结果（12-08）：新测试号 1791 从投递框传简历，在职位 105982375 的答题框里答了身份。375 英文在职位 109286028（没有筛选题、2 道要求题）真点：点「Tailor to this job」后出「Question 1 of 2」的要求题，没有身份题，最后一颗钮之前没有改写请求；真改写一次，67 秒存下稿子（花 0.122 美元），网址不变、没有横向溢出、没有页面报错；答「是」的那条要求在存下的稿子里多了一行（基础简历里没有这方面的行），简历与求职信的对照项都标成有依据。电脑英文、电脑中文、375 中文在职位 105982375 各一遍（拦住改写请求），每遍 10 项检查全过。更正：这一条原来写的是「答『是』并写的那句话」，实际这道题答「是」并选了是哪一份工作之后没有输入框，改成看答「是」的那条要求；真改写那一遍 12 项里没过的 2 项就是找输入框的这两项。已知（原有行为，没动）：改写把帖子里那句要求原样印成了新的一行。没验的：没在线上点过；韩文界面没看</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>412.3 用户在基础简历屏点底栏「按这个职位改写」并确认后，看到要求题，答完改写开始；点求职信卡头「生成」并确认后同样；网址不变；手机（375）与电脑<br>怎么验：同一个测试号本地真点（拦住改写请求），每步截图<br>结果（12-08）：底栏「按这个职位改写」：375 英文、电脑中文在职位 105982375 各一遍，每遍 11 项检查全过。求职信卡头「生成」：职位 98953685（要求附求职信、没有筛选题）375 英文、电脑中文各一遍，每遍 10 项全过。四遍都是确认后先出一个转圈的小框，再出要求题第 1 题，没有闪回两张选择卡；最后一颗钮之前没有改写请求，点后请求发出（在这里拦住）；网址不变，没有横向溢出。375 英文的求职信那遍第一次没找到「生成」钮，是脚本查得太早（那一屏还在加载），改成等钮出现后重跑通过</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>412.4 要求题是 0 道的岗：用户在选择屏点「按这个职位改写」后改写直接开始；取回来之前就点的，等取回来后直接开始，不出空的答题屏<br>怎么验：本地把取题接口的回包换成 0 道题真点（拦住改写请求），每步截图<br>结果（12-08）：把取题接口的回包换成 0 道题。取回来之后再点：电脑英文、375 英文各一遍，点后 649 毫秒、492 毫秒改写请求发出，没有出题。取回来之前就点（回包延后 7 秒）：电脑英文、375 中文各一遍，中间只有等待的小框，没有题也没有空屏，回包后不到 1 秒改写请求发出（电脑那遍 610 毫秒）。四遍全过</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>412.5 与投递框相关的测试没有新增的红，类型检查 0 错<br>怎么验：跑与改动文件相关的测试与类型检查<br>结果（12-08）：与改动文件相关的测试 31 个文件 373 条全过；类型检查 0 错；改动文件的代码检查 0 错</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>上线后要数</td>
+<td>上线次日起数：真人的改写里，改写之前在同一岗开过答题框的占多少（上线前 12-08 当天有两位真人各一次改写没被问要求题）；怎么数：线上库只读数 user_steps（剔除测试号与 user 2、11、320），只数当天</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>待数</td>
+</tr>
+</tbody>
+</table>
+<h3 id="401-按职位改写的简历不写有没有工签答了身份的人发给雇主的简历和信里都看不出身份">401 按职位改写的简历不写有没有工签：答了身份的人，发给雇主的简历和信里都看不出身份</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>改写出的求职信不再写身份与「需要雇主协助办工签」那一句：11-24 做过（档案里本人选的身份：公民、永久居民、学签、毕业工签、雇主指定工签、开放工签、在境外、在快速通道池里；在境外再选通道：法语流动、IEC、需雇主办 LMIA；信里写一句身份与到岗、一句要雇主做什么，帖子写明接受没有工签的人再接一句），由程序保证写进信里。12-05 改写换成整份读着改（提交 c94a4b15a）时，调用这两句的地方删掉了，<code>lib/apply/screen/intro</code> 的 <code>supportOf</code> 现在没有调用方，<code>introOf</code> 只剩基础简历投递那封短信在用；一次调用的改写说明里也没有身份这一项。12-07 新测试号 1768 的改写信里没有身份句（这个号档案里没填身份，说明不了问题，代码里没有调用方才是依据）。没核实：答题屏现在还问不问身份与通道；库里有多少人填了「在境外」。知识库出处 12-07 夜已补：<a href="../social-sciences-humanities/ircc/work-in-canada/2-types-of-work-permits.html">IRCC, Work in Canada Temporarily: 2. Types of Work Permits</a>（雇主指定工签、LMIA、开放工签三行；同一官方页「What you need to apply」一节写：需要工签而还没有的人，不能在求职申请里写自己可以合法在加拿大工作；「Ask your employer about a labour market impact assessment」一节写申请前雇主要做的三件事：查这份工作要不要 LMIA、需要就申请、把文件给申请人；原文缓存 <code>references/official-docs/cache/md/canada-en-immigration-refugees-citizenship-services-work-canada-employer-specific-html.md</code>）；<a href="../economics-business/job-bank/support/5-19-find-a-job-in-canada-as-a-foreign-job-seeker.html">Job Bank, 5.19 Find a job in Canada as a foreign job seeker</a>（没有有效工签的外籍求职者只应投愿意招国际候选人或临时外劳的雇主，投别的岗雇主不会回复；发给雇主的简历要写明有没有有效的加拿大工签）；法语流动工签的定义在 <a href="../social-sciences-humanities/ircc/work-in-canada/3-applications-for-work-permits-with-special-instructions.html">3. Applications for Work Permits with Special Instructions</a>。在知识库与官方页面缓存里没查到哪份求职指南讲「求职信里写身份」：官方写的是简历里写有没有有效工签，信里写这一句的依据仍只有 Frank 11-24 定的<br>提出：Frank 12-07「如果用户在国外需要工签，是不是需要在求职信里，写明 需要雇主帮忙申请工签？需要先弹框问问题吧？」；11-24「工签应该在加拿大是重中之重吧」「如果需要雇主帮助申请工签，cover letter 也得提这个事吧」；Frank 12-08 看了「Job Bank 说的是简历，信里写这一句的依据仍是你 11-24 定的」后答「按 Job Bank 的 要求来」<br>排队时的状态：方向已定（Frank 12-08「按 Job Bank 的 要求来」：照 Job Bank「Foreign candidates from outside Canada」Step 3，发给雇主的简历里写明有没有有效的加拿大工签）；方案表还没交。主会话 12-08 读代码：答题框还有「通道」这一题；交给改写的「本人补充」只有逐条要求的答案，不含身份，改写稿里有没有工签那一行只看原简历自己写没写（没拿真稿核）<br>12-08 下午：方案表已在对话里交（四行：改写稿联系方式下面由程序印一行工签情况；原件顶部本人写的声明照原话印回；修改侧栏联系方式加一格；求职信不恢复身份句并撤掉没有调用方的 <code>supportOf</code>），等 Frank 点头。同日核到：测试号 1786 答题框答的是公民，改写稿与信里讲身份的字 0 处；11-21 到 12-05 的 904 份改写稿里 62 份带「本人声明」那一行，12-06 起 55 份里 0 份（改写换成一次调用后联系方式的声明格交的是空串，<code>.claude/verify/a403/notes401.mjs</code>，含测试号）；答过身份的真人 111 位：在境外 43、开放工签 28、毕业工签 18、公民 10、雇主指定工签 6、永久居民 4、学签 2</td>
+<td>Frank 12-07、12-08</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>一、按职位改写出的简历，在姓名、联系方式那一行的下面印一行工签情况，由程序按本人答的身份写，不交给模型：公民 <code>Canadian citizen</code>；永久居民 <code>Permanent resident of Canada</code>；毕业工签 <code>Valid Canadian work permit: Post-Graduation Work Permit</code>；开放工签 <code>Valid Canadian work permit: open work permit</code>；雇主指定工签 <code>Valid Canadian work permit: employer-specific</code>；学签 <code>In Canada on a study permit</code>；在境外 <code>Currently outside Canada; no Canadian work permit</code>，答了法语达标的接 <code>; French at NCLC 5 or higher</code>，答了有 IEC 的接 <code>; International Experience Canada (IEC) work permit or invitation</code>。答题框没答身份、档案处境是在境外的，印在境外那一句；两处都没有的不印；身份取值不在表里的不印。没有工签的人只写没有，不写「需要雇主办 LMIA」，也不写可以合法工作<br>二、原简历顶部本人自己写的声明（工签、身份、到岗、搬迁）照原话印回同一位置，一条一行（12-05 改写换成一次调用后这一格交的是空串）；本人原话里已经讲了工签或身份的，第一条程序那句不再加<br>三、对照屏简历栏点「修改」开的右侧栏，联系方式一节最后加一格「工作许可与身份」（英文 <code>Work status</code>），多行输入，能改、能清空；清空保存后简历上不印这一行；只存进这一岗的稿<br>四、改写出的求职信不恢复身份句与「需要雇主协助办工签」那一句；<code>lib/apply/screen/intro</code> 里没有调用方的 <code>supportOf</code> 和它的常量、类型撤掉<br>不动的：基础简历那条路（文件是用户上传的原件；随信短信里已有身份那一句）、答题框的身份题与通道题、改写的提示词</td>
+<td>发给雇主的简历要写明有没有有效的加拿大工签：<a href="../economics-business/job-bank/support/5-19-find-a-job-in-canada-as-a-foreign-job-seeker.html">Job Bank, 5.19 Find a job in Canada as a foreign job seeker</a>（Valid Canadian work permit 一行）；身份的说法照 IRCC 的分类名，还没有工签的人不能在求职申请里写自己可以合法在加拿大工作：<a href="../social-sciences-humanities/ircc/work-in-canada/2-types-of-work-permits.html">IRCC, Work in Canada Temporarily: 2. Types of Work Permits</a>；侧栏那一格是标签加表单组件：<a href="../ui-ux/fluent-2/components-react/6-15-field.html">Fluent 2, 6.15 Field</a>（Field 一行）；改资料走右侧栏：<a href="../ui-ux/fluent-2/components-react/6-13-drawer.html">Fluent 2, 6.13 Drawer</a>；Frank 12-08「按 Job Bank 的 要求来」，看了四行的方案表后「可以，照做」；本人声明印在联系方式下面是 Frank 11-20「工签那行加回去」</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>5（不到 8 点，Frank 12-08「#401 推上线」单独上）</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>401.1 每种身份印出的是功能里对应的那一句；在境外按通道接半句；答题框没答、处境在境外的印在境外那一句；两处都空、取值不在表里的不印；没有工签的几种，那一行里没有「可以合法工作」一类的话；本人原话讲了工签或身份的不加程序那句，只讲到岗或搬迁的两样都印；侧栏交回的字替换原值、交回空串就清空、没交回的原样<br>怎么验：先写单元测试（先红后绿），穷举身份、通道、在不在境外；变异探针<br>结果（12-08）：<code>tests/int/permitLine.int.spec.ts</code> 7 条、<code>tests/int/tailorEdit.int.spec.ts</code> 加 1 条，写代码前红、写完全绿；变异探针 9 个（身份空且在境外时不印、不在境外的也接通道半句、本人讲了身份仍再印程序那句、程序那句排到原话后面、空白行不去掉、开放工签那句写错、法语通道半句去掉、本人原话认不出 work permit、侧栏保存不收这一格）全被抓。第一轮「认不出 work permit」那个没被抓，补了一条逐种说法都认得出的测试后被抓</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>401.2 新测试号从投递框上传一份顶部没有声明的简历，答题框身份答「开放工签」，真改写一次：对照屏简历栏和下载的 PDF 在联系方式下面有一行 <code>Valid Canadian work permit: open work permit</code>；求职信里没有身份句；电脑与 375、中英文界面各看一遍<br>怎么验：本地真跑一次（约 0.1 到 0.2 美元，Frank 12-08 看过预估后「可以，照做」），每步截图<br>结果（12-08）：新测试号 1787（简历是真实用户 405 默认简历的副本，顶部没有声明，从投递框里上传），职位 112353117，375 英文，答题框身份选「Open work permit」，真改写一次，点「改写」到稿子存下等 85 秒。存下的稿联系方式下面那一行正是 <code>Valid Canadian work permit: open work permit</code>；对照屏取的简历 PDF（与发信用的是同一份字节）里有这一行；求职信 1,320 个字符，没有一句讲身份或工签；网址不变；7 项检查全过。同一份存稿电脑英文、电脑中文、375 中文各开一遍，每遍 6 项全过。这次改写调了两回模型（0.075 与 0.114 美元，#408 记着的那种情形），连读简历共约 0.20 美元。对照屏没有下载钮，没有另点下载</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>401.3 新测试号用一份顶部写着工签或身份声明的简历真改写一次：改写稿联系方式下面是那句原话，没有第二行讲工签的话<br>怎么验：本地真跑一次（约 0.1 到 0.2 美元，同上），每步截图<br>结果（12-08）：新测试号 1788（简历是测试号 1720 默认简历的副本，顶部自带三行声明，第一行讲开放工签的有效期），职位 103716378，375 英文，身份同样选开放工签，真改写一次，等 61 秒，约 0.11 美元。存稿联系方式下面是那三行原话、先后不变，没有程序写的那一句，对照屏取的简历 PDF 同样；求职信 1,153 个字符，没有身份句；9 项检查全过。电脑英文、375 中文各开一遍，每遍 6 项全过</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>401.4 在 401.2 那份稿上点简历栏「修改」：联系方式一节最后有「工作许可与身份」一格、填着现在那一行；改字保存后简历栏那一行跟着变；清空保存后那一行消失；网址不变；电脑与 375<br>怎么验：本地真点，每步截图，不调模型<br>结果（12-08）：在 1787 那份稿上，375 英文、电脑英文、375 中文、电脑中文各真点一遍：简历栏「修改」开侧栏，「姓名与联系方式」一节最后有「Work status」（中文「工作许可与身份」）一格，填着现在那一行，没改时「保存」是灰的；改成 <code>Canadian citizen</code> 保存，存稿与重新取的简历 PDF 都换成新的一行；清空保存，PDF 里两句都没有；再把原来那一行填回去保存。三次保存都没有发出改写请求，网址不变；每遍 14 项检查全过</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>401.5 代码里搜不到 <code>supportOf</code> 的定义与调用；相关测试没有新增的红<br>怎么验：全文搜；跑与改动相关的测试，类型检查<br>结果（12-08）：代码里 <code>supportOf</code> 只剩 <code>lib/apply/screen/intro/constants.ts</code> 里一句说明它已撤掉的注释，没有定义与调用；与改动相关的测试 81 个文件 747 条全过；类型检查 0 错；改到的文件规范检查 0 错</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+</tr>
+</tbody>
+</table>
+<h3 id="403-对照屏帖子栏的硬性要求没列全专长多的岗只留了前几项">403 对照屏帖子栏的「硬性要求」没列全：专长多的岗只留了前几项</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>对照屏帖子栏的「硬性要求」没列全：一个岗的「专长领域」一行列了 9 项，判要求的模型（Haiku）把它一项拆成一条、种类标成工具，程序封顶 7 条（#370：语言、学历、经验、证书全留，其余按帖子先后留到满 7 条）只留了前 4 项，后 5 项没有序号、不算分、答题也不问。找要求的说明里没有「一行列出的一串专长算一条还是多条」这一句。Frank 问有些岗位能不能扩到 15 条。主会话给了两种做法：A 上限 7 不动，说明里加一句「帖子里一行列出的一串领域或专长算一条要求」，线下拿当天的判定重放一次，花几美分 Haiku；B 帖子长的岗上限放到 15 条，分数卡回到一屏胶囊（12-06 Frank 嫌多的样子），答题最多只问 6 题、多出来的问不到，分数怎么变没算过。主会话建议 A<br>12-08 Frank「我觉得要点 上线可以 15 你觉得呢」。主会话同日只读重放（<code>.claude/verify/cap403.mjs</code>，不调模型）：库里存下的 89 份判定里，封顶前存的长清单 25 份（10 到 29 条，中位数 16 条），上限放到 15 后仍有 13 份被裁，25 份全部超过 9 条；符合要求分比上限 7 平均低 1.96 分，最多低 15 分，6 份变动超过 5 分。上限 10 仍裁 23 份，上限 12 仍裁 20 份。封顶后存的 64 份里 43 份正好卡在上限（多半被裁过）。样本是 12-07 之前存下的、含测试号，当天新存的清单已经裁过，算不出放到 15 的样子<br>12-08 Frank 接着问「需要重验吗？这个整理多少个要点，不可以动态调吗？」。主会话更正：上限是一个常量，出题、算分、胶囊、对照屏、改写都读同一份清单，改数本身不用大验（上一条说 3 到 5 点说多了）；改写改成一次调用（12-07）以后只跑过 7 到 11 条的清单，15 条时等多久没量过，输出上限 20,000、线下最长出过 10,200。又只读重放一种按帖子栏目动态定的裁法（<code>.claude/verify/cap403b.mjs</code>）：语言、学历、经验、证书与专长工具全留，只裁职责。封顶前存的 25 份长清单里，长是因为职责多（每份 6 到 21 条，中位数 12 条），带专长工具的只有 6 份（最多 9 项），现在的上限 7 在其中 3 份里裁掉了专长工具；按这种裁法留下的条数中位数 7、九成不超过 11、最多 15，超过 9 条的 5 份、超过 12 条的 2 份<br>12-08 Frank「就是最多 15，没到 15 的岗位 也可以」「13条算多吗？你截个图看下」「之前付费的几个人，要点显示多少个，高亮是怎么弄的」。主会话本地打开两份封顶前存下的测试稿截对照屏（<code>.claude/verify/a403/</code>，只开已有草稿，不改写不发信）：存着 15 条要求的那份，分数卡上是 8 枚胶囊（电脑两行、375 四行），存着 13 条的那份只有 1 枚 —— 现在分数卡只给改写稿里有对应行的要求出胶囊，没对应行的只在帖子栏里不带序号地列着。所以主会话前面说的「放到 15 会回到一屏胶囊」不成立，更正。三位付费真人（线上库只读，只数条数）：586（11-20）在第一次改写开始时就付了，付之前没看过对照屏，之后当天 19 份稿每份 8 到 12 条；1475（11-30）付之前看过一份 4 条（一条没对上），付后那份 8 条；1667（12-05）付之前看过一份 10 条（对上 6 条），之后三份 6、6、8 条。那两天的对照屏是每条要求都出一枚胶囊，帖子栏与求职信按序号同色高亮，简历栏不高亮（简历栏按序号高亮是 12-05 23:09 才上的）；11-20 那版没有留图，样子没核实<br>Frank 截图的岗是职位 112353117（business data analyst）：帖子里「Computer and technology knowledge」「Area of work experience」「Area of specialization」三栏各 3 项，共 9 项</td>
+<td>Frank 12-07 夜截帖子栏「这个硬性要求，没有列全吧。」「这个是 大模型 找的 要点吗？」「这个有些岗位是不是可以扩到 15 个」；主会话读代码（<code>lib/apply/score/limit</code> 的 <code>REQS_MAX = 7</code>、<code>SOFT_MIN = 3</code>，<code>lib/apply/score</code> 的 <code>QUESTIONS_MAX = 6</code>）；上限 7 的出处见 <a href="2026-12-06.html">12-06 的 #370</a>；12-08「我觉得要点 上线可以 15 你觉得呢」「就是最多 15，没到 15 的岗位 也可以」「可以，按 15 做」</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>一份判定连硬条件一共最多留 15 条（原来 7 条）；不到 15 条的有几条留几条。裁法别的不变：语言、学历、经验、证书全留，工具与职责按帖子里的先后留，至少留 3 条。只对新判的生效，已存下的判定不动。答题最多问 6 题不变。上限仍是一个常量，只改这一个数</td>
+<td>匹配分看的是帖子的要求符合了多少、符合得越多分越高，对比表看档案符合职位要求的程度：<a href="../economics-business/job-bank/support/5-7-find-the-right-candidates-with-job-match.html">Job Bank, 5.7 Find the right candidates with Job Match</a>（Match score、Comparison chart 两行）；Frank 12-08「可以，按 15 做」「就是最多 15，没到 15 的岗位 也可以」</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>1（不到 8 点，Frank 12-08「推上线」单独上）</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>403.1 新判的一份清单：硬条件一条不少，工具与职责是帖子里最靠前的几条、先后不变，总数不超过 15（硬条件超过 12 条时是硬条件数加 3）；不到上限的清单原样<br>怎么验：先改现有的单元测试（先红后绿），穷举硬条件 0 到 16 条、工具职责 0 到 20 条；变异探针<br>结果（12-08）：<code>tests/int/scoreLimit.int.spec.ts</code> 6 条，改常量前红 4 条、改后 6 条全绿；变异探针 5 个（上限改回 7、放到 20、去掉「至少 3 条」、硬条件也裁、留最靠后的几条）全被抓</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>403.2 测试号从投递框打开职位 112353117：新判的清单里三栏 9 项专长一项不少；真改写一次走到对照屏，记下等了多久；电脑与 375、中英文截图<br>怎么验：本地真跑一次（判要求约 0.01 美元、改写约 0.14 美元，Frank 12-08「可以」），每步截图<br>结果（12-08）：新测试号 1786（简历是真实用户 405 默认简历的副本，从投递框里上传），375 英文真跑一遍。新判的清单 15 条（硬条件 3、工具 3、职责 9），帖子三栏 9 项专长一项不少；答题 2 题。点「改写」到稿子存下等了 84 秒（12-07 上限 7 时同一条路 86 秒）。对照屏分数卡 10 枚胶囊，375 上五行；帖子栏「硬性要求」里专长各项带上了序号。同一份存稿再开电脑英文、电脑中文、375 中文各一遍，检查 16、16、26 项全过；375 英文真跑 30 项过 28 项，没过的 2 项是脚本里沿用的等待屏文字检查：点后第 5 秒屏上还是「Reading requirements …」，改写在第 6 秒才开始，之后有没有换成「Tailoring resume …」这次没截到。花费 0.205 美元（预估 0.15 到 0.17）：改写这一步调了两回模型（23 秒一回、53 秒一回，共 0.189 美元），第一回的稿被程序打回重写，原因没有记日志，记成 #408。截图与报告在 <code>.claude/verify/a403/flow/</code>（含简历内容，不进仓库）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>403.3 相关测试没有新增的红<br>怎么验：跑与这处相关的测试，类型检查<br>结果（12-08）：与改动相关的测试 93 个文件 910 条全过；类型检查 0 错</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+</tr>
+</tbody>
+</table>
+<h3 id="407-职位点开后看不到这个岗收什么身份的人">407 职位点开后看不到这个岗收什么身份的人</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>Job Bank 原帖有「Who can apply for this job?」一项，写明这个岗收哪些身份的人；本站把它存成了「谁能投」（只收公民与永久居民、也收持有效工签者、不限身份三种，原帖没有这一项的留空），但职位点开后（职位页、从职位板点开的职位窗口）哪里都不显示，只有职位板上一列默认不出的「谁能投」。人在境外的用户要点「投递」被拦了才知道投不了（12-08 当天 7 次、2 人）。在架 25,893 个岗里只收境内的 20,672 个、不限身份的 4,768 个<br>提出：Frank 12-08「应该点开之后，有一项显示要什么身份的。对于给用户推荐的，系统内部自己判断。」（推荐那一半是 #406，已上线）。同一天试过在职位卡片、表格上加「境外可投」胶囊，出过效果图后不做（Frank「这个标签的 位置不合适吧」「标这个没有意义吧」）</td>
+<td>Frank 12-08；主会话只读查库</td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>职位页与职位窗口的「职位信息」卡多一行「谁能投」，排在招聘人数后面、欢迎人群前面，值是一句普通文字，写这个岗收谁：只收公民与永久居民的写「公民与永久居民」，也收持有效工签者的写「公民、永久居民与持有效工签者」，不限身份的写「不限身份，含境外申请人」；英文照 Job Bank 原帖的说法写。原帖没有这一项的岗不出这一行（卡里别的行也是没值不出）。三种语言都有。职位卡片、表格、今日推荐不加任何标识；推荐给谁由系统按身份判（#406）</td>
+<td>帖子写明谁能投：<a href="../economics-business/job-bank/job-search/1-1-search.html">Job Bank, 1.1 Search: Glossary「Who can apply for this job?」一行</a>；三种取值对应的官方原句（「a temporary resident of Canada with a valid work permit」「other candidates, with or without a valid Canadian work permit」）记在数据层 etl/jobbank 的常量注释里；行的形态照「职位信息」卡现有的行（Frank 11-17 批的表：Job Bank 原帖结构化的列上页面）；Frank 12-08「应该点开之后，有一项显示要什么身份的」</td>
+<td>已上线（12-08 12:14 提交，12:22 线上换到 e6fb01823）</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>1（Frank 12-08 点名要的；不到 8 点，Frank 12-08「推上线」单独上）</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>407.1 用户点开一个只收公民与永久居民的岗、一个也收持有效工签者的岗、一个不限身份的岗，「职位信息」卡里各有一行「谁能投」，写的是对应的那一句；点开原帖没有这一项的岗，卡里没有这一行；库里出现这三种之外的值时也不出这一行，不把内部代号显示出来<br>怎么验：先写测试（先红后绿），三种取值、空值、表外的值各断言一遍，中文、英文、韩文都断言<br>结果（12-08）：新测试 jobInfoWho 4 条，改前全红、改后全绿（三种取值各一句且互不相同、三种语言的金标、空值与表外的值不出这一行、这一行不动卡里别的行）；变异探针 5 个全被抓</td>
+<td><a href="../programming/swebok/software-requirements/4-requirements-specification.html">SWEBOK, Requirements Specification: Test Driven Development (TDD)</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>407.2 没登录的访客打开上面四种岗的职位页，登录的用户从职位板点开职位窗口，看到的都和 407.1 一样；375 宽上这一行不撑破卡片<br>怎么验：本地服务连线上库，库里各挑一个在架的岗，电脑与 375、中英文，每步截图；职位窗口用测试号从职位板真点开<br>结果（12-08）：电脑与 375、中英文四遍，每遍 18 项检查全过。没登录打开职位页：也收持有效工签者的岗、不限身份的岗各有「谁能投」一行，写的是对应那一句，排在招聘人数后面、发布日期前面；原帖没有这一项的岗没有这一行；卡片与页面都没有横向溢出，页面上没有内部代号。测试号 1771 从职位板点职位名开窗口：两种岗窗口里同样有这一行，网址不变。线上库里没有只收公民与永久居民的岗（在架与已下架都是 0 个），这一种只有测试验到，页面上没看到过。同一个在架的岗，线上现在的页面与本地并排截了图。截图与四份报告在仓库 .claude/verify/b407/。英文界面这一行的标签「Who can apply」比标签列宽 5 像素，值比别的行右移一点（「移民相关」卡的「Wage threshold」一行原来就这样）。没在线上点过</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>407.3 相关测试没有新增的红，类型检查 0 错（三种语言的词条缺一条类型检查就报错）<br>怎么验：跑与改动文件相关的测试与类型检查<br>结果（12-08）：与改动文件相关的测试 104 个文件 1,231 条里红 1 条，是排队第 358 条记着的申请步骤那条旧红；类型检查 0 错；写法检查改动文件无报</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+</tr>
+</tbody>
+</table>
+<h3 id="406-身份是境外的人今日推荐里推的几乎全是他投不了的岗被拦之后的推荐是空的">406 身份是境外的人，「今日推荐」里推的几乎全是他投不了的岗；被拦之后的推荐是空的</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>#395 上线（12-08 02:12）后，答过「人在境外」的人投只收境内的岗（temporary_ok）开框就拦，但「今日推荐」（页面与每日推荐信）没按身份剔岗：12-08 09:10 真人 1306（11-28 答的境外）在「我的求职」今日推荐里点了 4 个岗的「投递」，4 次都出拦截屏，拦截屏下面的推荐 0 个，一笔没投出。当天推给他的 7 个岗全是只收境内的。当天推给境外用户的 26 条推荐（信 19、页面 7）里 23 条是这类岗；三位当天收到推荐的境外用户里能投的条数是 0/7、1/10、2/9。答过身份的 111 位真人里 43 位是「人在境外」；在架岗里只收境内的 20,672 个、写明也收境外的 4,768 个。拦截屏推荐是空的原因：它只取同省同职业的岗，1306 的职业在本省没有一个也收境外的岗（全国有 2 个）<br>提出：主会话 12-08 只读查线上库（user_steps、pick_log、jobs.who_can_apply）；Frank 12-08「现在修」「优先推荐境外可投的是不」</td>
+<td>Frank 12-08；主会话只读查库</td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>① 今日推荐（页面、每日推荐信、顶栏铃铛的条数，三处走同一个取数函数）取候选时就不取这个人投不了的岗：投不了哪几种「谁能投」由按身份拦的那一处判定（lib/apply/quality 的 whoFlagsOf，经路由注进来）给出，推荐这边不另写一份判法；两处身份都空的人、境内的人推荐不变。② 人在境外的（连还收工签的岗都投不了，省份对他不成约束）：本省同职业能投的候选不到 10 条时，把外省同职业能投的也放进候选，和本省的一起按现有的推荐指数排；补完仍不够就少推，不拿投不了的岗凑数。境内的人不跨省。③ 被拦之后（以及投出之后）的「接着投这几个」：人在境外、同省同职业能投的不到 5 条时，用外省同职业能投的补。④ 缓存按身份记：改了身份当场重算。没做的：职位板、职位详情上的「境外可投」标识（Frank 12-08「是不是要打个标识，境外可投」；当天出过效果图，手机卡片、详情、表格三处，看过后不做，Frank 12-08「标这个没有意义吧」；满 7 天数境外真人出拦截屏的次数后再看要不要做成筛选）</td>
+<td>帖子写明谁能投：<a href="../economics-business/job-bank/job-search/1-1-search.html">Job Bank, 1.1 Search: Glossary「Who can apply for this job?」一行</a>；用过滤器去掉一部分候选：<a href="../ai/recommendation-systems/6-3-re-ranking.html">Google Recommendation Systems, 6.3 Re-ranking</a>（Filters 一行）；候选生成是推荐的第一个阶段：<a href="../ai/recommendation-systems/2-1-candidate-generation-overview.html">Google Recommendation Systems, 2.1 Candidate Generation Overview</a>；Frank 11-18「不要因为错误而拦用户，导致填完一堆信息发不了请求」（能预知的拦截在用户动手之前说）；Frank 12-08「现在修」</td>
+<td>已上线（12-08 11:24 提交，11:30 线上换到 412672aea）</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>3（线上缺陷，Frank 12-08「现在修」，不等凑 8 点）</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>406.1 身份是「人在境外」的用户打开今日推荐时，候选里没有只收境内的岗（temporary_ok、citizens_pr）；本省同职业能投的不到 10 条时，候选里多出外省同职业能投的岗；身份都空的用户与境内持工签的用户，取候选的条件与改之前一样、不跨省<br>怎么验：先写测试（先红后绿），断言交给库的参数与两次取数的合并；变异探针<br>结果（12-08）：新测试 myPicksWho 12 条，改前红、改后全绿（判「投不了哪几种」2 条、今日推荐 6 条：交给库的参数、两次取数的合并、够 10 条不取第二次、境内不跨省、身份空的不变、缓存按身份记）；变异探针 10 个全被抓</td>
+<td><a href="../programming/swebok/software-requirements/4-requirements-specification.html">SWEBOK, Requirements Specification: Test Driven Development (TDD)</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>406.2 人在境外的用户被拦（或投出）之后看「接着投这几个」时，同省同职业能投的不到 5 条，后面由外省同职业能投的补上，同一岗不出两遍；境内的用户不出外省的岗<br>怎么验：先写测试（先红后绿）；变异探针<br>结果（12-08）：同一份新测试里「接着投这几个」4 条（交给库的参数、外省补位且同岗不出两遍最多 5 条、本省够 5 条不取外省、境内不出外省）先红后绿；旧测试 myjobsAfterWho 改成断言交给库的那组「投不了的种类」，全绿；探针见 406.1</td>
+<td><a href="../programming/swebok/software-requirements/4-requirements-specification.html">SWEBOK, Requirements Specification: Test Driven Development (TDD)</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>406.3 12-08 当天收到推荐的三位境外真人（1306、1510、1727）用新代码各重算一份今日推荐：每一条都不是只收境内的岗；1306 不再是 0 条能投；取数耗时不超过 2 秒<br>怎么验：线下脚本连线上库只读重放（不记推荐记录、不发信）<br>结果（12-08）：只读重放，1306 得 2 条（改前 7 条里能投的 0 条）、1510 得 10 条、1727 得 6 条，没有一条是只收境内的岗；耗时 0.66 到 1.87 秒（最长的是第一次调用）。1306 被拦的那个岗重放「接着投这几个」得 2 条外省同职业的岗（改前 0 条）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>406.4 人在境外的测试号在「我的求职」今日推荐里点每一条的「投递」，都不出拦截屏；投一个只收境内、本省同职业没有能投的岗的职位时，拦截屏下面有外省同职业能投的推荐岗<br>怎么验：本地服务连线上库，境外的测试号真点，电脑与 375、中英文，每步截图<br>结果（12-08）：测试号 1771（境外）本地真点，电脑与 375、中英文四遍，每遍 31 项检查全过：今日推荐 10 条都能投、含外省的岗，逐条点「投递」都进选择投递方式那一屏、不出拦截屏、网址不变；投只收境内的那个岗，拦截屏写出只收谁，下面 5 个推荐岗（本省 1 个、外省 4 个），点第一个能开它的投递框；全程没有发出改写请求。截图与四份报告在仓库 .claude/verify/b406/。没在线上点过</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>406.5 相关测试没有新增的红，类型检查 0 错<br>怎么验：跑推荐、身份拦截、每日推荐信、铃铛几组测试与类型检查<br>结果（12-08）：与改动文件相关的测试 86 个文件 814 条全过；类型检查 0 错；写法检查改动文件无报</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>上线后要数</td>
+<td>上线次日数 pick_log：当天推给境外真人的岗里只收境内的是 0 条；满 7 天数境外真人的 who-stop 次数（12-08 上线当天 7 次、2 人）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>待数</td>
+</tr>
+</tbody>
+</table>
+<h3 id="405-从邮件确认框里开的修改侧栏被确认框盖住里面的钮都点不到">405 从邮件确认框里开的「修改」侧栏被确认框盖住，里面的钮都点不到</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>对照屏点「发送投递」出的邮件确认框里，点正文的「修改」，右边出来的侧栏被确认框那一层盖住：侧栏里的「保存」「取消」「恢复原样」都点不到，点下去落在确认框的遮罩上。电脑与手机都一样，改不了邮件正文（不改也能照常发送）。原因：侧栏那一层固定比弹框低（侧栏 45，弹框 50 起，每叠一层高 2），从弹框里开的侧栏没有跟着抬高。这一批没有动样式，是原来就有的；真人有没有撞到没查。12-08 下午补查：站上「点了没反应」的记录里，写着「修改」的钮在职位页或首页被真人点了没反应的共 18 次、5 人（11-29 一人 9 次，12-01 一人 1 次，12-03 两人各 2 次，12-08 一人 4 次、在 01:32 到 01:44，都在 02:12 上线之前）；这条记录只认钮上的字，认不出是哪个框里的「修改」，但与这处的表现对得上（侧栏已经开在确认框底下，再点「修改」页面没有任何变化）。上线之后到 12-08 中午没有新的这种记录</td>
+<td>12-08 做 #394 逐类真点时子任务撞到（自动点击被遮罩挡住）；主会话同日在线上用测试号 1768 复核：「保存」钮中心位置上最上面的元素是确认框的遮罩（层 54），没点保存、没发信</td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>侧栏打开时看一眼底下开着几个弹框：一个都没有的，层级照旧（低过之后从它里面开的弹框）；有的，侧栏的层级排到最上面那个弹框之上；之后从侧栏里再开的确认框又排在侧栏之上。只改通用侧栏与通用弹框两个桶各一处，业务桶不动，全站从弹框里开的侧栏都跟着好</td>
+<td><a href="../ui-ux/fluent-2/components-react/6-13-drawer.html">Fluent 2, Drawer: Overlay</a>：覆盖式抽屉「covers all or part of the main page content」，侧栏要盖在它出来的那一屏之上；Frank 12-08「并进这批一起上线」</td>
+<td>已上线（12-08 02:05 提交，02:12 线上换到 b4c5a6972）</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>2</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>405.1 底下没有弹框的侧栏层级不变；底下开着一个、两个弹框时侧栏都高过最上面那个；从侧栏里再开的确认框高过侧栏；底下没有弹框的侧栏里开的弹框照旧在侧栏之上<br>怎么验：先写测试，先红后绿；变异探针<br>结果（12-08）：新测试 drawerOverModal 5 条，改前 2 红、改后全绿；变异探针 2 个（层级恒给 50、恒不抬高）都被抓</td>
+<td><a href="../programming/swebok/software-requirements/4-requirements-specification.html">SWEBOK, Requirements Specification: Test Driven Development (TDD)</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>405.2 对照屏点「发送投递」，在邮件确认框里点正文「修改」，侧栏里改一个字，真点「恢复原样」「保存」「取消」三颗钮都点得到；取消后侧栏关掉、确认框还在<br>怎么验：用已有改写草稿的测试号在本地真点（保存接口在浏览器里拦住，不改库、不发信），电脑与 375、中英文四遍，每步截图<br>结果（12-08）：测试号 1768，四遍每遍 6 步全过；改名后（见 394.5）又走了电脑中文、375 英文两遍，照样全过。报告与截图在主仓 <code>.claude/verify/b16/394/</code></td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>405.3 全量测试没有新增的红<br>怎么验：跑全量<br>结果（12-08）：2,697 条里红 8 条，就是 #358 记着的那 8 条旧红；类型检查 0 错，这批改过的 83 个文件写法检查 0 条</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>上线后要数</td>
+<td>上线当天在线上用测试号复核一次：电脑与 375 各一遍，「保存」钮中心位置上最上面的元素在侧栏里（不点保存、不发信）<br>结果（12-08 下午，Frank「先做 A」）：没有在线上登录测试号，换成两样。① 线上真人的记录：上线后 03:01 与 03:06，一位真人在基础简历那条路的邮件确认框里点了两次「修改」，两次后面都跟着侧栏里的「保存」（03:02、03:07），随后投出，没有记「点了没反应」。② 本地（代码与线上同一版）用测试号 1768 走基础简历那条路真点：电脑与 375、中英文四遍，每遍 19 项全过（点「修改」后最上面一层是侧栏，「保存」「取消」「恢复默认」三颗钮中心位置都点得到，底下的「修改」这时点不到；改字后点「保存」，侧栏关、确认框里是改过的正文，保存请求 131 到 141 毫秒；再点「修改」「取消」；最后「恢复默认」把测试号的正文还原；全程没有记「点了没反应」，没有发信、没有调模型）。头一遍手机英文里「保存」等了 3 秒多，是本地服务头一次编译那条接口，重跑即过。报告与截图在主仓 <code>.claude/verify/a405/</code>。没验的：线上没有用测试号登录点</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>已数</td>
+</tr>
+</tbody>
+</table>
+<h3 id="395-只收境内的岗境外的人没被问身份答完题用掉免费改写才知道投不了">395 只收境内的岗，境外的人没被问身份，答完题、用掉免费改写才知道投不了</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>身份题在帖子有「是否学生」筛选题时不问，境外的人照样走完答题、用掉唯一一次免费改写，投只收已在加拿大有身份（含持工签临时居民）的岗：12-07 真人 1766 投一个 temporary_ok 的岗，答题框只出了学生、排班两题，档案身份为空，按身份拦的那一道（发送钮变灰）因此不起作用。代码里两条规矩撞在一起：11-20「雇主问了是否学生就不再问身份」（为少答题），11-24「工签应该在加拿大是重中之重」（按身份拦）。另：拦截只读档案身份（profile.currentStatus，就业把脉向导填的），答题框答的身份存在 answers.basic.fitWho，两边不通，问了也拦不住</td>
+<td>Frank 12-07「现在不是上来先问身份吗？」「这个不是必问的吗？一上来」；主会话只读查库（1766 档案身份空、步骤记录只有 q1、q2）与读代码（apply/screen 的 showOf、STUDENT_Q_KEY 注释；lib/apply/quality 的 whoFlagsOf 只读档案身份；components/quiz 写 currentStatus）；这位用户有没有工签没核实。12-07 只读数：在架 26,471 个岗里只收已在加拿大有身份的 21,125 个，其中 1,296 个带「是否学生」题</td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>① 投递框答题：档案与答题框都没有身份时，第一题固定问身份，不再因为帖子有「是否学生」题就跳过；帖子的「是否学生」题照雇主原题问、按本人的答案写，不由身份推（在读的公民、永久居民没有学签，推出来会答错）；「人在哪」用投递框原有的「所在地」一格，不另加题（Frank 12-07 定 B）。② 按身份拦的那一处判定（lib/apply/quality 的 whoFlagsOf）同时认档案身份和答题框答的身份：选「在境外」的，不收境外人的岗（temporary_ok、citizens_pr）拦；只收公民与永久居民的岗，答的不是公民、永久居民的拦。只拦帖子里写明的（Frank 12-07 夜「除非清晰只招境内的才拦」）：帖里有「Who can apply for this job?」那块、原话是「Do not apply if you are not authorized to work in Canada. The employer will not respond to your application.」的才拦；帖里没有这块的不拦（12-07 在架 481 个），写明也收境外人的不拦（4,865 个）；12-07 在架的岗里写明只收境内的 21,167 个，只收公民与永久居民的 0 个。③ 答完身份当场判：投不了的就在答题框里说明一行、给推荐（沿用 11-19 定的开框提示加推荐），不往下答题、不进改写、不扣免费额度。那一行说明写这个职位只收谁，不写「不收你这类身份」（Frank 12-08「别说不收，说只收」）：帖里写明收持工签的临时居民的岗写「本职位只收公民、永久居民与持有效工签者」，只收公民与永久居民的岗写「本职位只收公民与永久居民」，检查胶囊用通称「本职位只收指定身份的申请人」；英文、韩文同义。④ 出了拦下的那一屏记一笔 who-stop（开框就拦与答完当场拦都算，一次开框一次，登录用户按人记），上线后数这道拦下多少人（Frank 12-07「不会影响用户付费是吧」）</td>
+<td><a href="../economics-business/job-bank/job-search/1-1-search.html">Job Bank, 1.1 Search: Glossary「Who can apply for this job?」一行</a>（帖子写明谁能投：公民、永久居民或临时居民）；Frank 11-18「不要因为错误而拦用户，导致填完一堆信息发不了请求」（能预知的拦截在用户动手之前说）；Frank 11-24「工签应该在加拿大是重中之重吧」；Frank 12-07「这个不是必问的吗？一上来」「按 B 改」</td>
+<td>已上线（12-08 02:05 提交，02:12 线上换到 b4c5a6972）</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>5</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>395.1 在境外、档案没填身份的用户，投一个只收已在加拿大有身份、又带「是否学生」题的岗：答题框第一题问身份；选「在境外」后当场看到投不了的一行说明和推荐，没有后面的题、没有进改写，免费改写额度还是 1 次<br>怎么验：新测试号从投递框走真流程（改写接口挂起，不花模型钱），375 与电脑、中英文截图；查库这个号 ai_trials 没有新行<br>结果（12-08）：新测试号 1771（投递框里传简历），电脑与 375、中英文四遍，每遍 9 项检查全过：第 1 题是身份，选「人在国外」后当场出一行说明加三个推荐岗（查线上库三个都是写明也收境外的），没有后面的题，没有发出改写请求，ai_trials 没有这个号的行。说明那一行 12-08 改成「只收谁」后重走了 375 中文与电脑英文两遍</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>395.2 在读的加拿大公民、档案没填身份，投同一个岗：第一题答身份（公民），「是否学生」那题照样出现，答 Yes 后邮件确认框里那题的答案是 Yes；没有被拦；这个岗没有问身份，所以信里不写身份那一行（11-27 总表 #68 定的：岗位问了身份才写；原写「身份一行是公民」与它相撞，12-08 改成核库里存的身份是公民）<br>怎么验：同上；发送接口在浏览器里接住，看正文<br>结果（12-08）：新测试号 1773，四遍每遍 12 项全过：第 1 题答公民，没被拦，学生题照雇主原题出现且没有预选，答 Yes 后确认框的信里写「Are you currently a student? - Yes」；库里身份存成 citizen；发送请求在浏览器里截下，没有真发</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>395.3 档案或答题框里已经有身份的用户再开投递框：不再问身份；两处身份不一致时按答题框的（后答的）判<br>怎么验：先写测试，先红后绿<br>结果（12-08）：新测试 applyWhoFirst 改前 15 红 3 绿、改后全绿（后补两条共 20 条）</td>
+<td><a href="../programming/swebok/software-requirements/4-requirements-specification.html">SWEBOK, Requirements Specification: Test Driven Development (TDD)</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>395.4 判定对「档案身份 × 答题框身份 × 帖子谁能投」的每种组合给出的拦不拦都对：境外投 temporary_ok 与 citizens_pr 拦，非公民、非永久居民投 citizens_pr 拦，anyone 的岗谁都不拦，两处身份都空的不拦<br>怎么验：穷举输入断言性质加手写金标，变异探针全被抓<br>结果（12-08）：穷举加手写金标；变异探针 9 个全被抓</td>
+<td><a href="../programming/swebok/software-requirements/4-requirements-specification.html">SWEBOK, Requirements Specification: Test Driven Development (TDD)</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>上线后要数</td>
+<td>上线后 7 天里，境外的真人投只收已在加拿大有身份的岗，没有一个人用掉免费改写；怎么数：上线满 7 天线上库只读数（剔除测试号与 user 2、11、320）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>待数</td>
+</tr>
+</tbody>
+</table>
+<h3 id="394-埋点总是缺用户停在哪一步分不清">394 埋点总是缺，用户停在哪一步分不清</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>埋点总是缺，用户停在哪一步分不清：点「发送投递」（只查不发那一遍）、关掉邮件确认框、在对照屏改信都不记，只有在确认框点「确定」才记点发送。12-07 真人 1766 免费改写后 95 分，对照屏开了 5 次、最长一次 10 分钟，一直没发，「看了没点」与「点了又取消」分不出。根因：11 月以来补埋点的提交有 8 笔，都是出事后在那一处补；没有规矩要求每颗钮、每次关框都记，也没有闸；11-28 把「下一步、预览、发送」并成「发送投递、确认框、确定」时，点发送的事件留在「确定」上，新出来的钮与取消没人补<br>12-07 付费路径查全（职位页、注册框、投递框、对照屏、升级框），没有埋点的 14 类：① 对照屏点「发送投递」（只查不发那一遍）；② 对照屏邮件确认框「取消」或关掉；③ 对照屏求职信「修改」的打开、保存、取消；④ 对照屏简历「修改」的打开、保存、取消；⑤ 对照屏邮件正文「修改」的打开、保存、恢复原样、关；⑥ 点分数卡胶囊、简历与帖子里的高亮句；⑦ 求职信「待核对」句逐句保留或删除（发送时那一框有）；⑧ 分数卡上的切换钮；⑨ 答题汇总屏点某题「修改」与「保存」；⑩ 基础简历路发送确认框「取消」或关掉；⑪ 基础简历路求职信的生成、上传、添加；⑫ 基础简历路求职信改写框的再改一次、用这一版、关；⑬ 投递完「下一个职位」点跳过；⑭ 没付款原因那一问点跳过。已有的：未登录点投递，注册框打开、完成、关，注册，投递框打开，选投递方式，答题每屏到达与中途关，补充信息打开、保存、逐项，开始改写，进对照屏，匹配分出结果，改投基础简历，缺技能提醒与待核对框各选项，确认框「确定」，发出，下一个职位显示与点一条，升级框打开、关、点付款、结账，推送订阅；付费步骤库里按人另记（pay_steps）。上传简历、上传求职信前端不记，库里有时刻与来源，不算缺。没追到底的三处：改写失败屏的重试、升级框里「直接投基础简历」、基础简历路「用修好的 / 用原件」。付费路径以外（我的、雇主、就业把脉）没查</td>
+<td>Frank 12-07「补上埋点」「补了这么多次 埋点，为什么还缺 埋点」「再检查一下还有哪些没有 埋点」「写进 #394」；主会话读代码（review 的 trySend、send 子桶的 sendReview）与 git log；清单是逐个读处理函数定的（只读脚本 <code>.claude/verify/track_audit.py</code> 对 onClose、onSave 这类通用名会误判成有，只当线索）</td>
+<td>已解决</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>① 点击：全站已有的那一处点击监听（顶栏里记「点了没反应」的那一处）对每一次点按钮、页签、菜单项、选项都记一笔 ui-click，记三样：页面类型（网址第一段）、所在弹框或侧栏的名字（不在框里的空着）、这颗钮的名字。钮与框的名字取界面词条的键（和「点了没反应」同一套认法）；文字是动态内容的钮（分数卡胶囊、简历与帖子里的高亮句）在元素上标一个固定名字（data-track）；认不出的记成「?」，不记原文。链接只在认得出词条键或标了名字时记（职位名、公司名这类链接不记，换页已有 page 事件）。② 关框：通用弹框、选择框、侧栏里用户自己关的三种方式（右上角关闭钮、Esc、点遮罩）在通用桶一处记一笔 ui-close，记页面类型、框的名字、怎么关的（x、esc、back）；关闭钮不再重复记成 ui-click。业务桶不用为这两件事加代码，新功能自带（只有文字是动态内容的钮要标名字）。③ 两种事件只走本站自己的接口，不发给 Umami（它按月限事件数）；匿名次数进 funnel_events，登录用户另按人进 user_steps；user_steps 的分组一格由 32 字放宽到 96 字（加宽语句 <code>docs/sql/funnel-prop-widen-20261208.sql</code>，上线前在线上库先执行；funnel_events 那一格线上本来就没有长度上限，不用动）。④ 分组里不放任何原文、邮箱、职位号、公司名。⑤ 原有的各个具名事件照旧，不删不改；「点了没反应」照旧。不做的：不加运维页，上线后要看谁停在哪一步由主会话只读查库</td>
+<td>看用户在哪一步往下走、在哪一步离开：<a href="../cloud/azure/management-and-governance/monitoring-tools.html">Microsoft Azure, 20.4 Monitoring tools: Application Insights</a>，同一官方页 Usage 一节「Funnels: Analyze conversion rates to identify where users progress or drop off in the funnel」「Users, sessions, and events: Determine when, where, and how users interact with your web app」（原文缓存 <code>references/official-docs/cache/md/learn-en-us-azure-azure-monitor-app-app-insights-overview.md</code>）；Frank 12-07「补上埋点」「补了这么多次 埋点，为什么还缺 埋点」「按默认定」（B：做进通用的一处，每颗钮、每次关框自动记）；Frank 12-08「开始做」</td>
+<td>已上线（12-08 02:05 提交，02:12 线上换到 b4c5a6972）</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>5</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>394.1 分组的拼法与白名单判得对：认得出词条键的钮记键，标了名字的记标的名字，都没有的记「?」；原文、带 @ 的字、数字不会进分组；超过 96 字或不合形的整条不收；ui-click、ui-close 之外的事件判法和改前一样<br>怎么验：先写测试，先红后绿；穷举输入断言性质加手写金标，变异探针全被抓<br>结果（12-08）：新测试 uiTrack 32 条，改前 27 红、改后全绿；变异探针 25 个全被抓；有两万条随机输入的性质测试与手写金标</td>
+<td><a href="../programming/swebok/software-requirements/4-requirements-specification.html">SWEBOK, Requirements Specification: Test Driven Development (TDD)</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>394.2 问题里列的 14 类缺口和「没追到底的三处」，逐类真点一遍，每类都记到一笔，并且分得清是哪个框的哪颗钮（对照屏邮件确认框的「取消」和求职信「修改」里的「取消」分组不同）<br>怎么验：用已有改写草稿的测试号从投递框走（不调模型），在浏览器里接住发往 /api/funnel/track 的请求；逐类成表（类别、点了什么、接到的分组），电脑与 375 各一遍，每步截图<br>结果（12-08）：测试号 1768 的已有草稿，电脑与 375 各一遍（英文界面；中文界面当时只靠测试，后来真点发现同一颗钮中英文记的名字不全一样，见 394.5），接到的分组逐类成表，没有一笔是「?」；邮件确认框的「取消」记 <code>jobs~mail-confirm~mj.cancel</code>，求职信修改里的「取消」记 <code>jobs~tr.editCover~mj.cancel</code>，分得开。没真点到的四处：⑫ 基础简历路的改写框（站上现在没有地方渲染它，到不了）；⑪ 里的「生成」（测试的岗不要求求职信，不出这颗钮）；「用修好的 / 用原件」（测试简历没有修好的版本）；改写失败屏（本地造不出失败）。这四处的钮都有词条键，按同一套规则能认，上线后看线上有没有记成「?」的（见「上线后要数」）。报告与截图在主仓 <code>.claude/verify/b16/394/</code></td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>394.3 弹框、选择框、侧栏各用关闭钮、Esc、点遮罩关一次，每次记到一笔 ui-close，写明怎么关的；点关闭钮没有另记一笔 ui-click<br>怎么验：先写测试（先红后绿）；本地逐个真点，接住请求核对<br>结果（12-08）：窗口弹框、普通弹框、选择框、确认框、右侧栏五种各三种关法都有测试；本地真点选择框、邮件确认框、基础简历确认框、右侧栏、升级框、没付款那一问，每关一次只记一笔 ui-close，点关闭钮没有另记 ui-click。375 上右侧栏铺满全屏，没有遮罩可点</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>394.4 这两种事件没有发给 Umami；原有的具名事件（点投递、答题每屏、确认框「确定」）照旧各发一笔；「点了没反应」照旧<br>怎么验：本地接住全部埋点请求核对；相关测试全过<br>结果（12-08）：六份真点报告里发往 Umami 的请求都是 0；fill-open、quiz-step、upgrade-open、apply-sent 等原有事件照常出现；全量测试 2,689 条里红 8 条，就是 #358 记着的那 8 条旧红</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>394.5 同一颗钮在中文、英文、韩文界面下记成同一个名字（起因：12-08 真点 #405 时看到对照屏「发送投递」英文界面记 <code>ib.send</code>、中文界面记 <code>tr.send</code>；按钮名是拿界面上的字反查词条得来的，英文里两条词条都是「Send」）。做法：非英文界面认出的词条，再经它的英文原句归到英文界面会认出的那一条。界限：某门语言里几条词条用同一句字、英文却不同字的，界面上只看得见字、分不开，记成其中先合并进来那条的英文名（线下试过把「任何一门语言同字」的词条全并成一组，「Apply」「Applied」「My applications」会并成一个名字，英文界面反而分不清，没采用）<br>怎么验：先写测试，先红后绿（实例加性质：每条在本语言里独此一条用这句字的词条，反查出的名字与英文界面相同）；变异探针；本地真点<br>结果（12-08）：新测试 textKeySame 3 条，改前 2 红、改后全绿；变异探针（不经英文归一）被抓；本地真点电脑中文、375 英文，「发送投递」都记 <code>jobs~apply~ib.send</code></td>
+<td><a href="../programming/swebok/software-requirements/4-requirements-specification.html">SWEBOK, Requirements Specification: Test Driven Development (TDD)</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>394.6 没登录的访客点顶栏「登录」出的登录 / 注册框，用 Esc 或关闭钮关掉，记到的那一笔写得出是哪个框（起因：b4c5a6972 12-08 02:12 上线后几分钟，在线上不登录实测，点击与关框都记上了、服务端都收下，但这个框没有标题栏、认不出框名，记成 <code>home~?~esc</code>；它是付费路径上第一个框）。做法：登录框标固定名 auth<br>怎么验：先写测试，先红后绿；本地不登录真点，电脑与 375 各一遍<br>结果（12-08）：gateAuth 新增 1 条，改前红、改后绿；本地电脑与 375 各一遍，Esc 关记 <code>home~auth~esc</code>，关闭钮关记 <code>home~auth~x</code>。别的没有标题的框有没有记成「?」的，按「上线后要数」那一行看线上的数再补</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>上线后要数</td>
+<td>上线当天线上库只读数一次：user_steps 里有当天真人的 ui-click、ui-close，分组里没有 @、没有职位号、没有公司名；上线满 7 天再看 12-07 那种「开了对照屏没发」的人，能不能分出「没点发送」与「点了又取消」</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>待数</td>
+</tr>
+</tbody>
+</table>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-12-09 20:23:32-05:00">12/09/2026 20:23:32</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>
