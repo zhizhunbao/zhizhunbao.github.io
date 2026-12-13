@@ -62,6 +62,34 @@ ms.date: 2026-12-06
 | 验收标准 | 428.2 重建后跑 12 分钟，三个容器的可写层各不超过 5 MB（改前同样时长 98、36、9 MB）<br>怎么验：`docker ps --size` 重建后马上记一次、12 分钟后再记一次<br>结果（12-10，本机）：重建时三个都是 28.7 kB，12 分钟后 ops_crawl 3.63 MB、co_findsite 3.63 MB、co_visit 3.66 MB（剩下的是 Chromium 首次启动写的着色器缓存与字体缓存，不随轮数涨）。另：ops_crawl 旧容器的可写层里有 572 个 Chromium 崩溃转储共 89 MB，11-06 到 11-22 积下的，重建时一起清掉了；11-22 之后没再崩 | [3.5.2 Storage: writable container layer](../cloud/docker/manuals/engine/storage/index.md) | 完成 |
 | 故事点 | 1（Frank 12-10「改 compose」；本机的事，不上线） |  |  |
 
+### 446 改写前的答题，一道题里问两件以上的事
+
+| 部分 | 内容 | 来源 | 状态 |
+|---|---|---|---|
+| 问题 | 题面是帖子原句前面加一句固定的话（Have you done this: …），帖子一行写了几个动作就原样成一题，只做过其中一件的人没法答：点「是」等于几件都认，点「否」做过的那件也丢了。12-12 当天真人答过的 29 题里 14 题是这样（Serve meal trays and feed patients；Load, unload and transport construction materials）。当天答「否」照样亮的那 2 处（#445）就出在这样的一题上 | Frank 12-12「为什么把两个问题才两个事情不相关的事情放到一个问题里问呢？」；[OPM, Developing Occupational Questionnaires 2.3: Double-Barreled items](../economics-business/developing-occupational-questionnaires/steps-in-developing-occupational-questionnaires/2-3-writing-items.md)；[12-09 页 #393 报告 12](2026-12-09.md) | 完成 |
+| 功能 | 帖子一行写了两个以上分开的动作的要求，改成勾选题：标题「Which of these have you done: 帖子原句?」（工具类是 have you used），一个动作一个复选框，选项照帖子原词、几项共有的结尾留在标题里（Take、Cancel、Change）；一项不勾可以往下走，等于都没做过，所以标题不带红星；勾了至少一项才出「工作经历」那一组，必选；汇总屏那一行写勾了哪几项，一项没勾写 None（中文「无」）。全勾等于现在答「是」；勾一部分那一条是「部分」，交给改写的只有勾了的那几项；一项没勾照 #445 定成「没有」。拆成哪几项由开框那一次判定顺带给（不多调模型），程序核对：2 到 7 项、每一项的词都出自帖子那一行、各项头一个词互不相同（头一个词相同的是一个动作对几样东西，不拆）；核不过的照旧是 / 否。已存下的判定没有各项，照旧是 / 否；换岗带过来的答案（#441）连勾的项一起带。简历里已写明的那一项预先勾上这一版不做 | Frank 12-12「可以,按图做」（效果图 12-12 晚，本地站真的答题框里拼的）；[Fluent 2, Checkbox](../ui-ux/fluent-2/components-react/6-9-checkbox.md)（提交步骤、组标签、选择要求、一致的结构、否定式表述各行）；Frank 12-12「点了是的并进原有的行」、#445 | 未完成 |
+| 验收标准 | 446.1 判定回包里一条要求带的各项，程序只留核对得过的：2 到 7 项、互不相同、没有一项就是整句、每一项的词都出自帖子那一行、各项头一个词互不相同；核不过的整份不要（那一题照旧是 / 否）；判「符合」的不带<br>怎么验：单元测试（性质：留下的每一项的每个词都在原句里；金标用线下那 18 个情形里的真实回包） | [SWEBOK, Test Levels: 2.1.1 Unit Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 验收标准 | 446.2 带各项的题在答题框里是复选框：标题是新问法、不带红星；一项不勾「下一题」可点；勾了一项出「工作经历」、没选不能往下；全部取消收起；汇总屏写勾了哪几项或 None；点汇总屏那一行回去，勾选还在；不带各项的题与改前一样<br>怎么验：单元测试；本地真走，375 与电脑、英文与中文，每步截图，网址不变、没有横向溢出 | [SWEBOK, Test Levels: 2.1.3 System Testing](../programming/swebok/software-testing/2-test-levels.md)；[Fluent 2, Checkbox](../ui-ux/fluent-2/components-react/6-9-checkbox.md) | 未完成 |
+| 验收标准 | 446.3 并答案：全勾的那一条是「符合」、交给改写的是整句（同现在答「是」）；勾一部分的是「部分」、交给改写的只有勾了的那几项；一项没勾的是「没有」、证据清空；勾的项里有帖子那一行没有的词的不收<br>怎么验：单元测试（三类要求、三档、勾法穷举）；变异探针 | [SWEBOK, Test Levels: 2.1.1 Unit Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 验收标准 | 446.4 已存下的判定（没有各项）与已存下的答案照读：题、并出的清单与改前逐项相同；换岗带过来的勾选答案（#441）照带<br>怎么验：单元测试；相关测试全跑 | [SWEBOK, Test Levels: 2.2.5 Regression Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 验收标准 | 446.5 新测试号从投递框传简历，开一个帖子里有几个动作写在一行的岗：新判的清单带各项；答题时一题勾一部分、一题全勾、一题不勾，真改写一次：没勾的动作不出现在改写稿新增的内容里，勾了的并进原有的行或技能栏（#439），不勾的那一条不亮<br>怎么验：本地真走，改写一次约 0.1 美元；没勾的动作用程序在新增内容里查词 | [SWEBOK, Test Levels: 2.1.3 System Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 验收标准 | 446.6 变异探针：把核对、并答案、收答案各处改坏，测试都要红<br>怎么验：逐个改坏、跑、还原 | [SWEBOK, Test Levels: 2.1.1 Unit Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 故事点 | 8（判定带各项与核对 2、答题框勾选题与汇总屏 3、并答案与交改写 2、接口与带过来 1；Frank 12-12 点名做） |  |  |
+
+#### 446 线下拆分对比（12-12 晚，只读库，没改站上代码）
+
+脚本 `.claude/verify/m446/j446.mts`，与 #447 那一次同一批 18 个情形（当天 4 组真人的答案对应的岗与简历、8 个固定评测情形、测试号的农场工人简历配 4 个别行业的岗、测试号的开发简历配 2 个岗）。旧说明的判定用 #447 存下的那一份，新说明（多一条「拆成各项」）各判 3 次，共 54 次调用，花费 0.18 美元（空跑预估 0.15）。答案是跑之前照上一次的原句手工标的（该拆 15 句、两可 15 句、其余不该拆），通过线也是跑之前定的。带简历原话的输出只留在本机。
+
+| 看什么 | 通过线 | 结果 |
+|---|---|---|
+| 该拆的（一行几个分开的动作，被问到 28 条次、14 句） | 拆了的不少于 80% | 只按词核对：28 条全拆。加上「各项头一个词互不相同」之后 26 条（93%）；没拆的 2 句是 Assist in framing houses, erecting walls and building roofs 这一类，每项都以 Assist 开头，照旧是 / 否 |
+| 不该拆的（一个动作，被问到 113 条次） | 误拆不超过 10% | 只按词核对：16 条（14%），没过线，多是一个动作对几样东西（Deliver messages, reports, requisitions and specimens）。加上「各项头一个词互不相同」之后 3 条（2.7%），过线；这一条核对放在程序里，没有再调模型 |
+| 给出的各项里有帖子那一行没有的词 | 不超过 5% | 64 份里 2 份（3.1%），程序整份不要 |
+| 判定的档位与旧说明那一次比 | 与平时两遍之间的波动相当（约 6%） | 216 条里 13 条不同（6.0%） |
+| 三次判定之间拆不拆是否一致 | 只记数 | 162 条里 155 条一致 |
+
+剩下的 3 条误拆是把「为了什么」当成了第二个动作（Answer call signals to determine patients' needs 拆成 Answer call signals 与 Determine patients' needs），仍然答得了，没有再改说明。两可的 15 句里 8 句拆了（Clean and prepare surfaces、Supply and empty bed pans 这类）。
+
 ## 排队
 
 按对「有人真的掏钱」的影响排。用户从想投一个岗到付费，按消费者购买决策过程的五个阶段看；「在本站是哪一步」是本站自己的对应，「现在的情况」前四行是 11-28 查库记下的数，第 5 行是 12-03 的。
@@ -129,7 +157,6 @@ ms.date: 2026-12-06
 | 421 | 判要求把帖子里「Target audience: Elderly」当成一条职责，判了符合、进了分（居家护理岗 111751774）。12-09 本地测试号 1805 看到（#418 报告 11） | 主会话 12-09 跑 418.4 时看到 | 只记了问题 |
 | 442 | 帖子「专长领域」一栏的每个词各成一题：12-12 真人 1865 第 2 岗被问「Driveways」「Pipelines」「Roads and bridges」「Industrial, commercial and institutional」四题（帖子 Construction specialization 一栏），一屏一题点四次。12-09 起真人被问的 160 题里，一到三个词的职责题 16 题。12-08（#403）定了专长领域要列全，判定说明写的是一项一行 | Frank 12-12「那怎么处理啊这种问题？」「可以，开工」（这一件只编号排队）；主会话 12-12 线上库只读（`.claude/verify/repeat1212.mjs`） | 只记了问题，功能未写。主会话拟的做法（Frank 没定）：同一栏的专长并成一题多选；要改判定说明（记下哪几条同属一栏）、先线下脚本测，多选题是新形态要先出效果图 |
 | 444 | 答题点了「是」、改写也把它加进了稿，对照屏上却不亮、不算分：改写那一次模型自己判这一条时，有时判「符合」（亮、算分），有时判「部分」（进了技能栏的短语不算对上，不亮）。12-12 本地两趟输入一模一样的改写（测试号 1871、1872，同一份编的简历、同一个岗、同样 4 个「是」）：一趟 4 条都亮、匹配分 34 到 47；另一趟 4 条都没亮、匹配分 34 到 64（学历那一条这次判了符合）。当天真人 1863 也是 3 个「是」只亮 1 个 | 主会话 12-12 做 #441 本地真走时看到（两趟的改写记录都在库里，改写记录 406 与测试号 1872 那一条）；同日线上库只读（`.claude/verify/today1212b.mts`） | 只记了问题，功能未写；与 Frank 12-12 点名的「收紧沾边就算对上」是同一处判法，动之前先线下脚本量 |
-| 446 | 改写前的答题，一道题里问两件以上的事：题面是帖子原句前面加一句固定的话（Have you done this: …），帖子一行写了几个动作就原样成一题，只做过其中一件的人没法答 —— 点「是」等于两件都认，点「否」做过的那件也丢了。12-12 当天真人答过的 29 题里 14 题是这样（Serve meal trays and feed patients；Load, unload and transport construction materials）。当天答「否」照样亮的那 2 处（#445）就出在这样的一题上 | Frank 12-12「为什么把两个问题才两个事情不相关的事情放到一个问题里问呢？」；[OPM, Developing Occupational Questionnaires 2.3: Double-Barreled items](../economics-business/developing-occupational-questionnaires/steps-in-developing-occupational-questionnaires/2-3-writing-items.md)；[12-09 页 #393 报告 12](2026-12-09.md) | 只记了问题，功能未写。主会话拟的做法（Frank 没定）：一行几个动作的拆成勾选项，做过哪几样勾哪几样；勾选题是新形态，要先出效果图；拆不拆由程序按帖子那一行定还是由判定那一次模型定，先线下脚本量。12-12 晚效果图已出（本地站真的答题框里，用站上现成的选项行换成复选框拼的，没改站上代码；375 与电脑、英文与中文各一套，含汇总屏；测试号、编的简历，没存答案、没发、没调模型），等 Frank 看；规范出处补进了知识库 [Fluent 2 Checkbox](../ui-ux/fluent-2/components-react/6-9-checkbox.md)（3 行补到 10 行） |
 | 447 | 改写前的答题，职业对口的人被问沾边的职责，答了稿子不变：开框那一次模型拿不准就判「部分」，判「部分」的照问。12-12 当天 29 题里判「部分」的 11 题、8 个答「是」；全答「是」的两个人里，3 题那位的回答没有给稿子带来任何新内容（只有 1 个人的例子，样本不足）。点「是」不带细节（12-09 起 90 题里写补充的 0 个），改写手里只有帖子那句话 | Frank 12-12「那简历里里面有的东西还问吗？」「人答完问题问的问题不相关，然后你答完之后生成的简历也不相关，那这功能还写有什么用？」；[GOV.UK Design System, Question pages: Information you really need](../ui-ux/govuk-design-system/patterns/1-1-question-pages.md)；[GOV.UK Design System, Question pages: Information they’ve already provided](../ui-ux/govuk-design-system/patterns/1-1-question-pages.md)；[12-09 页 #393 报告 12](2026-12-09.md) | 只记了问题，功能未写。主会话拟的做法（Frank 没定）：职业对口、简历里有沾边一行的职责直接算有、不问；只问答了会改变简历的（证书、执照、语言、年限、点了名的工具、简历里完全没有的职责）。要改判定说明，先线下脚本重放（要调模型，先报预估）。与 #444「收紧沾边就算对上」是同一处判法的两头，要一起量。12-12 线下量过一次（[12-12 的页面](2026-12-12.md)）：当天判「部分」的题多数没问错，「沾边的直接算有」没有拿去测；改测「只问缺的那一部分」，41 条里 11 条变短，单独上线不值，并进 #446 一起做 |
 
 #### 4 购买决定：发送与付费
