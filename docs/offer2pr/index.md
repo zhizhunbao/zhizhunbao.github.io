@@ -174,7 +174,7 @@ ms.date: 2026-12-06
 | 验收标准 | 298.2 境外用户打开今日推荐，没有一条是他按身份投不了的，条数与改前相同或更多<br>怎么验：myPicksWho 测试照旧全过并加一例；重放 12-13 名单里的境外用户，逐条对 who_can_apply<br>结果（12-13）：境外 20 人新代码现算的推荐逐条对 who_can_apply，按身份投不了的 0 条；条数没有人变少（B 路，线上库只读） | [SWEBOK, Test Levels: 2.2.5 Regression Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
 | 验收标准 | 298.3 本省候选已够 10 条的用户，打开今日推荐，清单与改前完全相同<br>怎么验：重放 12-13 名单里现算已有 10 条的 47 人，改前改后逐条比<br>结果（12-13）：没有拿改前代码逐条比：本省已够 10 条的人候选池与改前同一份（外省补位为空，旧的单元测试原样过）；清单的先后会因为 #302 的新权重变，是 302 的结果。「完全相同」这一句在 302 一起上的情况下不成立，按候选池相同验 | [SWEBOK, Test Levels: 2.2.5 Regression Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
 | 验收标准 | 298.4 上线次日数一次：当天有推荐记录的真人里不到 10 条的占比、推过的占比，与 12-13 的 5/10 人、32/76 条比<br>怎么验：线上库只读数 pick_log | [Google, Recommendation Systems, 7. Evaluation Metrics](../ai/recommendation-systems/7-evaluation-metrics.md) | 未完成（上线后才能数） |
-| 故事点 | 3（与 #299 同一处取岗，并做） |  |  |
+| 故事点 | 3（与 #299 同一处取岗，并做）；随 0db87e9e9 上线（12-13 23:43 换版，首页、职位板、雇主页、定价、通道、「我的」都回 200） |  |  |
 
 ### 299 付费会员一封推荐信都收不到：目标拿 PR、档案缺项的人推荐直接回空
 
@@ -184,7 +184,7 @@ ms.date: 2026-12-06
 | 功能 | 目标拿 PR 而档案里语言或工作年限没填的：不再在取岗之前回空，照常取岗、打分；硬性判定里没填的那一项判「待核对」（不是「不符」），只有填了且不够的才剔。页面上请他补档案的提示照留；信里照常带推荐。「还没考」的语言档照旧按没有语言成绩判。外省补齐照 #298 | [Microsoft, HAX Toolkit, G10 Scope services when in doubt](../ui-ux/hax-toolkit/guidelines-for-human-ai-interaction/when-wrong/1-3-4-scope-services-when-in-doubt.md)（“Engage in disambiguation or gracefully degrade the AI system’s services when uncertain about a user’s goals.”：拿不准时退一步照常给、并请用户补清楚，而不是什么都不给；原句说的是用户的目标，这里拿不准的是档案事实，借用）；[Google, Recommendation Systems, 6.3 Re-Ranking: Filters](../ai/recommendation-systems/6-3-re-ranking.md) | 在做 |
 | 验收标准 | 299.1 目标拿 PR、档案缺语言或工作年限的用户打开今日推荐，能看到岗，每条的语言或年限那一行是「待核对」，页面上仍有补档案的提示<br>怎么验：先写测试，先红后绿（空档判待核对、填了不够判不符、「还没考」判不符三种）；线上库只读重放 586，应得到候选池里的 12 条<br>结果（12-13）：`myPicks` ⑯ 四条全过（主会话复跑）；线上库只读重放 586：候选 12 条，硬性判定后 12 条（改前 0），语言、年限两行都是「需自行核对」（B 路）。页面上「提示与表同出」没有拿 PR 目标的测试号，只由渲染测试管 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md)；[SWEBOK, Test Techniques: 3.1.1 Equivalence Partitioning](../programming/swebok/software-testing/3-test-techniques.md) | 完成 |
 | 验收标准 | 299.2 上线后下一封提醒信那一轮：586、1475 两位会员各收到一封带推荐的信<br>怎么验：线上库只读数两人的 last_alert_at 与 pick_log 里 via = mail 的行 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成（上线后才能数） |
-| 故事点 | 1（与 #298 并做） |  |  |
+| 故事点 | 1（与 #298 并做）；随 0db87e9e9 上线（12-13 23:43 换版，首页、职位板、雇主页、定价、通道、「我的」都回 200） |  |  |
 
 ### 302 薪资给得高的岗排不到前面：推荐指数里薪资只占 10 分
 
@@ -194,7 +194,7 @@ ms.date: 2026-12-06
 | 功能 | 推荐指数里调高薪资的分量（量的仍是比同职业中位高多少，不按绝对薪资）；匹配的分量不动，从地点与新鲜度里挪。权重用 B：找工作 匹配 50、薪资 20、地点 15、新鲜度 15；拿 PR 匹配 40、雇主 20、薪资 20、地点 5、新鲜度 15。页面与信同一个分数，一起变。拿 PR 那一套没有真人样本：重放的 5 位都是找工作目标 | [Google, Recommendation Systems, 6.2 Scoring: Choice of scoring function](../ai/recommendation-systems/6-2-scoring.md)；[Google, Recommendation Systems, 6.3 Re-Ranking: Score transformation](../ai/recommendation-systems/6-3-re-ranking.md)；Frank 12-13「可以，按 B」 | 在做 |
 | 验收标准 | 302.1 调薪资分量之前，Frank 已看过几位真人改前改后的今日推荐清单并点头<br>怎么验：线上库只读重放，每日推荐档的真人里挑几位，权重改前改后的清单并排（`b6q/replay302.md`）<br>结果：12-13 Frank 看过 5 位真人的重放，定 B。5 位都是找工作目标，拿 PR 那一套没有真人样本 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
 | 验收标准 | 302.2 两个岗别的都一样时，比同职业中位高得多的排在前面；匹配差很多的岗不会只因为薪资高就排到前面<br>怎么验：先写测试，先红后绿<br>结果（12-13）：`myPicks` ⑰ 全过（主会话复跑）：两种目标下比中位高 20% 的比持平的多 10 分；对口、低于中位 20% 的仍高于不对口、高于中位 20% 的 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 完成 |
-| 故事点 | 2 |  |  |
+| 故事点 | 2；随 0db87e9e9 上线（12-13 23:43 换版，首页、职位板、雇主页、定价、通道、「我的」都回 200） |  |  |
 
 ### 312 推荐信里公司名和地点挤在一行
 
@@ -203,7 +203,7 @@ ms.date: 2026-12-06
 | 问题 | 推荐信、周报、会员匹配信里，公司名和地点挤在一行（「Atlantic Private Protection Service, South Brookfield, NS」），要分两行<br>提出：Frank 12-03 看推荐信截图「这个地址和公司名要换行吧」<br>12-13 B 路读代码：三种信现在共用一个职位块（`lib/alerts/body`），公司与地点用逗号拼进同一行 | Frank 12-03；读代码 `lib/alerts/body/constants.ts` 的 JOB_BLOCK、`functions.ts` 的 jobBlockOf | 处理中 |
 | 功能 | 信的 HTML 版每个职位块：职位名一行（后跟推荐指数胶囊，不变）、公司名一行、地点一行（仍只写「市, 省码」，11-11 定的不动）、薪资一行（后跟比中位胶囊，不变）；公司或地点没有的那一行不出。纯文本版仍是一个职位一行。只用信里现有的行与颜色，不加新样式 | [Fluent 2, Card: Vertical](../ui-ux/fluent-2/components-react/6-7-card.md)（“Vertical cards are made up of slots for a header, a body, and a footer.”）；[Google Search Central, Job posting structured data](../cloud/google-search-central/job-posting.md)（hiringOrganization 与 jobLocation 是两格）；[Outlook, Word 2007 HTML and CSS Rendering Capabilities: COREEXTENDED](../ui-ux/outlook/word-2007-html-and-css-rendering-capabilities.md)（DIV 支持 margin，分行用 DIV） | 在做 |
 | 验收标准 | 312.1 用户在桌面与手机（375）上打开推荐信，每个职位的公司名与地点各占一行，中英文都是；没写公司的岗只出地点那一行<br>怎么验：alertMailHtml 测试加例（先红后绿）；走查预览各截一张<br>结果（12-13）：`alertMailHtml` 加 1 条全过（主会话复跑）；用改后的模板渲染 3 个编的职位（不连库、不发信），375 与电脑各一张：公司一行、地点一行，没写公司的只有地点、没有空行（主会话看过 375 那一张）。推荐信模板不分语言，只有英文一种 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
-| 故事点 | 1 |  |  |
+| 故事点 | 1；随 0db87e9e9 上线（12-13 23:43 换版，首页、职位板、雇主页、定价、通道、「我的」都回 200） |  |  |
 
 ### 313 薪资上下限取整后相同却写成区间：「$38–$38/hr」
 
@@ -213,7 +213,7 @@ ms.date: 2026-12-06
 | 功能 | 数据层先把上下限各自取整，取整后相同只写一个数（「$38/hr」），不同才写区间；年薪按千元折的同理。只改显示文字，年薪折算与排序用的数不动。数据层改动单独一笔：落进工作区就随下一个整点的汇装灌进线上库，所以最后一步才落、落之前先交穷举结果并问主会话 | [Google Search Central, Job posting structured data: baseSalary（To specify a salary range, define a minValue and a maxValue, rather than a single value）](../cloud/google-search-central/job-posting.md)；[Job Bank, Wage Reports](../economics-business/job-bank/labour-market-information/3-1-wage-reports.md)（工资按时薪为主、部分职业按年薪） | 在做 |
 | 验收标准 | 313.1 用户在推荐信、职位页上看到的薪资，取整后上下限相同的只出一个数，不再出现「$18–$18/hr」<br>怎么验：线下脚本穷举上下限（取整边界两侧、.5、相等、相差 1）与三种单位，断言「写成区间 ⇔ 取整后不同」，改前红、改后绿；ETL 验收跑 pyrefly 0 错<br>结果（12-13）：线下穷举 97,521 组（上下限取整边界两侧、三种单位）违例 0，新结果里没有上下限相同的区间，其余与改前一字不差（B 路，输出主会话看过）；pyrefly 0 错、ruff check 过、形制闸过（B 路报）。12-13 夜已落进 etl 工作区，容器下一轮起照新的算 | [SWEBOK, Test Techniques: 3.1.2 Boundary Value Analysis](../programming/swebok/software-testing/3-test-techniques.md) | 完成 |
 | 验收标准 | 313.2 数据层改动落进工作区后 2 小时内，线上库在架岗里「上下限相同的区间」由 188 条降到 0<br>怎么验：线上库只读数 | [SWEBOK, Test Levels: 2.1.3 System Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成（落进去后才能数） |
-| 故事点 | 1 |  |  |
+| 故事点 | 1；随 0db87e9e9 上线（12-13 23:43 换版，首页、职位板、雇主页、定价、通道、「我的」都回 200） |  |  |
 
 ### 281 我的通道满足的和不满足的混在一起
 
@@ -222,7 +222,7 @@ ms.date: 2026-12-06
 | 问题 | 我的通道把一省的通道全列出来，满足条件的和不满足的混在一起，没有先后<br>提出：Frank 12-02「今日推荐那部分，还是 我的通道 这些都是推荐的」<br>12-13 B 路读代码：通道按官方分类分组，组里照官方的先后列（`components/me/profile` 的 msGroupsOf 只按组连续拼，不排序） | Frank 12-02；读代码 `components/me/profile/functions.ts`、`components/pnp/functions.ts` 的 myStreamRowOf | 处理中 |
 | 功能 | 我的通道：每组里按结论排 —— 满足、以后满足、待核对或部分、不满足；同一档里近 90 天有抽选的在前，其余照官方原来的先后。组的先后不动，仍全部列出（11-16 定的「全显示」不动），不加元素、不改文案 | [Google, Recommendation Systems, 6.3 Re-Ranking: Score transformation](../ai/recommendation-systems/6-3-re-ranking.md)；90 天出自 Frank 10-11「90 天可以」（今日推荐的抽选窗口同一个数） | 在做 |
 | 验收标准 | 281.1 用户打开「我的通道」里既有满足也有不满足条件的省：满足条件的通道排在前面，总条数与改前相同<br>怎么验：myStreams 测试加例（先红后绿）；测试号看一个这样的省，截图<br>结果（12-13）：`myStreams` 两条全过（金标加 200 组任意排列：条数不变、组序不变、结论档不降；主会话复跑）；测试号 149、147 把 13 个省各点一遍，组内结论先后违例 0，截图四张。这两个测试号没有「满足」的通道，页面上量到的是「待补资料在不满足之前」，「满足在最前」只由单元测试管 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
-| 故事点 | 2 |  |  |
+| 故事点 | 2；随 0db87e9e9 上线（12-13 23:43 换版，首页、职位板、雇主页、定价、通道、「我的」都回 200） |  |  |
 
 
 ### 461 雇主门店表上线的前两步：建表，灌库认得门店表（389 拆出来先上的一段）
