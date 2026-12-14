@@ -6,7 +6,10 @@ ms.date: 2026-12-13
 
 # 13.9 Saskatchewan
 
-Each number is the job vacancies in the quarter, followed by Statistics Canada's data quality letter (A data quality: excellent; B data quality: very good; C data quality: good; D data quality: acceptable; E use with caution). Where no number is published the cell shows the table's symbol (F too unreliable to be published; .. not available for a specific reference period; x suppressed to meet the confidentiality requirements of the Statistics Act). Occupations with no number in any of the four quarters are left out. Rows are ordered by the latest quarter, largest first.
+- **Number:** job vacancies in the quarter.<br>该季度的职位空缺数。
+- **Letter after a number**, data quality: `A` excellent, `B` very good, `C` good, `D` acceptable, `E` use with caution.<br>数据质量：A 优，B 很好，C 好，D 可接受，E 谨慎使用。
+- **Symbol instead of a number:** `F` too unreliable to be published; `..` not available for the quarter; `x` suppressed to meet the confidentiality requirements of the Statistics Act.<br>F 太不可靠，不公布；.. 该季度没有数据；x 按统计法保密，不公布。
+- **Rows:** occupations with a number in at least one of the four quarters, largest in the latest quarter first.<br>至少一个季度有数的职业，按最新季度从多到少排。
 
 | # | Occupation (NOC) | 2025 Q3 | 2025 Q4 | 2026 Q1 | 2026 Q2 |
 |---|---|---|---|---|---|
