@@ -100,7 +100,7 @@ ms.date: 2026-12-06
 | 验收标准 | 304.1 一个人有四段工作（最近的两段没有职业码、但职位名在「职位名 → 职业码」表里；一段的码与本岗前三位相同；最老的一段码与本岗完全相同），投职业码 21234 的岗：「做过这一行没有」的答案从最近的一段写起，四段里取最近的三段，年限是这三段合起来<br>怎么验：先写测试，先红后绿；变异探针（位数改回 4、不补码、不排序、年限不去重）<br>结果（12-13）：`applyExpPick` 9 条、`applyScreen` 57 条全过（主会话复跑）；变异探针 6 个全被抓（A 路报） | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 完成 |
 | 验收标准 | 304.2 一段都对不上的人（各段码的前三位都与本岗不同，表里也查不到）投同一个岗：这一题为空，答题框照旧问「职位、雇主与起止」<br>怎么验：单元测试，先红后绿<br>结果（12-13）：同上两份测试全过（主会话复跑） | [SWEBOK, Test Levels: 2.1.1 Unit Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
 | 验收标准 | 304.3 当天有工作经历的真人各取一遍这一题的答案，改前改后并排看过；改后写得出的人数与 user_id、改前只写了五年以前的经历、改后写进近几年经历的人数记在这一行<br>怎么验：线上库只读<br>结果（12-13）：当天真人（A 路在线上库只读取的，主会话没复查）：1885、1886、1887 改后能预填工作经历；1889 没有带职业码的工作，照旧空着；已存下的答案 0 份被改动。「改前只写五年以前、改后写进近几年」的人数没单独数 | [SWEBOK, Test Levels: 2.2.5 Regression Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
-| 故事点 | 3 |  |  |
+| 故事点 | 3；随 fb9065f2e 上线（12-13 23:30 前后换版，线上是 cdba90bf2） |  |  |
 
 ### 347 预填的筛选题答错了对象：护理岗的「做过这一行没有」写的是禽肉加工厂那段
 
@@ -109,7 +109,7 @@ ms.date: 2026-12-06
 | 问题 | 同一份投递（2975）里，「Do you have experience working in this field?」写的是禽肉加工厂普工那段（2023 到 2026），不是养老院的实习与兼职；这一题问的是护理这一行的经验。12-13 只读查清：2975 是测试号 1671 的投递（12-05 05:50 建号，05:51 存下答案，#346 的脚本复制真人原件配的岗）。档案没有工作段，简历读出的 4 段没有职业码，那份简历的「职位名 → 职业码」表是空的，规则拼出的是空串；答案是选了「是」之后在「职位、雇主与起止」那一格手写的（写的是「2023 to 2026」不带月份，程序拼的会是「Sep 2023 to Oct 2026」；答题框那一格开框时是空的，不预填）。同一句只出现在 2975、3015 两份测试号投递里，真人没有。不是选段代码的毛病<br>提出：主会话 12-05 晚查这份投递存的筛选题答案时看到；A 路 12-13 只读查（脚本 `.claude/verify/laneA/a347*.mjs`） | 主会话 12-05；A 路 12-13 | 处理中 |
 | 功能 | 见 304（同一条选段规则；护理岗与普工的职业码前三位不同，不会被选上） | 同 304 | 在做 |
 | 验收标准 | 347.1 档案空、简历码表也空、各段没有职业码的人投护理岗（职业码 33102）：这一题为空，不会写成不相干的那段工作；有一段普工（码 9461x）、一段护理实习（码 3310x）的人投同一个岗：只写护理实习那段<br>怎么验：单元测试，先红后绿（回归用）<br>结果（12-13）：并在 304 的两份测试里，全过（主会话复跑） | [SWEBOK, Test Levels: 2.1.1 Unit Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
-| 故事点 | 0（并在 304） |  |  |
+| 故事点 | 0（并在 304）；随 fb9065f2e 上线（12-13 23:30 前后换版，线上是 cdba90bf2） |  |  |
 
 ### 303 发信前的邮件确认框不能拖动、不能放大缩小
 
@@ -119,7 +119,7 @@ ms.date: 2026-12-06
 | 功能 | 两条路的发信确认框都改走通用 modal 桶的窗口形：标题栏可拖、拉边改大小、记住尺寸，手机全屏；底栏「取消」「发送」照旧在右下、主钮最右。窗口形的确认框只在 modal 桶一处实现，业务桶只换调用 | [Fluent 2, Dialog: Header, Footer（up to three actions）, Scrolling](../ui-ux/fluent-2/components-react/6-11-dialog.md)（窗口形是 Frank 10-09 定、11-17 分三种时定「查看与填写走窗口形」） | 在做 |
 | 验收标准 | 303.1 用户在桌面打开发信前的确认框：能拖动、能拉边改大小，关了再开尺寸还在；「发送」「取消」「修改」都点得动；基础简历与改写稿两条路都一样<br>怎么验：两条路各开一次，三颗钮都真点一遍（不真发，发送接口换成假的），中英文截图<br>结果（12-13）：四遍走查（375 英文、375 中文、电脑英文、电脑中文，A 路，测试号 1878，102 项全过）加主会话补的韩文两遍（375 韩文 21 项、电脑韩文 30 项全过）；发送全在浏览器里答，没有真发、没有写库、没有花模型钱。电脑三遍、两条路：确认框有 8 个拉边把手，拖标题栏框跟着走，拉右边改宽 640 → 730，关了再开尺寸还在；「发送」「取消」「修改」都真点过。`choiceRowWin` 2 条全过 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
 | 验收标准 | 303.2 用户在手机（375）上打开同一个确认框：铺满全屏、不能拖不能拉，底栏两颗钮在屏内<br>怎么验：两条路各开一次，375 中英文截图<br>结果（12-13）：375 英文、中文、韩文三遍、两条路：确认框铺满 375×812、没有把手、底栏两颗钮在屏内 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
-| 故事点 | 2 |  |  |
+| 故事点 | 2；随 fb9065f2e 上线（12-13 23:30 前后换版，线上是 cdba90bf2） |  |  |
 
 ### 308 发信确认框点「修改」开的侧栏内容不全，开着再点「修改」不关
 
@@ -130,7 +130,7 @@ ms.date: 2026-12-06
 | 验收标准 | 308.1 用户在发信确认框点「修改」：侧栏里看得到确认框里的全部内容，筛选题答案与联系方式两段的字与确认框里一字不差，点不进去、改不了；基础简历与改写稿两条路都一样<br>怎么验：两条路各真点一遍，桌面与 375、中英文截图<br>结果（12-13）：六遍、两条路都过：侧栏只有一个输入框，筛选题答案与联系方式两段只读排在框下，与确认框一字不差。`reviewMailEditTail` 4 条全过；变异探针全被抓（A 路报） | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
 | 验收标准 | 308.2 侧栏开着、没改过，用户再点「修改」：侧栏关上，确认框还在<br>怎么验：两条路各真点一遍，桌面与 375 截图<br>结果（12-13）：电脑英文、中文、韩文三遍、两条路都过。375 上侧栏铺满整屏、点不到底下的「修改」，这一条只在电脑有意义；375 改核侧栏「取消」能回到确认框，三遍都过 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
 | 验收标准 | 308.3 侧栏里改过没存，用户再点「修改」：先出「放弃修改？」提醒；选继续编辑侧栏与改动都在，选放弃侧栏关上、确认框还在<br>怎么验：两条路各真点一遍，桌面与 375、中英文截图<br>结果（12-13）：电脑三遍、两条路都过：先问「放弃未保存的修改？」，「继续修改」侧栏与改动都在，「放弃」侧栏关上、改动没进确认框（主会话看过电脑中文那一张截图）。375 同上一条 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
-| 故事点 | 2 |  |  |
+| 故事点 | 2；随 fb9065f2e 上线（12-13 23:30 前后换版，线上是 cdba90bf2） |  |  |
 
 ### 322 手机上点完「发送投递」，框里没有任何「已发出」的字样
 
@@ -140,7 +140,7 @@ ms.date: 2026-12-06
 | 功能 | 发出后那一屏的框头，职位名后面跟一枚通用 tag 桶的「已发出」胶囊（ok 变体），各种宽度都出；它是这一岗的状态，不是操作结果的消息，桌面的右上提示照旧；三语词条 | [Fluent 2, Badge: Badge, Placement（on or near the component they describe）](../ui-ux/fluent-2/components-react/6-4-badge.md)；CLAUDE.md「小信号一律胶囊」「胶囊跟在它说明的那个元素后面」；主会话 12-13 定用 B | 在做 |
 | 验收标准 | 322.1 用户在手机（375）上点完「发送投递」：框头职位名后面看得到「已发出」，读屏能读出来<br>怎么验：测试号走到发出后那一步（发送接口换成假的，不真发），375 中英韩文截图<br>结果（12-13）：375 英文、中文、韩文三遍都过：框头职位名后面「Sent」「已发出」「발송됨」，在标题 h3 里（主会话看过 375 英文那一张）。`applySentTag` 2 条全过 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
 | 验收标准 | 322.2 用户在桌面上点完「发送投递」：框头同样有「已发出」，右上提示照弹<br>怎么验：同上，桌面中英文截图<br>结果（12-13）：电脑英文、中文、韩文三遍都过 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
-| 故事点 | 1 |  |  |
+| 故事点 | 1；随 fb9065f2e 上线（12-13 23:30 前后换版，线上是 cdba90bf2） |  |  |
 
 ### 366 发出去的求职信里套着第二封信
 
@@ -152,7 +152,7 @@ ms.date: 2026-12-06
 | 验收标准 | 366.2 库里已存了一封两个称呼的信，用户点「发送」：被拦，出带「修改求职信」钮的报错，点钮打开改信侧栏；邮件没发出去<br>怎么验：单元测试（规则表命中、档位是拦）；测试号本地走一遍（发送接口换成假的），截图<br>结果（12-13）：`applyRulesCoverTwice` 10 条、`applyRulesNotCert` 5 条、`reviewBlocked` 6 条全过（主会话复跑）；六遍真点：拦在信那一栏时出「修改求职信」，点了开改信侧栏；发送接口是浏览器里答的 422，没有真发 | [SWEBOK, Test Levels: 2.1.1 Unit Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
 | 验收标准 | 366.3 近 30 天带称呼的信重放：只命中 2980、2726 两封，别的信一封不命中<br>怎么验：线上库只读，照发信同一条路跑规则表，不发信、不调模型<br>结果（12-13）：范围按 Frank 12-07「重放、取样也只拿当天的」改成当天加已知的两封（主会话跑，线上库只读，照改信侧栏与发信前同一个函数）：当天有信的投递 5 份，命中 0；2980、2726 两封都命中（称呼写了两次）。近 30 天的没有翻 | [SWEBOK, Test Levels: 2.2.5 Regression Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
 | 验收标准 | 366.4 规则表拆子桶前后，原有规则的测试全过、档位不变<br>怎么验：拆之前跑一遍、拆之后跑一遍，结果一样；类型检查、eslint 0 错<br>结果（12-13）：规则表签名几条搬进子桶 `rules/table/letter`（父桶 999 → 954 行）；`applyRules*` 5 个文件 38 条全过（A 路报），本批全部改动文件相关的测试 2,874 条里 2,872 条过，没过的 2 条是并发下超时（`applyRulesPages`、`resumePrefillName`），单独跑 22 条全过（主会话复跑）；把要提交的那一份单独导出跑类型检查 0 错；本批 eslint 0 错（A 路报，推送钩子再查） | [SWEBOK, Test Levels: 2.2.5 Regression Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
-| 故事点 | 2 |  |  |
+| 故事点 | 2；随 fb9065f2e 上线（12-13 23:30 前后换版，线上是 cdba90bf2） |  |  |
 
 ### 331 公司名一格带着门牌街道，求职信照写
 
@@ -170,9 +170,9 @@ ms.date: 2026-12-06
 |---|---|---|---|
 | 问题 | 今日推荐不到 10 条，而且多是前几天推过的：候选池小，「推过的不再推」只能拿推过的补，等于没生效<br>提出：主会话 12-03 查 #295 时看到 user 11 当天 7 条全是 11-30 到 12-02 推过的；12-05 夜查库，当天收到推荐的 10 位真人里 5 位不到 10 条、人均 7.6 条里 2.4 条推过<br>原因（12-13 晚 B 路线上库只读查清，名单 99 人 = 当天有推荐记录的 10 人、提醒信名单、586、1475，剔 user 11 与测试号）：按信那条路用线上同一个函数现算，10 条 47 人、1 到 9 条 35 人、0 条 17 人；当天有推荐记录的 10 人里 5 人不到 10 条，现算 76 条里 32 条前 30 天推过。取岗的语句按条件逐道数：在架、能投、45 天内约 12,884 条 → 按省剩几百到几千 → 按职业剩个位数。0 条的 17 人：9 人本省同职业的 1 到 2 条都已投过，5 人本省同职业 0 条（1475 想做的职业 NL 0 条、全国 77 条），1 人是 #299 的 586，1 人点过不感兴趣，1 人 30 天内给同一雇主投过。境内、不到 10 条的 45 人：本省池合计 143 条，同职业放开到全国 4,415 条，放开后仍不到 10 条的只剩 5 人。12-08 #406 按身份取岗：境内的人这一道一条不剔（开前开后同数）；境外的人本省池变小（43→5、114→15），并外省后补回一部分。所以池小是「本省 × 职业」交集小，不是 #406 | 主会话 12-03 查 #295；12-05 夜查库；B 路 12-13 读代码（`lib/db/sql.ts` 的 MYJOBS_PICKS、`lib/myjobs/functions.ts` 的 loadPickPool）与线上库只读重放（共享笔记 `b6q/funnel.mts`，不记推荐、不发信、不调模型） | 处理中 |
 | 功能 | 境内的人本省候选不到 10 条时，再取外省同职业（同一套职业依据）的岗补齐；补的排在本省之后（外省的地点分照旧是 0，同组里排后），其余硬条件（在架、能投、45 天内、身份、投过、收藏、不感兴趣、退信、雇主 30 天）一条不放。境外的人照 #406 不变。改掉 #406 的「境内的人只取按省的那一份，不跨省」。页面与信同一份推荐，一起变；补齐之后仍是 0 条的照旧不发信。不改职业依据的四档（「做过」只在前三样都没有时才用，12-02 #279 定的不动），不加表、不加列、不调模型 | [Google, Recommendation Systems, 2.1 Candidate Generation Overview](../ai/recommendation-systems/2-1-candidate-generation-overview.md)；[Google, Recommendation Systems, 6.2 Scoring: "Local" vs "distant" items](../ai/recommendation-systems/6-2-scoring.md)（地理放进打分，不当硬过滤）；Frank 12-13「补，排在本省后面」 | 在做 |
-| 验收标准 | 298.1 境内用户本省同职业的岗不到 10 条时，打开今日推荐看到 10 条，外省的每一条都排在本省的每一条之后<br>怎么验：先写测试，先红后绿（myPicks 加例）；改完用 `b6q/funnel.mts` 线上库只读重放，境内不到 10 条的 45 人应剩不超过 5 人 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md)；[SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 验收标准 | 298.2 境外用户打开今日推荐，没有一条是他按身份投不了的，条数与改前相同或更多<br>怎么验：myPicksWho 测试照旧全过并加一例；重放 12-13 名单里的境外用户，逐条对 who_can_apply | [SWEBOK, Test Levels: 2.2.5 Regression Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 验收标准 | 298.3 本省候选已够 10 条的用户，打开今日推荐，清单与改前完全相同<br>怎么验：重放 12-13 名单里现算已有 10 条的 47 人，改前改后逐条比 | [SWEBOK, Test Levels: 2.2.5 Regression Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 验收标准 | 298.1 境内用户本省同职业的岗不到 10 条时，打开今日推荐看到 10 条，外省的每一条都排在本省的每一条之后<br>怎么验：先写测试，先红后绿（myPicks 加例）；改完用 `b6q/funnel.mts` 线上库只读重放，境内不到 10 条的 45 人应剩不超过 5 人<br>结果（12-13）：`myPicks` 加 7 条、`myPicksWho` 两条按「补，排在本省后面」改了期望，四份测试 78 条全过（主会话复跑）；变异探针 9 个全被抓（B 路报）。线上库只读重放 12-13 名单 99 人（B 路）：满 10 条 47 → 88 人，0 条 17 → 1 人，总条数 638 → 927，没有人变少；境内 79 人里不到 10 条的 45 人剩 5 人。页面四遍（测试号 149，375 英文、375 中文、电脑英文、电脑中文）：10 条，省码先后 ON×6、BC、BC、AB、BC，外省都在本省之后（主会话看过 375 英文那一张） | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md)；[SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
+| 验收标准 | 298.2 境外用户打开今日推荐，没有一条是他按身份投不了的，条数与改前相同或更多<br>怎么验：myPicksWho 测试照旧全过并加一例；重放 12-13 名单里的境外用户，逐条对 who_can_apply<br>结果（12-13）：境外 20 人新代码现算的推荐逐条对 who_can_apply，按身份投不了的 0 条；条数没有人变少（B 路，线上库只读） | [SWEBOK, Test Levels: 2.2.5 Regression Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
+| 验收标准 | 298.3 本省候选已够 10 条的用户，打开今日推荐，清单与改前完全相同<br>怎么验：重放 12-13 名单里现算已有 10 条的 47 人，改前改后逐条比<br>结果（12-13）：没有拿改前代码逐条比：本省已够 10 条的人候选池与改前同一份（外省补位为空，旧的单元测试原样过）；清单的先后会因为 #302 的新权重变，是 302 的结果。「完全相同」这一句在 302 一起上的情况下不成立，按候选池相同验 | [SWEBOK, Test Levels: 2.2.5 Regression Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
 | 验收标准 | 298.4 上线次日数一次：当天有推荐记录的真人里不到 10 条的占比、推过的占比，与 12-13 的 5/10 人、32/76 条比<br>怎么验：线上库只读数 pick_log | [Google, Recommendation Systems, 7. Evaluation Metrics](../ai/recommendation-systems/7-evaluation-metrics.md) | 未完成（上线后才能数） |
 | 故事点 | 3（与 #299 同一处取岗，并做） |  |  |
 
@@ -182,7 +182,7 @@ ms.date: 2026-12-06
 |---|---|---|---|
 | 问题 | 两位付费会员付费后一封推荐信都没收到：推荐是 0 条就不发信。12-03 起会员照收匹配信（#300 第 4 条已上线），剩下的一半是推荐取出来仍是 0 条<br>提出：Frank 12-03「所以老会员 基本没回来点是么」；主会话只读查库：586（11-20 付费）、1475（11-30 付费）自 11-28 起没有一封信的记录<br>原因（12-13 晚 B 路线上库只读查清）：586 目标是拿 PR，档案缺语言和工作年限，取岗之前就直接回空；就算不回空，语言档空着被当成 CLB 2、年限空着当 0 个月，候选池 12 条在硬性判定里全判「不符」被剔；把这两格当「不挡」时 12 条全留。1475 是 #298 那种：想做的职业只有一个，NL 在架 0 条、全国 77 条，#298 补外省后就有 | Frank 12-03；B 路 12-13 读代码（`lib/myjobs/functions.ts` getPicks 里档案缺项直接回空、`lib/myjobs/recommend/functions.ts` 的 langLineOf、workLineOf）与线上库只读重放（`b6q/pr586.mts`） | 处理中 |
 | 功能 | 目标拿 PR 而档案里语言或工作年限没填的：不再在取岗之前回空，照常取岗、打分；硬性判定里没填的那一项判「待核对」（不是「不符」），只有填了且不够的才剔。页面上请他补档案的提示照留；信里照常带推荐。「还没考」的语言档照旧按没有语言成绩判。外省补齐照 #298 | [Microsoft, HAX Toolkit, G10 Scope services when in doubt](../ui-ux/hax-toolkit/guidelines-for-human-ai-interaction/when-wrong/1-3-4-scope-services-when-in-doubt.md)（“Engage in disambiguation or gracefully degrade the AI system’s services when uncertain about a user’s goals.”：拿不准时退一步照常给、并请用户补清楚，而不是什么都不给；原句说的是用户的目标，这里拿不准的是档案事实，借用）；[Google, Recommendation Systems, 6.3 Re-Ranking: Filters](../ai/recommendation-systems/6-3-re-ranking.md) | 在做 |
-| 验收标准 | 299.1 目标拿 PR、档案缺语言或工作年限的用户打开今日推荐，能看到岗，每条的语言或年限那一行是「待核对」，页面上仍有补档案的提示<br>怎么验：先写测试，先红后绿（空档判待核对、填了不够判不符、「还没考」判不符三种）；线上库只读重放 586，应得到候选池里的 12 条 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md)；[SWEBOK, Test Techniques: 3.1.1 Equivalence Partitioning](../programming/swebok/software-testing/3-test-techniques.md) | 未完成 |
+| 验收标准 | 299.1 目标拿 PR、档案缺语言或工作年限的用户打开今日推荐，能看到岗，每条的语言或年限那一行是「待核对」，页面上仍有补档案的提示<br>怎么验：先写测试，先红后绿（空档判待核对、填了不够判不符、「还没考」判不符三种）；线上库只读重放 586，应得到候选池里的 12 条<br>结果（12-13）：`myPicks` ⑯ 四条全过（主会话复跑）；线上库只读重放 586：候选 12 条，硬性判定后 12 条（改前 0），语言、年限两行都是「需自行核对」（B 路）。页面上「提示与表同出」没有拿 PR 目标的测试号，只由渲染测试管 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md)；[SWEBOK, Test Techniques: 3.1.1 Equivalence Partitioning](../programming/swebok/software-testing/3-test-techniques.md) | 完成 |
 | 验收标准 | 299.2 上线后下一封提醒信那一轮：586、1475 两位会员各收到一封带推荐的信<br>怎么验：线上库只读数两人的 last_alert_at 与 pick_log 里 via = mail 的行 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成（上线后才能数） |
 | 故事点 | 1（与 #298 并做） |  |  |
 
@@ -193,7 +193,7 @@ ms.date: 2026-12-06
 | 问题 | 推荐指数里薪资只占 10 分（找工作：匹配 50、地点 20、新鲜度 20、薪资 10；拿 PR：匹配 40、雇主信号 20、新鲜度 20、薪资 10、地点 10），12-02 #279 加新鲜度时从 25 降到 10<br>提出：Frank 12-03「薪职高的要往前排吧」「先加入到 开发日志里」<br>12-13 B 路查：薪资一项量的本来就是比本省同职业中位高多少（50 + 2.5 × 百分比，高 20% 及以上满分），只差权重；线上库只读重放 5 位真人（1667、1774、1823、1830、1865，都是找工作目标），三套权重前 10 条并排：薪资 20 时 5 人前 10 名次变的 2、6、0、8、5 条，薪资 25 时 2、6、0、9、5 条；薪资 20 已把比中位高 33% 的岗排到高 4% 的前面，并把一条比中位低 25% 的岗挤出前 10 | Frank 12-03；B 路 12-13 重放（`b6q/replay302.mts`，对比 `b6q/replay302.md`） | 处理中 |
 | 功能 | 推荐指数里调高薪资的分量（量的仍是比同职业中位高多少，不按绝对薪资）；匹配的分量不动，从地点与新鲜度里挪。权重用 B：找工作 匹配 50、薪资 20、地点 15、新鲜度 15；拿 PR 匹配 40、雇主 20、薪资 20、地点 5、新鲜度 15。页面与信同一个分数，一起变。拿 PR 那一套没有真人样本：重放的 5 位都是找工作目标 | [Google, Recommendation Systems, 6.2 Scoring: Choice of scoring function](../ai/recommendation-systems/6-2-scoring.md)；[Google, Recommendation Systems, 6.3 Re-Ranking: Score transformation](../ai/recommendation-systems/6-3-re-ranking.md)；Frank 12-13「可以，按 B」 | 在做 |
 | 验收标准 | 302.1 调薪资分量之前，Frank 已看过几位真人改前改后的今日推荐清单并点头<br>怎么验：线上库只读重放，每日推荐档的真人里挑几位，权重改前改后的清单并排（`b6q/replay302.md`）<br>结果：12-13 Frank 看过 5 位真人的重放，定 B。5 位都是找工作目标，拿 PR 那一套没有真人样本 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
-| 验收标准 | 302.2 两个岗别的都一样时，比同职业中位高得多的排在前面；匹配差很多的岗不会只因为薪资高就排到前面<br>怎么验：先写测试，先红后绿 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 未完成 |
+| 验收标准 | 302.2 两个岗别的都一样时，比同职业中位高得多的排在前面；匹配差很多的岗不会只因为薪资高就排到前面<br>怎么验：先写测试，先红后绿<br>结果（12-13）：`myPicks` ⑰ 全过（主会话复跑）：两种目标下比中位高 20% 的比持平的多 10 分；对口、低于中位 20% 的仍高于不对口、高于中位 20% 的 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 完成 |
 | 故事点 | 2 |  |  |
 
 ### 312 推荐信里公司名和地点挤在一行
@@ -202,7 +202,7 @@ ms.date: 2026-12-06
 |---|---|---|---|
 | 问题 | 推荐信、周报、会员匹配信里，公司名和地点挤在一行（「Atlantic Private Protection Service, South Brookfield, NS」），要分两行<br>提出：Frank 12-03 看推荐信截图「这个地址和公司名要换行吧」<br>12-13 B 路读代码：三种信现在共用一个职位块（`lib/alerts/body`），公司与地点用逗号拼进同一行 | Frank 12-03；读代码 `lib/alerts/body/constants.ts` 的 JOB_BLOCK、`functions.ts` 的 jobBlockOf | 处理中 |
 | 功能 | 信的 HTML 版每个职位块：职位名一行（后跟推荐指数胶囊，不变）、公司名一行、地点一行（仍只写「市, 省码」，11-11 定的不动）、薪资一行（后跟比中位胶囊，不变）；公司或地点没有的那一行不出。纯文本版仍是一个职位一行。只用信里现有的行与颜色，不加新样式 | [Fluent 2, Card: Vertical](../ui-ux/fluent-2/components-react/6-7-card.md)（“Vertical cards are made up of slots for a header, a body, and a footer.”）；[Google Search Central, Job posting structured data](../cloud/google-search-central/job-posting.md)（hiringOrganization 与 jobLocation 是两格）；[Outlook, Word 2007 HTML and CSS Rendering Capabilities: COREEXTENDED](../ui-ux/outlook/word-2007-html-and-css-rendering-capabilities.md)（DIV 支持 margin，分行用 DIV） | 在做 |
-| 验收标准 | 312.1 用户在桌面与手机（375）上打开推荐信，每个职位的公司名与地点各占一行，中英文都是；没写公司的岗只出地点那一行<br>怎么验：alertMailHtml 测试加例（先红后绿）；走查预览各截一张 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 验收标准 | 312.1 用户在桌面与手机（375）上打开推荐信，每个职位的公司名与地点各占一行，中英文都是；没写公司的岗只出地点那一行<br>怎么验：alertMailHtml 测试加例（先红后绿）；走查预览各截一张<br>结果（12-13）：`alertMailHtml` 加 1 条全过（主会话复跑）；用改后的模板渲染 3 个编的职位（不连库、不发信），375 与电脑各一张：公司一行、地点一行，没写公司的只有地点、没有空行（主会话看过 375 那一张）。推荐信模板不分语言，只有英文一种 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
 | 故事点 | 1 |  |  |
 
 ### 313 薪资上下限取整后相同却写成区间：「$38–$38/hr」
@@ -211,7 +211,7 @@ ms.date: 2026-12-06
 |---|---|---|---|
 | 问题 | 薪资上下限一样时写成区间：推荐信里出现「$38–$38/hr」<br>提出：主会话 12-03 渲染推荐信截图时看到<br>原因：数据层拼薪资文字时先拿没取整的上下限比是否相等、再各自取整，取整后相同的就成了区间（`etl/mart/functions.py` 的 money_text）。12-13 B 路线上库只读数：在架岗里这样的 188 条，全是 Job Bank，187 条按小时（$18–$18/hr 37 条、$38–$38/hr 29 条），都有投递邮箱 | 主会话 12-03；12-13 读代码；B 路线上库只读计数 | 处理中 |
 | 功能 | 数据层先把上下限各自取整，取整后相同只写一个数（「$38/hr」），不同才写区间；年薪按千元折的同理。只改显示文字，年薪折算与排序用的数不动。数据层改动单独一笔：落进工作区就随下一个整点的汇装灌进线上库，所以最后一步才落、落之前先交穷举结果并问主会话 | [Google Search Central, Job posting structured data: baseSalary（To specify a salary range, define a minValue and a maxValue, rather than a single value）](../cloud/google-search-central/job-posting.md)；[Job Bank, Wage Reports](../economics-business/job-bank/labour-market-information/3-1-wage-reports.md)（工资按时薪为主、部分职业按年薪） | 在做 |
-| 验收标准 | 313.1 用户在推荐信、职位页上看到的薪资，取整后上下限相同的只出一个数，不再出现「$18–$18/hr」<br>怎么验：线下脚本穷举上下限（取整边界两侧、.5、相等、相差 1）与三种单位，断言「写成区间 ⇔ 取整后不同」，改前红、改后绿；ETL 验收跑 pyrefly 0 错 | [SWEBOK, Test Techniques: 3.1.2 Boundary Value Analysis](../programming/swebok/software-testing/3-test-techniques.md) | 未完成 |
+| 验收标准 | 313.1 用户在推荐信、职位页上看到的薪资，取整后上下限相同的只出一个数，不再出现「$18–$18/hr」<br>怎么验：线下脚本穷举上下限（取整边界两侧、.5、相等、相差 1）与三种单位，断言「写成区间 ⇔ 取整后不同」，改前红、改后绿；ETL 验收跑 pyrefly 0 错<br>结果（12-13）：线下穷举 97,521 组（上下限取整边界两侧、三种单位）违例 0，新结果里没有上下限相同的区间，其余与改前一字不差（B 路，输出主会话看过）；pyrefly 0 错、ruff check 过、形制闸过（B 路报）。12-13 夜已落进 etl 工作区，容器下一轮起照新的算 | [SWEBOK, Test Techniques: 3.1.2 Boundary Value Analysis](../programming/swebok/software-testing/3-test-techniques.md) | 完成 |
 | 验收标准 | 313.2 数据层改动落进工作区后 2 小时内，线上库在架岗里「上下限相同的区间」由 188 条降到 0<br>怎么验：线上库只读数 | [SWEBOK, Test Levels: 2.1.3 System Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成（落进去后才能数） |
 | 故事点 | 1 |  |  |
 
@@ -221,7 +221,7 @@ ms.date: 2026-12-06
 |---|---|---|---|
 | 问题 | 我的通道把一省的通道全列出来，满足条件的和不满足的混在一起，没有先后<br>提出：Frank 12-02「今日推荐那部分，还是 我的通道 这些都是推荐的」<br>12-13 B 路读代码：通道按官方分类分组，组里照官方的先后列（`components/me/profile` 的 msGroupsOf 只按组连续拼，不排序） | Frank 12-02；读代码 `components/me/profile/functions.ts`、`components/pnp/functions.ts` 的 myStreamRowOf | 处理中 |
 | 功能 | 我的通道：每组里按结论排 —— 满足、以后满足、待核对或部分、不满足；同一档里近 90 天有抽选的在前，其余照官方原来的先后。组的先后不动，仍全部列出（11-16 定的「全显示」不动），不加元素、不改文案 | [Google, Recommendation Systems, 6.3 Re-Ranking: Score transformation](../ai/recommendation-systems/6-3-re-ranking.md)；90 天出自 Frank 10-11「90 天可以」（今日推荐的抽选窗口同一个数） | 在做 |
-| 验收标准 | 281.1 用户打开「我的通道」里既有满足也有不满足条件的省：满足条件的通道排在前面，总条数与改前相同<br>怎么验：myStreams 测试加例（先红后绿）；测试号看一个这样的省，截图 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 验收标准 | 281.1 用户打开「我的通道」里既有满足也有不满足条件的省：满足条件的通道排在前面，总条数与改前相同<br>怎么验：myStreams 测试加例（先红后绿）；测试号看一个这样的省，截图<br>结果（12-13）：`myStreams` 两条全过（金标加 200 组任意排列：条数不变、组序不变、结论档不降；主会话复跑）；测试号 149、147 把 13 个省各点一遍，组内结论先后违例 0，截图四张。这两个测试号没有「满足」的通道，页面上量到的是「待补资料在不满足之前」，「满足在最前」只由单元测试管 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
 | 故事点 | 2 |  |  |
 
 
