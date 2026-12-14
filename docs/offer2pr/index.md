@@ -225,6 +225,17 @@ ms.date: 2026-12-06
 | 故事点 | 2 |  |  |
 
 
+### 461 雇主门店表上线的前两步：建表，灌库认得门店表（389 拆出来先上的一段）
+
+| 部分 | 内容 | 来源 | 状态 |
+|---|---|---|---|
+| 问题 | 389 号（雇主页一家店一行）要一张新表和格子表的一格新列。数据层的代码落进工作区就会被每小时的灌库带上线，页面的代码要等推送；三样不按先后来，灌库会因为缺列整轮回滚，或者页面读到还没有的表<br>提出：主会话 12-13 定上线先后（建表 → 灌库认得新表 → 数据层出门店文件 → 页面），C 路照此拆成两次推送；Frank 12-13「批准，执行」（在正式库执行建表文件） | Frank 12-07「可以,用 B」、12-13「批准，执行」；[PostgreSQL Documentation, 5 Data Definition](../data/postgresql/the-sql-language/data-definition.md)（5.7 Modifying Tables） | 处理中 |
+| 功能 | 两步。① 在正式库执行 `docs/sql/employer-stores-20261213.sql`：建雇主门店表与三个索引，格子表加门店一格（默认空串），锁表补一列；只增不删、可重复执行。② 灌库（lib/mart）认得门店表与格子表的门店一格：门店文件还没上传时记「没上传」、一条语句都不发；格子表的旧文件重灌时门店一格写空串。数据层出门店文件之前，线上页面与数据不变 | Frank 12-07「可以,用 B」；[PostgreSQL Documentation, 5 Data Definition](../data/postgresql/the-sql-language/data-definition.md)（5.7 Modifying Tables）；项目规矩「生产加列 / 建表：docs/sql 手写 DDL 先行；新维度表给 payload_locked_documents_rels 补列」 | 处理中 |
+| 验收标准 | 461.1 灌库单独上线不动线上：门店文件不在时不发任何语句；格子表旧文件重灌时门店一格是空串；装载规格的清单与列对得上<br>怎么验：单元测试 `martStoresAlone`（3 条）与 `martSpec`，变异探针<br>结果（12-13）：两份 10 条全过（主会话复跑）；变异探针 3 个全被抓（C 路报）；类型检查 0 错，四个文件 eslint 0 错 | [SWEBOK, Test Levels: 2.2.5 Regression Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
+| 验收标准 | 461.2 建表执行后线上不变：表与三个索引、两处新列都在；格子表行数不变、门店一格全是空串；雇主页打得开<br>怎么验：执行前后各读一次正式库的表、列、索引与行数；线上雇主页取一次<br>结果（12-13 21:50 前后，一个事务、锁等待上限 5 秒）：执行前表不存在，执行后表、三个索引（按池键、按省市、按项目）、格子表的门店列、锁表的新列都在；格子表 24,524 行不变、门店一格 24,524 行全空；门店表 0 行；线上雇主页回 200。与 Frank 批准时比，文件少建一个索引（格子表按池键与门店的那个，线上只读看过查询用不到） | [SWEBOK, Test Levels: 2.2.5 Regression Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
+| 验收标准 | 461.3 换版后下一轮灌库：门店表仍是 0 行，格子表行数与换版前相当（12-13 换版前 24,524 行），雇主池 51,253 行、名字以 Tim Hortons 开头的池行 35 行不变，雇主页打得开<br>怎么验：线上库只读，线上雇主页取一次 | [SWEBOK, Test Levels: 2.2.5 Regression Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成（上线后才能数） |
+| 故事点 | 2（389 的 8 点里先上的一段，不单算一批） |  |  |
+
 ## 排队
 
 按对「有人真的掏钱」的影响排。用户从想投一个岗到付费，按消费者购买决策过程的五个阶段看；「在本站是哪一步」是本站自己的对应，「现在的情况」前四行是 11-28 查库记下的数，第 5 行是 12-03 的。
