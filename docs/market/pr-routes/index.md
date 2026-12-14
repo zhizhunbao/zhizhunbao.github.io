@@ -19,3 +19,5 @@ ms.date: 2026-11-22
 | **[Manitoba College Programs](manitoba-college-programs.md)**<br>去曼省读学院拿 PR：专业排名 | (Definition pending) | （定义待补） | (Source pending) |
 | **[College to Degree: Nursing and Veterinary Technician](college-to-degree.md)**<br>学院护士与兽医技术员能否升本：安省以外路线对比 | (Definition pending) | （定义待补） | (Source pending) |
 | **[Two-Year College Programs](two-year-college-programs.md)**<br>能拿 3 年毕业工签的学院课程：五个方向，安省以外 | (Definition pending) | （定义待补） | (Source pending) |
+| **[Colleges Without an English Test](colleges-without-an-english-test/index.md)**<br>免英语能申请的 10 所学院：每校专业的 PR 排名（2 年安省高中，ENG4C 73%） | (Definition pending) | （定义待补） | (Source pending) |
+| **[Aircraft Maintenance at Algonquin](aircraft-maintenance-at-algonquin.md)**<br>Algonquin 飞机维修：就业与移民路线总结（牙科卫生之后的第二志愿） | (Definition pending) | （定义待补） | (Source pending) |

@@ -82,3 +82,57 @@ items:
     href: pr-routes/college-to-degree.md
   - name: "12.8 Two-Year College Programs"
     href: pr-routes/two-year-college-programs.md
+  - name: "12.9 Colleges Without an English Test"
+    href: pr-routes/colleges-without-an-english-test/index.md
+    items:
+    - name: "12.9.1 Algonquin College"
+      href: pr-routes/colleges-without-an-english-test/algonquin.md
+    - name: "12.9.2 Nova Scotia Community College"
+      href: pr-routes/colleges-without-an-english-test/nscc.md
+    - name: "12.9.3 New Brunswick Community College"
+      href: pr-routes/colleges-without-an-english-test/nbcc.md
+    - name: "12.9.4 Holland College"
+      href: pr-routes/colleges-without-an-english-test/holland.md
+    - name: "12.9.5 Assiniboine College"
+      href: pr-routes/colleges-without-an-english-test/assiniboine.md
+    - name: "12.9.6 Saskatchewan Polytechnic"
+      href: pr-routes/colleges-without-an-english-test/saskatchewan-polytechnic.md
+    - name: "12.9.7 Southeast College"
+      href: pr-routes/colleges-without-an-english-test/southeast.md
+    - name: "12.9.8 Lethbridge Polytechnic"
+      href: pr-routes/colleges-without-an-english-test/lethbridge.md
+    - name: "12.9.9 Portage College"
+      href: pr-routes/colleges-without-an-english-test/portage.md
+    - name: "12.9.10 Red Deer Polytechnic"
+      href: pr-routes/colleges-without-an-english-test/red-deer.md
+    - name: "12.9.11 Combined Ranking"
+      href: pr-routes/colleges-without-an-english-test/combined-ranking.md
+  - name: "12.10 Aircraft Maintenance at Algonquin"
+    href: pr-routes/aircraft-maintenance-at-algonquin.md
+- name: "13. Job Vacancies"
+  href: job-vacancies/index.md
+  items:
+  - name: "13.1 Canada"
+    href: job-vacancies/canada.md
+  - name: "13.2 Newfoundland and Labrador"
+    href: job-vacancies/newfoundland-and-labrador.md
+  - name: "13.3 Prince Edward Island"
+    href: job-vacancies/prince-edward-island.md
+  - name: "13.4 Nova Scotia"
+    href: job-vacancies/nova-scotia.md
+  - name: "13.5 New Brunswick"
+    href: job-vacancies/new-brunswick.md
+  - name: "13.6 Quebec"
+    href: job-vacancies/quebec.md
+  - name: "13.7 Ontario"
+    href: job-vacancies/ontario.md
+  - name: "13.8 Manitoba"
+    href: job-vacancies/manitoba.md
+  - name: "13.9 Saskatchewan"
+    href: job-vacancies/saskatchewan.md
+  - name: "13.10 Alberta"
+    href: job-vacancies/alberta.md
+  - name: "13.11 British Columbia"
+    href: job-vacancies/british-columbia.md
+  - name: "13.12 Territories"
+    href: job-vacancies/territories.md
