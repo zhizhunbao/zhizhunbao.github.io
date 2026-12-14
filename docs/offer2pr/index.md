@@ -212,7 +212,7 @@ ms.date: 2026-12-06
 | 问题 | 薪资上下限一样时写成区间：推荐信里出现「$38–$38/hr」<br>提出：主会话 12-03 渲染推荐信截图时看到<br>原因：数据层拼薪资文字时先拿没取整的上下限比是否相等、再各自取整，取整后相同的就成了区间（`etl/mart/functions.py` 的 money_text）。12-13 B 路线上库只读数：在架岗里这样的 188 条，全是 Job Bank，187 条按小时（$18–$18/hr 37 条、$38–$38/hr 29 条），都有投递邮箱 | 主会话 12-03；12-13 读代码；B 路线上库只读计数 | 处理中 |
 | 功能 | 数据层先把上下限各自取整，取整后相同只写一个数（「$38/hr」），不同才写区间；年薪按千元折的同理。只改显示文字，年薪折算与排序用的数不动。数据层改动单独一笔：落进工作区就随下一个整点的汇装灌进线上库，所以最后一步才落、落之前先交穷举结果并问主会话 | [Google Search Central, Job posting structured data: baseSalary（To specify a salary range, define a minValue and a maxValue, rather than a single value）](../cloud/google-search-central/job-posting.md)；[Job Bank, Wage Reports](../economics-business/job-bank/labour-market-information/3-1-wage-reports.md)（工资按时薪为主、部分职业按年薪） | 在做 |
 | 验收标准 | 313.1 用户在推荐信、职位页上看到的薪资，取整后上下限相同的只出一个数，不再出现「$18–$18/hr」<br>怎么验：线下脚本穷举上下限（取整边界两侧、.5、相等、相差 1）与三种单位，断言「写成区间 ⇔ 取整后不同」，改前红、改后绿；ETL 验收跑 pyrefly 0 错<br>结果（12-13）：线下穷举 97,521 组（上下限取整边界两侧、三种单位）违例 0，新结果里没有上下限相同的区间，其余与改前一字不差（B 路，输出主会话看过）；pyrefly 0 错、ruff check 过、形制闸过（B 路报）。12-13 夜已落进 etl 工作区，容器下一轮起照新的算 | [SWEBOK, Test Techniques: 3.1.2 Boundary Value Analysis](../programming/swebok/software-testing/3-test-techniques.md) | 完成 |
-| 验收标准 | 313.2 数据层改动落进工作区后 2 小时内，线上库在架岗里「上下限相同的区间」由 188 条降到 0<br>怎么验：线上库只读数 | [SWEBOK, Test Levels: 2.1.3 System Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成（落进去后才能数） |
+| 验收标准 | 313.2 数据层改动落进工作区后 2 小时内，线上库在架岗里「上下限相同的区间」由 188 条降到 0<br>怎么验：线上库只读数<br>结果（12-14 00:16，落进工作区后的头一轮灌库，主会话线上库只读）：在架岗里上下限相同的区间 188 条 → 0 条 | [SWEBOK, Test Levels: 2.1.3 System Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
 | 故事点 | 1；随 0db87e9e9 上线（12-13 23:43 换版，首页、职位板、雇主页、定价、通道、「我的」都回 200） |  |  |
 
 ### 281 我的通道满足的和不满足的混在一起
