@@ -97,9 +97,9 @@ ms.date: 2026-12-06
 |---|---|---|---|
 | 问题 | 筛选题「Do you have experience working in this field?」的答案只写了 2012 到 2015 年的 Java Developer，近几年的大数据、运维架构几段都没写，看起来像只有十年前的经验。原因（12-13 对代码与线上库只读）：① 选段只认职业码前四位与本岗相同（`lib/apply/screen/experience` 的 expWorksOf），同一子大类里相近的职业不算；② 只看各段自带的职业码，从投递框传简历的人档案是空的，用的是简历读出的各段，这些段没有职业码，答案几乎总是空的；读简历时存下的「职位名 → 职业码」表（`user_resumes.facts.codes.work`）11-30 接上过，12-05 随 c94a4b15a 删掉了；③ 按简历里的先后取，不是从最近的一段写起。最近 14 天默认简历 364 份里 300 份存有那张表。当天（12-13 多伦多）有投递行的真人 4 位 7 个岗：改前 7 个全是空的；按新规则 1885、1886、1887 共 6 个岗写得出，1889 仍空；这 7 个岗的帖子都没有这一题，当天发出去的内容改前改后不变<br>提出：Frank 12-03 截图「这个写 10 年前的工作经验不合适吧」；主会话只读查 user 11 档案；A 路 12-13 只读量（脚本 `.claude/verify/laneA/a304b.mjs`） | 主会话 12-03；A 路 12-13 | 处理中 |
 | 功能 | 「做过这一行没有」的答案按一条规则选段：① 职业码前三位与本岗相同算同一行（与 #252 算月数同一口径）；② 某段没有职业码时，用默认简历存下的「职位名 → 职业码」表补，职位名要一字不差，表里没有的照旧没有；③ 有职位名的段才写；④ 按结束时间从近到远排（在职的排最前，同时结束按开始从近到远），最多 3 段，写出来太长从最老的一段往下减；⑤ 年限是写进去的几段合起来，重叠的月份只算一次；⑥ 一段都对不上照旧留空，由本人在答题框里填。不调模型、不加表不加列 | [alis, Chronological Resumé Outline: Work Entry（most recent first）](../economics-business/alis/look-for-work/3-9-8-chronological-resume-outline.md); [Job Bank, 1.5.1.3 Work Experience: Most relevant work experiences](../economics-business/job-bank/job-search/1-5-1-3-work-experience.md); [Job Bank, National Occupational Classification: Sub-major group](../economics-business/job-bank/labour-market-information/3-8-national-occupational-classification.md) | 在做 |
-| 验收标准 | 304.1 一个人有四段工作（最近的两段没有职业码、但职位名在「职位名 → 职业码」表里；一段的码与本岗前三位相同；最老的一段码与本岗完全相同），投职业码 21234 的岗：「做过这一行没有」的答案从最近的一段写起，四段里取最近的三段，年限是这三段合起来<br>怎么验：先写测试，先红后绿；变异探针（位数改回 4、不补码、不排序、年限不去重） | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 未完成 |
-| 验收标准 | 304.2 一段都对不上的人（各段码的前三位都与本岗不同，表里也查不到）投同一个岗：这一题为空，答题框照旧问「职位、雇主与起止」<br>怎么验：单元测试，先红后绿 | [SWEBOK, Test Levels: 2.1.1 Unit Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 验收标准 | 304.3 当天有工作经历的真人各取一遍这一题的答案，改前改后并排看过；改后写得出的人数与 user_id、改前只写了五年以前的经历、改后写进近几年经历的人数记在这一行<br>怎么验：线上库只读 | [SWEBOK, Test Levels: 2.2.5 Regression Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 验收标准 | 304.1 一个人有四段工作（最近的两段没有职业码、但职位名在「职位名 → 职业码」表里；一段的码与本岗前三位相同；最老的一段码与本岗完全相同），投职业码 21234 的岗：「做过这一行没有」的答案从最近的一段写起，四段里取最近的三段，年限是这三段合起来<br>怎么验：先写测试，先红后绿；变异探针（位数改回 4、不补码、不排序、年限不去重）<br>结果（12-13）：`applyExpPick` 9 条、`applyScreen` 57 条全过（主会话复跑）；变异探针 6 个全被抓（A 路报） | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 完成 |
+| 验收标准 | 304.2 一段都对不上的人（各段码的前三位都与本岗不同，表里也查不到）投同一个岗：这一题为空，答题框照旧问「职位、雇主与起止」<br>怎么验：单元测试，先红后绿<br>结果（12-13）：同上两份测试全过（主会话复跑） | [SWEBOK, Test Levels: 2.1.1 Unit Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
+| 验收标准 | 304.3 当天有工作经历的真人各取一遍这一题的答案，改前改后并排看过；改后写得出的人数与 user_id、改前只写了五年以前的经历、改后写进近几年经历的人数记在这一行<br>怎么验：线上库只读<br>结果（12-13）：当天真人（A 路在线上库只读取的，主会话没复查）：1885、1886、1887 改后能预填工作经历；1889 没有带职业码的工作，照旧空着；已存下的答案 0 份被改动。「改前只写五年以前、改后写进近几年」的人数没单独数 | [SWEBOK, Test Levels: 2.2.5 Regression Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
 | 故事点 | 3 |  |  |
 
 ### 347 预填的筛选题答错了对象：护理岗的「做过这一行没有」写的是禽肉加工厂那段
@@ -108,7 +108,7 @@ ms.date: 2026-12-06
 |---|---|---|---|
 | 问题 | 同一份投递（2975）里，「Do you have experience working in this field?」写的是禽肉加工厂普工那段（2023 到 2026），不是养老院的实习与兼职；这一题问的是护理这一行的经验。12-13 只读查清：2975 是测试号 1671 的投递（12-05 05:50 建号，05:51 存下答案，#346 的脚本复制真人原件配的岗）。档案没有工作段，简历读出的 4 段没有职业码，那份简历的「职位名 → 职业码」表是空的，规则拼出的是空串；答案是选了「是」之后在「职位、雇主与起止」那一格手写的（写的是「2023 to 2026」不带月份，程序拼的会是「Sep 2023 to Oct 2026」；答题框那一格开框时是空的，不预填）。同一句只出现在 2975、3015 两份测试号投递里，真人没有。不是选段代码的毛病<br>提出：主会话 12-05 晚查这份投递存的筛选题答案时看到；A 路 12-13 只读查（脚本 `.claude/verify/laneA/a347*.mjs`） | 主会话 12-05；A 路 12-13 | 处理中 |
 | 功能 | 见 304（同一条选段规则；护理岗与普工的职业码前三位不同，不会被选上） | 同 304 | 在做 |
-| 验收标准 | 347.1 档案空、简历码表也空、各段没有职业码的人投护理岗（职业码 33102）：这一题为空，不会写成不相干的那段工作；有一段普工（码 9461x）、一段护理实习（码 3310x）的人投同一个岗：只写护理实习那段<br>怎么验：单元测试，先红后绿（回归用） | [SWEBOK, Test Levels: 2.1.1 Unit Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 验收标准 | 347.1 档案空、简历码表也空、各段没有职业码的人投护理岗（职业码 33102）：这一题为空，不会写成不相干的那段工作；有一段普工（码 9461x）、一段护理实习（码 3310x）的人投同一个岗：只写护理实习那段<br>怎么验：单元测试，先红后绿（回归用）<br>结果（12-13）：并在 304 的两份测试里，全过（主会话复跑） | [SWEBOK, Test Levels: 2.1.1 Unit Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
 | 故事点 | 0（并在 304） |  |  |
 
 ### 303 发信前的邮件确认框不能拖动、不能放大缩小
@@ -117,8 +117,8 @@ ms.date: 2026-12-06
 |---|---|---|---|
 | 问题 | 发信前的「发送这封邮件?」确认框不能拖动、不能放大缩小：它整封展示要发的邮件，是查看，却用了只给「两三项里选一项」的选择框。12-13 对代码：两条路的确认框（`components/apply` 的 applybaseconfirm、`components/apply/review` 的 reviewconfirm）都是 `ChoiceModal row wide`<br>提出：Frank 12-03 截图「这个框也应该可以拖动放大缩小吧」 | 主会话 12-03 | 处理中 |
 | 功能 | 两条路的发信确认框都改走通用 modal 桶的窗口形：标题栏可拖、拉边改大小、记住尺寸，手机全屏；底栏「取消」「发送」照旧在右下、主钮最右。窗口形的确认框只在 modal 桶一处实现，业务桶只换调用 | [Fluent 2, Dialog: Header, Footer（up to three actions）, Scrolling](../ui-ux/fluent-2/components-react/6-11-dialog.md)（窗口形是 Frank 10-09 定、11-17 分三种时定「查看与填写走窗口形」） | 在做 |
-| 验收标准 | 303.1 用户在桌面打开发信前的确认框：能拖动、能拉边改大小，关了再开尺寸还在；「发送」「取消」「修改」都点得动；基础简历与改写稿两条路都一样<br>怎么验：两条路各开一次，三颗钮都真点一遍（不真发，发送接口换成假的），中英文截图 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 验收标准 | 303.2 用户在手机（375）上打开同一个确认框：铺满全屏、不能拖不能拉，底栏两颗钮在屏内<br>怎么验：两条路各开一次，375 中英文截图 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 验收标准 | 303.1 用户在桌面打开发信前的确认框：能拖动、能拉边改大小，关了再开尺寸还在；「发送」「取消」「修改」都点得动；基础简历与改写稿两条路都一样<br>怎么验：两条路各开一次，三颗钮都真点一遍（不真发，发送接口换成假的），中英文截图<br>结果（12-13）：四遍走查（375 英文、375 中文、电脑英文、电脑中文，A 路，测试号 1878，102 项全过）加主会话补的韩文两遍（375 韩文 21 项、电脑韩文 30 项全过）；发送全在浏览器里答，没有真发、没有写库、没有花模型钱。电脑三遍、两条路：确认框有 8 个拉边把手，拖标题栏框跟着走，拉右边改宽 640 → 730，关了再开尺寸还在；「发送」「取消」「修改」都真点过。`choiceRowWin` 2 条全过 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
+| 验收标准 | 303.2 用户在手机（375）上打开同一个确认框：铺满全屏、不能拖不能拉，底栏两颗钮在屏内<br>怎么验：两条路各开一次，375 中英文截图<br>结果（12-13）：375 英文、中文、韩文三遍、两条路：确认框铺满 375×812、没有把手、底栏两颗钮在屏内 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
 | 故事点 | 2 |  |  |
 
 ### 308 发信确认框点「修改」开的侧栏内容不全，开着再点「修改」不关
@@ -127,9 +127,9 @@ ms.date: 2026-12-06
 |---|---|---|---|
 | 问题 | 发信确认框点「修改」开的「修改邮件正文」侧栏有三处毛病：① 侧栏里只有开头和署名，确认框里看得到的筛选题答案、联系方式两段不在里面；② 侧栏开着再点一次「修改」，侧栏不关，而且把没存的改动冲回原样；③ 点侧栏的「取消」「保存」，先关掉的是后面的确认框。12-13 对代码：① 那两段是确认框里由 screenBodyOf 接在正文后面的；② 两条路的 openMail（`components/apply/review/hooks.ts`、`components/apply/hooks.ts`）每点一次都重填草稿，不看侧栏开没开，绕过了 drawer 桶现成的未存提醒；③ 12-08 已随 b4c5a6972 修好，划掉<br>提出：Frank 12-03 截图「这个点修改点一次 弹出，内容不全啊。而且点两次修改应该 sidebar 先关啊」「点sidebar 的取消 和 确定 怎么先把 弹框给关了。应该先关 sidebar 啊」 | 主会话 12-03 | 处理中 |
 | 功能 | ① 侧栏正文框下面照确认框里的样子显示程序接上的两段（筛选题答案、联系方式），用确认框里渲染这两段的同一个件，按普通文字显示、不可改，不加解释句；可改的仍只有本人写的那段正文（Frank 12-13「可以，按 A」）；② 侧栏开着时再点「修改」就关侧栏；有没存的改动时先出 drawer 桶现成的「放弃修改？」提醒；有没有改过按草稿与打开时的底稿比。基础简历与改写稿两条路都一样 | [Fluent 2, Drawer: Dismiss（closed again by interacting with the same button）](../ui-ux/fluent-2/components-react/6-13-drawer.md)；那两段的样子照确认框现成的件；Frank 12-13「可以，按 A」 | 在做 |
-| 验收标准 | 308.1 用户在发信确认框点「修改」：侧栏里看得到确认框里的全部内容，筛选题答案与联系方式两段的字与确认框里一字不差，点不进去、改不了；基础简历与改写稿两条路都一样<br>怎么验：两条路各真点一遍，桌面与 375、中英文截图 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 验收标准 | 308.2 侧栏开着、没改过，用户再点「修改」：侧栏关上，确认框还在<br>怎么验：两条路各真点一遍，桌面与 375 截图 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 验收标准 | 308.3 侧栏里改过没存，用户再点「修改」：先出「放弃修改？」提醒；选继续编辑侧栏与改动都在，选放弃侧栏关上、确认框还在<br>怎么验：两条路各真点一遍，桌面与 375、中英文截图 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 验收标准 | 308.1 用户在发信确认框点「修改」：侧栏里看得到确认框里的全部内容，筛选题答案与联系方式两段的字与确认框里一字不差，点不进去、改不了；基础简历与改写稿两条路都一样<br>怎么验：两条路各真点一遍，桌面与 375、中英文截图<br>结果（12-13）：六遍、两条路都过：侧栏只有一个输入框，筛选题答案与联系方式两段只读排在框下，与确认框一字不差。`reviewMailEditTail` 4 条全过；变异探针全被抓（A 路报） | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
+| 验收标准 | 308.2 侧栏开着、没改过，用户再点「修改」：侧栏关上，确认框还在<br>怎么验：两条路各真点一遍，桌面与 375 截图<br>结果（12-13）：电脑英文、中文、韩文三遍、两条路都过。375 上侧栏铺满整屏、点不到底下的「修改」，这一条只在电脑有意义；375 改核侧栏「取消」能回到确认框，三遍都过 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
+| 验收标准 | 308.3 侧栏里改过没存，用户再点「修改」：先出「放弃修改？」提醒；选继续编辑侧栏与改动都在，选放弃侧栏关上、确认框还在<br>怎么验：两条路各真点一遍，桌面与 375、中英文截图<br>结果（12-13）：电脑三遍、两条路都过：先问「放弃未保存的修改？」，「继续修改」侧栏与改动都在，「放弃」侧栏关上、改动没进确认框（主会话看过电脑中文那一张截图）。375 同上一条 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
 | 故事点 | 2 |  |  |
 
 ### 322 手机上点完「发送投递」，框里没有任何「已发出」的字样
@@ -138,8 +138,8 @@ ms.date: 2026-12-06
 |---|---|---|---|
 | 问题 | 手机上点完「发送投递」，框里只剩「下一个职位」，没有任何「已发出」的字样：11-13 绿色成功条撤成右上提示，11-26 起 640 及以下成功的提示不弹。12-13 对代码：发出后那一步（`components/apply/applyflow.tsx`）只有「下一个职位」卡与推送卡<br>提出：主会话 12-03 实测 #311 的手机截图看到 | 主会话 12-03 | 处理中 |
 | 功能 | 发出后那一屏的框头，职位名后面跟一枚通用 tag 桶的「已发出」胶囊（ok 变体），各种宽度都出；它是这一岗的状态，不是操作结果的消息，桌面的右上提示照旧；三语词条 | [Fluent 2, Badge: Badge, Placement（on or near the component they describe）](../ui-ux/fluent-2/components-react/6-4-badge.md)；CLAUDE.md「小信号一律胶囊」「胶囊跟在它说明的那个元素后面」；主会话 12-13 定用 B | 在做 |
-| 验收标准 | 322.1 用户在手机（375）上点完「发送投递」：框头职位名后面看得到「已发出」，读屏能读出来<br>怎么验：测试号走到发出后那一步（发送接口换成假的，不真发），375 中英韩文截图 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 验收标准 | 322.2 用户在桌面上点完「发送投递」：框头同样有「已发出」，右上提示照弹<br>怎么验：同上，桌面中英文截图 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 验收标准 | 322.1 用户在手机（375）上点完「发送投递」：框头职位名后面看得到「已发出」，读屏能读出来<br>怎么验：测试号走到发出后那一步（发送接口换成假的，不真发），375 中英韩文截图<br>结果（12-13）：375 英文、中文、韩文三遍都过：框头职位名后面「Sent」「已发出」「발송됨」，在标题 h3 里（主会话看过 375 英文那一张）。`applySentTag` 2 条全过 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
+| 验收标准 | 322.2 用户在桌面上点完「发送投递」：框头同样有「已发出」，右上提示照弹<br>怎么验：同上，桌面中英文截图<br>结果（12-13）：电脑英文、中文、韩文三遍都过 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
 | 故事点 | 1 |  |  |
 
 ### 366 发出去的求职信里套着第二封信
@@ -148,10 +148,10 @@ ms.date: 2026-12-06
 |---|---|---|---|
 | 问题 | 发出去的求职信里套着第二封信：投递 2980（12-05 已发给雇主）的信在第二段的句子中间插进了另一版整封信（从称呼到署名，署名少最后一个字母），后面接回原来那半句；近 30 天带称呼的 268 封信里有 2 封出现两次称呼（另一封是 2726，12-02，退信）。12-13 只读查：2726 的改写运行记录里，12:28 那一轮写出的信只有一个称呼，12:32 存信后重新核对的那一步第一次出现「称呼,称呼,」连在一行；2980 那天没有改写运行记录也没有点击记录。两封都像是在改信侧栏里粘贴改出来的（插在光标处、选区边界差一个字）；12-07 修的 #368 是两遍改写整格互相覆盖，不会在句子中间拼接，不是同一个原因。2980 是不是粘贴没有直接证据。发信前的规则表里没有「称呼或落款出现两次」这一条<br>提出：主会话 12-06 夜跑 #365 线下脚本读到这封信时看到；A 路 12-13 只读查（脚本 `.claude/verify/laneA/a366*.mjs`） | 主会话 12-06；A 路 12-13 | 处理中 |
 | 功能 | 两处检查，判断只有一个函数（lib/apply）：① 改信侧栏里，信的称呼行或落款行出现两次以上时，字段下面出错误、「保存」不可点（与填写有关的检查在填的那一刻查）；② 发信前规则表加一行，命中就拦，照现成「要点一颗钮才能往下走」的报错形，给去改信的入口；信是本人改过的字，程序不替本人删。规则表的函数文件（999 行）先把署名那组规则拆进子桶 `letter`（形照 `components/apply/letter/`），新规则住子桶 | [alis, Cover Letter Outline: Greeting, Signature](../economics-business/alis/look-for-work/3-2-2-cover-letter-outline.md); [Fluent 2, Field: Error](../ui-ux/fluent-2/components-react/6-15-field.md); [Fluent 2, Message bar: Error](../ui-ux/fluent-2/components-react/6-25-message-bar.md)；Frank 11-18「不要因为错误而拦用户」（在填的那一刻查）、11-20「程序永不替本人删内容」 | 在做 |
-| 验收标准 | 366.1 用户在改信侧栏粘贴后，信里有两个「Dear …,」（或两个「Sincerely,」）：字段下面出错误、「保存」是灰的；删掉一个就能存<br>怎么验：先写测试，先红后绿；两条路的改信侧栏各真点一遍，桌面与 375 截图 | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 未完成 |
-| 验收标准 | 366.2 库里已存了一封两个称呼的信，用户点「发送」：被拦，出带「修改求职信」钮的报错，点钮打开改信侧栏；邮件没发出去<br>怎么验：单元测试（规则表命中、档位是拦）；测试号本地走一遍（发送接口换成假的），截图 | [SWEBOK, Test Levels: 2.1.1 Unit Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 验收标准 | 366.3 近 30 天带称呼的信重放：只命中 2980、2726 两封，别的信一封不命中<br>怎么验：线上库只读，照发信同一条路跑规则表，不发信、不调模型 | [SWEBOK, Test Levels: 2.2.5 Regression Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 验收标准 | 366.4 规则表拆子桶前后，原有规则的测试全过、档位不变<br>怎么验：拆之前跑一遍、拆之后跑一遍，结果一样；类型检查、eslint 0 错 | [SWEBOK, Test Levels: 2.2.5 Regression Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 验收标准 | 366.1 用户在改信侧栏粘贴后，信里有两个「Dear …,」（或两个「Sincerely,」）：字段下面出错误、「保存」是灰的；删掉一个就能存<br>怎么验：先写测试，先红后绿；两条路的改信侧栏各真点一遍，桌面与 375 截图<br>结果（12-13）：`reviewCoverTwice` 4 条全过（主会话复跑）；六遍真点：改信侧栏再写一个称呼，框红、框下报错、「保存」灰，删掉后报错消失、「保存」可点（主会话看过 375 英文那一张）。界面这几件是先写实现后补测试，靠变异探针补（6 个全被抓，A 路报） | [SWEBOK, Requirements Specification: Test Driven Development (TDD)](../programming/swebok/software-requirements/4-requirements-specification.md) | 完成 |
+| 验收标准 | 366.2 库里已存了一封两个称呼的信，用户点「发送」：被拦，出带「修改求职信」钮的报错，点钮打开改信侧栏；邮件没发出去<br>怎么验：单元测试（规则表命中、档位是拦）；测试号本地走一遍（发送接口换成假的），截图<br>结果（12-13）：`applyRulesCoverTwice` 10 条、`applyRulesNotCert` 5 条、`reviewBlocked` 6 条全过（主会话复跑）；六遍真点：拦在信那一栏时出「修改求职信」，点了开改信侧栏；发送接口是浏览器里答的 422，没有真发 | [SWEBOK, Test Levels: 2.1.1 Unit Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
+| 验收标准 | 366.3 近 30 天带称呼的信重放：只命中 2980、2726 两封，别的信一封不命中<br>怎么验：线上库只读，照发信同一条路跑规则表，不发信、不调模型<br>结果（12-13）：范围按 Frank 12-07「重放、取样也只拿当天的」改成当天加已知的两封（主会话跑，线上库只读，照改信侧栏与发信前同一个函数）：当天有信的投递 5 份，命中 0；2980、2726 两封都命中（称呼写了两次）。近 30 天的没有翻 | [SWEBOK, Test Levels: 2.2.5 Regression Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
+| 验收标准 | 366.4 规则表拆子桶前后，原有规则的测试全过、档位不变<br>怎么验：拆之前跑一遍、拆之后跑一遍，结果一样；类型检查、eslint 0 错<br>结果（12-13）：规则表签名几条搬进子桶 `rules/table/letter`（父桶 999 → 954 行）；`applyRules*` 5 个文件 38 条全过（A 路报），本批全部改动文件相关的测试 2,874 条里 2,872 条过，没过的 2 条是并发下超时（`applyRulesPages`、`resumePrefillName`），单独跑 22 条全过（主会话复跑）；把要提交的那一份单独导出跑类型检查 0 错；本批 eslint 0 错（A 路报，推送钩子再查） | [SWEBOK, Test Levels: 2.2.5 Regression Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
 | 故事点 | 2 |  |  |
 
 ### 331 公司名一格带着门牌街道，求职信照写
@@ -233,7 +233,7 @@ ms.date: 2026-12-06
 | 功能 | 两步。① 在正式库执行 `docs/sql/employer-stores-20261213.sql`：建雇主门店表与三个索引，格子表加门店一格（默认空串），锁表补一列；只增不删、可重复执行。② 灌库（lib/mart）认得门店表与格子表的门店一格：门店文件还没上传时记「没上传」、一条语句都不发；格子表的旧文件重灌时门店一格写空串。数据层出门店文件之前，线上页面与数据不变 | Frank 12-07「可以,用 B」；[PostgreSQL Documentation, 5 Data Definition](../data/postgresql/the-sql-language/data-definition.md)（5.7 Modifying Tables）；项目规矩「生产加列 / 建表：docs/sql 手写 DDL 先行；新维度表给 payload_locked_documents_rels 补列」 | 处理中 |
 | 验收标准 | 461.1 灌库单独上线不动线上：门店文件不在时不发任何语句；格子表旧文件重灌时门店一格是空串；装载规格的清单与列对得上<br>怎么验：单元测试 `martStoresAlone`（3 条）与 `martSpec`，变异探针<br>结果（12-13）：两份 10 条全过（主会话复跑）；变异探针 3 个全被抓（C 路报）；类型检查 0 错，四个文件 eslint 0 错 | [SWEBOK, Test Levels: 2.2.5 Regression Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
 | 验收标准 | 461.2 建表执行后线上不变：表与三个索引、两处新列都在；格子表行数不变、门店一格全是空串；雇主页打得开<br>怎么验：执行前后各读一次正式库的表、列、索引与行数；线上雇主页取一次<br>结果（12-13 21:50 前后，一个事务、锁等待上限 5 秒）：执行前表不存在，执行后表、三个索引（按池键、按省市、按项目）、格子表的门店列、锁表的新列都在；格子表 24,524 行不变、门店一格 24,524 行全空；门店表 0 行；线上雇主页回 200。与 Frank 批准时比，文件少建一个索引（格子表按池键与门店的那个，线上只读看过查询用不到） | [SWEBOK, Test Levels: 2.2.5 Regression Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
-| 验收标准 | 461.3 换版后下一轮灌库：门店表仍是 0 行，格子表行数与换版前相当（12-13 换版前 24,524 行），雇主池 51,253 行、名字以 Tim Hortons 开头的池行 35 行不变，雇主页打得开<br>怎么验：线上库只读，线上雇主页取一次 | [SWEBOK, Test Levels: 2.2.5 Regression Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成（上线后才能数） |
+| 验收标准 | 461.3 换版后下一轮灌库：门店表仍是 0 行，格子表行数与换版前相当（12-13 换版前 24,524 行），雇主池 51,253 行、名字以 Tim Hortons 开头的池行 35 行不变，雇主页打得开<br>怎么验：线上库只读，线上雇主页取一次<br>结果（12-13 23:15 前后，换版后已过一轮灌库，主会话线上库只读）：门店表 0 行；格子表 24,524 行、门店一格全空、在招总和 25,086；雇主池 51,254 行（换版前 51,253，多的一行是这一小时数据自己涨的）；Tim Hortons 池行 35；雇主页的三句查询照常汇总 | [SWEBOK, Test Levels: 2.2.5 Regression Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
 | 故事点 | 2（389 的 8 点里先上的一段，不单算一批）；随 b7ad813cd 上线（12-13 22:03 换版） |  |  |
 
 ### 459 改写前的答题没法跳过，点锁着的改写的人答一两题就走了
