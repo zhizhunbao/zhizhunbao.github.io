@@ -41,8 +41,8 @@ items:
 - name: "61 Educational Services"
   href: 61-educational-services/index.md
   items:
-  - name: "Textbook RAG"
-    href: textbook-rag.md
+  - name: "ConsultRAG"
+    href: consultrag.md
 - name: "62 Health Care and Social Assistance"
   href: 62-health-care-and-social-assistance/index.md
 - name: "71 Arts, Entertainment and Recreation"

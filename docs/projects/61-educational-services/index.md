@@ -16,7 +16,7 @@ ms.date: 2026-10-28
 
 | Project | What it is | Role | Organization | Dates |
 |---|---|---|---|---|
-| [Textbook RAG](../textbook-rag.md) | Retrieval-augmented question answering over course textbooks with hybrid retrieval (BM25 plus vector search). | Architect & Developer (Capstone, solo) | Algonquin College | Mar 2026 – Jun 2026 |
+| [ConsultRAG](../consultrag.md) | AI consulting assistant whose advisors answer from official documents with hybrid retrieval (BM25 plus vector search) and cite the page. | Architect & Developer (Capstone, solo) | Algonquin College | Mar 2026 – Jun 2026 |
 
 ## References
 

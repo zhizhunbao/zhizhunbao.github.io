@@ -113,7 +113,7 @@ Content has official sources; section names are the common names of the field.
 ### Projects
 
 - Projects (since 2026-10-28) are grouped by industry: the 20 sectors of NAICS Canada 2022 Version 1.0 (Statistics Canada), all of them in the menu in NAICS order, each with its own page quoting the first sentence of the sector's official definition; a sector without projects says "No projects yet."
-- A project goes under the industry of the organization it was built for (NAICS classifies establishments): Offer2PR under 56 (561310, "Internet job listing services"), the ECG viewer under 31-33 (its client makes the ECG recorder), Textbook RAG under 61, and the MOLIT, Gangwon and City of Ottawa projects under 91.
+- A project goes under the industry of the organization it was built for (NAICS classifies establishments): Offer2PR under 56 (561310, "Internet job listing services"), the ECG viewer under 31-33 (its client makes the ECG recorder), ConsultRAG (first called Textbook RAG) under 61, and the MOLIT, Gangwon and City of Ottawa projects under 91.
 - Project pages stay at `docs/projects/<name>.md` (their links are shared) and are listed under their sector in the menu; the Overview keeps the full project table, newest first.
 
 ### Market
