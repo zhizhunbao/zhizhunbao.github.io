@@ -57,7 +57,7 @@ Source of <https://zhizhunbao.github.io>. Same setup as Microsoft Learn: Markdow
 - Pages are Markdown only, with one exception for quizzes.
 - A quiz page is a Markdown page whose paragraph `[Start the quiz](wN.json)` links a JSON file of questions (`{ "questions": [{ "stem", "zhStem", "options", "answer", "zhTerm", "definition", "zh", "keys", "verbs", "zhVerbs" }] }`: a scenario in my own words and its Chinese, the answer's official definition and its translation).
 - `public/quiz.js` replaces that paragraph with the questions: click an option to check it, then the right option turns green (a wrong pick red), and the question in Chinese and the answer's definition in English and Chinese show, marked like the term tables. Without JavaScript the link still opens the data.
-- Used by the CST8913 Final Exam page under Courses (2026-12-15): one true or false quiz per group, data in `docs/courses/quiz/`, each question with a one-line `explain` and `zhExplain` like a lab question.
+- No page uses it at the moment (the CST8913 Final Exam quizzes were replaced by a cheat sheet on 2026-12-15).
 
 ## Figures
 
