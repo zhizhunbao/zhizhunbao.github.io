@@ -1,0 +1,110 @@
+{
+ "voice": "en-GB-SoniaNeural",
+ "rate": "-10%",
+ "zhVoice": "zh-CN-XiaoxiaoNeural",
+ "headingVoice": "en-GB-RyanNeural",
+ "sections": {
+  "1": [
+   "cst8913/audio/final/1-en.mp3"
+  ],
+  "2": [
+   "cst8913/audio/final/2-en.mp3"
+  ],
+  "3": [
+   "cst8913/audio/final/3-en.mp3"
+  ],
+  "4": [
+   "cst8913/audio/final/4-en.mp3"
+  ],
+  "5": [
+   "cst8913/audio/final/5-en.mp3"
+  ],
+  "6": [
+   "cst8913/audio/final/6-en.mp3"
+  ],
+  "7": [
+   "cst8913/audio/final/7-en.mp3"
+  ],
+  "8": [
+   "cst8913/audio/final/8-en.mp3"
+  ],
+  "9": [
+   "cst8913/audio/final/9-en.mp3"
+  ],
+  "10": [
+   "cst8913/audio/final/10-en.mp3"
+  ],
+  "11": [
+   "cst8913/audio/final/11-en.mp3"
+  ],
+  "12": [
+   "cst8913/audio/final/12-en.mp3"
+  ],
+  "13": [
+   "cst8913/audio/final/13-en.mp3"
+  ],
+  "14": [
+   "cst8913/audio/final/14-en.mp3"
+  ]
+ },
+ "zh": {
+  "1": [
+   "cst8913/audio/final/1-zh.mp3"
+  ],
+  "2": [
+   "cst8913/audio/final/2-zh.mp3"
+  ],
+  "3": [
+   "cst8913/audio/final/3-zh.mp3"
+  ],
+  "4": [
+   "cst8913/audio/final/4-zh.mp3"
+  ],
+  "5": [
+   "cst8913/audio/final/5-zh.mp3"
+  ],
+  "6": [
+   "cst8913/audio/final/6-zh.mp3"
+  ],
+  "7": [
+   "cst8913/audio/final/7-zh.mp3"
+  ],
+  "8": [
+   "cst8913/audio/final/8-zh.mp3"
+  ],
+  "9": [
+   "cst8913/audio/final/9-zh.mp3"
+  ],
+  "10": [
+   "cst8913/audio/final/10-zh.mp3"
+  ],
+  "11": [
+   "cst8913/audio/final/11-zh.mp3"
+  ],
+  "12": [
+   "cst8913/audio/final/12-zh.mp3"
+  ],
+  "13": [
+   "cst8913/audio/final/13-zh.mp3"
+  ],
+  "14": [
+   "cst8913/audio/final/14-zh.mp3"
+  ]
+ },
+ "headings": {
+  "1": "cst8913/audio/final/1-title.mp3",
+  "2": "cst8913/audio/final/2-title.mp3",
+  "3": "cst8913/audio/final/3-title.mp3",
+  "4": "cst8913/audio/final/4-title.mp3",
+  "5": "cst8913/audio/final/5-title.mp3",
+  "6": "cst8913/audio/final/6-title.mp3",
+  "7": "cst8913/audio/final/7-title.mp3",
+  "8": "cst8913/audio/final/8-title.mp3",
+  "9": "cst8913/audio/final/9-title.mp3",
+  "10": "cst8913/audio/final/10-title.mp3",
+  "11": "cst8913/audio/final/11-title.mp3",
+  "12": "cst8913/audio/final/12-title.mp3",
+  "13": "cst8913/audio/final/13-title.mp3",
+  "14": "cst8913/audio/final/14-title.mp3"
+ }
+}
