@@ -1,0 +1,136 @@
+{
+ "questions": [
+  {
+   "stem": "Reach outcomes can be measured by compliance in the geographies that matter to the business.",
+   "zhStem": "覆盖类成果可以用相关地区的合规情况衡量。",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain": "Reach = the ability to support global customers and users.",
+   "zhExplain": "Reach = 支持全球客户和用户的能力。"
+  },
+  {
+   "stem": "The Azure Migrate appliance discovers on-premises servers only after an agent is installed on each one.",
+   "zhStem": "Azure Migrate appliance 必须先在每台服务器装 agent 才能发现。",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain": "The lightweight appliance performs agentless discovery.",
+   "zhExplain": "这个轻量 appliance 做的是无代理（agentless）发现。"
+  },
+  {
+   "stem": "A datacenter exit is an example of an innovation motivation.",
+   "zhStem": "退出数据中心属于创新类动机。",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain": "A datacenter exit is a critical business event.",
+   "zhExplain": "退出数据中心属于关键业务事件（critical business events）。"
+  },
+  {
+   "stem": "\"Readiness unknown\" means Azure Migrate has insufficient metadata about the machine.",
+   "zhStem": "“Readiness unknown” 表示 Azure Migrate 的元数据不足。",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain": "Azure Migrate cannot determine readiness because of insufficient metadata.",
+   "zhExplain": "元数据不足，所以无法判断是否就绪。"
+  },
+  {
+   "stem": "\"Conditionally ready for Azure\" means the machine cannot be migrated.",
+   "zhStem": "“Conditionally ready for Azure” 表示机器不能迁移。",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain": "It can be migrated, but needs minor changes first.",
+   "zhExplain": "可以迁，但要先做小改动。"
+  },
+  {
+   "stem": "Fiscal performance is the only business outcome of cloud adoption.",
+   "zhStem": "财务表现是上云唯一的业务成果。",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain": "Others: agility, reach, customer engagement, performance and sustainability.",
+   "zhExplain": "还有敏捷、覆盖范围、客户参与、性能和可持续性。"
+  },
+  {
+   "stem": "A post-migration testing plan should include functional, integration, security and performance testing.",
+   "zhStem": "迁移后测试计划应包含功能、集成、安全和性能测试。",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain": "The tests ensure the migrated applications work as expected.",
+   "zhExplain": "这些测试确保迁移后的应用按预期工作。"
+  },
+  {
+   "stem": "Dependency analysis can show that a server should be decommissioned instead of migrated.",
+   "zhStem": "依赖分析能看出某台服务器该下线而不是迁移。",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain": "The visualization shows whether certain machines are still in use.",
+   "zhExplain": "可视化能显示某些机器是否还在使用。"
+  },
+  {
+   "stem": "Highly available infrastructure costs less to architect in the cloud than on-premises.",
+   "zhStem": "在云上搭建高可用架构，比在本地便宜。",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain": "On-premises, it is more costly to build highly available infrastructure.",
+   "zhExplain": "在本地建高可用基础设施成本更高。"
+  },
+  {
+   "stem": "Sizing recommendations can only be based on performance history.",
+   "zhStem": "规格建议只能依据性能历史。",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain": "They can also be based on the on-premises machine settings, without performance history.",
+   "zhExplain": "也可以依据本地机器的配置，不用性能历史。"
+  },
+  {
+   "stem": "Several motivations for cloud adoption can apply at the same time.",
+   "zhStem": "上云的多个动机可以同时成立。",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain": "Several motivations likely apply at the same time.",
+   "zhExplain": "通常会有几个动机同时起作用。"
+  },
+  {
+   "stem": "On-premises data centers are frequently too small for their peaks, so moving to the cloud adds capacity cost.",
+   "zhStem": "本地数据中心常常建得太小，所以上云会增加容量成本。",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain": "They are frequently overbuilt for peaks, which means excess capacity and excess spend.",
+   "zhExplain": "它们常按峰值建得过大，容量和花费都过剩。"
+  }
+ ]
+}

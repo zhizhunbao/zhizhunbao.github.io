@@ -58,7 +58,7 @@ function render(box, data, src) {
   const bar = el('div', { class: 'kb-quiz-bar' }, score, reset)
   const list = el('ol', { class: 'kb-quiz-list' })
   qs.forEach((q, i) => {
-    const id = `kb-quiz-q${i + 1}`
+    const id = `${src.pathname.split('/').pop().replace('.json', '')}-q${i + 1}` // unique on a page with several quizzes
     const stem = marked('p', { class: 'kb-quiz-stem', id }, q.stem, q.marks?.stem, 0)
     const opts = el('ul', { class: 'kb-quiz-options', role: 'list', 'aria-labelledby': id })
     // the explanation opens by itself after a wrong pick and stays folded after a right one (user, 2026-10-20)

@@ -1,0 +1,114 @@
+{
+ "questions": [
+  {
+   "stem": "A management baseline defines criticality classifications, management tools and processes.",
+   "zhStem": "管理基线定义关键性分级、管理工具和流程。",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain": "The baseline delivers the minimum commitment to operations management.",
+   "zhExplain": "基线用来兑现运维管理的最低承诺。"
+  },
+  {
+   "stem": "Cloud governance is an iterative process.",
+   "zhStem": "云治理是迭代过程。",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain": "As the cloud estate changes over time, so do governance processes and policies.",
+   "zhExplain": "云资产变化，治理流程和政策也跟着变。"
+  },
+  {
+   "stem": "Cloud governance should replace the existing policies that govern on-premises IT.",
+   "zhStem": "云治理应该取代现有的本地 IT 政策。",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain": "Cloud governance should complement those policies.",
+   "zhExplain": "云治理应该补充（complement）这些政策。"
+  },
+  {
+   "stem": "Protect and recover is one of the Five Disciplines of Cloud Governance.",
+   "zhStem": "Protect and recover 是云治理五项之一。",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain": "It is a cloud operations discipline. Governance: cost, security, resource consistency, identity, deployment.",
+   "zhExplain": "它是云运维的一项；治理五项是成本、安全、资源一致性、身份、部署。"
+  },
+  {
+   "stem": "Operational compliance manages configuration drift and standards.",
+   "zhStem": "Operational compliance 管理配置漂移和标准。",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain": "It applies management automation and controls.",
+   "zhExplain": "它应用管理自动化和控制。"
+  },
+  {
+   "stem": "The Identity Baseline discipline consistently applies role definitions and assignments.",
+   "zhStem": "Identity Baseline 要求一致地应用角色定义和分配。",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain": "It ensures that the baseline for identity and access is enforced.",
+   "zhExplain": "它确保身份和访问的基线得到执行。"
+  },
+  {
+   "stem": "The governance benchmark tool assesses the current state and the future state.",
+   "zhStem": "治理基准工具评估当前状态和未来状态。",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain": "It establishes a vision for applying the framework.",
+   "zhExplain": "它帮助确立应用这个框架的愿景。"
+  },
+  {
+   "stem": "The initial governance foundation should contain every control the organization will ever need.",
+   "zhStem": "最初的治理基础应该包含以后需要的全部控制。",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain": "Begin with a small, easily implemented set of tools: a minimum viable product (MVP).",
+   "zhExplain": "从一小套容易实施的工具开始，即 MVP（最小可行产品）。"
+  },
+  {
+   "stem": "Deployment Acceleration depends on every team keeping its own different templates.",
+   "zhStem": "Deployment Acceleration 靠各团队用各自不同的模板。",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain": "It depends on centralization, consistency and standardization across deployment templates.",
+   "zhExplain": "它靠部署模板的集中、一致和标准化。"
+  },
+  {
+   "stem": "Every workload needs the same level of business commitment and the same architecture review.",
+   "zhStem": "每个工作负载都需要同样的业务承诺和架构审查。",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain": "Workloads that need a higher commitment might require a deeper architecture review.",
+   "zhExplain": "承诺要求更高的工作负载，可能需要更深入的架构审查。"
+  }
+ ]
+}

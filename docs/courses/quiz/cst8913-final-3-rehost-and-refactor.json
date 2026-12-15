@@ -1,0 +1,114 @@
+{
+ "questions": [
+  {
+   "stem": "Rehosting does not require code changes.",
+   "zhStem": "Rehost 不需要改代码。",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain": "Each app is migrated as is (lift and shift).",
+   "zhExplain": "应用原样迁移（lift and shift）。"
+  },
+  {
+   "stem": "Rehosting is the best choice when an app needs immediate changes to its capabilities.",
+   "zhStem": "应用需要马上改功能时，Rehost 最合适。",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain": "Rehost when you want to move an app quickly without modifying it.",
+   "zhExplain": "想快速迁移又不改应用时才用 Rehost。"
+  },
+  {
+   "stem": "Refactoring means writing a new code base to align with a cloud-native approach.",
+   "zhStem": "Refactor 是新写一套云原生代码。",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain": "That is Rebuild. Refactoring needs minimal changes so the app can connect to PaaS.",
+   "zhExplain": "那是 Rebuild；Refactor 只做少量改动，让应用接上 PaaS。"
+  },
+  {
+   "stem": "Moving an existing app to Azure App Service or Azure Kubernetes Service is an example of refactoring.",
+   "zhStem": "把现有应用迁到 App Service 或 AKS 属于 Refactor。",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain": "Refactoring (repackaging) lets apps use PaaS and cloud offerings.",
+   "zhExplain": "Refactor（也叫 repackaging）让应用用上 PaaS 和云服务。"
+  },
+  {
+   "stem": "The App Service Migration Assistant assesses a web app before it migrates it.",
+   "zhStem": "App Service Migration Assistant 先评估再迁移。",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain": "It does two tasks: an assessment, then the migration if the app can be migrated.",
+   "zhExplain": "它做两件事：先评估，能迁再迁移。"
+  },
+  {
+   "stem": "Azure SQL Database and Azure Cosmos DB cannot be used as targets when refactoring a database.",
+   "zhStem": "重构数据库时不能用 Azure SQL 或 Azure Cosmos DB。",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain": "Databases can be refactored into Azure SQL, MySQL, PostgreSQL or Azure Cosmos DB options.",
+   "zhExplain": "数据库可以重构到 Azure SQL、MySQL、PostgreSQL 或 Cosmos DB。"
+  },
+  {
+   "stem": "Replace means that a SaaS application takes over the functionality of the existing application.",
+   "zhStem": "Replace 是用 SaaS 应用取代现有应用的功能。",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain": "Sometimes SaaS applications provide all the necessary functionality.",
+   "zhExplain": "有时 SaaS 应用能提供全部所需功能。"
+  },
+  {
+   "stem": "In the rehosting process, the VMs are migrated first and replicated afterwards.",
+   "zhStem": "Rehost 流程是先迁移虚拟机，再复制。",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain": "Order: prepare Azure, prepare the VMs, replicate, migrate.",
+   "zhExplain": "顺序：准备 Azure、准备虚拟机、复制、迁移。"
+  },
+  {
+   "stem": "With Azure App Service, the customer manages the operating system updates.",
+   "zhStem": "用 Azure App Service 时，客户管理操作系统更新。",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain": "Microsoft manages the infrastructure, OS updates, load balancing and scaling logic.",
+   "zhExplain": "微软管理基础设施、系统更新、负载均衡和扩缩逻辑。"
+  },
+  {
+   "stem": "Rearchitecting applies to aging applications that are not compatible with cloud providers because of their architecture.",
+   "zhStem": "Rearchitect 针对因架构问题而不兼容云的老应用。",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain": "The incompatibility comes from decisions made when the application was built.",
+   "zhExplain": "不兼容来自当初构建应用时的架构决定。"
+  }
+ ]
+}

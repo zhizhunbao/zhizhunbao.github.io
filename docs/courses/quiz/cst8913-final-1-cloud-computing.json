@@ -1,0 +1,136 @@
+{
+ "questions": [
+  {
+   "stem": "Using two public cloud providers at the same time makes an environment a hybrid cloud.",
+   "zhStem": "同时用两家公有云厂商，就是混合云。",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain": "Multiple public cloud providers is multi-cloud. Hybrid needs a private cloud.",
+   "zhExplain": "多家公有云是 multi-cloud（多云）；混合云必须有私有云。"
+  },
+  {
+   "stem": "Cloud computing falls under CapEx, because the provider has to build the datacenter first.",
+   "zhStem": "云计算属于 CapEx，因为厂商要先建数据中心。",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain": "Cloud computing falls under OpEx, because it operates on a consumption-based model.",
+   "zhExplain": "云计算属于 OpEx（运营支出），因为它按用量付费。"
+  },
+  {
+   "stem": "Cloud migration is an iterative process: discover, assess, move and optimize.",
+   "zhStem": "云迁移是迭代过程：发现、评估、迁移、优化。",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain": "Organizations discover, assess, move and optimize IT infrastructure and applications.",
+   "zhExplain": "组织对基础设施和应用做发现、评估、迁移和优化。"
+  },
+  {
+   "stem": "With cloud computing, if you use no IT resources this month, you do not pay for any.",
+   "zhStem": "用云计算时，这个月没用资源就不用付钱。",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain": "You pay for the IT resources you use (consumption-based model).",
+   "zhExplain": "用多少付多少（按用量付费模型）。"
+  },
+  {
+   "stem": "In a PaaS environment, the customer is responsible for patching the operating system.",
+   "zhStem": "在 PaaS 里，客户负责给操作系统打补丁。",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain": "In PaaS the provider maintains the operating systems, middleware and development tools.",
+   "zhExplain": "PaaS 由厂商维护操作系统、中间件和开发工具。"
+  },
+  {
+   "stem": "A hybrid cloud uses both public and private clouds in an inter-connected environment.",
+   "zhStem": "混合云把公有云和私有云连在一起使用。",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain": "Hybrid cloud = public cloud + private cloud, inter-connected.",
+   "zhExplain": "混合云 = 公有云 + 私有云，互相连通。"
+  },
+  {
+   "stem": "IaaS is the most flexible category of cloud services and gives the customer the most control.",
+   "zhStem": "IaaS 是最灵活的云服务类型，客户的控制权最大。",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain": "IaaS gives the maximum amount of control over cloud resources.",
+   "zhExplain": "IaaS 对云资源的控制权最大。"
+  },
+  {
+   "stem": "SaaS may be the least flexible model, but it is the easiest to get up and running.",
+   "zhStem": "SaaS 可能最不灵活，但最容易上手。",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain": "SaaS requires the least technical knowledge to employ.",
+   "zhExplain": "SaaS 需要的技术知识最少。"
+  },
+  {
+   "stem": "Under the shared responsibility model, SaaS places the most responsibility on the customer.",
+   "zhStem": "按共担责任模型，SaaS 让客户承担最多责任。",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain": "IaaS places the most responsibility on the customer; SaaS places the least.",
+   "zhExplain": "IaaS 客户责任最多，SaaS 最少。"
+  },
+  {
+   "stem": "A private cloud is open to anyone who wants to purchase cloud services.",
+   "zhStem": "私有云对任何想购买云服务的人开放。",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain": "That is a public cloud. A private cloud is used by a single entity.",
+   "zhExplain": "那是公有云；私有云只给单个组织使用。"
+  },
+  {
+   "stem": "SaaS is the service type most suited to a lift-and-shift migration from an on-premises datacenter.",
+   "zhStem": "从本地数据中心 lift and shift，最适合用 SaaS。",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain": "Lift and shift fits IaaS: cloud resources similar to the on-premises datacenter.",
+   "zhExplain": "lift and shift 适合 IaaS：在云上搭出和本地相似的资源。"
+  },
+  {
+   "stem": "In an IaaS model, the customer installs, configures and maintains the operating system.",
+   "zhStem": "在 IaaS 里，客户安装、配置和维护操作系统。",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain": "The provider maintains only the hardware, network connectivity and physical security.",
+   "zhExplain": "厂商只负责硬件、网络连接和物理安全。"
+  }
+ ]
+}
