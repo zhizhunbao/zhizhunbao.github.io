@@ -1,7 +1,7 @@
 ---
 title: Blog
 description: "Stories and reflections: my own experiences and what I learned from them, newest first."
-ms.date: 2026-11-20
+ms.date: 2026-12-16
 ---
 
 # Blog
@@ -10,6 +10,8 @@ ms.date: 2026-11-20
 
 | Time | Post | Description | 中文翻译 |
 |---|---|---|---|
+| **December 16, 2026** | [Everything Runs, but Nothing Connects](thinking/2026/everything-runs-but-nothing-connects.md) | Society, systems and companies **seem to run**, but the parts are **broken**, and people have to connect them on their own; the **derivative** is taught as exercises, not as the problems it solved. | 社会、系统、公司**看起来都在运作**，其实都是**断的**，得靠人自己连上；**导数**只教怎么解题，不讲它解决过什么问题。 |
+| **December 16, 2026** | [Trust Is Built One Thing at a Time](thinking/2026/trust-is-built-one-thing-at-a-time.md) | I talked with an AI about **freedom, doctors, strengths and hiring**; they came back to one idea: people get along by **building trust, one thing at a time**. | 我跟 AI 聊了**自由、看病、人的优势和招聘**，最后回到同一个想法：人与人相处，就是**一件事一件事地建立信任**。 |
 | **November 20, 2026** | [The First Payment](projects/2026/the-first-payment.md) | **offer2pr.com** earned its **first real payment**, 5 dollars from a chef in Europe who sent 21 applications; twenty minutes later a **crawler** started taking the job pages, and I stopped it with a **challenge rule** in Cloudflare. | **offer2pr.com** 收到**第一笔真实付款**：一位在欧洲的厨师付了 5 加元，投了 21 封申请；二十分钟后一只**爬虫**开始抓职位页，我在 Cloudflare 加了一条**人机验证规则**把它拦住。 |
 | **November 14, 2026** | [The Midterm Marked Zero](learning/2026/midterm-marked-zero.md) | A **100-question multiple-choice midterm** came back as **0**; I emailed the professor twice, kept a record, read the college's grade review rules and made a plan with a date for each step. Still open. | 一次 **100 道选择题的期中考试**成绩出来是 **0 分**；我给老师发了两封邮件，留了记录，读了学校的成绩复核规定，给每一步都定了日期。还没有结果。 |
 | **October 2026** | [The Full Stack Midterm Project](learning/2026/full-stack-midterm-project.md) | With a **difficult teammate** in a three-person midterm project, I built the **whole project on my own as a backup**, warned the teacher early, and submitted at 11:45 before the midnight deadline. | 在三人期中项目里遇到一个**难合作的组员**，我自己**把整个项目做完作为备份**，提前跟老师说明风险，在午夜截止前 11:45 提交。 |
