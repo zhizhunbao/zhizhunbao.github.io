@@ -262,6 +262,16 @@ ms.date: 2026-12-06
 | 355 | 简历域两个 functions 文件到了 1000 行上限：`cms/src/lib/resume/check/functions.ts` 正好 1000 行（#274 加了 15 行后到线），`cms/src/lib/resume/functions.ts` 990 行（#274 的函数头一版放在这里，到 1005 行被行数闸拦下，才挪进 check 子桶）。下次再往这两个文件加代码就过线，要先按关注点拆子桶 | 主会话 12-06 凌晨做 #274 时撞到行数闸（eslint `max-lines`）；Frank 09-28「先立闸吧,1000 行」、10-10「大于 1000 就 拆 子桶」、11-27 过行数闸不许压成一行 | 只记了问题，功能未写<br>12-13 整理：清队第 9 批。12-13 数：`lib/resume/check/functions.ts` 1000 行、`lib/resume/functions.ts` 994 行；另有五个 functions 文件在 983 到 999 行（`lib/apply/rules/table` 999、`components/modal` 997、`components/apply` 986、`components/apply/review` 985、`lib/apply/score` 983），一起拆子桶 |
 | 480 | 简历上的姓名带括号英文名（如「Morgan (Amy) Sample」）的人，每个岗的答题框都会问一遍英文全名，点发送时的确认框再问一遍：合规的写法（10-05 定：西文字母、空格、点、撇号、连字符）不认括号，答的姓名要到点发送那一刻才存；没发送就换岗的人会一直被问，稿的抬头与答的也不一样 | 主会话 12-15 上线后真走时看到；只读数了 145 位读得出姓名的真人，3 位带括号，都已经存过署名，不挡投递 | 12-15 新记；改法是署名也认括号（推翻 10-05 那一条要 Frank 定），约 1 点 |
 
+#### 12-16 新记的（还没排批）
+
+核真人 1934 当天发出的一份改写稿时查到的三处。量的范围是 12-16 当天的真人：判过要求的 12 个岗（5 人）、改写稿 3 份；另按帖子估了在架能邮件投的岗。
+
+| # | 问题 | 提出 | 状态 |
+|---|---|---|---|
+| 494 | 帖子「Experience and specialization」一栏点名的经验（如照顾特殊需要儿童）没进要求清单：改写前不问、稿上没有、匹配分也不扣，分偏高。清单最多 15 条，硬条件全留，其余按帖子的先后装，这一栏排在职责后面，职责多的岗装不到它（按代码推断，没有单独验证是封顶裁的还是模型没列）<br>量（12-16）：12 个岗里 5 个有这一栏，2 个整栏没进清单，都是满 15 条的幼教岗。按帖子估：在架能邮件投的 25,341 个岗，8,763 个有这一栏，其中 2,967 个（占全部 12%）单是学历、经验、证书、职责就已满 15 条；模型会合并相同的职责，所以这是偏高的估计 | Frank 12-16「看下 1934 那份改写稿质量」「可以，记下并量」；主会话 12-16 逐条核时查到 | 功能是草稿，做法没定 |
+| 495 | 本人在简历里写了只做某种雇佣类型（如只做长期岗），改写稿照抄，和定期或合同岗冲突，雇主看了可能直接排除。改写时没有拿这句话和帖子的雇佣类型比<br>量（12-16）：3 份改写稿中 1 份；当天传的 5 份简历里 1 份写了这样的话（另有 2 份没存下正文，没查到）。在架能邮件投、整理版写了雇佣类型的 4,485 个岗，457 个（10%）只写定期、合同、季节或临时 | Frank 12-16「看下 1934 那份改写稿质量」「可以，记下并量」；主会话 12-16 逐条核时查到 | 功能是草稿，做法没定 |
+| 496 | 本人答了「是」的职责没写进稿里，也没告诉本人：那段工作的要点满 7 条就不再加<br>量（12-16）：答过「是」的改写稿 2 份，1 份整条没写（7 条「是」里 1 条）；另 1 份因为同样满 7 条，6 条「是」并进了已有的行，其中 1 条写进去了、却没认出来，胶囊不亮、也没算分 | Frank 12-16「看下 1934 那份改写稿质量」「可以，记下并量」；主会话 12-16 逐条核时查到 | 功能是草稿，做法没定 |
+
 ### 功能
 
 功能的编号与它回应的问题相同。故事点是按工作量和不确定性估的相对大小，只用 1、2、3、5、8 这几个数。
@@ -273,6 +283,9 @@ ms.date: 2026-12-06
 | 364 | 用 LMIA 记录里的职业代码给没有岗位的雇主补行业 | 5 | [Microsoft Learn, Data Quality Services: Enrichment](../data/sql-server/data-movement/data-quality-services-dqs.md)（知识库这一页还没收 Enrichment 一词，开工前先补） | 来源未补；Frank 12-07「按默认定」：不在付费路径上，解封后做 |
 | 360 | ③ 职责类胶囊由判要求的那一次调用顺带给 1 到 4 个词的短词；④ 右栏帖子的标记改用服务端给的位置，一条要求可以标几处，经验那一条按在帖子里的先后拿序号。线下脚本 12-05 夜已跑过（结果见 #352 第一条验收），做法由 Frank 定 | 2 | 同 #352 | 排队 |
 | 419 | 知识库补 Writing Tips Plus 的大小写一块：首页 A 到 Z 索引 1,586 篇里讲大小写的约 45 篇列成骨架，第一、二层定义从原文摘；骨架先给 Frank 看再填；做完把评分表 R3 那一格指到「capital letters for emphasis」那一篇。约半小时骨架、一到两小时填定义，不花钱；网站的筛选页会拦机器人，逐篇用浏览器方式抓 | 3 | [Translation Bureau, Writing Tips Plus: capital letters for emphasis](https://our-languages.canada.ca/en/writing-tips-plus/capital-letters-for-emphasis)（已存进官方文档缓存，知识库没有） | 排队（Frank 12-09「先排队」；封版清完再做） |
+| 494 | 帖子点名的专长与经验先于普通职责进清单；同一类的几项（如几种特殊需要）并成一道题、分项勾选，不多占位置。改写前照常问，没有的照实扣分 | 3 | [Job Bank 1.1 Search: Experience and specialization](../economics-business/job-bank/job-search/1-1-search.md)；[Job Bank 5.7 Job Match](../economics-business/job-bank/support/5-7-find-the-right-candidates-with-job-match.md) | 草稿，等 Frank 定 |
+| 495 | 简历里写的雇佣类型与这个岗冲突时，改写前问本人一题「这个岗是合同工，是否接受」；答接受的这一份不印那句话，答不接受的照印。基础简历不动 | 2 | [Job Bank 1.5.2.2 Objective](../economics-business/job-bank/job-search/1-5-2-2-objective.md)（按所申请的职位调整） | 草稿，等 Frank 定 |
+| 496 | 满 7 条时，答「是」的职责换掉那段工作里与这个岗最不相关、意思重复的一条，换不了的在对照屏告诉本人没写进去；已并进别的行的要能认出来 | 3 | [Job Bank 1.5.1.3 Work Experience](../economics-business/job-bank/job-search/1-5-1-3-work-experience.md)（每段工作 3 到 7 条） | 草稿，等 Frank 定 |
 
 ### 验收标准
 
@@ -289,6 +302,11 @@ ms.date: 2026-12-06
 | 236.3 | 下一个派出去的开发任务带着工作、测试、推送、埋点四张表，每行带来源（原 196.1；12-13 #196 并进 #236）<br>怎么验：看下一次派工的 prompt | [SWEBOK, Practical Considerations: Requirements Tracing](../programming/swebok/software-requirements/7-practical-considerations.md) | 未完成 |
 | 360.1 | 用户在对照屏看分数卡，每枚要求胶囊不超过一行；点一个序号，帖子栏、简历栏、求职信栏标出的是同一条要求，三栏的序号与内容对得上、没有漏的<br>怎么验：测试号从投递框真改写一次，电脑与 375、中英文截图 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
 | 419.1 | 知识库里有大小写这一块，约 45 篇每篇一行、定义是原文原句、带出处与锚点；评分表 R3 的出处指向其中「capital letters for emphasis」那一篇，评分表的测试里没出处的检查只剩 R5<br>怎么验：知识库本地预览打开这一块数行数、点三条锚点；`npx vitest run tests/int/applyScoreRubric.int.spec.ts` | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 494.1 | 有「Experience and specialization」一栏的岗，这一栏的要求都在清单里，改写前问到；职责多的幼教岗也一样<br>怎么验：线下脚本拿 12-16 量到的 2 个岗与另外 20 个职责多的岗重判，数这一栏进清单的条数 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 494.2 | 没有这一栏的岗，清单与题数和改前一样<br>怎么验：单元测试；20 个岗改前改后对比 | [SWEBOK, Test Levels: 2.2.5 Regression Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 495.1 | 测试简历写着只做长期岗，投合同岗时问这一题；答接受的稿上没有那句话，答不接受的照印；投长期岗不问<br>怎么验：单元测试；测试号从投递框真走，手机 375 与电脑、中英文 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 496.1 | 一段工作已有 5 条要点、再答 3 条「是」：3 条都在稿上，这一段不超过 7 条；写不进的，对照屏写明是哪一条<br>怎么验：线下脚本真改写 3 份；测试号真走一次 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 496.2 | 并进已有行的职责在对照屏有对应的序号，算分也算上<br>怎么验：单元测试；拿 12-16 那一份的稿重跑定位 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
 
 ## 分批
 
