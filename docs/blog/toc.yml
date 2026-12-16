@@ -35,6 +35,12 @@ items:
       href: work/2021/taking-over-operations.md
     - name: "The Day the Data Stopped"
       href: work/2021/the-day-the-data-stopped.md
+- name: "Thinking"
+  items:
+  - name: "2026"
+    items:
+    - name: "Trust Is Built One Thing at a Time"
+      href: thinking/2026/trust-is-built-one-thing-at-a-time.md
 - name: "Interview"
   items:
   - name: "2026"
