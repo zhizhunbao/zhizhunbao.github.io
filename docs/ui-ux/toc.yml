@@ -29,6 +29,8 @@ items:
     href: fluent-2/toc.yml
   - name: Material Design
     href: material-design/index.md
+  - name: Win32 Design
+    href: win32-design/toc.yml
 - name: UX
   href: ux/index.md
   items:

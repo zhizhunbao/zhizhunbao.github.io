@@ -11,7 +11,7 @@ ms.date: 2026-11-08
 | Term | Definition | 中文翻译 | Source |
 |---|---|---|---|
 | **1.3 Model Capabilities**<br>模型能力 | (Definition pending) | （定义待补） | [Anthropic, n.d., "Model Capabilities"](https://platform.claude.com/docs/en/build-with-claude/effort) |
-| **[1.3.1 Effort](1-3-1-effort.md)**<br>努力程度 | (Definition pending) | （定义待补） | [Anthropic, n.d., "Effort"](https://platform.claude.com/docs/en/build-with-claude/effort) |
+| **[1.3.1 Effort](1-3-1-effort.md)**<br>努力程度 | (Summary) A request parameter, set at `output_config.effort`, that controls **how many tokens Claude spends** on a response, trading **thoroughness against token efficiency** on a single model; it applies to every output token: text, tool calls and thinking. | （概述）一个请求参数，设在 `output_config.effort`，控制 **Claude 在一次回答上花多少 token**，在同一个模型上拿**周全程度换 token 效率**；它作用于全部输出 token：文字、工具调用和思考。 | [Anthropic, n.d., "Effort", para. 1 and "How effort works"](https://platform.claude.com/docs/en/build-with-claude/effort#how-effort-works) |
 | **[1.3.2 Task Budgets (beta)](1-3-2-task-budgets-beta.md)**<br>任务预算（测试版） | (Definition pending) | （定义待补） | [Anthropic, n.d., "Task Budgets (beta)"](https://platform.claude.com/docs/en/build-with-claude/task-budgets) |
 | **[1.3.3 Fast Mode](1-3-3-fast-mode.md)**<br>快速模式 | (Definition pending) | （定义待补） | [Anthropic, n.d., "Fast Mode"](https://platform.claude.com/docs/en/build-with-claude/fast-mode) |
 | **[1.3.4 Structured Outputs](1-3-4-structured-outputs.md)**<br>结构化输出 | (Definition pending) | （定义待补） | [Anthropic, n.d., "Structured Outputs"](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) |
