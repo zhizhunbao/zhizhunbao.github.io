@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>CST8914 Oral Exam Practice | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="CST8914 oral exam practice: for each of the five parts, the action, the issue, who it affects, and the code and screenshots before and after the fix, on the Workshop practice page and its fixed copy. Local review page, not for publishing.">
+      <link rel="icon" href="../favicon.svg">
+      <link rel="stylesheet" href="../public/atlas.min.css">
+      <link rel="stylesheet" href="../public/kb.css">
+      <meta name="kb:rel" content="../">
+      <meta name="kb:navrel" content="../toc.html">
+      <meta name="kb:tocrel" content="toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../index.html" aria-label="Peng Wang">
+          <img src="../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="cst8914-oral-exam-practice">CST8914 Oral Exam Practice</h1>
+
+<p>练习页面：<a href="media/cst8914/oral-practice-workshop/index.html">改前</a>、<a href="media/cst8914/oral-practice-workshop/fixed.html">改后</a></p>
+<h2 id="1-keyboard-accessibility-键盘">1 Keyboard Accessibility 键盘</h2>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Issue</th>
+<th>Affected users</th>
+<th>Before and after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Press <code>Ctrl+L</code>, <code>Enter</code>, <code>Ctrl+Home</code> (if NVDA is running), then <code>Tab</code>.</td>
+<td><strong>Focus order unpredictable</strong></td>
+<td>People who <strong>can't use a mouse</strong>, such as people with <strong>hand tremors or paralysis</strong>, and blind people, <strong>lose their place</strong> when focus jumps</td>
+<td><strong>Before</strong><br><code>&lt;button </code><strong><code>tabindex=&quot;1&quot;</code></strong><code>&gt;Sign up&lt;/button&gt;</code><br><img src="media/cst8914/oral-shots/k1-before.png" alt="改前：第一次按 Tab 跳到 Sign up"><br><strong>After</strong><br><code>&lt;button&gt;Sign up&lt;/button&gt;</code><br><img src="media/cst8914/oral-shots/k1-after.png" alt="改后：第一次按 Tab 到 Show location"></td>
+</tr>
+<tr>
+<td>Press <code>Tab</code> and watch for the focus ring.</td>
+<td><strong>Focus not visible</strong></td>
+<td>People who <strong>can see the screen</strong> but <strong>can't use a mouse</strong>, such as people with hand tremors or paralysis</td>
+<td><strong>Before</strong><br><code>#feedbackBtn:focus { </code><strong><code>outline: none;</code></strong><code> }</code><br><img src="media/cst8914/oral-shots/k2-feedback-small.png" alt="Send feedback 获得焦点，但看不到焦点框"><br><strong>After</strong><br><code>#feedbackBtn:focus-visible { </code><strong><code>outline: 3px solid #1a73e8;</code></strong><code> }</code><br><img src="media/cst8914/oral-shots/k2-after.png" alt="改后：Send feedback 有焦点框"></td>
+</tr>
+<tr>
+<td>Press <code>Tab</code> through every control.</td>
+<td><strong>Not keyboard focusable</strong></td>
+<td>People who <strong>can't use a mouse</strong>, such as people with <strong>hand tremors or paralysis</strong>, and blind people; <strong>screen reader users</strong> can't <code>Tab</code> to it either</td>
+<td><strong>Before</strong><br><strong><code>&lt;div class=&quot;btn&quot; onclick=&quot;getSlides()&quot;&gt;</code></strong><code>Download slides&lt;/div&gt;</code><br><img src="media/cst8914/oral-shots/k3-slides-small.png" alt="Tab 跳过 Download slides"><br><strong>After</strong><br><strong><code>&lt;button type=&quot;button&quot; class=&quot;btn&quot; onclick=&quot;getSlides()&quot;&gt;</code></strong><code>Download slides&lt;/button&gt;</code><br><img src="media/cst8914/oral-shots/k3-after.png" alt="改后：Tab 能到 Download slides"></td>
+</tr>
+<tr>
+<td>Press <code>Tab</code> and <code>Shift+Tab</code> inside the element.</td>
+<td><strong>Keyboard trap</strong></td>
+<td>People who <strong>can't use a mouse</strong> get <strong>stuck in the chat box</strong> and can't reach the rest of the page</td>
+<td><strong>Before</strong><br><code>if (e.key === 'Tab') </code><strong><code>e.preventDefault();</code></strong><br><img src="media/cst8914/oral-shots/k4-chat-small.png" alt="焦点困在聊天输入框里"><br><strong>After</strong><br><code>if (e.key === 'Escape') { </code><strong><code>chat.hidden = true; openChat.focus();</code></strong><code> }</code><br><img src="media/cst8914/oral-shots/k4-after.png" alt="改后：按 Esc 后焦点回到 Open chat"></td>
+</tr>
+<tr>
+<td>Press <code>Enter</code>, then <code>Space</code>, on the control.</td>
+<td><strong>Cannot activate with keyboard</strong></td>
+<td>People who <strong>can't use a mouse</strong> <strong>can't register</strong> for the workshop</td>
+<td><strong>Before</strong><br><code>&lt;div class=&quot;btn&quot; tabindex=&quot;0&quot; onclick=&quot;register()&quot;&gt;Register&lt;/div&gt;</code><br><img src="media/cst8914/oral-shots/k5-register-small.png" alt="Register 有焦点，按 Enter 和 Space 没反应"><br><strong>After</strong><br><code>registerBtn.addEventListener('keydown', e =&gt; { </code><strong><code>if (['Enter', ' '].includes(e.key)) register();</code></strong><code> });</code><br><img src="media/cst8914/oral-shots/k5-after.png" alt="改后：按 Enter 后出现 You are registered."></td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-screen-reader-testing-nvda">2 Screen Reader Testing NVDA</h2>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Issue</th>
+<th>Affected users</th>
+<th>Before and after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Press <code>Ctrl+Alt+N</code>, then <code>Insert+N</code>, Tools, Speech Viewer; press <code>B</code> to Workshop materials, then <code>Space</code>; NVDA does not say &quot;expanded&quot;.</td>
+<td><strong>Expanded state not conveyed</strong></td>
+<td><strong>Blind people</strong> don't know the panel <strong>opened</strong>, so they <strong>miss the list</strong> below it</td>
+<td><strong>Before</strong><br><code>matPanel.hidden = !matPanel.hidden;</code><br><img src="media/cst8914/oral-shots/s1-before.png" alt="改前：NVDA 按 Space 后没有读 expanded"><br><strong>After</strong><br><code>matPanel.hidden = !matPanel.hidden;</code><br><code>matBtn.setAttribute(</code><strong><code>'aria-expanded', String(!matPanel.hidden)</code></strong><code>);</code><br><img src="media/cst8914/oral-shots/s1-after.png" alt="改后：NVDA 读出 expanded"></td>
+</tr>
+<tr>
+<td>Press <code>E</code> to move to the email field; NVDA says only &quot;edit required&quot;.</td>
+<td><strong>Instructions not conveyed</strong></td>
+<td><strong>Blind people</strong> don't know <strong>what to type</strong>; people who <strong>control the computer by speaking</strong> can't <strong>say the field's name</strong></td>
+<td><strong>Before</strong><br><code>&lt;p&gt;Enter an email address for workshop updates.&lt;/p&gt;</code><br><code>&lt;input type=&quot;email&quot; id=&quot;email&quot; required&gt;</code><br><img src="media/cst8914/oral-shots/s2-before.png" alt="改前：NVDA 只读 edit required"><br><strong>After</strong><br><strong><code>&lt;label for=&quot;email&quot;&gt;</code></strong><code>Enter an email address for workshop updates.</code><strong><code>&lt;/label&gt;</code></strong><br><code>&lt;input type=&quot;email&quot; id=&quot;email&quot; required&gt;</code><br><img src="media/cst8914/oral-shots/s2-after.png" alt="改后：NVDA 读出说明文字"></td>
+</tr>
+<tr>
+<td>Press <code>G</code> to move to the map; NVDA says only &quot;unlabeled image&quot;.</td>
+<td><strong>Image missing alt text</strong></td>
+<td><strong>Blind people</strong> don't know <strong>what the map shows</strong>; anyone whose <strong>image fails to load</strong> sees no text in its place</td>
+<td><strong>Before</strong><br><code>&lt;img class=&quot;map&quot; id=&quot;roomMap&quot; src=&quot;room-map.svg&quot;&gt;</code><br><img src="media/cst8914/oral-shots/s3-before.png" alt="改前：NVDA 只读未加标签的图片"><br><strong>After</strong><br><code>&lt;img class=&quot;map&quot; id=&quot;roomMap&quot; src=&quot;room-map.svg&quot; </code><strong><code>alt=&quot;Map: room B210 is next to the stairs&quot;</code></strong><code>&gt;</code><br><img src="media/cst8914/oral-shots/s3-after.png" alt="改后：NVDA 读出 alt 文字"></td>
+</tr>
+<tr>
+<td>Press <code>Tab</code> to the share icon; NVDA says only &quot;button&quot;.</td>
+<td><strong>Button has no name</strong></td>
+<td><strong>Blind people</strong> don't know <strong>what the button does</strong>; people who <strong>control the computer by speaking</strong> can't <strong>say its name</strong></td>
+<td><strong>Before</strong><br><code>&lt;button type=&quot;button&quot; class=&quot;icon&quot; id=&quot;shareBtn&quot;&gt;&lt;svg&gt;…&lt;/svg&gt;&lt;/button&gt;</code><br><img src="media/cst8914/oral-shots/s4-before.png" alt="改前：NVDA 只读 button"><br><strong>After</strong><br><code>&lt;button type=&quot;button&quot; class=&quot;icon&quot; id=&quot;shareBtn&quot; </code><strong><code>aria-label=&quot;Share workshop&quot;</code></strong><code>&gt;&lt;svg&gt;…&lt;/svg&gt;&lt;/button&gt;</code><br><img src="media/cst8914/oral-shots/s4-after.png" alt="改后：NVDA 读出 Share workshop button"></td>
+</tr>
+<tr>
+<td>Press <code>Tab</code> to Add to calendar, then <code>Enter</code>; NVDA does not say &quot;Added to your calendar.&quot;</td>
+<td><strong>Status message not announced</strong></td>
+<td><strong>Blind people</strong> don't know the <strong>calendar save worked</strong></td>
+<td><strong>Before</strong><br><code>&lt;p class=&quot;msg&quot; id=&quot;saveMsg&quot;&gt;&lt;/p&gt;</code><br><img src="media/cst8914/oral-shots/s5-before.png" alt="改前：NVDA 没有读提示"><br><strong>After</strong><br><code>&lt;p class=&quot;msg&quot; id=&quot;saveMsg&quot; </code><strong><code>role=&quot;status&quot;</code></strong><code>&gt;&lt;/p&gt;</code><br><img src="media/cst8914/oral-shots/s5-after.png" alt="改后：NVDA 读出 Added to your calendar."></td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-automated-testing-自动工具">3 Automated Testing 自动工具</h2>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Issue</th>
+<th>Affected users</th>
+<th>Before and after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Press <code>Ctrl+Shift+U</code> to open WAVE; under Errors, click the icon below Missing form label.</td>
+<td><strong>Missing form label</strong></td>
+<td><strong>Blind people</strong> don't know <strong>what the email field is for</strong></td>
+<td><strong>Before</strong><br><code>&lt;p&gt;Enter an email address for workshop updates.&lt;/p&gt;</code><br><code>&lt;input type=&quot;email&quot; id=&quot;email&quot; required&gt;</code><br><img src="media/cst8914/oral-shots/w-label-before.png" alt="改前：Missing form label"><br><strong>After</strong><br><strong><code>&lt;label for=&quot;email&quot;&gt;</code></strong><code>Enter an email address for workshop updates.</code><strong><code>&lt;/label&gt;</code></strong><br><code>&lt;input type=&quot;email&quot; id=&quot;email&quot; required&gt;</code><br><img src="media/cst8914/oral-shots/w-label-after.png" alt="改后：0 个错误，Form label 变成 Feature"></td>
+</tr>
+<tr>
+<td>Click the icon below Missing alternative text.</td>
+<td><strong>Missing alternative text</strong></td>
+<td><strong>Blind people</strong> don't know <strong>what the map shows</strong></td>
+<td><strong>Before</strong><br><code>&lt;img class=&quot;map&quot; id=&quot;roomMap&quot; src=&quot;room-map.svg&quot;&gt;</code><br><img src="media/cst8914/oral-shots/w-alt-before.png" alt="改前：Missing alternative text"><br><strong>After</strong><br><code>&lt;img class=&quot;map&quot; id=&quot;roomMap&quot; src=&quot;room-map.svg&quot; </code><strong><code>alt=&quot;Map: room B210 is next to the stairs&quot;</code></strong><code>&gt;</code><br><img src="media/cst8914/oral-shots/w-alt-after.png" alt="改后：Alternative text 变成 Feature"></td>
+</tr>
+<tr>
+<td>Click the icon below Empty button.</td>
+<td><strong>Empty button</strong></td>
+<td><strong>Blind people</strong> don't know <strong>what the button does</strong></td>
+<td><strong>Before</strong><br><code>&lt;button type=&quot;button&quot; class=&quot;icon&quot; id=&quot;shareBtn&quot;&gt;&lt;svg&gt;…&lt;/svg&gt;&lt;/button&gt;</code><br><img src="media/cst8914/oral-shots/w-empty-before.png" alt="改前：Empty button"><br><strong>After</strong><br><code>&lt;button type=&quot;button&quot; class=&quot;icon&quot; id=&quot;shareBtn&quot; </code><strong><code>aria-label=&quot;Share workshop&quot;</code></strong><code>&gt;&lt;svg&gt;…&lt;/svg&gt;&lt;/button&gt;</code><br><img src="media/cst8914/oral-shots/w-empty-after.png" alt="改后：0 个错误"></td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-colour-contrast-对比度">4 Colour Contrast 对比度</h2>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Issue</th>
+<th>Affected users</th>
+<th>Before and after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Press <code>F12</code>, <code>Ctrl+Shift+C</code> and hover the grey arrival text to read its colour; open Contrast Checker in the bookmarks bar and type it on <code>FFFFFF</code>.</td>
+<td><strong>Contrast too low</strong></td>
+<td>People with <strong>low vision</strong> or <strong>colour blindness</strong> <strong>can't read</strong> the arrival text</td>
+<td><strong>Before</strong><br><code>.note { color: </code><strong><code>#aaaaaa</code></strong><code>; }</code><br><img src="media/cst8914/oral-shots/c-before.png" alt="改前：#AAAAAA 对 #FFFFFF，2.32:1，Fail"><br><strong>After</strong><br><code>.note { color: </code><strong><code>#595959</code></strong><code>; }</code><br><img src="media/cst8914/oral-shots/c-after.png" alt="改后：#595959 对 #FFFFFF，7:1，Pass"></td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-zoom-and-reflow-缩放和重排">5 Zoom and Reflow 缩放和重排</h2>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Issue</th>
+<th>Affected users</th>
+<th>Before and after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Press <code>Ctrl+0</code>, then <code>Ctrl</code> + <code>+</code> until 200%.</td>
+<td><strong>Text cut off at 200%</strong></td>
+<td>People with <strong>low vision</strong> who <strong>zoom in</strong> can't read the <strong>cut-off</strong> arrival text</td>
+<td><strong>Before</strong><br><code>.inner { </code><strong><code>width: 1000px;</code></strong><code> }</code><br><code>.grid { grid-template-columns: </code><strong><code>470px 470px</code></strong><code>; }</code><br><img src="media/cst8914/oral-shots/z200-before.png" alt="改前：200% 时到达说明被截断"><br><strong>After</strong><br><code>.inner { </code><strong><code>max-width: 1000px;</code></strong><code> }</code><br><code>.grid { grid-template-columns: </code><strong><code>repeat(auto-fit, minmax(min(100%, 280px), 1fr))</code></strong><code>; }</code><br><img src="media/cst8914/oral-shots/z200-after.png" alt="改后：200% 时内容完整"></td>
+</tr>
+<tr>
+<td>Press <code>Ctrl</code> + <code>+</code> until 400%.</td>
+<td><strong>Content flows off the screen at 400%</strong></td>
+<td>People with <strong>low vision</strong> who <strong>zoom in</strong> must <strong>scroll sideways</strong> to read each line</td>
+<td><strong>Before</strong><br><code>.grid { grid-template-columns: </code><strong><code>470px 470px</code></strong><code>; }</code><br><code>input.email { </code><strong><code>width: 340px;</code></strong><code> }</code><br><img src="media/cst8914/oral-shots/z400-before.png" alt="改前：400% 时文字跑出屏幕"><br><strong>After</strong><br><code>.grid { grid-template-columns: </code><strong><code>repeat(auto-fit, minmax(min(100%, 280px), 1fr))</code></strong><code>; }</code><br><code>input.email { width: 340px; </code><strong><code>max-width: 100%;</code></strong><code> }</code><br><img src="media/cst8914/oral-shots/z400-after.png" alt="改后：400% 时排成一列"></td>
+</tr>
+<tr>
+<td>Press <code>Ctrl+0</code>, <code>F12</code>, <code>Ctrl+Shift+M</code>; choose Responsive and type <code>320</code> in the width box.</td>
+<td><strong>No reflow at 320 px</strong></td>
+<td>People on <strong>small screens</strong> see the <strong>whole desktop page shrunk</strong> and can't read it</td>
+<td><strong>Before</strong><br><code>&lt;meta charset=&quot;utf-8&quot;&gt;</code><br><img src="media/cst8914/oral-shots/z320-before.png" alt="改前：320 px 时整页缩小，字太小"><br><strong>After</strong><br><code>&lt;meta charset=&quot;utf-8&quot;&gt;</code><br><strong><code>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;</code></strong><br><img src="media/cst8914/oral-shots/z320-after.png" alt="改后：320 px 时页面重排"></td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-short-answers-回答短句">6 Short Answers 回答短句</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Part</th>
+<th>Sentence</th>
+<th>Screenshot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Keyboard</td>
+<td>Keyboard focus is <strong>unpredictable</strong>: the first Tab goes to <strong>Sign up</strong>, so keyboard-only users <strong>lose their place</strong>.<br><em>键盘焦点顺序不可预测：第一次按 Tab 就跳到 Sign up，只用键盘的用户会找不到自己在哪里。</em></td>
+<td><img src="media/cst8914/oral-shots/k1-before.png" alt="第一次按 Tab 跳到 Sign up"></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Keyboard</td>
+<td>The <strong>focus is not visible</strong> on Send feedback, so keyboard users <strong>can't see where they are</strong>.<br><em>Send feedback 获得焦点时看不到焦点框，键盘用户看不出自己在哪里。</em></td>
+<td><img src="media/cst8914/oral-shots/k2-feedback-small.png" alt="Send feedback 看不到焦点框"></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Keyboard</td>
+<td>Download slides is <strong>not keyboard focusable</strong>: Tab skips it, so keyboard users <strong>can't open it</strong>.<br><em>Download slides 不能用键盘聚焦：按 Tab 会跳过它，键盘用户打不开它。</em></td>
+<td><img src="media/cst8914/oral-shots/k3-slides-small.png" alt="Tab 跳过 Download slides"></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Keyboard</td>
+<td>The chat box is a <strong>keyboard trap</strong>: Tab and Shift+Tab can't leave it, so keyboard users <strong>get stuck</strong>.<br><em>聊天框是键盘陷阱：按 Tab 和 Shift+Tab 都出不去，键盘用户被困在里面。</em></td>
+<td><img src="media/cst8914/oral-shots/k4-chat-small.png" alt="焦点困在聊天框里"></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Keyboard</td>
+<td>Register <strong>can't be activated with the keyboard</strong>: Enter and Space do nothing, so keyboard users <strong>can't register</strong>.<br><em>Register 不能用键盘激活：按 Enter 和 Space 都没反应，键盘用户无法报名。</em></td>
+<td><img src="media/cst8914/oral-shots/k5-register-small.png" alt="Register 按 Enter 和 Space 没反应"></td>
+</tr>
+<tr>
+<td>6</td>
+<td>NVDA</td>
+<td>The <strong>expanded state is not conveyed</strong>: NVDA doesn't say expanded after Workshop materials opens, so screen reader users <strong>miss the list</strong>.<br><em>展开状态没有传达给读屏：Workshop materials 展开后 NVDA 不说 expanded，读屏用户会错过下面的清单。</em></td>
+<td><img src="media/cst8914/oral-shots/s1-before.png" alt="NVDA 没有读 expanded"></td>
+</tr>
+<tr>
+<td>7</td>
+<td>NVDA</td>
+<td>The <strong>instructions are not conveyed</strong>: NVDA only says edit required, so screen reader users <strong>don't know what to type</strong>.<br><em>填写说明没有传达给读屏：NVDA 只读 edit required，读屏用户不知道该填什么。</em></td>
+<td><img src="media/cst8914/oral-shots/s2-before.png" alt="NVDA 只读 edit required"></td>
+</tr>
+<tr>
+<td>8</td>
+<td>NVDA</td>
+<td>The map has <strong>no alt text</strong>: NVDA only says unlabeled image, so screen reader users <strong>don't know what it shows</strong>.<br><em>地图没有替代文字：NVDA 只读未加标签的图片，读屏用户不知道图上是什么。</em></td>
+<td><img src="media/cst8914/oral-shots/s3-before.png" alt="NVDA 只读未加标签的图片"></td>
+</tr>
+<tr>
+<td>9</td>
+<td>NVDA</td>
+<td>The share button <strong>has no name</strong>: NVDA only says button, so screen reader users <strong>don't know what it does</strong>.<br><em>分享按钮没有名称：NVDA 只读 button，读屏用户不知道它是做什么的。</em></td>
+<td><img src="media/cst8914/oral-shots/s4-before.png" alt="NVDA 只读 button"></td>
+</tr>
+<tr>
+<td>10</td>
+<td>NVDA</td>
+<td>The <strong>status message is not announced</strong>: NVDA doesn't say Added to your calendar, so screen reader users <strong>don't know it worked</strong>.<br><em>状态提示没有被朗读：NVDA 不读 Added to your calendar，读屏用户不知道已经保存成功。</em></td>
+<td><img src="media/cst8914/oral-shots/s5-before.png" alt="NVDA 没有读提示"></td>
+</tr>
+<tr>
+<td>11</td>
+<td>WAVE</td>
+<td>WAVE shows a <strong>missing form label</strong> on the email field. The fix is to <strong>add a label</strong> for the email field.<br><em>WAVE 显示邮箱输入框缺少表单标签。修法是给邮箱输入框加上 label。</em></td>
+<td><img src="media/cst8914/oral-shots/w-label-before.png" alt="WAVE：Missing form label"></td>
+</tr>
+<tr>
+<td>12</td>
+<td>WAVE</td>
+<td>WAVE shows <strong>missing alternative text</strong> on the map. The fix is to <strong>add alt text</strong> that describes the map.<br><em>WAVE 显示地图缺少替代文字。修法是加上描述地图内容的 alt 文字。</em></td>
+<td><img src="media/cst8914/oral-shots/w-alt-before.png" alt="WAVE：Missing alternative text"></td>
+</tr>
+<tr>
+<td>13</td>
+<td>WAVE</td>
+<td>WAVE shows an <strong>empty button</strong> on the share icon. The fix is to <strong>add an aria-label</strong>, such as Share workshop.<br><em>WAVE 显示分享图标是空按钮。修法是加上 aria-label，比如 Share workshop。</em></td>
+<td><img src="media/cst8914/oral-shots/w-empty-before.png" alt="WAVE：Empty button"></td>
+</tr>
+<tr>
+<td>14</td>
+<td>Contrast</td>
+<td>The arrival text is #AAAAAA on #FFFFFF, <strong>2.32 to 1</strong>, below 4.5 to 1, so <strong>it's a fail</strong> for low-vision users.<br><em>到达说明是 #AAAAAA 字配 #FFFFFF 底，对比度 2.32 比 1，低于 4.5 比 1，对低视力用户不达标。</em></td>
+<td><img src="media/cst8914/oral-shots/c-before.png" alt="2.32:1，Fail"></td>
+</tr>
+<tr>
+<td>15</td>
+<td>Zoom</td>
+<td>At 200%, the arrival text is <strong>truncated</strong>, so it <strong>fails</strong> for low-vision users who zoom.<br><em>放大到 200% 时，到达说明被截断，对放大阅读的低视力用户不达标。</em></td>
+<td><img src="media/cst8914/oral-shots/z200-before.png" alt="200% 时被截断"></td>
+</tr>
+<tr>
+<td>16</td>
+<td>Zoom</td>
+<td>At 400%, the content <strong>flows off the screen</strong>, so users have to <strong>scroll sideways</strong> to read each line.<br><em>放大到 400% 时，内容跑出屏幕，用户要左右滚动才能读完每一行。</em></td>
+<td><img src="media/cst8914/oral-shots/z400-before.png" alt="400% 时跑出屏幕"></td>
+</tr>
+<tr>
+<td>17</td>
+<td>Reflow</td>
+<td>At 320 px, <strong>the text is too small</strong> and the page <strong>doesn't reflow</strong>, so it fails on small screens.<br><em>宽度 320 px 时，字太小，页面也没有重排，在小屏幕上不达标。</em></td>
+<td><img src="media/cst8914/oral-shots/z320-before.png" alt="320 px 时没有重排"></td>
+</tr>
+</tbody>
+</table>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-11-30 14:00:45-05:00">11/30/2026 14:00:45</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

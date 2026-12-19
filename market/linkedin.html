@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>4. LinkedIn | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="Market &gt; LinkedIn: its reports on a timeline, one row per edition, newest first; its post types, with the figures LinkedIn and a third-party report give for each, and best practices for posting.">
+      <link rel="icon" href="../favicon.svg">
+      <link rel="stylesheet" href="../public/atlas.min.css">
+      <link rel="stylesheet" href="../public/kb.css">
+      <meta name="kb:rel" content="../">
+      <meta name="kb:navrel" content="../toc.html">
+      <meta name="kb:tocrel" content="toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../index.html" aria-label="Peng Wang">
+          <img src="../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="4-linkedin">4. LinkedIn</h1>
+
+<h2 id="classification">Classification</h2>
+<p><img src="media/linkedin.png" alt="LinkedIn: its report series in rows, left to right: Global Talent Trends, Work Change Report; then a Post Types group with its ten types: Text-Only Posts, Single-Image Posts, Multi-Image Posts, Native Videos, Articles, Newsletters, Documents, Celebrate an Occasion, Polls, Reposting Content."></p>
+<h2 id="glossary">Glossary</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>LinkedIn</strong><br>领英</td>
+<td>&quot;Welcome to LinkedIn, the <strong>world's largest professional network</strong> with <strong>more than 1 billion members</strong>&quot;</td>
+<td>欢迎来到 LinkedIn，<strong>全球最大的职业社交网络</strong>，拥有<strong>超过 10 亿会员</strong>。</td>
+<td><a href="https://about.linkedin.com/#:%7E:text=Welcome%20to%20LinkedIn%2C%20the%20world%27s%20largest%20professional%20network">LinkedIn, n.d., &quot;About LinkedIn&quot; section, para. 1</a></td>
+</tr>
+<tr>
+<td><strong>Global Talent Trends</strong><br>全球人才趋势</td>
+<td>&quot;<strong>Data-driven insights</strong> into the <strong>changing world of work</strong>&quot;</td>
+<td>关于<strong>不断变化的工作世界</strong>的<strong>数据驱动洞察</strong></td>
+<td><a href="https://business.linkedin.com/talent-solutions/global-talent-trends#:%7E:text=Data-driven%20insights%20into%20the%20changing%20world%20of%20work">LinkedIn Talent Solutions, 2024, para. 1</a></td>
+</tr>
+<tr>
+<td><strong>Work Change Report</strong><br>工作变革报告</td>
+<td>&quot;Using insights gained from <strong>more than one billion professionals and 69 million companies</strong> across LinkedIn&quot;</td>
+<td>利用来自 LinkedIn 上<strong>超过十亿专业人士和 6,900 万家公司</strong>的洞察</td>
+<td><a href="https://pulse.linkedin.com/research-and-trends/publications/work-change-report#:%7E:text=Using%20insights%20gained%20from%20more%20than%20one%20billion">LinkedIn Economic Graph, 2025, &quot;These changes are starting to be felt in the workplace&quot; section</a></td>
+</tr>
+<tr>
+<td><strong>Post Types</strong><br>帖子类型</td>
+<td>&quot;There are <strong>many types of LinkedIn posts</strong>, each with <strong>unique benefits and best practices</strong>.&quot;</td>
+<td>LinkedIn 帖子有<strong>很多种类型</strong>，每种都有<strong>各自的好处和最佳做法</strong>。</td>
+<td><a href="https://nonprofit.linkedin.com/resource-hub/posting/types-of-posts#why-post">LinkedIn for Nonprofits, n.d., &quot;Why post on LinkedIn?&quot; section</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="timeline">Timeline</h2>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Report</th>
+<th>Scope</th>
+<th>Key figures</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025-01</td>
+<td>Work Change Report: AI is coming to work</td>
+<td>&quot;Using insights gained from <strong>more than one billion professionals and 69 million companies</strong> across LinkedIn&quot;</td>
+<td><ul><li>&quot;By 2030, <strong>70% of the skills used in most jobs will change</strong>, with AI emerging as a catalyst.&quot;</li><li>&quot;Since 2022, the rate at which LinkedIn members <strong>add new skills</strong> to their profiles has <strong>increased by 140%</strong>.&quot;</li></ul></td>
+<td><a href="https://pulse.linkedin.com/research-and-trends/publications/work-change-report">LinkedIn Economic Graph, 2025, &quot;These changes are starting to be felt in the workplace&quot; section</a></td>
+</tr>
+<tr>
+<td>2024-10</td>
+<td>Global Talent Trends, October 2024</td>
+<td>&quot;we surface data insights from <strong>LinkedIn's Economic Graph</strong>, the <strong>LinkedIn Executive Confidence Index survey</strong>, and our global member community of <strong>over a billion professionals</strong>&quot;</td>
+<td><ul><li>&quot;<strong>Internal mobility has increased 6%</strong> year-over-year.&quot;</li><li>&quot;About <strong>8 in 10 global executives</strong> see at least one way <strong>GAI will help their employees</strong>.&quot;</li><li>&quot;Employees skilled at using GAI are <strong>5x more likely</strong> than others to develop skills like creative ideation, design thinking, and emotional intelligence.&quot;</li><li>&quot;<strong>69% of U.S. executives</strong> say they plan to prioritize hiring candidates with <strong>soft skills</strong>.&quot;</li></ul></td>
+<td><a href="https://business.linkedin.com/talent-solutions/global-talent-trends">LinkedIn Talent Solutions, 2024, intro para. 4 and the sections &quot;Hiring around the world is sluggish&quot;, &quot;The time for organizations to welcome GAI is now&quot;, &quot;AI adoption goes hand in hand with broad skill development&quot;, &quot;Recruiting leaders will be zeroing in on soft skills&quot;</a></td>
+</tr>
+<tr>
+<td>2019-06</td>
+<td>What's in your LinkedIn feed: People You Know, Talking About Things You Care About</td>
+<td>&quot;In this article, I’ll discuss <strong>how we think about conversations and ranking</strong>, and <strong>best practices</strong> for seeing your own posts be successful and appear in others’ feeds.&quot;</td>
+<td><ul><li>&quot;Despite the rumors, <strong>the algorithm doesn’t favor any particular format</strong>.&quot;</li><li>&quot;We have <strong>video, images, multi-images, text and long-form articles</strong>.&quot;</li></ul></td>
+<td><a href="https://news.linkedin.com/2019/January/what-s-in-your-linkedin-feed--people-you-know--talking-about-thi#:%7E:text=Despite%20the%20rumors">Davies, 2019, &quot;Tips and Best Practices&quot; section, &quot;Encourage conversations&quot;</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-types">Post Types</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Post Type</th>
+<th>Definition</th>
+<th>中文翻译</th>
+<th>Figures</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Text-Only Posts</strong><br>纯文字帖</td>
+<td>&quot;Text-only posts are exactly what they sound like: <strong>posts where the text</strong> does <strong>all the talking</strong>.&quot;</td>
+<td>纯文字帖就像它的名字一样：<strong>帖子里由文字</strong>来<strong>说出全部内容</strong>。</td>
+<td><ul><li>Third party, Degraux (2024): &quot;They are much more effective <strong>for a profile (1.17 times the average reach)</strong> than <strong>for a page (0.46 times the median reach)</strong>.&quot;</li><li>Third party, Degraux (2024): &quot;Among all formats, text-only is the one that <strong>best suits external call-to-action (CTA)</strong>, such as &quot;download this&quot; or &quot;join me on,&quot; with <strong>a maximum 25% higher click-through rate (CTR)</strong>.&quot;</li><li>Third party, Degraux (2024): &quot;However, due to the lack of visuals, reach decreases for inspirational content (-25%), employer branding (-45%), event-related content (-50%), and, of course, <strong>promotional content (up to -80%)</strong>.&quot;</li></ul></td>
+<td><a href="https://nonprofit.linkedin.com/resource-hub/posting/types-of-posts#text-ads">LinkedIn for Nonprofits, n.d., &quot;1. Text-only posts&quot; section</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Single-Image Posts</strong><br>单图帖</td>
+<td>&quot;A single-image post is <strong>a photo, screenshot, infographic, or other static visual</strong> accompanied by <strong>optional text</strong>.&quot;</td>
+<td>单图帖是<strong>一张照片、截图、信息图或其他静态图片</strong>，可配上<strong>可选的文字</strong>。</td>
+<td><ul><li>LinkedIn for Nonprofits (n.d.): &quot;Posts that include at least one image typically get <strong>two times more comments</strong> than those without.&quot;</li><li>LinkedIn Marketing Solutions (n.d.): &quot;Images typically result in a <strong>2x higher comment rate</strong>.&quot;</li><li>Third party, Degraux (2024): &quot;LinkedIn posts with one or multiple images, generating <strong>1.26 times the average reach</strong> of posts, remain <strong>the most popular LinkedIn publishing format</strong> (48% of total posts).&quot;</li></ul></td>
+<td><a href="https://nonprofit.linkedin.com/resource-hub/posting/types-of-posts#single-image">LinkedIn for Nonprofits, n.d., &quot;2. Single-image posts&quot; section</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Multi-Image Posts</strong><br>多图帖</td>
+<td>&quot;Multi-image posts allow you to showcase <strong>multiple static images</strong> in an <strong>engaging collage</strong> that people can click and expand to view more detail.&quot;</td>
+<td>多图帖让你把<strong>多张静态图片</strong>拼成一个<strong>吸引人的拼图</strong>来展示，人们可以点开放大，查看更多细节。</td>
+<td><ul><li>LinkedIn Marketing Solutions (n.d.): &quot;We've seen <strong>custom image collages (3-4 images in one post)</strong> perform <strong>especially well for organizations</strong>.&quot;</li><li>Third party, Degraux (2024): &quot;LinkedIn posts with one or multiple images, generating <strong>1.26 times the average reach</strong> of posts, remain <strong>the most popular LinkedIn publishing format</strong> (48% of total posts).&quot;</li></ul></td>
+<td><a href="https://nonprofit.linkedin.com/resource-hub/posting/types-of-posts#multi-image">LinkedIn for Nonprofits, n.d., &quot;3. Multi-image posts&quot; section</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Native Videos</strong><br>原生视频</td>
+<td>&quot;A native video post is <strong>video content</strong> shared <strong>with your followers on LinkedIn</strong>&quot;</td>
+<td>原生视频帖是<strong>视频内容</strong>，分享给<strong>你在 LinkedIn 上的关注者</strong></td>
+<td><ul><li>LinkedIn Marketing Solutions (n.d.): &quot;Video gets <strong>5x more engagement</strong> on LinkedIn, <strong>Live Video gets 24x more</strong>&quot;</li><li>Third party, Degraux (2024): &quot;However, it continues to generate more reach than the average, precisely <strong>1.17 times when posted from a profile</strong> and <strong>1.4 times from a page</strong>.&quot;</li><li>Third party, Degraux (2024): &quot;Publish your videos natively, directly on LinkedIn (via the &quot;media&quot; icon), instead of <strong>a YouTube link (-50% reach and -20% engagement)</strong> or a Vimeo link, which experiences <strong>a performance drop between 10 and 20%</strong>.&quot;</li></ul></td>
+<td><a href="https://nonprofit.linkedin.com/resource-hub/posting/types-of-posts#native-video">LinkedIn for Nonprofits, n.d., &quot;4. Native videos&quot; section</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Articles</strong><br>文章</td>
+<td>&quot;Post <strong>editorial-style articles</strong> directly <strong>on the LinkedIn platform</strong> from your nonprofit’s LinkedIn Page.&quot;</td>
+<td>发布<strong>社论式的文章</strong>，直接发在<strong>LinkedIn 平台上</strong>，从你的非营利组织的 LinkedIn 主页发出。</td>
+<td>(No figure)</td>
+<td><a href="https://nonprofit.linkedin.com/resource-hub/posting/types-of-posts#articles">LinkedIn for Nonprofits, n.d., &quot;5. Articles&quot; section</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Newsletters</strong><br>新闻通讯</td>
+<td>&quot;Publish <strong>a recurring series of newsletters</strong> directly <strong>on LinkedIn</strong>.&quot;</td>
+<td>发布<strong>一系列定期出刊的新闻通讯</strong>，直接发在<strong>LinkedIn 上</strong>。</td>
+<td>(No figure)</td>
+<td><a href="https://nonprofit.linkedin.com/resource-hub/posting/types-of-posts#newsletters">LinkedIn for Nonprofits, n.d., &quot;6. Newsletters&quot; section</a></td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Documents</strong><br>文档</td>
+<td>&quot;Upload and share <strong>PowerPoint presentations, Microsoft Word documents, and PDFs</strong> with <strong>your supporters</strong>.&quot;</td>
+<td>上传并分享<strong>PowerPoint 演示文稿、Microsoft Word 文档和 PDF</strong>，分享给<strong>你的支持者</strong>。</td>
+<td><ul><li>Third party, Degraux (2024): &quot;Even as its lead over other formats diminishes, particularly due to its widespread use (8.1% of posts vs. 4.2% a year earlier), the &quot;carousel&quot; format, aka the &quot;document&quot; or &quot;PDF,&quot; still generates <strong>the highest reach</strong>, averaging <strong>1.6 times more than the average for all formats</strong>.&quot;</li></ul></td>
+<td><a href="https://nonprofit.linkedin.com/resource-hub/posting/types-of-posts#documents">LinkedIn for Nonprofits, n.d., &quot;7. Documents&quot; section</a></td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Celebrate an Occasion</strong><br>庆祝时刻</td>
+<td>&quot;Acknowledge <strong>occasions and milestones</strong> using <strong>your own images or animated assets</strong> that LinkedIn has created for you.&quot;</td>
+<td>庆祝<strong>重要时刻和里程碑</strong>，用<strong>你自己的图片或动画素材</strong>（LinkedIn 已为你做好）。</td>
+<td>(No figure)</td>
+<td><a href="https://nonprofit.linkedin.com/resource-hub/posting/types-of-posts#celebrate">LinkedIn for Nonprofits, n.d., &quot;8. Celebrate an occasion&quot; section</a></td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Polls</strong><br>投票</td>
+<td>&quot;Run a poll with <strong>up to four options</strong> (max. 30 characters per option) on LinkedIn. Your poll can be open for <strong>one day, three days, one week, or two weeks</strong>.&quot;</td>
+<td>在 LinkedIn 上发起投票，<strong>最多四个选项</strong>（每个选项最多 30 个字符）。投票可以开放<strong>一天、三天、一周或两周</strong>。</td>
+<td>(No figure)</td>
+<td><a href="https://nonprofit.linkedin.com/resource-hub/posting/types-of-posts#polls">LinkedIn for Nonprofits, n.d., &quot;9. Polls&quot; section</a></td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Reposting Content</strong><br>转发内容</td>
+<td>&quot;With LinkedIn’s reposting feature, you can <strong>reshare content from other people or Pages</strong>, with the option to <strong>incorporate additional post text of your own</strong>.&quot;</td>
+<td>借助 LinkedIn 的转发功能，你可以<strong>转发别人或其他主页的内容</strong>，并可选择<strong>加上你自己的帖子文字</strong>。</td>
+<td>(No figure)</td>
+<td><a href="https://nonprofit.linkedin.com/resource-hub/posting/types-of-posts#reposting-content">LinkedIn for Nonprofits, n.d., &quot;10. Reposting content&quot; section</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="best-practices">Best Practices</h2>
+<h3 id="0-general">0. General</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Practice</th>
+<th>Quote</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td><strong>Frequency</strong><br>发帖频率</td>
+<td>&quot;<strong>Limit your posts to 2 to 3 times per week</strong>, ensuring they <strong>provide value to your target audience</strong>.&quot;</td>
+<td><strong>每周发帖限制在 2 到 3 次</strong>，并确保它们<strong>给你的目标受众带来价值</strong>。</td>
+<td>Third party: <a href="https://www.linkedin.com/pulse/linkedin-best-practices-optimize-your-posts-according-xavier-degraux-gkfze#:%7E:text=Limit%20your%20posts%20to">Degraux, 2024, &quot;Posting on LinkedIn: The Basic Principles&quot; section</a></td>
+</tr>
+<tr>
+<td>0.2</td>
+<td><strong>Interaction</strong><br>发后互动</td>
+<td>&quot;<strong>Engage with your post</strong> (comments and reactions) for <strong>a minimum of 15 minutes after its publication</strong>.&quot;</td>
+<td><strong>在自己的帖子下互动</strong>（评论和回应），<strong>发布后至少持续 15 分钟</strong>。</td>
+<td>Third party: <a href="https://www.linkedin.com/pulse/linkedin-best-practices-optimize-your-posts-according-xavier-degraux-gkfze#:%7E:text=Engage%20with%20your%20post">Degraux, 2024, &quot;Posting on LinkedIn: The Basic Principles&quot; section</a></td>
+</tr>
+<tr>
+<td>0.3</td>
+<td><strong>Language</strong><br>语言</td>
+<td>&quot;Posts published in <strong>a language other than English</strong> have, on average, <strong>10 to 30% less reach</strong>.&quot;</td>
+<td>用<strong>英语以外的语言</strong>发布的帖子，平均<strong>触达少 10% 到 30%</strong>。</td>
+<td>Third party: <a href="https://www.linkedin.com/pulse/linkedin-best-practices-optimize-your-posts-according-xavier-degraux-gkfze#:%7E:text=Posts%20published%20in%20a">Degraux, 2024, &quot;Posting on LinkedIn: The Basic Principles&quot; section</a></td>
+</tr>
+<tr>
+<td>0.4</td>
+<td><strong>Format</strong><br>格式选择</td>
+<td>&quot;<strong>Choose the format based on your goal</strong>. &quot;Text only&quot; and the classic &quot;text + image(s)&quot; work better <strong>for narratives</strong>, while video or documents work better <strong>for informative or educational posts</strong>.&quot;</td>
+<td><strong>按目标选择格式</strong>。「纯文字」和经典的「文字加图」更适合<strong>讲故事</strong>，视频或文档更适合<strong>传递信息或教学的帖子</strong>。</td>
+<td>Third party: <a href="https://www.linkedin.com/pulse/linkedin-best-practices-optimize-your-posts-according-xavier-degraux-gkfze#:%7E:text=Choose%20the%20format%20based">Degraux, 2024, &quot;Posting on LinkedIn: The Basic Principles&quot; section</a></td>
+</tr>
+<tr>
+<td>0.5</td>
+<td><strong>Format Mix</strong><br>格式轮换</td>
+<td>&quot;Using <strong>the same format repeatedly</strong> can <strong>reduce the reach of your posts by 30%</strong>.&quot;</td>
+<td>反复使用<strong>同一种格式</strong>，可能使<strong>帖子的触达减少 30%</strong>。</td>
+<td>Third party: <a href="https://www.linkedin.com/pulse/linkedin-best-practices-optimize-your-posts-according-xavier-degraux-gkfze#:%7E:text=Using%20the%20same%20format">Degraux, 2024, &quot;Posting on LinkedIn: The Basic Principles&quot; section</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="1-text-only-posts">1. Text-Only Posts</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Practice</th>
+<th>Quote</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.1</td>
+<td><strong>Hook</strong><br>开头</td>
+<td>&quot;<strong>Make your first sentence engaging</strong>, especially for longer posts that will get <strong>cut off beneath a “read more” line</strong>.&quot;</td>
+<td><strong>让第一句话吸引人</strong>，尤其是较长的帖子，它们会<strong>在「查看更多」那一行下面被截断</strong>。</td>
+<td><a href="https://nonprofit.linkedin.com/resource-hub/posting/types-of-posts#text-ads">LinkedIn for Nonprofits, n.d., &quot;1. Text-only posts&quot; section, &quot;Best practices&quot;</a></td>
+</tr>
+<tr>
+<td>1.2</td>
+<td><strong>Text Blocks</strong><br>文字块</td>
+<td>&quot;<strong>Avoid big blocks of text</strong>, which can be <strong>cumbersome to read</strong>.&quot;</td>
+<td><strong>避免大段文字</strong>，那样<strong>读起来费劲</strong>。</td>
+<td><a href="https://nonprofit.linkedin.com/resource-hub/posting/types-of-posts#text-ads">LinkedIn for Nonprofits, n.d., &quot;1. Text-only posts&quot; section, &quot;Best practices&quot;</a></td>
+</tr>
+<tr>
+<td>1.3</td>
+<td><strong>Paragraphs</strong><br>段落</td>
+<td>&quot;Break your texts into <strong>small paragraphs, with a maximum of 4 lines</strong>, to facilitate reading and <strong>boost engagement</strong> (+15%).&quot;</td>
+<td>把文字分成<strong>小段，每段最多 4 行</strong>，便于阅读，并<strong>提升互动</strong>（+15%）。</td>
+<td>Third party: <a href="https://www.linkedin.com/pulse/linkedin-best-practices-optimize-your-posts-according-xavier-degraux-gkfze#:%7E:text=Break%20your%20texts%20into">Degraux, 2024, &quot;Publishing Rich Text-Only Posts on LinkedIn&quot; section</a></td>
+</tr>
+<tr>
+<td>1.4</td>
+<td><strong>Length</strong><br>长度</td>
+<td>&quot;The &quot;sweet spot&quot; is <strong>between 1,800 and 2,100 characters</strong>. Below a thousand characters, <strong>the reach is 25% lower</strong>.&quot;</td>
+<td>最佳区间是<strong>1,800 到 2,100 个字符</strong>。不到一千个字符，<strong>触达低 25%</strong>。</td>
+<td>Third party: <a href="https://www.linkedin.com/pulse/linkedin-best-practices-optimize-your-posts-according-xavier-degraux-gkfze#:%7E:text=The%20%22sweet%20spot%22%20is">Degraux, 2024, &quot;Publishing Rich Text-Only Posts on LinkedIn&quot; section</a></td>
+</tr>
+<tr>
+<td>1.5</td>
+<td><strong>Question</strong><br>提问</td>
+<td>&quot;<strong>Asking a question at the end of your post</strong> increases its <strong>engagement rate by 20 to 40%</strong>.&quot;</td>
+<td><strong>在帖子末尾提一个问题</strong>，会使<strong>互动率提高 20% 到 40%</strong>。</td>
+<td>Third party: <a href="https://www.linkedin.com/pulse/linkedin-best-practices-optimize-your-posts-according-xavier-degraux-gkfze#:%7E:text=Asking%20a%20question%20at">Degraux, 2024, &quot;Publishing Rich Text-Only Posts on LinkedIn&quot; section</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="2-single-image-posts">2. Single-Image Posts</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Practice</th>
+<th>Quote</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.1</td>
+<td><strong>Image Size</strong><br>图片尺寸</td>
+<td>&quot;The optimum image size is <strong>a minimum of 552 x 276 pixels</strong>, and the maximum image size is <strong>5MB</strong>.&quot;</td>
+<td>最佳图片尺寸<strong>至少 552 x 276 像素</strong>，图片最大<strong>5MB</strong>。</td>
+<td><a href="https://nonprofit.linkedin.com/resource-hub/posting/types-of-posts#single-image">LinkedIn for Nonprofits, n.d., &quot;2. Single-image posts&quot; section, &quot;Best practices&quot;</a></td>
+</tr>
+<tr>
+<td>2.2</td>
+<td><strong>Post Text</strong><br>配文</td>
+<td>&quot;<strong>Always include text with your image posts</strong> to <strong>provide context and drive action</strong>.&quot;</td>
+<td><strong>图片帖一定要配文字</strong>，用来<strong>交代背景、促成行动</strong>。</td>
+<td><a href="https://nonprofit.linkedin.com/resource-hub/posting/types-of-posts#single-image">LinkedIn for Nonprofits, n.d., &quot;2. Single-image posts&quot; section, &quot;Best practices&quot;</a></td>
+</tr>
+<tr>
+<td>2.3</td>
+<td><strong>Alt Text</strong><br>替代文字</td>
+<td>&quot;<strong>Add descriptive alt text</strong> to <strong>improve the accessibility</strong> of your posts.&quot;</td>
+<td><strong>加上描述性的替代文字</strong>，以<strong>提高帖子的无障碍性</strong>。</td>
+<td><a href="https://nonprofit.linkedin.com/resource-hub/posting/types-of-posts#single-image">LinkedIn for Nonprofits, n.d., &quot;2. Single-image posts&quot; section, &quot;Best practices&quot;</a></td>
+</tr>
+<tr>
+<td>2.4</td>
+<td><strong>Image Type</strong><br>图片类型</td>
+<td>&quot;Use <strong>authentic images</strong>, preferably personalized (+45% engagement), or <strong>infographics</strong> (+45 to +50%). Avoid generic stock images, <strong>screenshots</strong> (-15%), and, at all costs, <strong>promotional visuals of your products or services</strong>, which can result in up to 75% less reach.&quot;</td>
+<td>使用<strong>真实的图片</strong>，最好是个性化的（互动 +45%），或<strong>信息图</strong>（+45% 到 +50%）。避免通用图库图片、<strong>截图</strong>（-15%），并且无论如何不要用<strong>宣传你产品或服务的图片</strong>，它们可能让触达最多少 75%。</td>
+<td>Third party: <a href="https://www.linkedin.com/pulse/linkedin-best-practices-optimize-your-posts-according-xavier-degraux-gkfze#:%7E:text=Use%20authentic%20images%2C%20preferably">Degraux, 2024, &quot;Anatomy of the Best LinkedIn Posts with Image or Images&quot; section</a></td>
+</tr>
+<tr>
+<td>2.5</td>
+<td><strong>Orientation</strong><br>图片方向</td>
+<td>&quot;<strong>Vertical images</strong> are better suited for mobile use on LinkedIn (64% of sessions) and are associated with a higher <strong>click-through rate</strong> (CTR) <strong>by 15%</strong> compared to the average for square visuals and 25% compared to horizontal images.&quot;</td>
+<td><strong>竖图</strong>更适合 LinkedIn 上的手机使用（占会话的 64%），与方图的平均水平相比，<strong>点击率</strong>（CTR）<strong>高 15%</strong>，比横图高 25%。</td>
+<td>Third party: <a href="https://www.linkedin.com/pulse/linkedin-best-practices-optimize-your-posts-according-xavier-degraux-gkfze#:%7E:text=Vertical%20images%20are%20better">Degraux, 2024, &quot;Anatomy of the Best LinkedIn Posts with Image or Images&quot; section</a></td>
+</tr>
+<tr>
+<td>2.6</td>
+<td><strong>Text Length</strong><br>文字长度</td>
+<td>&quot;The ideal text length for this visual format is <strong>900 to 1,200 characters</strong>. Beyond that, you <strong>lose 10% reach per additional 300 characters</strong>.&quot;</td>
+<td>这种图文格式的理想文字长度是<strong>900 到 1,200 个字符</strong>。超出后，<strong>每多 300 个字符，触达少 10%</strong>。</td>
+<td>Third party: <a href="https://www.linkedin.com/pulse/linkedin-best-practices-optimize-your-posts-according-xavier-degraux-gkfze#:%7E:text=The%20ideal%20text%20length">Degraux, 2024, &quot;Anatomy of the Best LinkedIn Posts with Image or Images&quot; section</a></td>
+</tr>
+<tr>
+<td>2.7</td>
+<td><strong>Sentence Length</strong><br>句子长度</td>
+<td>&quot;Posts composed of <strong>sentences with fewer than 12 words</strong> perform better (<strong>+20% reach</strong>).&quot;</td>
+<td>由<strong>少于 12 个词的句子</strong>组成的帖子表现更好（<strong>触达 +20%</strong>）。</td>
+<td>Third party: <a href="https://www.linkedin.com/pulse/linkedin-best-practices-optimize-your-posts-according-xavier-degraux-gkfze#:%7E:text=Posts%20composed%20of%20sentences">Degraux, 2024, &quot;Anatomy of the Best LinkedIn Posts with Image or Images&quot; section</a></td>
+</tr>
+<tr>
+<td>2.8</td>
+<td><strong>Timing</strong><br>发布时间</td>
+<td>&quot;In any case, <strong>the 8:00 am to 10:30 am time slot</strong> is <strong>preferable</strong>.&quot;</td>
+<td>无论如何，<strong>上午 8:00 到 10:30 这个时段</strong>都<strong>更可取</strong>。</td>
+<td>Third party: <a href="https://www.linkedin.com/pulse/linkedin-best-practices-optimize-your-posts-according-xavier-degraux-gkfze#:%7E:text=In%20any%20case%2C%20the">Degraux, 2024, &quot;Anatomy of the Best LinkedIn Posts with Image or Images&quot; section</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="3-multi-image-posts">3. Multi-Image Posts</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Practice</th>
+<th>Quote</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.1</td>
+<td><strong>Sizing</strong><br>尺寸统一</td>
+<td>&quot;<strong>Coordinate sizing and formatting</strong> for all the images you include to make sure none of the images end up looking <strong>shrunken, distorted, or cropped</strong>.&quot;</td>
+<td><strong>统一所有图片的尺寸和格式</strong>，确保没有一张图看起来<strong>被缩小、变形或裁掉</strong>。</td>
+<td><a href="https://nonprofit.linkedin.com/resource-hub/posting/types-of-posts#multi-image">LinkedIn for Nonprofits, n.d., &quot;3. Multi-image posts&quot; section, &quot;Best practices&quot;</a></td>
+</tr>
+<tr>
+<td>3.2</td>
+<td><strong>Number of Images</strong><br>图片张数</td>
+<td>&quot;Beyond the first, <strong>each additional image</strong> generates <strong>an extra 5% reach</strong>, up to the 5th image.&quot;</td>
+<td>从第二张起，<strong>每多一张图</strong>带来<strong>额外 5% 的触达</strong>，到第 5 张为止。</td>
+<td>Third party: <a href="https://www.linkedin.com/pulse/linkedin-best-practices-optimize-your-posts-according-xavier-degraux-gkfze#:%7E:text=Beyond%20the%20first%2C%20each">Degraux, 2024, &quot;Anatomy of the Best LinkedIn Posts with Image or Images&quot; section</a></td>
+</tr>
+<tr>
+<td>3.3</td>
+<td><strong>Consecutive Posts</strong><br>连续发布</td>
+<td>&quot;If you publish <strong>3 consecutive image posts</strong>, <strong>the drop is 20%</strong>.&quot;</td>
+<td>如果<strong>连续发 3 条图片帖</strong>，<strong>触达下降 20%</strong>。</td>
+<td>Third party: <a href="https://www.linkedin.com/pulse/linkedin-best-practices-optimize-your-posts-according-xavier-degraux-gkfze#:%7E:text=If%20you%20publish%203">Degraux, 2024, &quot;Anatomy of the Best LinkedIn Posts with Image or Images&quot; section</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="4-what-to-avoid">4. What to Avoid</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Practice</th>
+<th>Quote</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4.1</td>
+<td><strong>Links</strong><br>链接</td>
+<td>&quot;For example, <strong>if you’re posting a link</strong>, <strong>express an opinion</strong> with it.&quot;</td>
+<td>例如，<strong>如果你发一个链接</strong>，<strong>要附上你的观点</strong>。</td>
+<td><a href="https://news.linkedin.com/2019/January/what-s-in-your-linkedin-feed--people-you-know--talking-about-thi#:%7E:text=For%20example%2C%20if%20you%E2%80%99re">Davies, 2019, &quot;Tips and Best Practices&quot; section, &quot;Encourage conversations&quot;</a></td>
+</tr>
+<tr>
+<td>4.2</td>
+<td><strong>Hashtags</strong><br>话题标签</td>
+<td>&quot;Use hashtags (<strong>we recommend no more than three</strong>) to help other members <strong>find the conversations that match their own interests</strong>.&quot;</td>
+<td>使用话题标签（<strong>我们建议不超过三个</strong>），帮助其他会员<strong>找到符合他们兴趣的对话</strong>。</td>
+<td>[Davies, 2019, &quot;Tips and Best Practices&quot; section, &quot;Niche over broad&quot;](<a href="https://news.linkedin.com/2019/January/what-s-in-your-linkedin-feed--people-you-know--talking-about-thi#:%7E:text=Use%20hashtags%20(we%20recommend)">https://news.linkedin.com/2019/January/what-s-in-your-linkedin-feed--people-you-know--talking-about-thi#:~:text=Use%20hashtags%20(we%20recommend)</a></td>
+</tr>
+<tr>
+<td>4.3</td>
+<td><strong>Engagement Bait</strong><br>诱导互动</td>
+<td>&quot;We’re improving our systems to reduce repetitive, low‑substance posts and <strong>engagement bait</strong>, such as “comment to agree” prompts or <strong>videos that don’t match the text</strong>.&quot;</td>
+<td>我们正在改进系统，减少重复、空洞的帖子和<strong>诱导互动的内容</strong>，例如「同意的请评论」这类提示，或<strong>与文字不符的视频</strong>。</td>
+<td><a href="https://news.linkedin.com/2026/ImprovingTheFeed#:%7E:text=We%E2%80%99re%20improving%20our%20systems">LinkedIn Corporate Communications Team, 2026, &quot;Showing Less Engagement Bait and Recycled Content&quot; section</a></td>
+</tr>
+<tr>
+<td>4.4</td>
+<td><strong>Automation</strong><br>自动化</td>
+<td>&quot;If we detect excessive post creation that indicates <strong>inauthentic activity, or the use of an automation tool</strong>, we may <strong>limit the visibility of those posts</strong>.&quot;</td>
+<td>如果我们发现发帖过多，表明存在<strong>不真实的活动或使用了自动化工具</strong>，可能会<strong>限制这些帖子的可见范围</strong>。</td>
+<td><a href="https://www.linkedin.com/help/linkedin/answer/a528176#:%7E:text=If%20we%20detect%20excessive">LinkedIn, n.d., &quot;Keep in mind&quot; note</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="references">References</h2>
+<p>Davies, P. (2019, June 25). <em>What's in your LinkedIn feed: People you know, talking about things you care about</em>. LinkedIn Pressroom. <a href="https://news.linkedin.com/2019/January/what-s-in-your-linkedin-feed--people-you-know--talking-about-thi">https://news.linkedin.com/2019/January/what-s-in-your-linkedin-feed--people-you-know--talking-about-thi</a></p>
+<p>Degraux, X. (2024, January 30). <em>LinkedIn: Best practices to optimize your posts according to the 2024 algorithm report</em> [Third-party summary of the Algorithm Insights 2024 Report]. LinkedIn. <a href="https://www.linkedin.com/pulse/linkedin-best-practices-optimize-your-posts-according-xavier-degraux-gkfze">https://www.linkedin.com/pulse/linkedin-best-practices-optimize-your-posts-according-xavier-degraux-gkfze</a></p>
+<p>LinkedIn Corporate Communications Team. (2026, March 12). <em>How LinkedIn is improving the feed to show more relevant, authentic professional content</em>. LinkedIn Pressroom. <a href="https://news.linkedin.com/2026/ImprovingTheFeed">https://news.linkedin.com/2026/ImprovingTheFeed</a></p>
+<p>LinkedIn Economic Graph. (2025, January). <em>Work Change Report: AI is coming to work</em>. <a href="https://pulse.linkedin.com/research-and-trends/publications/work-change-report">https://pulse.linkedin.com/research-and-trends/publications/work-change-report</a></p>
+<p>LinkedIn for Nonprofits. (n.d.). <em>Types of posts on LinkedIn</em>. Retrieved December 6, 2026, from <a href="https://nonprofit.linkedin.com/resource-hub/posting/types-of-posts">https://nonprofit.linkedin.com/resource-hub/posting/types-of-posts</a></p>
+<p>LinkedIn Marketing Solutions. (n.d.). <em>LinkedIn Pages best practices</em>. Retrieved December 6, 2026, from <a href="https://business.linkedin.com/marketing-solutions/linkedin-pages/best-practices">https://business.linkedin.com/marketing-solutions/linkedin-pages/best-practices</a></p>
+<p>LinkedIn Talent Solutions. (2024, October). <em>Global talent trends</em>. <a href="https://business.linkedin.com/talent-solutions/global-talent-trends">https://business.linkedin.com/talent-solutions/global-talent-trends</a></p>
+<p>LinkedIn. (n.d.). <em>About LinkedIn</em>. Retrieved November 3, 2026, from <a href="https://about.linkedin.com/">https://about.linkedin.com/</a></p>
+<p>LinkedIn. (n.d.). <em>Post and share updates</em>. LinkedIn Help. Retrieved December 6, 2026, from <a href="https://www.linkedin.com/help/linkedin/answer/a528176">https://www.linkedin.com/help/linkedin/answer/a528176</a></p>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-12-06 13:31:59-05:00">12/06/2026 13:31:59</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

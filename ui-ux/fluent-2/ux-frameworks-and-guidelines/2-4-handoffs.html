@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>2.4 Handoffs | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="Fluent 2, 2.4 Handoffs: 10 terms.">
+      <link rel="icon" href="../../../favicon.svg">
+      <link rel="stylesheet" href="../../../public/atlas.min.css">
+      <link rel="stylesheet" href="../../../public/kb.css">
+      <meta name="kb:rel" content="../../../">
+      <meta name="kb:navrel" content="../../../toc.html">
+      <meta name="kb:tocrel" content="../../toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../../../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../../../index.html" aria-label="Peng Wang">
+          <img src="../../../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../../../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../../../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="24-handoffs">2.4 Handoffs</h1>
+
+<h2 id="glossary">Glossary</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Handoffs</strong><br>交接</td>
+<td>&quot;A handoff is when <strong>a user moves from one part of their workflow to another</strong>. Handoffs keep important content and provide <strong>the right tools and support</strong> users need to pick up where they left off and finish their work confidently.&quot;</td>
+<td>交接是指<strong>用户从工作流程的一个部分转到另一个部分</strong>。交接会保留重要内容，并提供用户所需的<strong>合适工具和支持</strong>，让他们从中断处接着做，并有把握地完成工作。</td>
+<td><a href="https://fluent2.microsoft.design/handoffs#:%7E:text=A%20handoff%20is%20when%20a%20user">Microsoft, n.d., &quot;Handoffs&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Chat responses</strong><br>聊天回复</td>
+<td>&quot;A chat response is <strong>any output presented in the chat interface</strong> generated to address the user’s prompt or input. These may include include <strong>text, visual artifacts, or entities</strong>.&quot;</td>
+<td>聊天回复是<strong>在聊天界面中呈现的任何输出</strong>，为回应用户的提示或输入而生成。它们可能包括<strong>文本、可视化工件或实体</strong>。</td>
+<td><a href="https://fluent2.microsoft.design/handoffs#:%7E:text=A%20chat%20response%20is%20any%20output">Microsoft, n.d., &quot;Handoffs&quot;, Visual patterns for handoffs</a></td>
+</tr>
+<tr>
+<td><strong>Artifacts</strong><br>工件</td>
+<td>&quot;Artifacts are <strong>Chat-created rich responses</strong> and can be both edited and interactive. Artifacts are only stored in Chat. They are <strong>visual representations of chat responses</strong> in mainline chat.&quot;</td>
+<td>工件是<strong>由 Chat 创建的富回复</strong>，既可编辑又可交互。工件只存储在 Chat 中。它们是主线聊天中<strong>聊天回复的可视化呈现</strong>。</td>
+<td><a href="https://fluent2.microsoft.design/handoffs#:%7E:text=Artifacts%20are%20Chat-created%20rich%20responses%20and">Microsoft, n.d., &quot;Handoffs&quot;, Visual patterns for handoffs</a></td>
+</tr>
+<tr>
+<td><strong>Entities</strong><br>实体</td>
+<td>&quot;Entities are <strong>a representation of M365 files</strong> in the chat. In side-by-side view, they may appear with <strong>full app functionality</strong>, in view-only mode or limited editing capabilities.&quot;</td>
+<td>实体是聊天中 <strong>M365 文件的一种呈现</strong>。在并排视图中，它们可以带<strong>完整的应用功能</strong>出现，也可以是只读模式或有限的编辑能力。</td>
+<td><a href="https://fluent2.microsoft.design/handoffs#:%7E:text=Entities%20are%20a%20representation%20of%20M365%20files%20in%20the%20chat.%20In%20side-by-side%20view%2C%20they%20may%20appear">Microsoft, n.d., &quot;Handoffs&quot;, Visual patterns for handoffs</a></td>
+</tr>
+<tr>
+<td><strong>Side-by-side</strong><br>并排视图</td>
+<td>(context) &quot;Entities are <strong>a representation of M365 files</strong> in the chat. In side-by-side view, they may appear with <strong>full app functionality</strong>, in view-only mode or limited editing capabilities.&quot;</td>
+<td>（语境）实体是聊天中 <strong>M365 文件的一种呈现</strong>。在并排视图中，它们可以带<strong>完整的应用功能</strong>出现，也可以是只读模式或有限的编辑能力。</td>
+<td><a href="https://fluent2.microsoft.design/handoffs#:%7E:text=Entities%20are%20a%20representation%20of%20M365%20files%20in%20the%20chat.%20In%20side-by-side%20view%2C%20they%20may%20appear">Microsoft, n.d., &quot;Handoffs&quot;, Visual patterns for handoffs</a></td>
+</tr>
+<tr>
+<td><strong>Module inline</strong><br>内联模块</td>
+<td>&quot;Inline handoffs are <strong>CTA elements embedded directly within AI hub pages</strong>. They appear within page’s primary layout to <strong>guide users toward the next step</strong>, for example, starting a new workflow, opening a related experience, learning more about a feature, or completing a key task.&quot;</td>
+<td>内联交接是<strong>直接嵌入 AI 中心页面的行动号召（CTA）元素</strong>。它们出现在页面的主布局中，<strong>引导用户走向下一步</strong>，例如开始新的工作流程、打开相关体验、进一步了解某项功能，或完成一项关键任务。</td>
+<td><a href="https://fluent2.microsoft.design/handoffs#:%7E:text=Inline%20handoffs%20are%20CTA%20elements%20embedded">Microsoft, n.d., &quot;Handoffs&quot;, Visual patterns for handoffs</a></td>
+</tr>
+<tr>
+<td><strong>Create …</strong><br>创建…</td>
+<td>&quot;Use “Create,” “Create in [app],” or “Create [file type]” when users want to <strong>build something new out of existing content</strong>. This normally happens in <strong>a new app</strong>.&quot;</td>
+<td>当用户想<strong>用现有内容构建新东西</strong>时，用“Create”“Create in [app]”或“Create [file type]”。这通常发生在<strong>一个新应用</strong>中。</td>
+<td><a href="https://fluent2.microsoft.design/handoffs#:%7E:text=Use%20%E2%80%9CCreate%2C%E2%80%9D%20%E2%80%9CCreate%20in%20%5Bapp%5D%2C%E2%80%9D%20or">Microsoft, n.d., &quot;Handoffs&quot;, Content patterns for handoff</a></td>
+</tr>
+<tr>
+<td><strong>Open in …</strong><br>在…中打开</td>
+<td>&quot;Use “Open in …” when users want to <strong>access already existing content</strong>, not <strong>create anything new</strong> or transform anything that already exists.&quot;</td>
+<td>当用户想<strong>访问已有的内容</strong>，而不是<strong>创建任何新东西</strong>或转换任何已有内容时，用“Open in …”。</td>
+<td><a href="https://fluent2.microsoft.design/handoffs#:%7E:text=Use%20%E2%80%9COpen%20in%20%E2%80%A6%E2%80%9D%20when%20users">Microsoft, n.d., &quot;Handoffs&quot;, Content patterns for handoff</a></td>
+</tr>
+<tr>
+<td><strong>Continue in …</strong><br>在…中继续</td>
+<td>&quot;Use “Continue in [app]” when users want to <strong>continue working somewhere else</strong> that may provide <strong>deeper functionality</strong>.&quot;</td>
+<td>当用户想<strong>到别处继续工作</strong>，而那里可能提供<strong>更深入的功能</strong>时，用“Continue in [app]”。</td>
+<td><a href="https://fluent2.microsoft.design/handoffs#:%7E:text=Use%20%E2%80%9CContinue%20in%20%5Bapp%5D%E2%80%9D%20when%20users">Microsoft, n.d., &quot;Handoffs&quot;, Content patterns for handoff</a></td>
+</tr>
+<tr>
+<td><strong>Try in …</strong><br>在…中试用</td>
+<td>&quot;Use “Try in [app]” when users want to <strong>experiment and explore</strong> what an output may look like or how it may work. Try in is best for <strong>loose intent</strong>, playful or experimental flows and works well with test data to teach about Copilot’s capabilities.&quot;</td>
+<td>当用户想<strong>试验和探索</strong>输出可能是什么样子或如何运作时，用“Try in [app]”。Try in 最适合<strong>松散意图</strong>、轻松或试验性的流程，配合测试数据效果很好，可以用来展示 Copilot 的能力。</td>
+<td><a href="https://fluent2.microsoft.design/handoffs#:%7E:text=Use%20%E2%80%9CTry%20in%20%5Bapp%5D%E2%80%9D%20when%20users">Microsoft, n.d., &quot;Handoffs&quot;, Content patterns for handoff</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="references">References</h2>
+<p>Microsoft. (n.d.). <em>Fluent 2 Design System</em>. Retrieved November 6, 2026, from <a href="https://fluent2.microsoft.design/">https://fluent2.microsoft.design/</a></p>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-11-30 16:08:07-05:00">11/30/2026 16:08:07</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

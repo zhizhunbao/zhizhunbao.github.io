@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>3.4.3.9 WSL | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="Docker, 3.4.3.9 WSL: 3.4.3.9.0 Introduction, 3.4.3.9.1 Best practices, 3.4.3.9.2 Custom kernels, 3.4.3.9.3 Use WSL.">
+      <link rel="icon" href="../../../../../../favicon.svg">
+      <link rel="stylesheet" href="../../../../../../public/atlas.min.css">
+      <link rel="stylesheet" href="../../../../../../public/kb.css">
+      <meta name="kb:rel" content="../../../../../../">
+      <meta name="kb:navrel" content="../../../../../../toc.html">
+      <meta name="kb:tocrel" content="../../../../../toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../../../../../../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../../../../../../index.html" aria-label="Peng Wang">
+          <img src="../../../../../../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../../../../../../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../../../../../../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="3439-wsl">3.4.3.9 WSL</h1>
+
+<h2 id="classification">Classification</h2>
+<p><img src="media/desktop-features-wsl.png" alt="3.4.3.9 WSL: the opening of its page with its terms, then its pages from the WSL menu, in menu order and numbered here, in Docker."></p>
+<h2 id="glossary">Glossary</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>3.4.3.9 WSL</strong><br>WSL</td>
+<td>(No definition)</td>
+<td>（无定义）</td>
+<td><a href="https://docs.docker.com/desktop/features/wsl/">Docker Inc., n.d.-b, &quot;WSL&quot;, documentation menu</a></td>
+</tr>
+<tr>
+<td><strong>3.4.3.9.0 Introduction</strong><br>简介</td>
+<td>(No definition)</td>
+<td>（无定义）</td>
+<td><a href="https://docs.docker.com/desktop/features/wsl/">Docker Inc., n.d.-b, &quot;Docker Desktop WSL 2 backend on Windows&quot;, opening</a></td>
+</tr>
+<tr>
+<td><strong>WSL 2</strong><br>WSL 2</td>
+<td>&quot;<strong>Windows Subsystem for Linux (WSL) 2</strong> is <strong>a full Linux kernel built by Microsoft</strong> that lets Linux distributions run without managing virtual machines.&quot;</td>
+<td><strong>适用于 Linux 的 Windows 子系统</strong>（WSL）2 是<strong>由 Microsoft 构建的完整 Linux 内核</strong>，让 Linux 发行版无需管理虚拟机即可运行。</td>
+<td><a href="https://docs.docker.com/desktop/features/wsl/#:%7E:text=Windows%20Subsystem%20for%20Linux%20%28WSL%29%202%20is%20a">Docker Inc., n.d.-b, &quot;Docker Desktop WSL 2 backend on Windows&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong>dynamic memory allocation</strong><br>动态内存分配</td>
+<td>(context) &quot;Because WSL 2 uses <strong>dynamic memory allocation</strong>, Docker Desktop requests <strong>only the CPU and memory it actually needs</strong> — freeing resources for the rest of your system, while still letting memory-intensive tasks such as multi-stage image builds run at full speed.&quot;</td>
+<td>（语境）由于 WSL 2 使用<strong>动态内存分配</strong>，Docker Desktop 只请求<strong>它实际需要的 CPU 和内存</strong>——为系统其余部分释放资源，同时仍让多阶段镜像构建这类内存密集型任务全速运行。</td>
+<td><a href="https://docs.docker.com/desktop/features/wsl/#:%7E:text=Because%20WSL%202%20uses%20dynamic%20memory%20allocation%2C%20Docker">Docker Inc., n.d.-b, &quot;Docker Desktop WSL 2 backend on Windows&quot;, para. 2</a></td>
+</tr>
+<tr>
+<td><strong>autoMemoryReclaim</strong><br>自动回收内存</td>
+<td>&quot;This setting allows <strong>Windows to reclaim unused memory</strong> from <strong>the WSL virtual machine</strong>, preventing the Linux kernel's page cache from holding onto large amounts of RAM after container image builds complete.&quot;</td>
+<td>该设置允许 <strong>Windows 回收未使用的内存</strong>，来自 <strong>WSL 虚拟机</strong>，防止 Linux 内核的页缓存在容器镜像构建完成后长期占用大量内存。</td>
+<td><a href="https://docs.docker.com/desktop/features/wsl/#:%7E:text=This%20setting%20allows%20Windows%20to%20reclaim%20unused%20memory">Docker Inc., n.d.-b, &quot;Prerequisites&quot;, tip</a></td>
+</tr>
+<tr>
+<td><strong>WSL 2 engine</strong><br>WSL 2 引擎</td>
+<td>(context) &quot;By default, Docker Desktop stores <strong>the data for the WSL 2 engine</strong> at <strong><code>C:\Users\[USERNAME]\AppData\Local\Docker\wsl</code></strong>.&quot;</td>
+<td>（语境）默认情况下，Docker Desktop 把 <strong>WSL 2 引擎的数据</strong>存放在 <strong><code>C:\Users\[USERNAME]\AppData\Local\Docker\wsl</code></strong>。</td>
+<td><a href="https://docs.docker.com/desktop/features/wsl/#:%7E:text=By%20default%2C%20Docker%20Desktop%20stores%20the%20data%20for">Docker Inc., n.d.-b, &quot;Turn on Docker Desktop WSL 2&quot;, tip</a></td>
+</tr>
+<tr>
+<td><strong>WSL integration</strong><br>WSL 集成</td>
+<td>&quot;However, <strong>enabling WSL integration for a distribution</strong> gives you <strong>direct access to <code>docker</code> commands</strong> from that distribution's terminal — which is useful for Linux-native development workflows.&quot;</td>
+<td>不过，<strong>为某个发行版启用 WSL 集成</strong>能让你从该发行版的终端<strong>直接使用 <code>docker</code> 命令</strong>——这对 Linux 原生开发工作流很有用。</td>
+<td><a href="https://docs.docker.com/desktop/features/wsl/#:%7E:text=However%2C%20enabling%20WSL%20integration%20for%20a%20distribution%20gives">Docker Inc., n.d.-b, &quot;Enable Docker in a WSL 2 distribution&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><code>wsl.exe -l -v</code></strong><br>查看 WSL 模式</td>
+<td>(context) &quot;To <strong>check</strong> the <strong>WSL mode</strong>, run:&quot;</td>
+<td>（语境）要<strong>检查</strong>所用的 <strong>WSL 模式</strong>，运行：</td>
+<td><a href="https://docs.docker.com/desktop/features/wsl/#:%7E:text=To%20check%20the%20WSL%20mode%2C%20run%3A">Docker Inc., n.d.-b, &quot;Enable Docker in a WSL 2 distribution&quot;, step 1</a></td>
+</tr>
+<tr>
+<td><strong><code>wsl.exe --set-version</code></strong><br>设置发行版版本</td>
+<td>(context) &quot;To <strong>upgrade the Linux distribution</strong> to <strong>v2</strong>, run:&quot;</td>
+<td>（语境）要把 <strong>Linux 发行版升级</strong>到 <strong>v2</strong>，运行：</td>
+<td><a href="https://docs.docker.com/desktop/features/wsl/#:%7E:text=To%20upgrade%20the%20Linux%20distribution%20to%20v2%2C%20run%3A">Docker Inc., n.d.-b, &quot;Enable Docker in a WSL 2 distribution&quot;, step 1</a></td>
+</tr>
+<tr>
+<td><strong><code>wsl.exe --set-default-version</code></strong><br>设置默认版本</td>
+<td>(context) &quot;To <strong>set v2 as the default version</strong> for <strong>future installations</strong>, run:&quot;</td>
+<td>（语境）要把 <strong>v2 设为默认版本</strong>，用于<strong>今后的安装</strong>，运行：</td>
+<td><a href="https://docs.docker.com/desktop/features/wsl/#:%7E:text=To%20set%20v2%20as%20the%20default%20version%20for">Docker Inc., n.d.-b, &quot;Enable Docker in a WSL 2 distribution&quot;, step 1</a></td>
+</tr>
+<tr>
+<td><strong><code>wsl.exe --set-default</code></strong><br>设置默认发行版</td>
+<td>(context) &quot;To <strong>change</strong> your <strong>default WSL distribution</strong>, run:&quot;</td>
+<td>（语境）要<strong>更改</strong>你的<strong>默认 WSL 发行版</strong>，运行：</td>
+<td><a href="https://docs.docker.com/desktop/features/wsl/#:%7E:text=To%20change%20your%20default%20WSL%20distribution%2C%20run%3A">Docker Inc., n.d.-b, &quot;Enable Docker in a WSL 2 distribution&quot;, step 2</a></td>
+</tr>
+<tr>
+<td><strong>WSL interop</strong><br>WSL 互操作</td>
+<td>(context) &quot;In a WSL 2 distribution, <strong>the <code>docker</code> and <code>docker compose</code> commands</strong> run the Windows <code>docker.exe</code> that comes with Docker Desktop, <strong>through WSL interop</strong>.&quot;</td>
+<td>（语境）在 WSL 2 发行版中，<strong><code>docker</code> 和 <code>docker compose</code> 命令</strong>会<strong>通过 WSL 互操作</strong>运行 Docker Desktop 自带的 Windows <code>docker.exe</code>。</td>
+<td><a href="https://docs.docker.com/desktop/features/wsl/#:%7E:text=In%20a%20WSL%202%20distribution%2C%20the%20docker%20and">Docker Inc., n.d.-b, &quot;Use Docker from WSL distributions with Docker VMM&quot;, para. 2</a></td>
+</tr>
+<tr>
+<td><strong><code>wsl --shutdown</code></strong><br>关闭 WSL</td>
+<td>(context) &quot;If WSL was already running when you installed Docker Desktop, run <strong><code>wsl --shutdown</code></strong> so that <strong>your distributions pick up the updated Windows <code>PATH</code></strong>.&quot;</td>
+<td>（语境）如果安装 Docker Desktop 时 WSL 已在运行，请运行 <strong><code>wsl --shutdown</code></strong>，让<strong>你的发行版读取更新后的 Windows <code>PATH</code></strong>。</td>
+<td><a href="https://docs.docker.com/desktop/features/wsl/#:%7E:text=If%20WSL%20was%20already%20running%20when%20you%20installed">Docker Inc., n.d.-b, &quot;Requirements&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><code>docker-desktop</code> WSL distribution</strong><br><code>docker-desktop</code> WSL 发行版</td>
+<td>&quot;Docker Desktop runs inside <strong>its own <code>docker-desktop</code> WSL distribution</strong>, <strong>isolated from other distributions</strong> in the same way any two WSL distributions are isolated from each other.&quot;</td>
+<td>Docker Desktop 运行在<strong>它自己的 <code>docker-desktop</code> WSL 发行版</strong>中，<strong>与其他发行版隔离</strong>，方式与任意两个 WSL 发行版之间的隔离相同。</td>
+<td><a href="https://docs.docker.com/desktop/features/wsl/#:%7E:text=Docker%20Desktop%20runs%20inside%20its%20own%20docker-desktop%20WSL">Docker Inc., n.d.-b, &quot;WSL 2 security in Docker Desktop&quot;, para. 2</a></td>
+</tr>
+<tr>
+<td><strong><code>\\wsl$</code></strong><br><code>\\wsl$</code></td>
+<td>&quot;Its file system is accessible from <strong>the Windows host <code>\\wsl$</code></strong>, meaning <strong>Windows processes can read and modify files within WSL</strong>.&quot;</td>
+<td>它的文件系统可从 <strong>Windows 主机的 <code>\\wsl$</code></strong> 访问，这意味着 <strong>Windows 进程可以读取和修改 WSL 内的文件</strong>。</td>
+<td><a href="https://docs.docker.com/desktop/features/wsl/#:%7E:text=Its%20file%20system%20is%20accessible%20from%20the%20Windows">Docker Inc., n.d.-b, &quot;WSL 2 security in Docker Desktop&quot;, para. 3</a></td>
+</tr>
+<tr>
+<td><strong><a href="best-practices.html">3.4.3.9.1 Best practices</a></strong><br>最佳实践</td>
+<td>(No definition)</td>
+<td>（无定义）</td>
+<td><a href="https://docs.docker.com/desktop/features/wsl/">Docker Inc., n.d.-b, &quot;Best practices&quot;, documentation menu</a></td>
+</tr>
+<tr>
+<td><strong><a href="custom-kernels.html">3.4.3.9.2 Custom kernels</a></strong><br>自定义内核</td>
+<td>(context) &quot;<strong>Docker Desktop depends on several kernel features</strong> built into <strong>the default WSL 2 Linux kernel</strong> distributed by Microsoft.&quot;</td>
+<td>（语境）<strong>Docker Desktop 依赖若干内核功能</strong>，这些功能内置于 Microsoft 分发的<strong>默认 WSL 2 Linux 内核</strong>中。</td>
+<td><a href="https://docs.docker.com/desktop/features/wsl/custom-kernels/#:%7E:text=Docker%20Desktop%20depends%20on%20several%20kernel%20features%20built">Docker Inc., n.d.-a, &quot;Custom kernels on WSL&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="use-wsl.html">3.4.3.9.3 Use WSL</a></strong><br>使用 WSL</td>
+<td>(No definition)</td>
+<td>（无定义）</td>
+<td><a href="https://docs.docker.com/desktop/features/wsl/">Docker Inc., n.d.-b, &quot;Use WSL&quot;, documentation menu</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="references">References</h2>
+<p>Docker Inc. (n.d.-a). <em>Custom kernels on WSL</em>. Docker Docs. Retrieved December 10, 2026, from <a href="https://docs.docker.com/desktop/features/wsl/custom-kernels/">https://docs.docker.com/desktop/features/wsl/custom-kernels/</a></p>
+<p>Docker Inc. (n.d.-b). <em>Docker Desktop WSL 2 backend on Windows</em>. Docker Docs. Retrieved December 10, 2026, from <a href="https://docs.docker.com/desktop/features/wsl/">https://docs.docker.com/desktop/features/wsl/</a></p>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-12-10 14:01:35-05:00">12/10/2026 14:01:35</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

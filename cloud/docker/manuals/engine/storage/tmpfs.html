@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>3.5.2.3 tmpfs mounts | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="Docker, 3.5.2.3 tmpfs mounts: 3.5.2.3.0 Introduction, 3.5.2.3.1 Syntax, 3.5.2.3.2 Options for --tmpfs, 3.5.2.3.3 Options for --mount, 3.5.2.3.4 Use a tmpfs mount in a container.">
+      <link rel="icon" href="../../../../../favicon.svg">
+      <link rel="stylesheet" href="../../../../../public/atlas.min.css">
+      <link rel="stylesheet" href="../../../../../public/kb.css">
+      <meta name="kb:rel" content="../../../../../">
+      <meta name="kb:navrel" content="../../../../../toc.html">
+      <meta name="kb:tocrel" content="../../../../toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../../../../../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../../../../../index.html" aria-label="Peng Wang">
+          <img src="../../../../../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../../../../../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../../../../../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="3523-tmpfs-mounts">3.5.2.3 tmpfs mounts</h1>
+
+<h2 id="classification">Classification</h2>
+<p><img src="media/engine-storage-tmpfs.png" alt="3.5.2.3 tmpfs mounts: the sections of its page that hold terms, numbered here, each with its terms, in Docker."></p>
+<h2 id="glossary">Glossary</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>3.5.2.3 tmpfs mounts</strong><br>tmpfs 挂载</td>
+<td>(No definition)</td>
+<td>（无定义）</td>
+<td><a href="https://docs.docker.com/engine/storage/tmpfs/">Docker Inc., n.d., &quot;tmpfs mounts&quot;, documentation menu</a></td>
+</tr>
+<tr>
+<td><strong>3.5.2.3.0 Introduction</strong><br>简介</td>
+<td>(No definition)</td>
+<td>（无定义）</td>
+<td><a href="https://docs.docker.com/engine/storage/tmpfs/">Docker Inc., n.d., &quot;tmpfs mounts&quot;, opening</a></td>
+</tr>
+<tr>
+<td><strong>tmpfs mount</strong><br>tmpfs 挂载</td>
+<td>&quot;As opposed to volumes and bind mounts, <strong>a tmpfs mount is temporary</strong>, and <strong>only persisted in the host memory</strong>.&quot;</td>
+<td>与卷和绑定挂载不同，<strong>tmpfs 挂载是临时的</strong>，并且<strong>只保存在主机内存中</strong>。</td>
+<td><a href="https://docs.docker.com/engine/storage/tmpfs/#:%7E:text=As%20opposed%20to%20volumes%20and%20bind%20mounts%2C%20a">Docker Inc., n.d., &quot;tmpfs mounts&quot;, para. 3</a></td>
+</tr>
+<tr>
+<td><strong>container's writable layer</strong><br>容器可写层</td>
+<td>(context) &quot;When you create a container with a tmpfs mount, <strong>the container can create files</strong> outside <strong>the container's writable layer</strong>.&quot;</td>
+<td>（语境）当你创建带 tmpfs 挂载的容器时，<strong>容器可以创建文件</strong>，位于<strong>容器可写层</strong>之外。</td>
+<td><a href="https://docs.docker.com/engine/storage/tmpfs/#:%7E:text=When%20you%20create%20a%20container%20with%20a%20tmpfs">Docker Inc., n.d., &quot;tmpfs mounts&quot;, para. 2</a></td>
+</tr>
+<tr>
+<td><strong>memory cgroup limit</strong><br>内存 cgroup 限制</td>
+<td>(context) &quot;Because <strong>tmpfs stores data in memory</strong>, that usage counts against <strong>the container's memory cgroup limit</strong> (<code>--memory</code> / Compose <code>mem_limit</code>).&quot;</td>
+<td>（语境）由于 <strong>tmpfs 把数据存在内存中</strong>，这部分用量计入<strong>容器的内存 cgroup 限制</strong>（<code>--memory</code> / Compose <code>mem_limit</code>）。</td>
+<td><a href="https://docs.docker.com/engine/storage/tmpfs/#:%7E:text=Because%20tmpfs%20stores%20data%20in%20memory%2C%20that%20usage">Docker Inc., n.d., &quot;tmpfs mounts&quot;, para. 4</a></td>
+</tr>
+<tr>
+<td><strong>tmpfs</strong><br>tmpfs</td>
+<td>&quot;<strong>tmpfs mounts in Docker</strong> map directly to <strong>tmpfs in the Linux kernel</strong>.&quot;</td>
+<td><strong>Docker 中的 tmpfs 挂载</strong>直接对应 <strong>Linux 内核中的 tmpfs</strong>。</td>
+<td><a href="https://docs.docker.com/engine/storage/tmpfs/#:%7E:text=tmpfs%20mounts%20in%20Docker%20map%20directly%20to%20tmpfs">Docker Inc., n.d., &quot;tmpfs mounts&quot;, important note</a></td>
+</tr>
+<tr>
+<td><strong>swap file</strong><br>交换文件</td>
+<td>(context) &quot;As such, <strong>the temporary data</strong> may be written to <strong>a swap file</strong>, and thereby persisted to the filesystem.&quot;</td>
+<td>（语境）因此，<strong>临时数据</strong>可能被写入<strong>交换文件</strong>，从而持久化到文件系统。</td>
+<td><a href="https://docs.docker.com/engine/storage/tmpfs/#:%7E:text=As%20such%2C%20the%20temporary%20data%20may%20be%20written">Docker Inc., n.d., &quot;tmpfs mounts&quot;, important note</a></td>
+</tr>
+<tr>
+<td><strong>3.5.2.3.1 Syntax</strong><br>语法</td>
+<td>(No definition)</td>
+<td>（无定义）</td>
+<td><a href="https://docs.docker.com/engine/storage/tmpfs/">Docker Inc., n.d., &quot;Syntax&quot;, documentation menu</a></td>
+</tr>
+<tr>
+<td><strong><code>--mount</code></strong><br><code>--mount</code> 标志</td>
+<td>&quot;The main difference is that <strong>the <code>--mount</code> flag</strong> is <strong>more explicit</strong>.&quot;</td>
+<td>主要区别在于 <strong><code>--mount</code> 标志</strong>更<strong>明确</strong>。</td>
+<td><a href="https://docs.docker.com/engine/storage/tmpfs/#:%7E:text=The%20main%20difference%20is%20that%20the%20--mount%20flag">Docker Inc., n.d., &quot;Syntax&quot;, para. 2</a></td>
+</tr>
+<tr>
+<td><strong><code>--tmpfs</code></strong><br><code>--tmpfs</code> 标志</td>
+<td>&quot;On the other hand, <strong><code>--tmpfs</code> is less verbose</strong> and gives you more flexibility as it lets you <strong>set more mount options</strong>.&quot;</td>
+<td>另一方面，<strong><code>--tmpfs</code> 更简洁</strong>，并且因为它能<strong>设置更多挂载选项</strong>而更灵活。</td>
+<td><a href="https://docs.docker.com/engine/storage/tmpfs/#:%7E:text=On%20the%20other%20hand%2C%20--tmpfs%20is%20less%20verbose">Docker Inc., n.d., &quot;Syntax&quot;, para. 2</a></td>
+</tr>
+<tr>
+<td><strong>3.5.2.3.2 Options for --tmpfs</strong><br><code>--tmpfs</code> 的选项</td>
+<td>(No definition)</td>
+<td>（无定义）</td>
+<td><a href="https://docs.docker.com/engine/storage/tmpfs/">Docker Inc., n.d., &quot;Options for --tmpfs&quot;, documentation menu</a></td>
+</tr>
+<tr>
+<td><strong><code>ro</code></strong><br>只读</td>
+<td>&quot;<strong>Creates</strong> a <strong>read-only</strong> tmpfs mount.&quot;</td>
+<td><strong>创建</strong>一个<strong>只读</strong>的 tmpfs 挂载。</td>
+<td><a href="https://docs.docker.com/engine/storage/tmpfs/#:%7E:text=Creates%20a%20read-only%20tmpfs%20mount.">Docker Inc., n.d., &quot;Options for --tmpfs&quot;, table</a></td>
+</tr>
+<tr>
+<td><strong><code>rw</code></strong><br>读写</td>
+<td>&quot;<strong>Creates</strong> a <strong>read-write</strong> tmpfs mount (default behavior).&quot;</td>
+<td><strong>创建</strong>一个<strong>读写</strong>的 tmpfs 挂载（默认行为）。</td>
+<td><a href="https://docs.docker.com/engine/storage/tmpfs/#:%7E:text=Creates%20a%20read-write%20tmpfs%20mount%20%28default%20behavior%29.">Docker Inc., n.d., &quot;Options for --tmpfs&quot;, table</a></td>
+</tr>
+<tr>
+<td><strong><code>nosuid</code></strong><br>禁用 setuid</td>
+<td>&quot;<strong>Prevents</strong> setuid and setgid bits from <strong>being honored during execution</strong>.&quot;</td>
+<td><strong>阻止</strong> setuid 和 setgid 位在<strong>执行时生效</strong>。</td>
+<td><a href="https://docs.docker.com/engine/storage/tmpfs/#:%7E:text=Prevents%20setuid%20and%20setgid%20bits%20from%20being%20honored">Docker Inc., n.d., &quot;Options for --tmpfs&quot;, table</a></td>
+</tr>
+<tr>
+<td><strong><code>suid</code></strong><br>启用 setuid</td>
+<td>&quot;<strong>Allows</strong> setuid and setgid bits to be <strong>honored during execution</strong> (default behavior).&quot;</td>
+<td><strong>允许</strong> setuid 和 setgid 位在<strong>执行时生效</strong>（默认行为）。</td>
+<td><a href="https://docs.docker.com/engine/storage/tmpfs/#:%7E:text=Allows%20setuid%20and%20setgid%20bits%20to%20be%20honored">Docker Inc., n.d., &quot;Options for --tmpfs&quot;, table</a></td>
+</tr>
+<tr>
+<td><strong><code>nodev</code></strong><br>禁用设备文件</td>
+<td>&quot;<strong>Device files can be created</strong> but are <strong>not functional</strong> (access results in an error).&quot;</td>
+<td><strong>可以创建设备文件</strong>，但它们<strong>不起作用</strong>（访问会报错）。</td>
+<td><a href="https://docs.docker.com/engine/storage/tmpfs/#:%7E:text=Device%20files%20can%20be%20created%20but%20are%20not">Docker Inc., n.d., &quot;Options for --tmpfs&quot;, table</a></td>
+</tr>
+<tr>
+<td><strong><code>dev</code></strong><br>启用设备文件</td>
+<td>&quot;<strong>Device files can be created</strong> and are <strong>fully functional</strong>.&quot;</td>
+<td><strong>可以创建设备文件</strong>，并且<strong>完全可用</strong>。</td>
+<td><a href="https://docs.docker.com/engine/storage/tmpfs/#:%7E:text=Device%20files%20can%20be%20created%20and%20are%20fully">Docker Inc., n.d., &quot;Options for --tmpfs&quot;, table</a></td>
+</tr>
+<tr>
+<td><strong><code>exec</code></strong><br>允许执行</td>
+<td>&quot;<strong>Allows the execution</strong> of <strong>executable binaries</strong> in the mounted file system.&quot;</td>
+<td><strong>允许执行</strong>挂载文件系统中的<strong>可执行二进制文件</strong>。</td>
+<td><a href="https://docs.docker.com/engine/storage/tmpfs/#:%7E:text=Allows%20the%20execution%20of%20executable%20binaries%20in%20the">Docker Inc., n.d., &quot;Options for --tmpfs&quot;, table</a></td>
+</tr>
+<tr>
+<td><strong><code>noexec</code></strong><br>禁止执行</td>
+<td>&quot;<strong>Does not allow the execution</strong> of <strong>executable binaries</strong> in the mounted file system.&quot;</td>
+<td><strong>不允许执行</strong>挂载文件系统中的<strong>可执行二进制文件</strong>。</td>
+<td><a href="https://docs.docker.com/engine/storage/tmpfs/#:%7E:text=Does%20not%20allow%20the%20execution%20of%20executable%20binaries">Docker Inc., n.d., &quot;Options for --tmpfs&quot;, table</a></td>
+</tr>
+<tr>
+<td><strong><code>sync</code></strong><br>同步</td>
+<td>&quot;<strong>All I/O</strong> to the file system is done <strong>synchronously</strong>.&quot;</td>
+<td>对该文件系统的<strong>所有 I/O</strong> 都<strong>同步</strong>完成。</td>
+<td><a href="https://docs.docker.com/engine/storage/tmpfs/#:%7E:text=All%20I%2FO%20to%20the%20file%20system%20is%20done">Docker Inc., n.d., &quot;Options for --tmpfs&quot;, table</a></td>
+</tr>
+<tr>
+<td><strong><code>async</code></strong><br>异步</td>
+<td>&quot;<strong>All I/O</strong> to the file system is done <strong>asynchronously</strong> (default behavior).&quot;</td>
+<td>对该文件系统的<strong>所有 I/O</strong> 都<strong>异步</strong>完成（默认行为）。</td>
+<td><a href="https://docs.docker.com/engine/storage/tmpfs/#:%7E:text=All%20I%2FO%20to%20the%20file%20system%20is%20done">Docker Inc., n.d., &quot;Options for --tmpfs&quot;, table</a></td>
+</tr>
+<tr>
+<td><strong><code>dirsync</code></strong><br>目录同步</td>
+<td>&quot;<strong>Directory updates</strong> within the file system are done <strong>synchronously</strong>.&quot;</td>
+<td>文件系统内的<strong>目录更新</strong>都<strong>同步</strong>完成。</td>
+<td><a href="https://docs.docker.com/engine/storage/tmpfs/#:%7E:text=Directory%20updates%20within%20the%20file%20system%20are%20done">Docker Inc., n.d., &quot;Options for --tmpfs&quot;, table</a></td>
+</tr>
+<tr>
+<td><strong><code>atime</code></strong><br>记录访问时间</td>
+<td>&quot;<strong>Updates file access time</strong> each time <strong>the file is accessed</strong>.&quot;</td>
+<td><strong>更新文件访问时间</strong>，在每次<strong>访问该文件</strong>时。</td>
+<td><a href="https://docs.docker.com/engine/storage/tmpfs/#:%7E:text=Updates%20file%20access%20time%20each%20time%20the%20file">Docker Inc., n.d., &quot;Options for --tmpfs&quot;, table</a></td>
+</tr>
+<tr>
+<td><strong><code>noatime</code></strong><br>不记录访问时间</td>
+<td>&quot;<strong>Does not update file access times</strong> when <strong>the file is accessed</strong>.&quot;</td>
+<td><strong>不更新文件访问时间</strong>，在<strong>访问该文件</strong>时。</td>
+<td><a href="https://docs.docker.com/engine/storage/tmpfs/#:%7E:text=Does%20not%20update%20file%20access%20times%20when%20the">Docker Inc., n.d., &quot;Options for --tmpfs&quot;, table</a></td>
+</tr>
+<tr>
+<td><strong><code>diratime</code></strong><br>记录目录访问时间</td>
+<td>&quot;<strong>Updates directory access times</strong> each time <strong>the directory is accessed</strong>.&quot;</td>
+<td><strong>更新目录访问时间</strong>，在每次<strong>访问该目录</strong>时。</td>
+<td><a href="https://docs.docker.com/engine/storage/tmpfs/#:%7E:text=Updates%20directory%20access%20times%20each%20time%20the%20directory">Docker Inc., n.d., &quot;Options for --tmpfs&quot;, table</a></td>
+</tr>
+<tr>
+<td><strong><code>nodiratime</code></strong><br>不记录目录访问时间</td>
+<td>&quot;<strong>Does not update directory access times</strong> when <strong>the directory is accessed</strong>.&quot;</td>
+<td><strong>不更新目录访问时间</strong>，在<strong>访问该目录</strong>时。</td>
+<td><a href="https://docs.docker.com/engine/storage/tmpfs/#:%7E:text=Does%20not%20update%20directory%20access%20times%20when%20the">Docker Inc., n.d., &quot;Options for --tmpfs&quot;, table</a></td>
+</tr>
+<tr>
+<td><strong><code>size</code></strong><br>大小</td>
+<td>&quot;Specifies <strong>the size</strong> of the tmpfs mount, for example, <strong><code>size=64m</code></strong>.&quot;</td>
+<td>指定 tmpfs 挂载的<strong>大小</strong>，例如 <strong><code>size=64m</code></strong>。</td>
+<td><a href="https://docs.docker.com/engine/storage/tmpfs/#:%7E:text=Specifies%20the%20size%20of%20the%20tmpfs%20mount%2C%20for">Docker Inc., n.d., &quot;Options for --tmpfs&quot;, table</a></td>
+</tr>
+<tr>
+<td><strong><code>mode</code></strong><br>模式</td>
+<td>&quot;Specifies <strong>the file mode</strong> (permissions) for the tmpfs mount (for example, <strong><code>mode=1777</code></strong>).&quot;</td>
+<td>指定 tmpfs 挂载的<strong>文件模式</strong>（权限）（例如 <strong><code>mode=1777</code></strong>）。</td>
+<td><a href="https://docs.docker.com/engine/storage/tmpfs/#:%7E:text=Specifies%20the%20file%20mode%20%28permissions%29%20for%20the%20tmpfs">Docker Inc., n.d., &quot;Options for --tmpfs&quot;, table</a></td>
+</tr>
+<tr>
+<td><strong><code>uid</code></strong><br>用户 ID</td>
+<td>&quot;Specifies <strong>the user ID</strong> for the owner of the tmpfs mount (for example, <strong><code>uid=1000</code></strong>).&quot;</td>
+<td>指定 tmpfs 挂载所有者的<strong>用户 ID</strong>（例如 <strong><code>uid=1000</code></strong>）。</td>
+<td><a href="https://docs.docker.com/engine/storage/tmpfs/#:%7E:text=Specifies%20the%20user%20ID%20for%20the%20owner%20of">Docker Inc., n.d., &quot;Options for --tmpfs&quot;, table</a></td>
+</tr>
+<tr>
+<td><strong><code>gid</code></strong><br>组 ID</td>
+<td>&quot;Specifies <strong>the group ID</strong> for the owner of the tmpfs mount (for example, <strong><code>gid=1000</code></strong>).&quot;</td>
+<td>指定 tmpfs 挂载所有者的<strong>组 ID</strong>（例如 <strong><code>gid=1000</code></strong>）。</td>
+<td><a href="https://docs.docker.com/engine/storage/tmpfs/#:%7E:text=Specifies%20the%20group%20ID%20for%20the%20owner%20of">Docker Inc., n.d., &quot;Options for --tmpfs&quot;, table</a></td>
+</tr>
+<tr>
+<td><strong><code>nr_inodes</code></strong><br>inode 数上限</td>
+<td>&quot;Specifies <strong>the maximum number of inodes</strong> for the tmpfs mount (for example, <strong><code>nr_inodes=400k</code></strong>).&quot;</td>
+<td>指定 tmpfs 挂载的<strong>最大 inode 数</strong>（例如 <strong><code>nr_inodes=400k</code></strong>）。</td>
+<td><a href="https://docs.docker.com/engine/storage/tmpfs/#:%7E:text=Specifies%20the%20maximum%20number%20of%20inodes%20for%20the">Docker Inc., n.d., &quot;Options for --tmpfs&quot;, table</a></td>
+</tr>
+<tr>
+<td><strong><code>nr_blocks</code></strong><br>块数上限</td>
+<td>&quot;Specifies <strong>the maximum number of blocks</strong> for the tmpfs mount (for example, <strong><code>nr_blocks=1024</code></strong>).&quot;</td>
+<td>指定 tmpfs 挂载的<strong>最大块数</strong>（例如 <strong><code>nr_blocks=1024</code></strong>）。</td>
+<td><a href="https://docs.docker.com/engine/storage/tmpfs/#:%7E:text=Specifies%20the%20maximum%20number%20of%20blocks%20for%20the">Docker Inc., n.d., &quot;Options for --tmpfs&quot;, table</a></td>
+</tr>
+<tr>
+<td><strong><code>--privileged</code></strong><br>特权模式</td>
+<td>&quot;Running containers with <code>--privileged</code> <strong>grants elevated permissions</strong> and can <strong>expose the host system to security risks</strong>.&quot;</td>
+<td>使用 <code>--privileged</code> 运行容器会<strong>授予提升的权限</strong>，并可能<strong>让主机系统面临安全风险</strong>。</td>
+<td><a href="https://docs.docker.com/engine/storage/tmpfs/#:%7E:text=Running%20containers%20with%20--privileged%20grants%20elevated%20permissions%20and">Docker Inc., n.d., &quot;Options for --tmpfs&quot;, caution</a></td>
+</tr>
+<tr>
+<td><strong>3.5.2.3.3 Options for --mount</strong><br><code>--mount</code> 的选项</td>
+<td>(No definition)</td>
+<td>（无定义）</td>
+<td><a href="https://docs.docker.com/engine/storage/tmpfs/">Docker Inc., n.d., &quot;Options for --mount&quot;, documentation menu</a></td>
+</tr>
+<tr>
+<td><strong><code>destination</code></strong><br>目标路径</td>
+<td>&quot;<strong>Container path</strong> to <strong>mount into a tmpfs</strong>.&quot;</td>
+<td><strong>容器路径</strong>，用于<strong>挂载为 tmpfs</strong>。</td>
+<td><a href="https://docs.docker.com/engine/storage/tmpfs/#:%7E:text=Container%20path%20to%20mount%20into%20a%20tmpfs.">Docker Inc., n.d., &quot;Options for --mount&quot;, table</a></td>
+</tr>
+<tr>
+<td><strong><code>tmpfs-size</code></strong><br>tmpfs 大小</td>
+<td>&quot;<strong>Size of the tmpfs mount</strong> in bytes. If unset, the default maximum size of a tmpfs volume is <strong>50% of the host's total RAM</strong>.&quot;</td>
+<td><strong>tmpfs 挂载的大小</strong>，以字节为单位。如果不设置，tmpfs 卷的默认最大大小为<strong>主机总内存的 50%</strong>。</td>
+<td><a href="https://docs.docker.com/engine/storage/tmpfs/#:%7E:text=Size%20of%20the%20tmpfs%20mount%20in%20bytes.%20If">Docker Inc., n.d., &quot;Options for --mount&quot;, table</a></td>
+</tr>
+<tr>
+<td><strong><code>tmpfs-mode</code></strong><br>tmpfs 模式</td>
+<td>&quot;<strong>File mode of the tmpfs</strong> in octal. For instance, 700 or 0770. <strong>Defaults to 1777</strong> or world-writable.&quot;</td>
+<td><strong>tmpfs 的文件模式</strong>，用八进制表示。例如 700 或 0770。<strong>默认为 1777</strong>，即所有人可写。</td>
+<td><a href="https://docs.docker.com/engine/storage/tmpfs/#:%7E:text=File%20mode%20of%20the%20tmpfs%20in%20octal.%20For">Docker Inc., n.d., &quot;Options for --mount&quot;, table</a></td>
+</tr>
+<tr>
+<td><strong>3.5.2.3.4 Use a tmpfs mount in a container</strong><br>在容器中使用 tmpfs 挂载</td>
+<td>(No definition)</td>
+<td>（无定义）</td>
+<td><a href="https://docs.docker.com/engine/storage/tmpfs/">Docker Inc., n.d., &quot;Use a tmpfs mount in a container&quot;, documentation menu</a></td>
+</tr>
+<tr>
+<td><strong><code>type=tmpfs</code></strong><br><code>type=tmpfs</code> 选项</td>
+<td>(context) &quot;To use a <code>tmpfs</code> mount in a container, use the <code>--tmpfs</code> flag, or use <strong>the <code>--mount</code> flag</strong> with <strong><code>type=tmpfs</code> and <code>destination</code> options</strong>.&quot;</td>
+<td>（语境）要在容器中使用 <code>tmpfs</code> 挂载，可使用 <code>--tmpfs</code> 标志，或使用 <strong><code>--mount</code> 标志</strong>并带上 <strong><code>type=tmpfs</code> 和 <code>destination</code> 选项</strong>。</td>
+<td><a href="https://docs.docker.com/engine/storage/tmpfs/#:%7E:text=To%20use%20a%20tmpfs%20mount%20in%20a%20container%2C">Docker Inc., n.d., &quot;Use a tmpfs mount in a container&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><code>source</code></strong><br><code>source</code> 选项</td>
+<td>&quot;There is <strong>no <code>source</code></strong> for <strong><code>tmpfs</code> mounts</strong>.&quot;</td>
+<td><strong>没有 <code>source</code></strong>，对 <strong><code>tmpfs</code> 挂载</strong>而言。</td>
+<td><a href="https://docs.docker.com/engine/storage/tmpfs/#:%7E:text=There%20is%20no%20source%20for%20tmpfs%20mounts.">Docker Inc., n.d., &quot;Use a tmpfs mount in a container&quot;, para. 1</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="references">References</h2>
+<p>Docker Inc. (n.d.). <em>tmpfs mounts</em>. Docker Docs. Retrieved December 10, 2026, from <a href="https://docs.docker.com/engine/storage/tmpfs/">https://docs.docker.com/engine/storage/tmpfs/</a></p>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-12-10 14:01:35-05:00">12/10/2026 14:01:35</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>2026-12-14 | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="Offer2PR development diary, record of December 14, 2026: commit 348801470 lists one row per store on the employers page, and commit 6b07fea77 adds Skip questions and Reuse my last tailored resume to the apply dialog.">
+      <link rel="icon" href="../favicon.svg">
+      <link rel="stylesheet" href="../public/atlas.min.css">
+      <link rel="stylesheet" href="../public/kb.css">
+      <meta name="kb:rel" content="../">
+      <meta name="kb:navrel" content="../toc.html">
+      <meta name="kb:tocrel" content="toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../index.html" aria-label="Peng Wang">
+          <img src="../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="2026-12-14">2026-12-14</h1>
+
+<p>这一天做完的记录：问题、回应它的功能、验过的验收标准。最后做完的排在最前面。</p>
+<h2 id="上线">上线</h2>
+<p>最近的一次排在最前面。时间是提交的时间（多伦多）。</p>
+<table>
+<thead>
+<tr>
+<th>提交</th>
+<th>时间</th>
+<th>带的功能</th>
+<th>故事点</th>
+<th>上线时没验的验收标准</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a1abf0c74</td>
+<td>15:02</td>
+<td>#471</td>
+<td>2（不到一批 8 点，按线上缺陷的例外单独上；Frank 12-14「推上线」）</td>
+<td>0。推送钩子的日记闸、eslint（5 个改动文件）、裸构建都过；15:09 <code>/api/version</code> 核到 a1abf0c74，首页、职位板、一个职位页、定价四页取回都是 200。线上没有登录打开答题框。线上没有登录点过答题框；真手机没按过；韩文没走；电脑端只看了第一屏、没走到出稿；第二次及以后的改写点跳过没在本地重走（代码没动，只由测试管）。测试号 1901 与它的一份草稿留在库里。</td>
+</tr>
+<tr>
+<td>fd255674f</td>
+<td>14:19</td>
+<td>#465、#466、#467、#470</td>
+<td>8（1、3、3、1；Frank 12-14「push」）</td>
+<td>0。推送钩子的日记闸、eslint（17 个改动文件）、裸构建都过（第一次推送被日记闸拦下：提交说明里写了关掉的 #468，改成「468 号」后过）；14:26 <code>/api/version</code> 核到 fd255674f，首页、职位、雇主页、定价四页取回都是 200。线上没有登录打开投递框、没有真跑一次改写。没有在对照屏上真点、没有真跑一次改写（本地站没开）；分数没有重算；对照屏页边序号的位置与数字没看；紧排版式里名称与学校印在同一行的亮的仍是整行，没改。已存的稿不回头改。</td>
+</tr>
+<tr>
+<td>7ae5e0a85</td>
+<td>05:04</td>
+<td>#331</td>
+<td>2（清队 1 带 5 那一批之外补落的数据层一段；Frank 12-13「可以，开工」）</td>
+<td>0（331.1 在 05:42 那一轮灌库后数过）。只改数据层，页面不换版；推送钩子的日记闸、ruff、形制闸、pyrefly 都过。线上没有登录打开投递框、没有真生成一封信。</td>
+</tr>
+<tr>
+<td>6b07fea77</td>
+<td>04:37</td>
+<td>#459、#462</td>
+<td>12（3、9；Frank 12-13「优先做这部分功能，然后截图测试，然后直接推上线，不要影响用户付费」）</td>
+<td>2（459.7、462.7 要上线 14 天后才能数，#459、#462 两块留在<a href="index.html">首页</a>）。推送钩子的日记闸、eslint（78 个改动文件）、裸构建都过；04:46 <code>/api/version</code> 核到 6b07fea77，首页、雇主页、定价、account、一个职位页回 200，两条新接口没登录时回 401。点沿用到简历与信出字本地约 3 秒，没到验收原写的 1 秒（464 号）。线上登录后的页面没核（主会话不在正式站输密码）。</td>
+</tr>
+<tr>
+<td>348801470</td>
+<td>00:45</td>
+<td>#389</td>
+<td>8（其中 2 点已随 #461 在 12-13 先上；Frank 12-07「就是每家店一行」「可以,用 B」）</td>
+<td>0。推送钩子三道都过；00:54 换版后取线上页面核过（搜 Tim Hortons 首屏 50 行各是一家店，选 AIP 的地点只有 NB、NL、NS）。线上没登录点开过窗口，真手机、韩文没走，没验的照这一块里写的。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="记录">记录</h2>
+<h3 id="471-第一次改写的人看不到跳过答题走不到第一份改写">471 第一次改写的人看不到「跳过答题」，走不到第一份改写</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>#459 的「跳过答题」只给第二次及以后的改写，第一次改写的人仍要把题一题一题走完。12-14 到 14:33 点过「按这个职位改写」的真人 3 位都停在改写前的答题框里，没有人走到弹升级框那一步：其中 1900 是第一次改写，14 题里第 6 到第 14 题 9 秒点完（一秒一题，是在连点「下一步」），到汇总屏停了 35 秒后关掉，没有开始改写；按 #459 的规则他看不到「跳过答题」。他在汇总屏为什么没点「改写简历」没核实（排队 #469）<br>提出：Frank 12-14「所以今天为什么没人付费」，主会话报告后问要不要让第一次改写的人也能看到，Frank「要，都能跳过」</td>
+<td>Frank 12-14「要，都能跳过」；主会话 12-14 只读查库（步骤表、投递表，当天）</td>
+<td>处理中</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>改写的答题框，不论这个人在别的岗有没有改写稿，从第一题那一屏起底栏都有「跳过答题」（#459 里「默认只放在第二次及以后的改写、免费那一次不放」作废）。点了之后的去向照 #459 不变：已经答过的照存照用，没答的要求题按没有答案处理；身份、姓名没答过的接着问这两题，问完直接进改写；雇主补充信息等点发送时由对照屏的补充信息侧栏问；不出汇总屏。投基础简历的答题框照旧不出；从现在这一题起没有要求题了的也不出。收费先后不变：第一次改写仍是免费的那一次。不加新的提示文字。判定里「别的岗有没有改写稿」那一格整个撤掉，不留成不起作用的入参</td>
+<td>Frank 12-14「要，都能跳过」；<a href="../ui-ux/govuk-design-system/patterns/1-1-question-pages.html">GOV.UK Design System, Question pages</a>（Valid responses：「allow users to answer ‘I do not know’ or ‘I’m not sure’ if they are valid responses」）；Frank 12-02「不要打补丁的修法」</td>
+<td>在做</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>471.1 「跳过答题」出不出只看两件事：是改写的答题框、从现在这一题起还剩要求题；与这个人有没有别的改写稿无关<br>怎么验：单元测试 applyQuizSkip 的穷举改成 改写或基础简历 × 现在在第几题，先红后绿；变异探针（基础简历也出、没有要求题也出）<br>结果（12-14）：测试 applyQuizSkip 先只改期望（第一次改写也出）跑红 4 条，改后 22 条全绿（判定入参撤掉「别的岗有没有改写稿」一格，穷举改成 改写或基础简历 × 现在在第几题，另加「最后一道要求题那一屏还在、过了就不出」）。变异探针 3 个全被抓（基础简历也出 4 红、没有要求题也出 5 红、不看现在在第几题 4 红），文件逐字节恢复</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>471.2 别的岗没有改写稿的测试号（第一次改写）点「按这个职位改写」，答题框第一题那一屏底栏就有「跳过答题」；点了不出汇总屏，身份、姓名没答的只接着问这两题，之后进改写等待屏、出稿，对照屏两栏都在；投基础简历的答题框里没有这颗钮<br>怎么验：本地独立 Playwright 真走，新测试号从投递框传编的简历；每步截图；钮在不在 375 中文、375 英文、电脑中文、电脑英文各看一遍，整条路走到出稿走一遍（真改写一次，花模型钱约 0.2 美元）<br>结果（12-14）：本地真走（独立 Playwright，新建 @test.local 测试号 1901，编的简历从投递框传；发送在浏览器里拦掉，发送 0 次；库只读核）：别的岗没有改写稿、选择屏没有「沿用上一次改写」的新号点「按这个职位改写」，答题框第一屏（第 1 题共 9 题）底栏有「跳过答题」，375 中文、电脑中文、电脑英文、375 英文四遍都在、钮在框内一行。375 英文走到底：点了跳过只剩身份一题（姓名简历里读到了，没问），这一屏主钮直接是「改写简历」，答完点它进改写等待屏、没有汇总屏，25 秒出稿，对照屏简历与信两栏都在（64 分到 86 分）；库里这一岗有改写稿，免费那一次记了正好一笔（tailor.free）。同一个号换一个岗点「直接投基础简历」，答题框里没有这颗钮。页面不横向溢出、没有页面报错、网址不变。六张截图并排图主会话看过、已发 Frank。真改写一次（模型花费估 0.2 美元上下，没有逐笔核）。没验的：真手机没按过；韩文没走；电脑端只看了第一屏、没走到出稿；第一遍脚本把只剩一题的那一屏当成汇总屏、干等到超时，改脚本后重走才过</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>471.3 第二次及以后的改写照旧有「跳过答题」，点了之后的去向与改之前一样<br>怎么验：与改动文件相关的测试全过（applyQuizSkip、applyQuizSkipSave 等）；类型检查与 eslint 0 错<br>结果（12-14）：与改动文件相关的测试 16 份 222 条全过（含 applyQuizSkip、applyQuizSkipSave）；类型检查 0 错；eslint（答题框、类型、skip 子桶、测试）0 错。第二次及以后的改写点跳过没有在本地重走：这条路的代码没动，只由测试管</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>2（判定撤掉一格 1、新号真走 1）</td>
+<td>Frank 12-02 一批至少 8 点</td>
+<td>处理中</td>
+</tr>
+</tbody>
+</table>
+<h3 id="470-学历没写年份时对照屏把学校名也跟着名称一起亮了">470 学历没写年份时，对照屏把学校名也跟着名称一起亮了</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>真人投递 3503 的学历那一条要求，对照屏简历栏亮的是「课程名 学校名」两行：学校名不是这条要求的依据，用户一眼也看得出是哪所学校。原因：12-07 的 #385 定了条目没写起止时存下的依据是「名称 机构」连成的一句（当时只给名称会先在个人概述里找到同一串字、画错地方）；12-13 的 #455 起名称在学历、证书那一节里出现的就从那一节里起画，这个顾虑没有了，多带的学校名却一直留着。主会话 12-14 拿站上画高亮的同一套函数在发出去的那份 PDF 上实测：带学校名的那一句画的是「课程名 学校名」，只给课程名时只画课程名、落在学历那一节</td>
+<td>Frank 12-14「学校名 还需要高亮吗」；主会话 12-14 线下实测</td>
+<td>处理中</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>模型指到条目标题行时，存下的依据不再有「名称 机构」这一种：有起止的仍先试「名称 起止」（起止在对照屏本来就不标，#371），再是名称；没有起止的只给名称。对照屏照旧把依据补成它所在的那一行：名称单占一行的只亮名称；紧排版式里名称与学校印在同一行的，亮的仍是那一整行（Frank 11-28「高亮应该是句子 不是单词吧」）。工作、志愿、项目的条目没写起止时依据是职位名本身，对照屏照 #435 不画、只亮胶囊。只管这次之后的改写；已存的稿里带着学校名的那一句不回头改</td>
+<td>Frank 12-14 原话见上；Frank 12-07「日期不用高亮吧，用户一眼就看出来了」（#371）、12-11「抬头应该不用标吧，只标这个具体的内容」（#435）</td>
+<td>处理中</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>470.1 用户的学历条目没写年份、写了学校：模型指到这一条的标题行时，存下的依据只有名称，不带学校名；有年份的仍先是「名称 起止」、其次名称<br>怎么验：单元测试先红后绿（改写那一次的回答 → 各条定位：依据的候选清单）<br>结果（12-14）：测试 tailorOnce 两条的期望改成只给名称后先红（2 条），改后 19 条全绿：没写年份、写了学校的学历条目，存下的依据与候选都只有名称；有年份的候选是「名称 起止」与名称两句</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>470.2 三种版式下，条目标题行只要印出来，这一条仍存得下依据、照旧算分（没有因为少了一种候选而不亮的）<br>怎么验：现有的「印出来的字里找得到才存」测试（标题行 8 种组合乘三种版式）全过；与改动文件相关的测试全过；变异探针（把「名称 机构」加回去一个）<br>结果（12-14）：与改动文件相关的测试 23 份 242 条全过，其中「印出来的字里找得到才存」那一份（标题行 8 种组合乘三种版式）不用改、全过。变异探针：把「名称 机构」加回去就是改之前的代码，上面两条红。类型检查与 eslint 0 错</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>470.3 拿真人那一份发出去的 PDF，用站上画高亮的同一套函数算：依据只给名称时，画的只有名称那一行，落在学历那一节，不在个人概述<br>怎么验：线下脚本（不连库、不调模型）；并排图主会话看过<br>结果（12-14）：线下拿站上画高亮的同一套函数（子桶 text 的 quoteAtOf、pdfSentOf）在真人那一份 PDF 上算（不连库、不调模型）：依据是「课程名 学校名」时画的是这两行；只给课程名时画的只有课程名，紧跟在 EDUCATION 节标题后面，不在个人概述。改写记录 423 重放：学历那一条给回的依据由 56 个字变 31 个字（只剩课程名），15 条里给得出稿里原文的仍是 8 条。并排图主会话看过、已发 Frank。没有在对照屏上真点：本地站没开。紧排版式里名称与学校印在同一行的，亮的仍是整行，没有改</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>1（依据少一种候选 1）</td>
+<td>Frank 12-02 一批至少 8 点</td>
+<td>处理中</td>
+</tr>
+</tbody>
+</table>
+<h3 id="467-分组的技能没排成一组一行但对齐退回了起点不齐的原排法">467 分组的技能没排成「一组一行但对齐」，退回了起点不齐的原排法</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>真人投递 3503 的技能一节印成「组名: 项, 项」三行，各行的字起点不齐。12-09 定的（#416）是分组的技能先试每组多栏要点，页数多了再试一组一行、各组的字从同一条竖线起，还多才退回原排法。原因：这份稿原样排是 2 页，程序先把证书两行并成一行压回 1 页；接着试技能的两种新排法时用的是没压过的那份版式，两种都排成 2 页，被判「比原排法多一页」落选。把对齐的技能配上同样压过的其余各节线下重排是 1 页。凡是靠压紧才回到一页的稿都会这样，范围没数</td>
+<td>主会话 12-14 线下重排出图；Frank 12-14 看截图「这两个格式是对的是么」</td>
+<td>处理中</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>试技能的新排法时，先照旧在没压过的版式上排；页数比原排法多、而原排法用的是压过的那份版式时，再在压过的那份版式上排一次，不多才用。先后：每组多栏要点（没压过的、压过的）→ 一组一行对齐（没压过的、压过的）→ 原排法。不分组的技能（一行一条、多栏要点）同样多这一步。原排法没压过的稿，结果与改前相同</td>
+<td><a href="../economics-business/job-bank/job-search/1-5-1-5-skills.html">Job Bank, 1.5.1.5 Skills</a>（「grouping your skills together」；排法的先后是 #416 Frank 12-09「一组一行 但是对齐」定的）</td>
+<td>处理中</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>12-14 Frank 看并排图后补：一组一行对齐的排法里，组名后面的冒号留着（「Personal Care:」粗体在左，各组的字仍从同一条竖线起）。竖线的位置按带冒号的组名量。每组多栏要点那一种排法的灰色小字组名照旧不带冒号（它是小标题，不是一行的开头）</td>
+<td>Frank 12-14「我说他那个冒号别给他删了，就是对齐是可以，但冒号别删」</td>
+<td>处理中</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>467.1 用户的稿原样排 2 页、压紧后 1 页、技能分三组：印出来的技能一节是一组一行、各组的字从同一条竖线起，整份 1 页，证书那一节是压过的样子<br>怎么验：单元测试先红后绿（画 PDF 与数页数用桩：没压过的版式一律 2 页，压过的 1 页，每组多栏的再多 1 页）<br>结果（12-14）：技能分组测试新加 5 条（没压过的版式一律 2 页的桩）：改之前 3 红，改之后全绿；压过的版式上多栏多一页、一组一行不多的，交回一栏带三组、整份 1 页、证书是并过行的那一份；压过的版式上多栏就放得下的用三栏</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>467.2 原样排就是 1 页的稿，三种情形（多栏不多页、多栏多一页而一组一行不多、两种都多）用哪一份与改前相同；压过的版式上两种新排法都多页的仍用原排法<br>怎么验：现有的技能分组测试全过；新加一条「压过也放不下」；变异探针（不在压过的版式上再试一个）<br>结果（12-14）：原有的「用哪一份」4 条不改、全过（原排法没压过的稿不多画，画的次数仍是 3）；新加「压过也放不下用原排法（画 6 次）」「没压过的版式上放得下的先用没压过的（证书不并行、画 3 次）」；变异探针 2 个（不在压过的版式上再试 3 红、先试压过的 1 红）全被抓。第二个探针第一遍没被抓，补了一条测试后才抓到</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>467.3 拿投递 3503 存着的那份稿线下重排：技能三行的字从同一条竖线起，整份仍是 1 页，别的节与发出去的那份逐行相同<br>怎么验：线下脚本重排（库只读），改前改后图并排，主会话看图<br>结果（12-14）：投递 3503 存着的那份稿（就是发出去的那一份，带邮箱电话）线下重排（库只读，没有调模型）：技能三行改成组名粗体在左、各组的字从同一条竖线起，整份仍是 1 页，画了 6 次；与发出去的那份比，全部 262 个词相同，45 行里 42 行位置没动，不同的只有技能三行（组名与各项拆成两格、不带冒号）；并排图主会话看过。第一遍用的是改写记录里那一份稿，页头没有邮箱电话（Frank 12-14「电话邮箱呢？」）：改写记录存稿时还没填联系方式，投递表里那一份才有，两份除联系方式外逐字相同，换成投递表那一份后重出。没有在对照屏上真点：本地站没开</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>467.4 用户的稿技能排成一组一行对齐时，每组的组名后面带冒号、粗体，各组的字从同一条竖线起，竖线在最宽的「组名加冒号」右边 12 点；多栏那一种的组名不带冒号<br>怎么验：单元测试先红后绿（一组一行的各组：组名带冒号、左起点按带冒号的宽量；画行：粗体那一格的字带冒号）；重排真人那一份出图，主会话看图<br>结果（12-14）：两条测试的期望改成带冒号后先红（2 条），改后技能分组测试 26 条全绿；一组一行的各组交回的组名带冒号，左起点 = 版心左端 + 最宽的「组名加冒号」的粗体宽 + 12 点；多栏那一种的灰字组名不带冒号。变异探针 3 个（组名不带冒号 2 红、竖线不按带冒号的量 2 红、多栏的组名也带冒号 3 红）全被抓。与排版子桶相关的测试 68 份 635 条全过。真人那一份合起来重排（发出去的那份稿带邮箱电话、语言三行带要点、技能对齐带冒号；库只读，没有调模型）仍是 1 页，全部 262 个词与发出去的那份相同；并排图主会话看过、已发 Frank（Frank 12-14「怎么截图也没加」：上一张图用的是存着的稿原样，语言的要点没带上，这一张补上）。没有在对照屏上真点：本地站没开</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>3（两份版式上各试一次 1、重排真人那一份 1、组名留冒号 1）</td>
+<td>Frank 12-02 一批至少 8 点</td>
+<td>处理中</td>
+</tr>
+</tbody>
+</table>
+<h3 id="466-模型判符合并指到了原句的要求不亮不算分相关经历那一节的节名对不上">466 模型判「符合」并指到了原句的要求不亮、不算分：相关经历那一节的节名对不上</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>12-14 真人投递 3503 的 15 条要求只亮 3 条，其中 5 条（量血压、送餐喂饭、翻身、整理床铺、洗漱穿衣）模型判符合、指的那一句在稿里一字不差，屏上不亮、不算分。这一份改写前 40、改写后 63，涨的 23 分全在求职信，匹配那一块 16 → 15。原因：#416 起相关的工作单分一节、印出来用模型起的节名（这一份叫 Care Experience），说明要模型指「你写的那一节的节名」，模型指的就是这个节名；程序找节只认拆节之前的各节（Work Experience），节名对不上整条丢掉。当天 13 次改写（含测试号 12 次）撞上 1 次，正好是唯一一份真人的</td>
+<td>主会话 12-14 只读核库（改写记录 423）与代码，线下重排出图；Frank 12-14「截图」「#466、#467、#468 都没弄完吗」</td>
+<td>处理中</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>改写那一次把模型指的位置换成稿里原文时，除了稿里各节，再认一节「相关经历」：节名是模型交的那个名字（relatedHeading），里面是各节工作经历里标了相关的各段、照模型写的先后；第几段从 1 数。模型指到这个节名的，照旧在那一段里找一字不差的行（找不到再找互相包含的），指标题行的给那一段的标题行。稿里本来就有同名一节的、模型没交节名的、没有相关的段的，不加这一节。照模型自己写的节名（Work Experience）指的照旧。逐字核对（印出来的简历里找不找得到）不变。已存的改写稿不回头算</td>
+<td><a href="../economics-business/job-bank/job-search/1-5-1-3-work-experience.html">Job Bank, 1.5.1.3 Work Experience</a>（相关的工作单分一节的出处；找节的规矩是 #416、#453 已定的，这里补上漏掉的一种节名）</td>
+<td>处理中</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>466.1 用户的稿里工作经历有相关的也有其余的，模型交了相关那一节的节名并照这个节名指到相关那一段里的一行：这一条给回稿里那一行的原文、算直接<br>怎么验：单元测试先红后绿（走站上同一条路：改写那一次的回答 → 各条定位）<br>结果（12-14）：新测试 wholeRelatedPoint（走改写那一次的回答 → 各条定位，模型打桩）改之前 4 红 6 绿、改之后 10 条全绿；照相关那一节的节名指到一行的给回稿里那一行，一字不差的、互相包含的都算</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>466.2 相关的段不在各段的最前面时，模型照相关那一节指「第 1 段」，给回的是第一段相关的经历里的行，不是稿里第一段；指标题行的给那一段的职位名与起止<br>怎么验：单元测试（两段工作，第二段相关）<br>结果（12-14）：两段工作、第二段相关：照相关那一节指第 1 段给回第二段里的行，指第一段的行给空；指标题行给「职位名 起止」；两段都相关（印出来不拆节）时段的先后就是稿里的先后</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>466.3 照稿里原来的节名指的、没指位置的、指到不存在的节名的，结果与改前一字不差；稿里本来就有与相关节同名的一节时不另加<br>怎么验：单元测试；与改动文件相关的旧测试全过；变异探针（不加相关那一节、按稿里的先后数段各一个）<br>结果（12-14）：照稿里原来的节名指的、指到不存在的节名的、段数超了的、模型没交节名的、没有相关的段的、相关节与稿里一节同名的，都与改前相同；与四个改动源文件相关的测试 85 份 858 条全过；变异探针 3 个（不认相关那一节 4 红、相关那一节把不相关的段也数进去 4 红、同名时相关那一节优先 1 红）全被抓，文件逐字节恢复。节名的比法与稿里各节相同（大小写、连着的空白不计；带冒号的不认，与改前对稿里各节的认法一致）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>466.4 拿改写记录 423 存着的模型回答线下重放：15 条里给得出稿里原文的由 3 条变 8 条，新增的 5 条就是上面那 5 句，每句在发出去的那份 PDF 的字里逐字找得到<br>怎么验：线下脚本（库只读，不调模型），改前改后图并排<br>结果（12-14）：改写记录 423 存着的模型回答线下重放（库只读，问模型的那一步换成交回存着的回答，没有调模型）：15 条里给得出稿里原文的 3 条（1、12、13）变 8 条，新增 4、5、6、7、10 五条，没有少的；8 句在发出去的那份 PDF 的字里都逐字找得到；改前改后并排图主会话看过。分数没有重算（要再调一次模型），已发出的那一份不回头改</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>3（多认一节 1、段的数法与标题行 1、重放真人那一份 1）</td>
+<td>Frank 12-02 一批至少 8 点</td>
+<td>处理中</td>
+</tr>
+</tbody>
+</table>
+<h3 id="465-改写稿里单独的语言一节印成普通行没有排成要点">465 改写稿里单独的「语言」一节印成普通行，没有排成要点</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>改写稿里单独的「Languages」一节，各行照原件的样子印：原件是普通行的就印成三行普通字，和排成要点的技能、经历不是一个形。12-14 当天唯一一份真人改写稿（投递 3503）就是这样。原因：每一节是要点还是普通行由模型照原件标，程序照画；单独的语言一节在程序里算自定义分区，技能那一套要点排法管不到它</td>
+<td>Frank 12-14 看这份稿的截图「语言不应该改成 bullets 吗」；主会话 12-14 只读核库与代码</td>
+<td>处理中</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>改写稿里节名就是语言的一节（Languages、Language、Language Skills、Languages Spoken、Spoken Languages、Language Proficiency，可带冒号）有两行及以上时，不管模型标的是要点还是普通行，每行都印成要点；这一节仍单独成节，位置、内容、行数不变（Frank 12-14「用 A」：不并进技能）。只有一行的（几种语言用逗号写在一行）照原样不加要点记号；「Programming Languages」这类节名不算。已存的改写稿不回头改，沿用上一次改写的稿照旧。出处：Job Bank 简历指南 Skills「Present your skills in a bulleted list.」「Keep your bullets organized by grouping your skills together. For example, you could group your computer skills together, your communications skills together and your language skills together.」</td>
+<td><a href="../economics-business/job-bank/job-search/1-5-1-5-skills.html">Job Bank, 1.5.1.5 Skills</a></td>
+<td>处理中</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>465.1 用户的原件里语言一节是三行普通字，改写后的稿里这一节三行各带要点记号，节名、三行的字与先后不变<br>怎么验：单元测试先红后绿（稿变简历：语言一节标了普通行、三行，交回的三行都带要点记号）<br>结果（12-14）：新测试 wholeLangSection 改之前 4 红 3 绿、改之后 7 条全绿；语言一节标了普通行的三行交回都带要点记号，节名与字不变</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>465.2 语言一节只有一行的照原样；节名是 Programming Languages 的照模型标的样式；别的自定义分区（证书、兴趣）照模型标的样式，与改前一字不差<br>怎么验：单元测试穷举节名六种写法、带不带冒号、大小写，行数 1 到 3，模型标要点或普通行；变异探针（不看行数、不看节名各一个）<br>结果（12-14）：穷举 144 组（六种节名、带不带冒号、原样与全大写与全小写、两行或三行、模型标要点或普通行）全过；一行的、Programming Languages、Hobbies、Languages and Hobbies、Certifications、Interests 照模型标的样式；变异探针 3 个（不看行数、不看节名、语言一节照模型标的样式）全被抓，跑完文件逐字节恢复；与改动文件相关的测试 23 份 260 条全过，类型检查 0 错、eslint 0 错</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>465.3 拿投递 3503 存着的那份稿线下重排，语言一节三行各带要点记号，整份仍是 1 页，别的节与发出去的那份逐行相同<br>怎么验：线下脚本重排（库只读），改前改后两张图并排，主会话看图<br>结果（12-14）：拿改写记录 423 存着的模型回答用新代码重排（库只读）：语言一节三行各带要点记号，整份 1 页；与发出去的那份逐行比，45 行里位置都没动，字不同的只有语言三行（多了要点记号）与页头联系方式一行。页头那一行不同是线下脚本的入参造成的（改写记录里存的联系方式不带邮箱电话），各节先后用的是库里存的那一份（线下拿不到接口当时用的原件全文，自己算出来的技能一节位置不同）；这两样都不经这次改的代码。改前改后图主会话看过</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>465.4 用户改写后在对照屏上，语言要求那一条照旧亮在语言一节的那一行上<br>怎么验：单元测试（带要点记号的一行，模型指到它时在印出来的字里逐字找得到）<br>结果（12-14）：单元测试：稿变简历再排成版式，语言一节三行都是要点行，每行的字与稿里那一行一字不差（要点记号不在字里）。没有在对照屏上真点：本地站没开，没有真跑一次改写</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>1（节名的认法与印法 1）；不到 8 点，等与别的项成一批再提交</td>
+<td>Frank 12-02 一批至少 8 点</td>
+<td>处理中</td>
+</tr>
+</tbody>
+</table>
+<h3 id="331-公司名一格带着门牌街道求职信照写">331 公司名一格带着门牌街道，求职信照写</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>有的公司名一格里带着门牌、街道、城市，求职信第一句照公司名写，就把地址也写进了「我应聘贵公司某某职位」那一句。12-05 夜只读查库：公司表 90073 家里 30 家的名字带「门牌 + 街道词」或邮编，全部来自 Job Bank；约一半是地址接在店名后面，3 家的名字只有地址或邮编，其余是本来就带街名的店名；在招的 26934 个岗里有 8 个岗、5 家公司；已发出的 249 份申请里有 1 份投的是这样的公司。12-13 对代码：信取的是公司表的名字一格，这一格由 etl mart 域的 display_name_of（<code>etl/names</code>）产出，没有去地址<br>提出：主会话 12-05 夜 18 份整批重跑时看到；Frank 12-05 夜「没查清你查啊」</td>
+<td>主会话 12-05</td>
+<td>处理中</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>在数据层改：显示用的公司名去掉名字末尾的「门牌 + 街道词」或邮编；去掉后为空的（名字只有地址的）保留原样；本来就带街名的店名不动。公司池键、公司页网址、行数都不变。职位页、雇主页、信一处改全站生效。<code>etl</code> 没有测试目录，不新搭框架：线下脚本穷举断言，再对工作区的 mart 量改前改后；<code>etl/names</code> 的改动最后一步才落进工作区，落之前把对比交主会话</td>
+<td><a href="../cloud/google-search-central/job-posting.html">Google Search Central, Job posting: hiringOrganization（the name of the company, not the specific location that is hiring）</a>；CLAUDE.md「清洗下沉到数据层」</td>
+<td>在做</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>331.1 公司名一格是「店名 + 门牌街道」的岗，用户打开投递框：公司名只显示店名，生成的信第一句也只写店名<br>怎么验：线下脚本穷举断言（地址在末尾、带邮编、只有地址、本来带街名的店名几种写法），先红后绿<br>结果（12-14）：线下 43 条写法用例（末尾地址 15、带邮编 8、全大写带地址 1、只有地址 3、店名带街名 12、只剩泛称 1、不带地址 3）：改前 19 过 24 不过，落进数据层的代码 43 过 0 不过（主会话拿真代码复跑过）；变异探针 8 个全被抓（A 路报）。主会话另拿 14 个带数字或街名的店名试过，都原样（Tim Hortons Kitchener、A&amp;W 100 Mile House、Main Street Dental、1234567 Ontario Inc. 等）。投递框、改写、信、职位页的公司名都取公司表那一格，页面代码不用改；有在架岗的只有 Fongix 一家 3 个岗，要等下一轮灌库后数线上那一行的名字</td>
+<td><a href="../programming/swebok/software-testing/3-test-techniques.html">SWEBOK, Test Techniques: 3.4 Fault-Based and Mutation Techniques</a><br>上线后（12-14 05:42 那一轮灌库后，主会话线上库只读数）：对比表里的 34 家，线上公司表的名字 34 家都与改后的写法一字不差；Fongix 在架的两个职位页取下来，页面里新名字各 17 处、带地址的写法 0 处（投递框与信取的是同一格）；雇主池里 Fongix 历史岗 10、Burger King 149、Edo Japan 86、Tim Hortons 1,878、Vern's Pizza 3，与对比表相同；门店表与格子表在招之和都是 24,935。线上没有登录打开投递框看、没有真生成一封信</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>331.2 数据层重跑一遍 mart：只有带地址的那些名字变了，公司池键与公司页网址一个不变，行数不变<br>怎么验：对工作区的 mart 量改前改后，pyrefly 0 错；对比交主会话后才落进工作区<br>结果（12-14）：按 B 落（主会话 12-14 定：同名合并用的键也先去地址，否则 Fongix 的 10 条历史岗对不上）。落进去的代码对工作区 mart 量改前改后（A 路脚本按数字断言，不重跑 mart）：公司表 87,778 → 87,778 行，公司页网址逐行不变；显示名变了的正好 34 家；雇主池 51,176 → 51,176 行；门店表 54,192 行、在招 24,935，格子表 24,499 行、在招 24,935，都不变；同名合并 1,671 → 1,684 家，LMIA 挂上的公司 13,289 → 13,295、丢 0。<strong>与这一条写的「池键一个不变」不同的一处</strong>：池键换了 1 个，一家原来只有 LMIA 记录、没挂到公司表的面包店现在挂上了公司表那一家。ruff、形制闸、pyrefly 主会话复跑都是 0 错</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>2；随 7ae5e0a85 落（12-14 05:04 提交，只改数据层、不触发页面构建；05:42 那一轮灌库带上线）</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="389-雇主页一家连锁只有一行看不出是哪家店">389 雇主页一家连锁只有一行，看不出是哪家店</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>雇主页一家公司只有一行：Tim Hortons 在招 300 个、在 12 个省，地址只写一个城市（选 AIP 时写岗最多的 Miramichi），用户看不出是哪家店、在哪。线下数 12-07 的汇装：在架 25,971 个岗、18,382 家公司，按门店分是约 21,700 家店，开了不止一家店的公司约 1,400 家（Tim Hortons 约 230 家店、Subway 约 95、McDonald's 约 90）<br>提出：Frank 12-07「就是每家店一行，每家店 情况肯定是不一样的」「用户怎么找雇主 肯定是 一家一家找啊」「你都合并到一起 用户怎么分」</td>
+<td></td>
+<td>处理中</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>雇主页一家店一行：雇主列照旧是公司名（#362 同名合并照旧），地址列写这家店的地址一行；帖子有街号的按街道地址分店，没有的按城市分。在招数、按职业、按城市的数都按这家店算。侧栏选了 AIP、RCIP、FCIP 只出指定地点里的店（#373「地址换成这家在这些地点岗最多的城市」作废）。点雇主名开公司窗口，先只列这家店的岗，底下一颗钮「全部门店」看全公司。公司页、站点地图不变（仍按公司一页）；LMIA 数、指定雇主名单是官方按公司发的，门店行照显示公司的数；指定雇主胶囊只给在指定地点的店。同批四处界面（Frank 12-07 看效果图时定）：① 地址列可排序（按省、市、街道地址）；② 地址下面加中文灰字「市译名，省译名」，全站显示地址的表格格子都这样（照 10-11「表格格子同样英文黑字 + 灰字」）；③ 手机卡片照职位卡片重排：公司名一行、中文名灰字，地址在左、在招数在右同一行，下面雇主类型与公司分类一行，再下面胶囊；④ 操作列「官网」换成「查看」，点了开这家店的窗口，官网链接放进窗口。数据放法（Frank 12-07「可以，用 B」）：新加一张门店表 employer_stores（一店一行：公司池键、门店、地址、市、省、在招数、指定项目），数据层算好，雇主页列表读它、公司级的东西（名字、分类、官网、LMIA）照旧读雇主池；不在页面上现场按店汇总（站级聚合不许每请求现算）。没有在招岗、只因指定名单或 LMIA 进池的公司给一行，地址用池里的主场市</td>
+<td><a href="../projects/index.html">Statistics Canada, NAICS 2022 Introduction: Definition of the establishment</a>：“The establishment is defined as the smallest operating entity”；<a href="../cloud/google-search-central/job-posting.html">Google, Job posting structured data: jobLocation</a>：“The physical location(s) of the business where the employee will report to work”；Frank 12-07（同上）</td>
+<td>在做</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>8；随 348801470 上线（12-14 00:54 换版；主会话取线上页面核过：搜 Tim Hortons 首屏 50 行各是一家店、43 个不同的街道地址、操作列是「View」，选 AIP 的 50 行地点只有 NB、NL、NS，首页、职位板、定价都回 200；没登录点过窗口）</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>389.1 雇主页搜 Tim Hortons 出它的各家店，每行地址不同，各行在招之和等于公司在招；只有一家店的公司行和改前一样；地址列点表头能排序，地址下面有中文灰字（英文界面没有）；手机卡片地址与在招数同一行；操作列是「查看」<br>怎么验：线下数汇装后的行数与在招数；本地截图（电脑与 375，中英），与效果图 <code>.claude/verify/b15/mock389/</code> 对照<br>结果（12-14）：本地真点四遍（独立 Playwright，现成测试号，375 英文、375 中文、电脑英文、电脑中文；C 路做，62 项全过，主会话看过其中四张图）：搜 Tim Hortons 一行一家店，翻到底 224 行、在招合计 303，与线上库同一刻的门店表一致，全部 279 行没有重复；点「地址」表头网址带 sort=hq，按省、市、地址排；中文地址下有灰字，英文只有一行；手机卡片地址与在招数同一行；操作列是「查看」。线上库只读（12-14 00:16 主会话数）：门店表 54,298 行、有岗的店 20,776 家；门店在招之和 = 格子在招之和 = 25,089；对不上公司的门店 0 行、重复的门店 0 组。只有一家店的公司 49,936 家：省、市与改前不同的 0 家；在招不同的 2 家（池行 0、店行 1，原因没查到底）；指定胶囊不同的 75 家，是按设计只给在指定地点的店。测试 <code>employersBoard</code>、<code>employerStoreJobs</code>、<code>martSpec</code> 32 条全过（主会话复跑）。与效果图不同的三处没改：地址是岗位原文（带邮编、街道与城市之间没有逗号，另记 463 号）；灰字用半角逗号、胶囊写「指定雇主」，都是全站现成的组件</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>389.2 侧栏选 AIP，Tim Hortons 只出大西洋四省的店；从 Miramichi 那行点名字开窗口，只列 Miramichi 的岗，点「全部门店」后岗数等于全公司在招，网址不变<br>怎么验：本地逐个真点，每步截图<br>结果（12-14）：本地真点（同上四遍）：电脑上侧栏点「AIP 指定雇主」，网址带 program=AIP 且保留搜的词，Tim Hortons 只剩 51 家店，只在 NB、NL、NS，与线上库一致；点 Miramichi 那一行的「查看」（手机点卡片）开公司窗口，在招职位 4 个、都在 Miramichi；点「全部门店」后 303 个、等于全公司，开窗口与点钮前后网址不变（主会话看过电脑英文窗口与 375 英文 AIP 两张图）。手机上选 AIP 是用网址进的，没点抽屉</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+</tbody>
+</table>
+<h3 id="核过后关闭的12-14">核过后关闭的（12-14）</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>问题</th>
+<th>提出</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>468</td>
+<td>选择屏的埋点 apply-choose（选了沿用、改写还是投基础简历）不在本站自己的漏斗白名单里，库里一条都没有</td>
+<td>主会话 12-14 只读核库与代码</td>
+<td>12-14 关闭，不是缺陷：这一条 11-24 起就只进 Umami（带 pick、locked 两格），当天 Umami 里记到 13 条；每个人点了哪一项，本站步骤记录里另有点击那一条（ui-click）。首次记这一条时没查 Umami 就写成了「漏记」，记错了</td>
+</tr>
+</tbody>
+</table>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-12-14 15:09:52-05:00">12/14/2026 15:09:52</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

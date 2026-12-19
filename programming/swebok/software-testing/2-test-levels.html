@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>2. Test Levels | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="SWEBOK, Chapter 5: Software Testing: 2. Test Levels: 19 terms.">
+      <link rel="icon" href="../../../favicon.svg">
+      <link rel="stylesheet" href="../../../public/atlas.min.css">
+      <link rel="stylesheet" href="../../../public/kb.css">
+      <meta name="kb:rel" content="../../../">
+      <meta name="kb:navrel" content="../../../toc.html">
+      <meta name="kb:tocrel" content="../../toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../../../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../../../index.html" aria-label="Peng Wang">
+          <img src="../../../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../../../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../../../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="2-test-levels">2. Test Levels</h1>
+
+<h2 id="glossary">Glossary</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Test Levels</strong><br>测试级别</td>
+<td>&quot;Software testing is usually performed at <strong>different levels</strong> throughout development and maintenance. Levels can be distinguished based on <strong>the object of testing, the target, or on the purpose or objective</strong> (of the test level).&quot;</td>
+<td>软件测试通常在整个开发和维护过程中<strong>分不同级别</strong>进行。级别可以按<strong>测试的对象、目标，或测试级别的目的或目标</strong>来区分。</td>
+<td><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4">Washizaki, 2026, Chapter 5, section 2, para. 1, p. 5-6</a></td>
+</tr>
+<tr>
+<td><strong>2.1 The Target of the Test</strong><br>测试对象</td>
+<td>&quot;The target of the test can vary depending on the SUT, the conditions of the environment, and the budget/time devoted to the testing activity. Four test stages can be distinguished: <strong>unit, integration, system, and acceptance</strong>.&quot;</td>
+<td>测试对象会因被测系统（SUT）、环境条件以及投入测试活动的预算/时间而不同。可以区分出四个测试阶段：<strong>单元、集成、系统和验收</strong>。</td>
+<td><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4">Washizaki, 2026, Chapter 5, section 2.1, para. 1, p. 5-6</a></td>
+</tr>
+<tr>
+<td><strong>2.1.1 Unit Testing</strong><br>单元测试</td>
+<td>&quot;<strong>Unit testing</strong> verifies the <strong>functioning in isolation</strong> of SUT elements that are <strong>separately testable</strong>.&quot;</td>
+<td><strong>单元测试</strong>验证被测系统（SUT）中<strong>可单独测试</strong>的元素<strong>在隔离状态下的运行</strong>。</td>
+<td><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4">Washizaki, 2026, Chapter 5, section 2.1.1, para. 1, p. 5-6</a></td>
+</tr>
+<tr>
+<td><strong>2.1.2 Integration Testing</strong><br>集成测试</td>
+<td>&quot;<strong>Integration testing</strong> verifies the <strong>interactions among SUT elements</strong> (for instance, components, modules, or subsystems).&quot;</td>
+<td><strong>集成测试</strong>验证<strong>被测系统（SUT）各元素之间的交互</strong>（例如组件、模块或子系统之间）。</td>
+<td><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4">Washizaki, 2026, Chapter 5, section 2.1.2, para. 1, p. 5-7</a></td>
+</tr>
+<tr>
+<td><strong>2.1.3 System Testing</strong><br>系统测试</td>
+<td>&quot;<strong>System testing</strong> concerns <strong>testing the behavior of the SUT</strong> (according to the definition of Section 1).&quot;</td>
+<td><strong>系统测试</strong>关注<strong>测试被测系统（SUT）的行为</strong>（按第 1 节的定义）。</td>
+<td><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4">Washizaki, 2026, Chapter 5, section 2.1.3, para. 1, p. 5-7</a></td>
+</tr>
+<tr>
+<td><strong>2.1.4 Acceptance Testing</strong><br>验收测试</td>
+<td>&quot;<strong>Acceptance testing</strong> targets the <strong>deployment of a SUT</strong>. Its main goal is to <strong>verify that the SUT satisfies the requirements and the end-users’ expectations</strong>.&quot;</td>
+<td><strong>验收测试</strong>面向<strong>被测系统（SUT）的部署</strong>，其主要目标是<strong>验证被测系统满足需求和最终用户的期望</strong>。</td>
+<td><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4">Washizaki, 2026, Chapter 5, section 2.1.4, para. 1, p. 5-7</a></td>
+</tr>
+<tr>
+<td><strong>2.2 Objectives of Testing</strong><br>测试目标</td>
+<td>&quot;Testing is conducted considering <strong>specific objectives</strong>, which are stated (more or less) explicitly and with varying degrees of precision.&quot;</td>
+<td>测试是围绕<strong>特定目标</strong>进行的，这些目标的陈述或多或少是明确的，精确程度也各不相同。</td>
+<td><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4">Washizaki, 2026, Chapter 5, section 2.2, para. 1, p. 5-7</a></td>
+</tr>
+<tr>
+<td><strong>2.2.1 Conformance Testing</strong><br>符合性测试</td>
+<td>&quot;<strong>Conformance testing</strong> aims to verify that the SUT <strong>conforms to standards, rules, specifications, requirements, design, processes, or practices</strong>.&quot;</td>
+<td><strong>符合性测试</strong>旨在验证被测系统（SUT）<strong>符合标准、规则、规格、需求、设计、过程或实践</strong>。</td>
+<td><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4">Washizaki, 2026, Chapter 5, section 2.2.1, para. 1, p. 5-7</a></td>
+</tr>
+<tr>
+<td><strong>2.2.2 Compliance Testing</strong><br>合规性测试</td>
+<td>&quot;<strong>Compliance testing</strong> aims to demonstrate the SUT’s <strong>adherence to a law or regulation</strong>.&quot;</td>
+<td><strong>合规性测试</strong>旨在证明被测系统（SUT）<strong>遵守某项法律或法规</strong>。</td>
+<td><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4">Washizaki, 2026, Chapter 5, section 2.2.2, para. 1, p. 5-8</a></td>
+</tr>
+<tr>
+<td><strong>2.2.3 Installation Testing</strong><br>安装测试</td>
+<td>&quot;<strong>Installation testing</strong> can be viewed as <strong>system testing conducted in the operational environment</strong> of hardware configurations and other operational constraints.&quot;</td>
+<td><strong>安装测试</strong>可以看作<strong>在运行环境中进行的系统测试</strong>，这一运行环境包括硬件配置和其他运行约束。</td>
+<td><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4">Washizaki, 2026, Chapter 5, section 2.2.3, para. 1, p. 5-8</a></td>
+</tr>
+<tr>
+<td><strong>2.2.4 Alpha and Beta Testing</strong><br>Alpha与Beta测试</td>
+<td>&quot;Before the SUT is released, it is sometimes given to a <strong>small, selected group of potential users</strong> for trial use (<strong>alpha testing</strong>) and/or to a <strong>larger set of representative users</strong> (<strong>beta testing</strong>).&quot;</td>
+<td>被测系统（SUT）发布之前，有时会交给<strong>一小群选定的潜在用户</strong>试用（<strong>Alpha 测试</strong>），和/或交给<strong>更多有代表性的用户</strong>试用（<strong>Beta 测试</strong>）。</td>
+<td><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4">Washizaki, 2026, Chapter 5, section 2.2.4, para. 1, p. 5-8</a></td>
+</tr>
+<tr>
+<td><strong>2.2.5 Regression Testing</strong><br>回归测试</td>
+<td>&quot;According to the definition reported in [5], <strong>regression testing</strong> is the “<strong>selective retesting</strong> of a SUT to <strong>verify that modifications have not caused unintended effects</strong> and that the SUT <strong>still complies with its specified requirements</strong>.”&quot;</td>
+<td>按 [5] 中的定义，<strong>回归测试</strong>是「对被测系统（SUT）进行的<strong>选择性重新测试</strong>，用以<strong>验证修改没有造成意外影响</strong>，并且被测系统<strong>仍然符合其规定的需求</strong>。」</td>
+<td><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4">Washizaki, 2026, Chapter 5, section 2.2.5, para. 1, p. 5-8</a></td>
+</tr>
+<tr>
+<td><strong>2.2.6 Prioritization Testing</strong><br>优先级测试</td>
+<td>&quot;<strong>Test case prioritization</strong> aims to <strong>schedule test cases</strong> to increase the <strong>rate and likelihood of fault detection</strong>, the coverage of code under test, and the SUT’s reliability.&quot;</td>
+<td><strong>测试用例优先级排序</strong>旨在<strong>安排测试用例的次序</strong>，以提高<strong>故障检出的速度和可能性</strong>、被测代码的覆盖率以及被测系统（SUT）的可靠性。</td>
+<td><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4">Washizaki, 2026, Chapter 5, section 2.2.6, para. 1, p. 5-8</a></td>
+</tr>
+<tr>
+<td><strong>2.2.7 Non-functional Testing</strong><br>非功能测试</td>
+<td>&quot;<strong>Non-functional testing</strong> targets the <strong>validation of non-functional aspects</strong> (such as performance, usability, or reliability), and it is performed <strong>at all test levels</strong>.&quot;</td>
+<td><strong>非功能测试</strong>面向<strong>非功能方面的确认</strong>（例如性能、可用性或可靠性），并且<strong>在所有测试级别上</strong>进行。</td>
+<td><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4">Washizaki, 2026, Chapter 5, section 2.2.7, para. 1, p. 5-8</a></td>
+</tr>
+<tr>
+<td><strong>2.2.8 Security Testing</strong><br>安全测试</td>
+<td>&quot;<strong>Security testing</strong> focuses on validating that the SUT is <strong>protected from external attacks</strong>. More precisely, it verifies the <strong>confidentiality, integrity, and availability</strong> of the systems and their data.&quot;</td>
+<td><strong>安全测试</strong>着重确认被测系统（SUT）<strong>能抵御外部攻击</strong>。更确切地说，它验证系统及其数据的<strong>机密性、完整性和可用性</strong>。</td>
+<td><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4">Washizaki, 2026, Chapter 5, section 2.2.8, para. 1, p. 5-9</a></td>
+</tr>
+<tr>
+<td><strong>2.2.9 Privacy Testing</strong><br>隐私测试</td>
+<td>&quot;<strong>Privacy testing</strong> is devoted to <strong>assessing the security and privacy of users’ personal data</strong> to prevent attacks.&quot;</td>
+<td><strong>隐私测试</strong>致力于<strong>评估用户个人数据的安全与隐私</strong>，以防范攻击。</td>
+<td><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4">Washizaki, 2026, Chapter 5, section 2.2.9, para. 1, p. 5-9</a></td>
+</tr>
+<tr>
+<td><strong>2.2.10 Interface and Application Program Interface (API) Testing</strong><br>接口与API测试</td>
+<td>&quot;<strong>Interface testing</strong> aims to verify whether the components’ interface provide the <strong>correct exchange of data and control information</strong>.&quot;</td>
+<td><strong>接口测试</strong>旨在验证组件的接口是否提供了<strong>正确的数据与控制信息交换</strong>。</td>
+<td><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4">Washizaki, 2026, Chapter 5, section 2.2.10, para. 1, p. 5-10</a></td>
+</tr>
+<tr>
+<td><strong>2.2.11 Configuration Testing</strong><br>配置测试</td>
+<td>&quot;Where the SUT is built to serve different users, <strong>configuration testing</strong> verifies the software <strong>under specified configurations</strong>.&quot;</td>
+<td>当被测系统（SUT）是为服务不同用户而构建时，<strong>配置测试</strong>验证软件<strong>在指定配置下</strong>的表现。</td>
+<td><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4">Washizaki, 2026, Chapter 5, section 2.2.11, para. 1, p. 5-10</a></td>
+</tr>
+<tr>
+<td><strong>2.2.12 Usability and Human-Computer Interaction Testing</strong><br>可用性与人机交互测试</td>
+<td>&quot;The main task of usability and human-computer interaction testing is to <strong>evaluate how easy it is for end-users to learn to use the software</strong>.&quot;</td>
+<td>可用性与人机交互测试的主要任务是<strong>评估最终用户学会使用该软件有多容易</strong>。</td>
+<td><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4">Washizaki, 2026, Chapter 5, section 2.2.12, para. 1, p. 5-10</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="references">References</h2>
+<p>IEEE Computer Society. (n.d.). <em>SWEBOK Guide V4.0 topics</em>. Retrieved November 7, 2026, from <a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering/topics">https://www.computer.org/education/bodies-of-knowledge/software-engineering/topics</a></p>
+<p>Washizaki, H. (Ed.). (2026). <em>Guide to the software engineering body of knowledge (SWEBOK Guide), version 4.0a</em>. IEEE Computer Society. <a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4">https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4</a></p>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-11-30 16:08:07-05:00">11/30/2026 16:08:07</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

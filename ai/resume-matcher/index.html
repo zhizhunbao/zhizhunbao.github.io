@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>Resume Matcher | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="Resume Matcher, the open-source resume builder that tailors a resume to each job description, from its official README and developer pages: 5 sections; 13 terms.">
+      <link rel="icon" href="../../favicon.svg">
+      <link rel="stylesheet" href="../../public/atlas.min.css">
+      <link rel="stylesheet" href="../../public/kb.css">
+      <meta name="kb:rel" content="../../">
+      <meta name="kb:navrel" content="../../toc.html">
+      <meta name="kb:tocrel" content="../toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../../index.html" aria-label="Peng Wang">
+          <img src="../../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="resume-matcher">Resume Matcher</h1>
+
+<p>Official source: <a href="https://github.com/srbhr/Resume-Matcher">Resume Matcher</a>, the project's README, backend developer page and eval page, at commit <a href="https://github.com/srbhr/Resume-Matcher/tree/959e4587dab33d7ff849d822b8182e11e7669dfc">959e458</a>.</p>
+<h2 id="glossary">Glossary</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Resume Matcher</strong><br>Resume Matcher</td>
+<td>&quot;Free, <strong>open-source resume builder</strong> that <strong>tailors your resume (CV) to each job description</strong>. A self-hosted AI harness for Claude, ChatGPT, DeepSeek, Kimi, GLM, Gemma and other LLMs, local or remote.&quot;</td>
+<td>免费的<strong>开源简历生成工具</strong>，<strong>按每份职位描述调整你的简历</strong>。它是自托管的 AI 框架，可用 Claude、ChatGPT、DeepSeek、Kimi、GLM、Gemma 等大语言模型，本地或远程均可。</td>
+<td><a href="https://github.com/srbhr/Resume-Matcher/blob/959e4587dab33d7ff849d822b8182e11e7669dfc/README.md">Resume Matcher, 2026, README, para. 1</a></td>
+</tr>
+<tr>
+<td><strong>1. How It Works</strong><br>工作流程</td>
+<td>&quot;1. <strong>Upload</strong> your master resume (PDF or DOCX) 2. <strong>Paste</strong> a job description you're targeting 3. <strong>Review</strong> AI-generated improvements and tailored content 4. <strong>Cover Letter</strong> and optional interview preparation for the job application 5. <strong>Customize</strong> the layout and sections to fit your style 6. <strong>Export</strong> as a professional PDF with your preferred template&quot;</td>
+<td>1. <strong>上传</strong>你的主简历（PDF 或 DOCX） 2. <strong>粘贴</strong>你想申请的职位描述 3. <strong>审阅</strong> AI 生成的改进与针对性内容 4. <strong>求职信</strong>，以及可选的面试准备，用于这次申请 5. <strong>调整</strong>版式与各节，合乎你的风格 6. <strong>导出</strong>为专业的 PDF，使用你喜欢的模板</td>
+<td><a href="https://github.com/srbhr/Resume-Matcher/blob/959e4587dab33d7ff849d822b8182e11e7669dfc/README.md#how-it-works">Resume Matcher, 2026, README, &quot;How It Works&quot;</a></td>
+</tr>
+<tr>
+<td><strong>2. Services</strong><br>服务层</td>
+<td>&quot;<strong>Business logic</strong> (<strong>parse, improve/diff, refine, cover-letter</strong>)&quot;</td>
+<td><strong>业务逻辑</strong>（<strong>解析、改进与差异、润色、求职信</strong>）</td>
+<td><a href="https://github.com/srbhr/Resume-Matcher/blob/959e4587dab33d7ff849d822b8182e11e7669dfc/apps/backend/CLAUDE.md#architecture--module-map">Resume Matcher, 2026, apps/backend/CLAUDE.md, &quot;Architecture / Module Map&quot;</a></td>
+</tr>
+<tr>
+<td><strong>2.1 parser.py</strong><br>简历解析</td>
+<td>&quot;<code>parse_document</code> (<strong>markitdown bytes→Markdown</strong>), <code>parse_resume_to_json</code> (<strong>LLM→<code>ResumeData</code></strong>), <code>restore_dates_from_markdown</code> (<strong>re-inserts months the LLM drops</strong>).&quot;</td>
+<td><code>parse_document</code>（<strong>用 markitdown 把字节转成 Markdown</strong>）、<code>parse_resume_to_json</code>（<strong>由大语言模型得出 <code>ResumeData</code></strong>）、<code>restore_dates_from_markdown</code>（<strong>补回大语言模型丢掉的月份</strong>）。</td>
+<td><a href="https://github.com/srbhr/Resume-Matcher/blob/959e4587dab33d7ff849d822b8182e11e7669dfc/apps/backend/CLAUDE.md#services">Resume Matcher, 2026, apps/backend/CLAUDE.md, &quot;Services&quot;</a></td>
+</tr>
+<tr>
+<td><strong>2.2 improver.py</strong><br>简历改进</td>
+<td>&quot;keyword extraction, <strong>diff-based improvement</strong> (<code>generate_resume_diffs</code> → <code>apply_diffs</code> with <strong>path allow/block-lists</strong> → <code>verify_diff_result</code>), skill-target planning (<code>generate_skill_target_plan</code>/<code>verify_skill_target_plan</code>), legacy full-output <code>improve_resume</code>, <code>calculate_resume_diff</code>.&quot;</td>
+<td>关键词提取、<strong>基于差异的改进</strong>（<code>generate_resume_diffs</code> → <code>apply_diffs</code>，带<strong>路径的允许与禁止清单</strong> → <code>verify_diff_result</code>）、目标技能规划（<code>generate_skill_target_plan</code>/<code>verify_skill_target_plan</code>）、旧的整份输出 <code>improve_resume</code>、<code>calculate_resume_diff</code>。</td>
+<td><a href="https://github.com/srbhr/Resume-Matcher/blob/959e4587dab33d7ff849d822b8182e11e7669dfc/apps/backend/CLAUDE.md#services">Resume Matcher, 2026, apps/backend/CLAUDE.md, &quot;Services&quot;</a></td>
+</tr>
+<tr>
+<td><strong>2.3 refiner.py</strong><br>简历润色</td>
+<td>&quot;multi-pass polish: <strong>keyword injection</strong> (LLM), <strong>AI-phrase removal</strong> (local, via <code>refinement.py</code> blacklist), <strong>master-alignment validation</strong>.&quot;</td>
+<td>多遍润色：<strong>加入关键词</strong>（大语言模型）、<strong>去掉 AI 腔短语</strong>（本地，按 <code>refinement.py</code> 的黑名单）、<strong>与主简历一致性的校验</strong>。</td>
+<td><a href="https://github.com/srbhr/Resume-Matcher/blob/959e4587dab33d7ff849d822b8182e11e7669dfc/apps/backend/CLAUDE.md#services">Resume Matcher, 2026, apps/backend/CLAUDE.md, &quot;Services&quot;</a></td>
+</tr>
+<tr>
+<td><strong>2.4 cover_letter.py</strong><br>求职信生成</td>
+<td>&quot;<code>generate_cover_letter</code>, <code>generate_outreach_message</code>, <code>generate_resume_title</code>; <strong>resolves custom-vs-default feature prompts</strong> at <strong>runtime</strong>.&quot;</td>
+<td><code>generate_cover_letter</code>、<code>generate_outreach_message</code>、<code>generate_resume_title</code>；<strong>决定用自定义还是默认的功能提示词</strong>，在<strong>运行时</strong>进行。</td>
+<td><a href="https://github.com/srbhr/Resume-Matcher/blob/959e4587dab33d7ff849d822b8182e11e7669dfc/apps/backend/CLAUDE.md#services">Resume Matcher, 2026, apps/backend/CLAUDE.md, &quot;Services&quot;</a></td>
+</tr>
+<tr>
+<td><strong>3. Request / Data Flow</strong><br>请求与数据流</td>
+<td>(context) &quot;<strong><code>POST /resumes/improve/preview</code></strong> is the <strong>canonical path</strong>&quot;</td>
+<td>（语境）<strong><code>POST /resumes/improve/preview</code></strong> 是<strong>标准路径</strong></td>
+<td><a href="https://github.com/srbhr/Resume-Matcher/blob/959e4587dab33d7ff849d822b8182e11e7669dfc/apps/backend/CLAUDE.md#request--data-flow-improve--core-pipeline">Resume Matcher, 2026, apps/backend/CLAUDE.md, &quot;Request / Data Flow&quot;</a></td>
+</tr>
+<tr>
+<td><strong>3.1 diff mode</strong><br>差异模式</td>
+<td>&quot;If <strong>structured <code>processed_data</code> exists</strong> → diff mode: <strong>skill-target plan → <code>generate_resume_diffs</code> → <code>apply_diffs</code> → <code>verify_diff_result</code></strong>. Else → fallback <code>improve_resume</code> (full-output).&quot;</td>
+<td>如果<strong>有结构化的 <code>processed_data</code></strong> → 差异模式：<strong>目标技能规划 → <code>generate_resume_diffs</code> → <code>apply_diffs</code> → <code>verify_diff_result</code></strong>。否则 → 退回 <code>improve_resume</code>（整份输出）。</td>
+<td><a href="https://github.com/srbhr/Resume-Matcher/blob/959e4587dab33d7ff849d822b8182e11e7669dfc/apps/backend/CLAUDE.md#request--data-flow-improve--core-pipeline">Resume Matcher, 2026, apps/backend/CLAUDE.md, &quot;Request / Data Flow&quot;</a></td>
+</tr>
+<tr>
+<td><strong>3.2 Local safety nets</strong><br>本地安全网</td>
+<td>&quot;Local safety nets (<strong>always run</strong>, <strong>defense-in-depth</strong>): <code>_preserve_personal_info</code>, <code>_restore_original_dates</code>, <code>restore_dates_from_markdown</code>, <code>_preserve_original_skills</code>, <code>_protect_custom_sections</code>.&quot;</td>
+<td>本地安全网（<strong>总是运行</strong>，<strong>纵深防御</strong>）：<code>_preserve_personal_info</code>、<code>_restore_original_dates</code>、<code>restore_dates_from_markdown</code>、<code>_preserve_original_skills</code>、<code>_protect_custom_sections</code>。</td>
+<td><a href="https://github.com/srbhr/Resume-Matcher/blob/959e4587dab33d7ff849d822b8182e11e7669dfc/apps/backend/CLAUDE.md#request--data-flow-improve--core-pipeline">Resume Matcher, 2026, apps/backend/CLAUDE.md, &quot;Request / Data Flow&quot;</a></td>
+</tr>
+<tr>
+<td><strong>4. Key Gotchas</strong><br>关键注意点</td>
+<td>(No definition)</td>
+<td>（无定义）</td>
+<td><a href="https://github.com/srbhr/Resume-Matcher/blob/959e4587dab33d7ff849d822b8182e11e7669dfc/apps/backend/CLAUDE.md#key-gotchas">Resume Matcher, 2026, apps/backend/CLAUDE.md, &quot;Key Gotchas&quot;</a></td>
+</tr>
+<tr>
+<td><strong>4.1 Dates lose months</strong><br>日期丢月份</td>
+<td>&quot;<strong>LLMs drop month precision</strong>; <code>restore_dates_from_markdown</code> + <code>_restore_original_dates</code> <strong>re-insert them</strong>. Preserve this when editing the parse/improve flow.&quot;</td>
+<td><strong>大语言模型会丢掉月份这一级精度</strong>；<code>restore_dates_from_markdown</code> 和 <code>_restore_original_dates</code> <strong>把月份补回去</strong>。改动解析与改进流程时要保留这一点。</td>
+<td><a href="https://github.com/srbhr/Resume-Matcher/blob/959e4587dab33d7ff849d822b8182e11e7669dfc/apps/backend/CLAUDE.md#key-gotchas">Resume Matcher, 2026, apps/backend/CLAUDE.md, &quot;Key Gotchas&quot;</a></td>
+</tr>
+<tr>
+<td><strong>5. Structural scorers</strong><br>结构检查器</td>
+<td>&quot;Pure functions in <code>scorers.py</code> that <strong>check invariants</strong> which must hold <strong>no matter how the LLM worded things</strong>. No LLM, no network, no disk.&quot;</td>
+<td><code>scorers.py</code> 里的纯函数，<strong>检查不变量</strong>，这些不变量必须成立，<strong>不管大语言模型怎么措辞</strong>。不用大语言模型，不联网，不读写磁盘。</td>
+<td><a href="https://github.com/srbhr/Resume-Matcher/blob/959e4587dab33d7ff849d822b8182e11e7669dfc/apps/backend/tests/evals/README.md#1-structural-scorers--deterministic-free-run-everywhere">Resume Matcher, 2026, apps/backend/tests/evals/README.md, &quot;Structural scorers&quot;</a></td>
+</tr>
+</tbody>
+</table>
+<p>Quoted under the Apache License 2.0.</p>
+<h2 id="references">References</h2>
+<p>srbhr. (2026). <em>Resume Matcher</em> (Version 1.4.0, commit 959e458) [Computer software]. GitHub. Retrieved December 2, 2026, from <a href="https://github.com/srbhr/Resume-Matcher">https://github.com/srbhr/Resume-Matcher</a></p>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-12-03 14:18:24-05:00">12/03/2026 14:18:24</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

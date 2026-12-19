@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>CST8913 Final Exam: Cheat Sheet | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="Cheat sheet for the CST8913 final written exam, newest week first (W13 to W2): each section has one paragraph that links its terms in order, with English and Chinese recordings, then a table of keywords with short Chinese.">
+      <link rel="icon" href="../favicon.svg">
+      <link rel="stylesheet" href="../public/atlas.min.css">
+      <link rel="stylesheet" href="../public/kb.css">
+      <meta name="kb:rel" content="../">
+      <meta name="kb:navrel" content="../toc.html">
+      <meta name="kb:tocrel" content="toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../index.html" aria-label="Peng Wang">
+          <img src="../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="cst8913-final-exam-cheat-sheet">CST8913 Final Exam: Cheat Sheet</h1>
+
+<h2 id="1-day-0-day-1-and-day-2-w13">1 Day 0, Day 1 and Day 2 (W13)</h2>
+<blockquote>
+<p>The whole course is one timeline with three stages. <strong>Day 0 is planning and design</strong>: you find the reason to move, assess what you have, and choose the target architecture. <strong>Day 1 is deployment</strong>: you build the landing zone and migrate the applications and databases. <strong>Day 2 is operations</strong>: the system is live, so you govern it, monitor it, and keep improving performance and cost. Day 0 and Day 1 end, but Day 2 continues for as long as the system runs.</p>
+</blockquote>
+<p>整门课是一条时间线，分三个阶段。<strong>Day 0 是规划和设计</strong>：找到上云的理由，评估现有的东西，选定目标架构。<strong>Day 1 是部署</strong>：搭好 landing zone，把应用和数据库迁过去。<strong>Day 2 是运维</strong>：系统已经上线，所以要治理、监控，并持续优化性能和成本。Day 0 和 Day 1 会结束，Day 2 会一直持续到系统下线。</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Keywords</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Day 0</td>
+<td><strong>plan and design</strong>; strategy, assessment, target architecture</td>
+<td>规划设计</td>
+</tr>
+<tr>
+<td>Day 1</td>
+<td><strong>deploy and migrate</strong>; landing zone, applications, databases</td>
+<td>部署迁移</td>
+</tr>
+<tr>
+<td>Day 2</td>
+<td><strong>operate and optimize</strong>; governance, monitoring and alerting, performance, cost</td>
+<td>运维优化</td>
+</tr>
+<tr>
+<td>Migration waves</td>
+<td>migration repeats <strong>wave by wave</strong>, so Day 2 starts for early waves while later waves still move</td>
+<td>分批迁移，前面的批次先进入 Day 2</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-cloud-governance-w13">2 Cloud Governance (W13)</h2>
+<blockquote>
+<p>Day 2 starts with rules, and governance is how you set them. It <strong>complements</strong> the policies you already have on premises, it does not replace them, and it is <strong>iterative</strong>, because the cloud keeps changing. So you take four steps: learn the methodology, use the <strong>benchmark tool</strong> to compare the current state with the future state, start with a small foundation called a <strong>minimum viable product</strong>, and then improve it as real risks appear. The rules come from corporate policy: you document the business risks, turn them into policy statements, and set up a process to monitor violations. They are then applied through <strong>five disciplines</strong>: Cost Management, Security Baseline, Resource Consistency, Identity Baseline and Deployment Acceleration.</p>
+</blockquote>
+<p>Day 2 先要有规矩，治理就是定规矩。它<strong>补充</strong>你在本地已有的政策，不是取代；它是<strong>迭代</strong>的，因为云一直在变。所以分四步走：先了解方法论，再用<strong>基准工具</strong>对比当前状态和未来状态，然后从一个很小的基础做起，叫<strong>最小可行产品</strong>，最后随着真实风险出现再逐步加强。规矩来自公司政策：记录业务风险，把风险变成政策条文，再建立流程来监控违规。最后通过<strong>五项原则</strong>落地：成本管理、安全基线、资源一致性、身份基线和部署加速。</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Keywords</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nature</td>
+<td><strong>iterative</strong>; <strong>complements</strong> existing policies</td>
+<td>迭代；补充，不取代</td>
+</tr>
+<tr>
+<td>4 steps</td>
+<td>methodology → <strong>benchmark tool</strong> → initial foundation (<strong>MVP</strong>, minimum viable product) → improve</td>
+<td>方法论、基准评估、最小基础、改进</td>
+</tr>
+<tr>
+<td>Corporate policy</td>
+<td>business risks → policy and compliance → process</td>
+<td>风险、政策、流程</td>
+</tr>
+<tr>
+<td>Cost Management</td>
+<td>monitor cost, limit spend, accountability</td>
+<td>管成本</td>
+</tr>
+<tr>
+<td>Security Baseline</td>
+<td>apply a security baseline to <strong>all</strong> adoption efforts</td>
+<td>管安全</td>
+</tr>
+<tr>
+<td>Resource Consistency</td>
+<td>consistent <strong>configuration</strong>; on-boarding, recovery, discoverability</td>
+<td>资源配置一致</td>
+</tr>
+<tr>
+<td>Identity Baseline</td>
+<td>consistent <strong>role definitions and assignments</strong></td>
+<td>管身份和角色</td>
+</tr>
+<tr>
+<td>Deployment Acceleration</td>
+<td>centralized, consistent, standardized <strong>templates</strong></td>
+<td>统一部署模板</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-cloud-management-w13">3 Cloud Management (W13)</h2>
+<blockquote>
+<p>Governance sets the rules, and management keeps the systems running within them. You begin with the business, not with the tools: agree on how <strong>critical</strong> each workload is, what the <strong>impact</strong> of an interruption is, and what <strong>commitment</strong> you make. Then you establish a <strong>management baseline</strong>, which is the minimum commitment, and expand it where the business needs more. Workloads that need a higher commitment may also need <strong>advanced operations</strong> and a deeper architecture review. The daily work has five disciplines: <strong>inventory and visibility</strong> to know what you have, <strong>operational compliance</strong> to stop configuration drift, <strong>protect and recover</strong> to come back quickly, <strong>platform operations</strong> for the shared platforms, and <strong>workload operations</strong> for each single workload.</p>
+</blockquote>
+<p>治理定规矩，管理让系统在规矩之内一直运行。先从业务开始，不是从工具开始：商定每个工作负载有多<strong>关键</strong>，中断的<strong>影响</strong>有多大，你做出什么<strong>承诺</strong>。然后建立<strong>管理基线</strong>，也就是最低承诺，业务有更高要求的地方再扩展。承诺要求更高的工作负载，可能还需要<strong>高级运维</strong>和更深入的架构审查。日常工作有五项：<strong>清单和可见性</strong>，知道自己有什么；<strong>运维合规</strong>，防止配置漂移；<strong>保护和恢复</strong>，出事能快速恢复；<strong>平台运维</strong>，管共享平台；<strong>工作负载运维</strong>，管单个工作负载。</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Keywords</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Business alignment</td>
+<td><strong>criticality, impact, commitment</strong></td>
+<td>关键性、影响、承诺</td>
+</tr>
+<tr>
+<td>4 steps</td>
+<td>business commitments → <strong>management baseline</strong> → expand it → advanced operations</td>
+<td>承诺、基线、扩展、高级运维</td>
+</tr>
+<tr>
+<td>Management baseline</td>
+<td>criticality classifications, tools, processes; the <strong>minimum</strong> commitment</td>
+<td>最低承诺</td>
+</tr>
+<tr>
+<td>Inventory and visibility</td>
+<td>know the assets and their telemetry</td>
+<td>知道有什么</td>
+</tr>
+<tr>
+<td>Operational compliance</td>
+<td>manage <strong>configuration drift</strong> and standards</td>
+<td>防配置漂移</td>
+</tr>
+<tr>
+<td>Protect and recover</td>
+<td>fewer interruptions, <strong>rapid recovery</strong></td>
+<td>保护和恢复</td>
+</tr>
+<tr>
+<td>Platform operations</td>
+<td><strong>common platforms</strong> that support many workloads</td>
+<td>管共享平台</td>
+</tr>
+<tr>
+<td>Workload operations</td>
+<td><strong>one workload</strong>, its performance and reliability</td>
+<td>管单个工作负载</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-database-migration-w12">4 Database Migration (W12)</h2>
+<blockquote>
+<p>A database migration has three phases, and each one prepares the next. In <strong>pre-migration</strong> you discover the databases, assess them, and convert the schema, because the schema must work in the target before any data moves. In <strong>migration</strong> you migrate the data, sync the changes to keep downtime short, and cut over. In <strong>post-migration</strong> you remediate the applications, test, optimize, and retire the old servers. The main choice is downtime: in an <strong>offline</strong> migration it starts when the migration starts, so test that first; if it is too long, use an <strong>online</strong> migration, where downtime is only the cutover. The tool is <strong>Azure Database Migration Service</strong>. Its <strong>self-hosted integration runtime</strong> reads the backup files on the source side and uploads them to Azure Storage, and the service then restores them on the target. If the data comes from many sources in different formats, use <strong>ETL</strong> instead: extract, transform, and then load.</p>
+</blockquote>
+<p>数据库迁移分三个阶段，前一个为后一个做准备。<strong>迁移前</strong>：发现数据库、评估、转换 schema，因为数据搬过去之前，schema 必须先能在目标上用。<strong>迁移中</strong>：迁移数据，同步变化来缩短停机，然后切换。<strong>迁移后</strong>：修正应用、测试、优化，再淘汰旧服务器。最主要的选择是停机时间：<strong>离线迁移</strong>从迁移开始就停机，所以先测试它；如果停太久，就用<strong>在线迁移</strong>，只在切换时停机。工具是 <strong>Azure Database Migration Service</strong>。它的<strong>自托管集成运行时</strong>在源这边读取备份文件，上传到 Azure 存储，然后服务把备份还原到目标。如果数据来自很多来源、格式也不同，就用 <strong>ETL</strong>：先抽取，再转换，最后装载。</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Keywords</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pre-migration</td>
+<td><strong>Discover → Assess → Convert</strong> (schema)</td>
+<td>发现、评估、转换</td>
+</tr>
+<tr>
+<td>Migration</td>
+<td><strong>Migrate → Sync data → Cutover</strong></td>
+<td>迁移、同步、切换</td>
+</tr>
+<tr>
+<td>Post-migration</td>
+<td><strong>Remediate → Test → Optimize → Retire</strong></td>
+<td>修正、测试、优化、淘汰</td>
+</tr>
+<tr>
+<td>Offline</td>
+<td>downtime starts <strong>when migration starts</strong>; test it first</td>
+<td>一开始就停机，先试它</td>
+</tr>
+<tr>
+<td>Online</td>
+<td>downtime <strong>only at cutover</strong></td>
+<td>只在切换时停机</td>
+</tr>
+<tr>
+<td>Azure Database Migration Service</td>
+<td>fully managed; orchestrates the move</td>
+<td>全托管，负责编排</td>
+</tr>
+<tr>
+<td>Azure SQL Migration extension</td>
+<td>in Azure Data Studio; powered by the service above</td>
+<td>Azure Data Studio 里的扩展</td>
+</tr>
+<tr>
+<td>Self-hosted integration runtime</td>
+<td>on a computer that reaches the <strong>source</strong> and the backup files</td>
+<td>装在源这边</td>
+</tr>
+<tr>
+<td>Data path</td>
+<td>source SQL Server → backup on file share → Azure Storage → <strong>restore</strong> on target</td>
+<td>备份、上传、还原</td>
+</tr>
+<tr>
+<td>3 targets</td>
+<td>Azure SQL Database, SQL Managed Instance, SQL Server on Azure VM</td>
+<td>三种目标</td>
+</tr>
+<tr>
+<td>ETL</td>
+<td><strong>Extract → Transform → Load</strong>; staging tables hold data <strong>temporarily</strong></td>
+<td>先转换，后装载</td>
+</tr>
+<tr>
+<td>Azure Data Factory</td>
+<td>cloud ETL platform for data engineers</td>
+<td>云上的 ETL 工具</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-application-migration-w11">5 Application Migration (W11)</h2>
+<blockquote>
+<p>An application migration has four steps, and each step answers the question the next one needs. First you <strong>set up the tooling</strong>, because without discovery you have no data. Then you <strong>assess</strong> the servers, and you size them by <strong>real performance history</strong>, not by guessing. Next you <strong>analyze the dependencies</strong>, because servers that work together must move together. You remove the noise, such as known system processes, and you check the results with the <strong>application owners</strong>. Finally you <strong>plan the waves</strong>: group the servers by application, then order the groups by criticality, dependencies and business requirements.</p>
+</blockquote>
+<p>应用迁移有四步，每一步回答下一步需要的问题。第一步<strong>准备工具</strong>，因为没有发现就没有数据。第二步<strong>评估</strong>服务器，按<strong>真实的性能历史</strong>来定规格，不靠猜。第三步<strong>分析依赖</strong>，因为一起工作的服务器要一起搬；先去掉噪声，比如已知的系统进程，再和<strong>应用负责人</strong>核对结果。最后<strong>规划批次</strong>：先按应用给服务器分组，再按关键性、依赖和业务需求排先后。</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Keywords</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4 steps</td>
+<td><strong>set up tooling → assess → dependency analysis → plan waves</strong></td>
+<td>工具、评估、依赖、分批</td>
+</tr>
+<tr>
+<td>Sizing</td>
+<td><strong>performance-based</strong>; Tailwind uses one month of history</td>
+<td>按性能历史定规格</td>
+</tr>
+<tr>
+<td>Assessment parameters</td>
+<td>target region, comfort factor, pricing, licensing</td>
+<td>评估参数</td>
+</tr>
+<tr>
+<td>Agentless</td>
+<td>no agent installed; can cover <strong>one month</strong></td>
+<td>不装代理，可看一个月</td>
+</tr>
+<tr>
+<td>Agent-based</td>
+<td>agent on each server; longest period <strong>one hour</strong></td>
+<td>装代理，最长一小时</td>
+</tr>
+<tr>
+<td>Filter the noise</td>
+<td>known system processes, known internet endpoints</td>
+<td>去掉噪声</td>
+</tr>
+<tr>
+<td>Application owners</td>
+<td>review sizing, dependencies, SLA (service level agreement), cost</td>
+<td>和负责人核对</td>
+</tr>
+<tr>
+<td>Migration plan</td>
+<td>load balancers, DNS, connection strings, licenses, extra steps</td>
+<td>写进迁移计划</td>
+</tr>
+<tr>
+<td>Wave priority</td>
+<td><strong>criticality, dependencies, business requirements</strong></td>
+<td>批次排序</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-landing-zone-w10">6 Landing Zone (W10)</h2>
+<blockquote>
+<p>Before anything can move, it needs a place to land, and that is the <strong>landing zone</strong>. It is the output of a <strong>multi-subscription</strong> Azure environment, and it is <strong>pre-provisioned through code</strong>, so it is <strong>scalable</strong>, because you can repeat it, and <strong>modular</strong>, because you can extend it. There are two types, so that shared things are built only once: the <strong>platform</strong> landing zone holds centralized services, and each <strong>application</strong> landing zone holds an application or workload. What you must decide is listed in eight <strong>design areas</strong>. The first four build the environment: billing and tenant, identity, network, and resource organization. The other four keep it compliant: security, management, governance, and automation. Then you deploy it in one of two ways: use the <strong>accelerator</strong> if you want a full setup from the start, or <strong>customize</strong> if you have special requirements or want to develop your own skills.</p>
+</blockquote>
+<p>东西搬过去之前，先要有落脚的地方，这就是 <strong>landing zone</strong>。它是<strong>多订阅</strong> Azure 环境的产出，<strong>用代码预先搭好</strong>，所以它<strong>可扩展</strong>，因为能重复搭；也是<strong>模块化</strong>的，因为能逐块扩展。它分两种，这样共享的东西只建一次：<strong>platform landing zone</strong> 放集中服务，每个 <strong>application landing zone</strong> 放一个应用或工作负载。需要做的决定列在八个<strong>设计领域</strong>里。前四个用来搭环境：计费和租户、身份、网络、资源组织。后四个用来保持合规：安全、管理、治理和自动化。最后有两种部署方式：想一开始就有完整的环境，用 <strong>accelerator</strong>；有特殊要求，或者想培养自己的技能，就<strong>自己定制</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Keywords</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Landing zone</td>
+<td>output of a <strong>multi-subscription</strong> environment; <strong>pre-provisioned through code</strong>; IaaS and PaaS both</td>
+<td>多订阅环境的产出，用代码预先搭好</td>
+</tr>
+<tr>
+<td>2 characteristics</td>
+<td><strong>Scalable</strong> (repeatable), <strong>Modular</strong> (extensible)</td>
+<td>可扩展、模块化</td>
+</tr>
+<tr>
+<td>Platform landing zone</td>
+<td><strong>centralized services</strong>: networking, identity, management</td>
+<td>共享服务，中心团队管</td>
+</tr>
+<tr>
+<td>Application landing zone</td>
+<td>for an <strong>application or workload</strong>; under 'corp' or 'online'</td>
+<td>放应用</td>
+</tr>
+<tr>
+<td>4 environment design areas</td>
+<td>billing and tenant, identity and access, network, resource organization</td>
+<td>计费、身份、网络、资源组织</td>
+</tr>
+<tr>
+<td>4 compliance design areas</td>
+<td>security, management, governance, platform automation and DevOps</td>
+<td>安全、管理、治理、自动化</td>
+</tr>
+<tr>
+<td>Accelerator</td>
+<td>ready-made, infrastructure as code; deploys <strong>both</strong> types; needs <strong>tenant-level</strong> permission</td>
+<td>现成方案，两种都部署，要租户权限</td>
+</tr>
+<tr>
+<td>Customize</td>
+<td>specific requirements, or to develop internal skills</td>
+<td>自己定制</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-operating-models-w10">7 Operating Models (W10)</h2>
+<blockquote>
+<p>Who runs the landing zones depends on the <strong>operating model</strong>, and the four models go from simple to complex. <strong>Decentralized</strong> is the least complex, because each workload team works on its own. When the company wants control over production, one central team takes over, and this <strong>centralized</strong> model is the most common. When it moves entire datacenters, it needs many landing zones, so the shared services go into one platform foundation, and this is <strong>enterprise</strong>. When it grows by rapid acquisition, it ends up with a mix of the other three, and this <strong>distributed</strong> model is the most complex, so the company should plan to move to a simpler one.</p>
+</blockquote>
+<p>谁来管这些 landing zone，取决于<strong>运营模式</strong>，四种模式从简单到复杂。<strong>分散式</strong>最简单，因为每个工作负载团队各干各的。公司想控制生产环境时，由一个中心团队统一管，这就是<strong>集中式</strong>，最常见。公司要搬整个数据中心时，需要很多 landing zone，所以把共享服务集中到一个平台底座，这就是<strong>企业式</strong>。公司靠快速收购长大时，会变成前三种的混合，这就是<strong>分布式</strong>，最复杂，所以应该计划转到更简单的模式。</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Keywords</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Decentralized</td>
+<td><strong>least complex</strong>; independent workloads</td>
+<td>最简单，各管各的</td>
+</tr>
+<tr>
+<td>Centralized</td>
+<td><strong>most common</strong>; controlled production, central team; fewer landing zones</td>
+<td>最常见，中心团队管</td>
+</tr>
+<tr>
+<td>Enterprise</td>
+<td><strong>entire datacenters</strong>; many landing zones, platform foundation</td>
+<td>整个数据中心上云</td>
+</tr>
+<tr>
+<td>Distributed</td>
+<td><strong>most complex</strong>; mix of the others, rapid acquisition; move to a simpler model</td>
+<td>最复杂，收购造成的混合</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-pricing-and-costing-w9">8 Pricing and Costing (W9)</h2>
+<blockquote>
+<p>In the cloud you pay for what you use, so cost has to be managed at every stage. Before you move, you <strong>estimate</strong>: the pricing calculator and the Azure Migrate assessment give the compute cost and the storage cost. After you move, you save in two ways. The first is to <strong>waste less</strong>: choose the smallest SKU that meets the performance need, use many small instances instead of one large one, shut down VMs that are not in use, and delete orphaned disks. The second is to <strong>pay a lower price</strong>: prepay one or three years with <strong>Reserved Instances</strong>, or bring the licenses you already own with <strong>Azure Hybrid Benefit</strong>. To keep the savings, someone has to watch: <strong>Azure Policy</strong> enforces the tags that show who spends what, and <strong>Cost Management + Billing</strong> sets a budget and sends an email when a threshold is reached.</p>
+</blockquote>
+<p>在云上用多少付多少，所以每个阶段都要管成本。迁移之前<strong>先估算</strong>：价格计算器和 Azure Migrate 的评估会给出计算成本和存储成本。迁移之后从两方面省钱。第一是<strong>少浪费</strong>：选满足性能要求的最小规格，用多个小实例而不是一个大的，关掉不用的虚拟机，删掉孤立磁盘。第二是<strong>降低单价</strong>：用<strong>预留实例</strong>预付一年或三年，或者用 <strong>Azure Hybrid Benefit</strong> 带上已有的许可证。要守住省下的钱，就得有人盯着：<strong>Azure Policy</strong> 强制打标签，看得出谁花了什么钱；<strong>Cost Management 和 Billing</strong> 设预算，到了阈值就发邮件。</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Keywords</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Estimate</td>
+<td>pricing calculator; Azure Migrate = <strong>compute + storage</strong> cost</td>
+<td>先估算</td>
+</tr>
+<tr>
+<td>Right-size</td>
+<td><strong>smallest</strong> SKU that meets performance</td>
+<td>够用的最小规格</td>
+</tr>
+<tr>
+<td>Horizontal over vertical</td>
+<td>many <strong>small</strong> instances, autoscale</td>
+<td>多个小的优于一个大的</td>
+</tr>
+<tr>
+<td>Auto-shutdown</td>
+<td>VM <strong>not deleted</strong>; compute cost stops</td>
+<td>只停机，不删除</td>
+</tr>
+<tr>
+<td>Orphaned disks</td>
+<td>not attached to any VM, <strong>delete</strong></td>
+<td>没挂载的磁盘，删掉</td>
+</tr>
+<tr>
+<td>Right-size redundancy</td>
+<td>remove geo-redundant storage if not needed</td>
+<td>不需要就去掉异地冗余</td>
+</tr>
+<tr>
+<td>Reserved Instances</td>
+<td><strong>prepay 1 or 3 years</strong>; up to 72% off; billing discount only; can cancel</td>
+<td>预付换折扣，不影响运行</td>
+</tr>
+<tr>
+<td>Azure Hybrid Benefit</td>
+<td><strong>bring existing licenses</strong> (Software Assurance)</td>
+<td>自带许可证</td>
+</tr>
+<tr>
+<td>Azure Policy</td>
+<td><strong>enforces</strong> tags (accounting metadata)</td>
+<td>强制打标签</td>
+</tr>
+<tr>
+<td>Cost Management + Billing</td>
+<td><strong>budget</strong>, cost analysis, email alerts, export</td>
+<td>预算、分析、提醒</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9-refactoring-w6">9 Refactoring (W6)</h2>
+<blockquote>
+<p>Refactoring, also called repackaging, makes <strong>minimal changes</strong> so that an app can run on <strong>PaaS</strong>. You choose it when you want DevOps practices or containers, and before you start you check two things: is the code <strong>portable</strong>, and does the team have the <strong>skills</strong>? A web app moves to <strong>Azure App Service</strong>, where Microsoft manages the infrastructure, the operating system updates and the scaling, or to Azure Kubernetes Service if it runs in containers. The <strong>App Service Migration Assistant</strong> helps in two tasks: it assesses the web app first, and it migrates the app only if the assessment passes. Databases can be refactored too, for example to Azure SQL or Azure Cosmos DB.</p>
+</blockquote>
+<p>Refactor 也叫重新打包，只做<strong>很少的改动</strong>，让应用能跑在 <strong>PaaS</strong> 上。想用 DevOps 或容器时选它，开始之前先查两件事：代码<strong>能不能移植</strong>，团队有没有<strong>技能</strong>。网站应用搬到 <strong>Azure App Service</strong>，由微软管基础设施、系统更新和扩缩；用容器的就搬到 Azure Kubernetes Service。<strong>App Service Migration Assistant</strong> 帮你做两件事：先评估网站应用，评估通过了才迁移。数据库也可以 refactor，比如换成 Azure SQL 或 Azure Cosmos DB。</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Keywords</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Refactor</td>
+<td>= repackaging; <strong>minimal changes</strong>; <strong>PaaS</strong></td>
+<td>小改，用上 PaaS</td>
+</tr>
+<tr>
+<td>When</td>
+<td>DevOps, containers; check <strong>portability</strong> and <strong>skills</strong></td>
+<td>看代码可移植性和技能</td>
+</tr>
+<tr>
+<td>Azure App Service</td>
+<td>fully managed web apps; Microsoft does <strong>OS updates, load balancing, scaling</strong></td>
+<td>全托管网站平台</td>
+</tr>
+<tr>
+<td>Azure Kubernetes Service</td>
+<td>for container apps</td>
+<td>跑容器</td>
+</tr>
+<tr>
+<td>Migration Assistant</td>
+<td>2 tasks: <strong>assess</strong>, then <strong>migrate</strong></td>
+<td>先评估，再迁移</td>
+</tr>
+<tr>
+<td>Databases</td>
+<td>Azure SQL Managed Instance, MySQL, PostgreSQL, Cosmos DB</td>
+<td>换成托管数据库</td>
+</tr>
+</tbody>
+</table>
+<h2 id="10-rehosting-w5">10 Rehosting (W5)</h2>
+<blockquote>
+<p>Rehosting, also called <strong>lift and shift</strong>, moves the app as it is, with <strong>no code changes</strong>. That makes it the fastest way to the cloud and avoids the risk and cost of changing code, so you choose it when you must move <strong>quickly</strong> and the app does not need new features now. It runs on IaaS, so you still manage the VMs yourself. The process has four steps: prepare Azure, prepare the on-premises VMs, <strong>replicate</strong> them, and then <strong>migrate</strong> them.</p>
+</blockquote>
+<p>Rehost 也叫 <strong>lift and shift</strong>，应用原样搬过去，<strong>不改代码</strong>。所以它是上云最快的办法，也避开了改代码的风险和成本。需要<strong>尽快</strong>搬、应用现在又不需要新功能时，就选它。它跑在 IaaS 上，所以虚拟机还是你自己管。流程有四步：准备 Azure，准备本地虚拟机，<strong>复制</strong>，然后<strong>迁移</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Keywords</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rehost</td>
+<td>= lift and shift; <strong>no code changes</strong>; IaaS</td>
+<td>原样搬</td>
+</tr>
+<tr>
+<td>When</td>
+<td>move <strong>quickly</strong>; no immediate change to the app</td>
+<td>要快，又不用改功能</td>
+</tr>
+<tr>
+<td>4 steps</td>
+<td>prepare Azure → prepare VMs → <strong>replicate → migrate</strong></td>
+<td>先复制，再迁移</td>
+</tr>
+<tr>
+<td>Rehost or refactor</td>
+<td>rehost = no change, IaaS; refactor = small change, PaaS</td>
+<td>两者的区别</td>
+</tr>
+</tbody>
+</table>
+<h2 id="11-assessment-w4">11 Assessment (W4)</h2>
+<blockquote>
+<p>You cannot plan a move without knowing what you have, and everything you have, applications, data and VMs, is your <strong>digital estate</strong>. So <strong>Azure Migrate</strong> looks first. Its appliance discovers the servers <strong>without agents</strong>, and the assessment answers four questions: is it ready, what size does it need, what will it cost, and what does it depend on? The dependency view also shows servers nobody uses, which you can <strong>decommission</strong> instead of migrate. Readiness has four levels: ready, conditionally ready, not ready, and unknown. With these answers you <strong>prioritize</strong> the workloads, starting small so that you can learn. You then finish the plan with the downtime limits, a testing plan and a maintenance window.</p>
+</blockquote>
+<p>不知道自己有什么，就没法规划迁移。你拥有的一切，包括应用、数据和虚拟机，合起来叫<strong>数字资产</strong>。所以先用 <strong>Azure Migrate</strong> 看一遍。它的 appliance <strong>不装代理</strong>就能发现服务器，评估回答四个问题：能不能迁，要多大规格，要花多少钱，依赖什么。依赖视图还能看出没人用的服务器，可以直接<strong>下线</strong>，不用迁。就绪程度分四级：就绪、有条件就绪、未就绪和未知。有了这些答案就给工作负载排<strong>优先级</strong>，从小的开始，边做边学。最后把停机限制、测试计划和维护窗口写进计划。</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Keywords</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Digital estate</td>
+<td>applications, data, VMs you are responsible for</td>
+<td>数字资产</td>
+</tr>
+<tr>
+<td>Azure Migrate</td>
+<td><strong>readiness, sizing, cost, dependency</strong></td>
+<td>就绪、规格、成本、依赖</td>
+</tr>
+<tr>
+<td>Appliance</td>
+<td>lightweight, <strong>agentless</strong>, continuous discovery</td>
+<td>轻量、无代理、持续发现</td>
+</tr>
+<tr>
+<td>Dependency analysis</td>
+<td>avoid surprise outages; find servers to <strong>decommission</strong></td>
+<td>防意外中断，找出可下线的</td>
+</tr>
+<tr>
+<td>Ready</td>
+<td>migrate <strong>as-is</strong></td>
+<td>直接迁</td>
+</tr>
+<tr>
+<td>Conditionally ready</td>
+<td><strong>minor changes</strong> first</td>
+<td>小改再迁</td>
+</tr>
+<tr>
+<td>Not ready</td>
+<td><strong>fix issues</strong> first</td>
+<td>修好才能迁</td>
+</tr>
+<tr>
+<td>Readiness unknown</td>
+<td><strong>insufficient metadata</strong></td>
+<td>信息不足</td>
+</tr>
+<tr>
+<td>Sizing</td>
+<td>by performance history, <strong>or</strong> by on-premises settings</td>
+<td>按性能，或按现有配置</td>
+</tr>
+<tr>
+<td>Recovery time objective</td>
+<td>plan to meet it, with minimal to zero data loss</td>
+<td>恢复时间目标</td>
+</tr>
+<tr>
+<td>Prioritize</td>
+<td>&quot;apply and learn&quot;; complexity, time, urgency, compliance, security</td>
+<td>先小后大，边做边学</td>
+</tr>
+<tr>
+<td>Testing plan</td>
+<td><strong>functional, integration, security, performance</strong></td>
+<td>四种测试</td>
+</tr>
+</tbody>
+</table>
+<h2 id="12-cloud-strategy-and-target-architecture-w3">12 Cloud Strategy and Target Architecture (W3)</h2>
+<blockquote>
+<p>A migration starts with a reason, not with a server. The reasons fall into three groups: <strong>critical business events</strong>, such as a datacenter exit; <strong>migration</strong> motivations, such as cost savings; and <strong>innovation</strong> motivations, such as new products. Several can apply at the same time. The reason decides which <strong>business outcomes</strong> you measure: fiscal, agility, reach, customer engagement, performance, and sustainability. Then you check that it makes sense. Financially, you move from up-front cost to pay for what you use. Technically, you gain scalability, availability, security, and capacity optimization. Finally, you choose the <strong>target architecture</strong> for each workload: IaaS for control, PaaS for a balance, and SaaS for ease of use, and you plan the adoption in four <strong>horizons</strong>, from migration to innovation.</p>
+</blockquote>
+<p>迁移从理由开始，不是从服务器开始。理由分三类：<strong>关键业务事件</strong>，比如退出数据中心；<strong>迁移类动机</strong>，比如省钱；<strong>创新类动机</strong>，比如做新产品。几个理由可以同时成立。理由决定你衡量哪些<strong>业务成果</strong>：财务、敏捷、覆盖范围、客户参与、性能和可持续性。然后看它划不划算。财务上，从预先投入变成用多少付多少；技术上，得到可扩展性、可用性、安全性和容量优化。最后给每个工作负载选<strong>目标架构</strong>：要控制选 IaaS，要平衡选 PaaS，要省事选 SaaS，再按<strong>四个阶段</strong>规划上云，从迁移一直到创新。</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Keywords</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Critical business events</td>
+<td><strong>datacenter exit</strong>, merger, end of support, compliance</td>
+<td>关键业务事件</td>
+</tr>
+<tr>
+<td>Migration motivations</td>
+<td><strong>cost savings</strong>, less complexity, agility</td>
+<td>迁移类</td>
+</tr>
+<tr>
+<td>Innovation motivations</td>
+<td><strong>new products</strong>, customer experience, market disruption</td>
+<td>创新类</td>
+</tr>
+<tr>
+<td>6 business outcomes</td>
+<td>fiscal, agility, reach, customer engagement, performance, sustainability</td>
+<td>六种成果</td>
+</tr>
+<tr>
+<td>Reach</td>
+<td>support <strong>global</strong> customers; measured by compliance in each geography</td>
+<td>覆盖全球</td>
+</tr>
+<tr>
+<td>Financial</td>
+<td><strong>CapEx → OpEx</strong>; on-premises is often <strong>overbuilt for peaks</strong></td>
+<td>从一次性投入到按用量付</td>
+</tr>
+<tr>
+<td>4 technical considerations</td>
+<td>scalability, availability, security and compliance, capacity optimization</td>
+<td>四个技术考虑</td>
+</tr>
+<tr>
+<td>4 horizons</td>
+<td>migration and modernization → operation modernization → advanced modernization → innovation and growth</td>
+<td>四个阶段</td>
+</tr>
+<tr>
+<td>Target architecture</td>
+<td>IaaS = control; PaaS = balance; SaaS = easiest, least control</td>
+<td>按需要选</td>
+</tr>
+</tbody>
+</table>
+<h2 id="13-cloud-computing-w2">13 Cloud Computing (W2)</h2>
+<blockquote>
+<p>Cloud computing is the <strong>delivery of computing services over the internet</strong>. Because you rent instead of buy, the cost moves from CapEx, an up-front purchase, to <strong>OpEx</strong>, paying for what you use. You then make two choices. The first is <strong>where it runs</strong>: a private cloud serves a single entity, a public cloud is open to anyone, a hybrid cloud connects public and private, and multi-cloud uses several public providers. The second is <strong>how much you manage</strong>: with IaaS you have the most control and the most responsibility, with PaaS the provider also manages the operating system, and with SaaS you just use a finished application. Whatever you choose, <strong>data, devices and accounts</strong> always stay your responsibility, and the physical hosts, network and datacenter belong to the provider.</p>
+</blockquote>
+<p>云计算就是<strong>通过互联网提供计算服务</strong>。因为是租不是买，成本就从 CapEx，也就是一次性投入，变成 <strong>OpEx</strong>，也就是用多少付多少。然后要做两个选择。第一个是<strong>放在哪里</strong>：私有云只给一个组织用，公有云对所有人开放，混合云把公有和私有连在一起，多云是用好几家公有云。第二个是<strong>你管多少</strong>：IaaS 控制最多，责任也最多；PaaS 由厂商连操作系统一起管；SaaS 直接用成品软件。不管选哪种，<strong>数据、设备和账号</strong>永远由你负责，物理主机、网络和数据中心归厂商管。</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Keywords</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cloud computing</td>
+<td>delivery of <strong>computing services over the internet</strong></td>
+<td>通过互联网提供计算服务</td>
+</tr>
+<tr>
+<td>CapEx / OpEx</td>
+<td>up-front purchase / <strong>pay for what you use</strong>; cloud = <strong>OpEx</strong></td>
+<td>一次性买 / 按用量付</td>
+</tr>
+<tr>
+<td>Private / Public</td>
+<td><strong>single entity</strong> / anyone can buy</td>
+<td>单个组织 / 对外开放</td>
+</tr>
+<tr>
+<td>Hybrid / Multi-cloud</td>
+<td><strong>public + private</strong> / <strong>several public</strong> providers</td>
+<td>公有加私有 / 多家公有</td>
+</tr>
+<tr>
+<td>IaaS</td>
+<td><strong>most control</strong>, most responsibility; lift and shift, test environments</td>
+<td>控制最多，责任最多</td>
+</tr>
+<tr>
+<td>PaaS</td>
+<td>provider manages <strong>OS and middleware</strong>; development, analytics</td>
+<td>厂商管系统，你管应用</td>
+</tr>
+<tr>
+<td>SaaS</td>
+<td>finished app, <strong>least control</strong>, easiest; email, expense tracking</td>
+<td>成品软件，最省事</td>
+</tr>
+<tr>
+<td>Always the customer</td>
+<td><strong>data, devices, accounts</strong></td>
+<td>永远归客户管</td>
+</tr>
+<tr>
+<td>Always the provider</td>
+<td>physical hosts, network, datacenter</td>
+<td>永远归厂商管</td>
+</tr>
+</tbody>
+</table>
+<h2 id="14-the-5-rs-w2">14 The 5 Rs (W2)</h2>
+<blockquote>
+<p>Cloud migration is an iterative process, <strong>discover, assess, move and optimize</strong>, and the five Rs are the five ways to move. They go from the smallest change to the biggest. If the app works and you need speed, <strong>rehost</strong> it with no code change. If a small change lets it use PaaS, <strong>refactor</strong> it. If its old architecture is not compatible with the cloud, <strong>rearchitect</strong> it. If carrying it forward costs more than it is worth, <strong>rebuild</strong> it with a new, cloud-native code base. And if a SaaS product already does the job, skip all that work and <strong>replace</strong> it.</p>
+</blockquote>
+<p>云迁移是一个迭代过程：<strong>发现、评估、迁移、优化</strong>，5 个 R 就是五种搬法，从改得最少到改得最多。应用好用、又赶时间，就 <strong>rehost</strong>，不改代码。小改一下就能用上 PaaS，就 <strong>refactor</strong>。老架构和云不兼容，就 <strong>rearchitect</strong>，改架构。继续修它不划算，就 <strong>rebuild</strong>，用新的云原生代码重写。如果已经有 SaaS 产品能做这件事，这些功夫都省了，直接 <strong>replace</strong>，换掉它。</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Keywords</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Migration process</td>
+<td><strong>Discover → Assess → Move → Optimize</strong>; iterative</td>
+<td>发现、评估、迁移、优化</td>
+</tr>
+<tr>
+<td>Rehost</td>
+<td><strong>no code change</strong>; IaaS</td>
+<td>原样搬</td>
+</tr>
+<tr>
+<td>Refactor</td>
+<td><strong>minimal changes</strong>; PaaS</td>
+<td>小改</td>
+</tr>
+<tr>
+<td>Rearchitect</td>
+<td>old architecture <strong>not compatible</strong> with the cloud</td>
+<td>改架构</td>
+</tr>
+<tr>
+<td>Rebuild</td>
+<td><strong>new code base</strong>, cloud-native</td>
+<td>重写</td>
+</tr>
+<tr>
+<td>Replace</td>
+<td>use <strong>SaaS</strong> instead</td>
+<td>换成 SaaS</td>
+</tr>
+</tbody>
+</table>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-12-15 20:13:20-05:00">12/15/2026 20:13:20</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

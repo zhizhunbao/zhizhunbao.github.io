@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>2026-12-11 | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="Offer2PR development diary, record of December 11, 2026: commit 00b955dd5 keeps every requirement number beside the resume and cover letter visible on the review screen (overflow collapses into a +N button) and stops marking work-entry headings; commit 3b62ee369 adds province tabs to the Next job card shown after sending, offering same-title jobs in other provinces when none are left in the person&#39;s own province; commit 8bf418481 lets people who upload a resume longer than two pages tailor and send it (a tailored draft may have as many pages as the upload, never more), reads a postal code with a look-alike Cyrillic letter back as digits, and tells the person on the choice screen when a resume cannot be rewritten instead of after the questions.">
+      <link rel="icon" href="../favicon.svg">
+      <link rel="stylesheet" href="../public/atlas.min.css">
+      <link rel="stylesheet" href="../public/kb.css">
+      <meta name="kb:rel" content="../">
+      <meta name="kb:navrel" content="../toc.html">
+      <meta name="kb:tocrel" content="toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../index.html" aria-label="Peng Wang">
+          <img src="../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="2026-12-11">2026-12-11</h1>
+
+<p>这一天做完的记录：问题、回应它的功能、验过的验收标准。最后做完的排在最前面。</p>
+<h2 id="上线">上线</h2>
+<p>最近的一次排在最前面。时间是提交的时间（多伦多）。</p>
+<table>
+<thead>
+<tr>
+<th>提交</th>
+<th>时间</th>
+<th>带的功能</th>
+<th>故事点</th>
+<th>上线时没验的验收标准</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00b955dd5</td>
+<td>23:25</td>
+<td>#435</td>
+<td>7（Frank「按 A 做」「可以，并进 #435」「提交并推上线」，点名做）</td>
+<td>0。23:27 推送，钩子的日记闸、eslint、裸构建都过；23:32 <code>/api/version</code> 核到 00b955dd5，首页与一个职位页回 200。线上登录后的对照屏 12-12 凌晨补看（Frank 登录后，只看只量，没点发送）：见 #435 那一块实测报告第 12 步。</td>
+</tr>
+<tr>
+<td>c3d2c1b62</td>
+<td>19:56</td>
+<td>#434</td>
+<td>3（Frank「可以,两处一起做」「提交并推上线」，点名做）</td>
+<td>0。19:58 推送，钩子的日记闸、eslint、裸构建都过；20:06 <code>/api/version</code> 核到 c3d2c1b62；随后在线上登录态核了取岗顺序与发出后的卡（见 #434 那一块的线上走查）。</td>
+</tr>
+<tr>
+<td>3b62ee369</td>
+<td>14:43</td>
+<td>#433</td>
+<td>5（Frank「按这个形做」「你验」，点名做）</td>
+<td>0。14:51 线上换到这一版。推送钩子的日记闸、eslint、裸构建都过（头一次推被日记闸拦：四条验收的状态写成了「已完成」，闸只认「完成」，改字后再推）；<code>/api/version</code> 核到 3b62ee369；不登录问线上：首页与职位页 200，取岗与上报省份两个接口 401。19:10 前后在线上登录点过这张卡（Frank 的号，发送那一下在页面里拦住、没有发出邮件），见下面 #433 的线上走查；没验的：线上英文、韩文界面没点（本地三种语言都点过）；别的真人账号没点过</td>
+</tr>
+<tr>
+<td>8bf418481</td>
+<td>12:50</td>
+<td>#430</td>
+<td>16（线上缺陷；Frank「解决啊」「验啊」「可以,改了再推」）</td>
+<td>0。12:59 线上换到这一版。推送钩子的日记闸、eslint、裸构建都过（头一次推被日记闸拦：提交说明第一行提到了还没写验收标准的 431，Frank 同意后改掉那几个字再推）；<code>/api/version</code> 核到 8bf418481；13:00 到 13:15 用新测试号 1856、1858 在线上走过（见 #430 运行记录第 14 条）。没验的：发送没真点；运维「投递质量」页没打开看</td>
+</tr>
+</tbody>
+</table>
+<h2 id="记录">记录</h2>
+<h3 id="435-对照屏页边的序号圆点看不全一行并排三个时最左边那个被裁掉两位数的右半边看不见">435 对照屏页边的序号圆点看不全：一行并排三个时最左边那个被裁掉，两位数的右半边看不见</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>12-11 给课程报告截对照屏时看到，本地用测试号 1855 的一份改写稿量过（职位 15 条要求）：① 一行对上三条要求时三个序号并排，最左边那个被裁掉：简历栏一行「6、9、11」里 6 只露出约四分之一，求职信栏一行「8、9、14」里 8 整个看不见。页边只留了一个序号的位置（常量 NUM_LEAD 18 像素，注释写「页边每一行最多一个」），11-29 起一行可以并排几个，#393 只修了并排两个的情形；纸面本身左边有约 51 像素空白，被收掉 19 到 42 像素。② 简历栏里两位数的序号（10 到 15）右半边看不见：圆点 10 像素宽，两位数字比圆点宽，白字溢到白纸上。一句话是几条要求的证据是正常的（要求是模型读帖子列的，哪一句是证据也是模型指的），一行会有几个序号没法限制成一个。线上有多少份稿碰到没核实：库里不存「落在哪一行」，那是页面现算的</td>
+<td>助手 12-11 截图时看到；Frank 12-11「这种问题怎么解决」；Frank 11-29「所有序号 内容 要完全对应 不要漏内容」</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>状态：已上线（00b955dd5，12-11 23:32 换版）。Frank 12-11 在两条路里定 A（「那要是并排五个，那不就不够了吗」「按 A 做」）。① 页边留多宽跟着「一行最多并排几个」走，不再固定留一个的位置；一行最多 4 个，纸面左边空白放不下 4 个的按放得下的个数算（测的那份稿：简历栏放得下 3 个，求职信栏 4 个）。露出的页边变宽时整页跟着缩一点（实测一行三个时简历栏缩 2.3%，求职信栏缩 3.3%），最左边那个序号离栏边留 4 像素；一行不超过两个的稿位置与现在相同。② 一行的条数超过上限时，页边先排前几个序号，最靠正文的那个位置写「+N」（N 是没排出来的条数）；「+N」是一颗钮，点它在原处把没排出来的序号排开（白底，压在这一行开头的字上），再点一次或按 Esc 收起（Esc 走全站弹框那一套先后顺序，只收这一排，投递框不关）；排开的每个序号点了与点顶上那条要求的胶囊一样。③ 两位数的序号字号按位数缩一档（10 像素的圆点里 8.5 缩到 6.9 像素），数字落在圆点里。不动的：匹配与判定、序号小的在左大的贴正文、一句续到下一行时序号往下一行让的规矩、顶上的要求胶囊</td>
+<td>Frank 12-11「按 A 做」；<a href="../ui-ux/fluent-2/components-react/6-40-tag.html">Fluent 2 Tag, Tags with overflow behavior、Overflow tag interaction</a>（「+n」与「必须能点开看更多」两句，后一句同日补进知识库）</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>435.1 一行 1 到 8 条要求 × 页边放得下 1 到 4 个：带序号的各块横坐标都不到纸外、互不重叠、小号在左；条数不超过上限时一个不少；超过时恰好一个「+N」，N 等于没排出来的条数，没排出来的编号一个不漏地记在它上面<br>怎么验：先写单元测试（穷举条数与页边宽，断言性质；改前红、改后绿），变异探针</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>435.2 露出的页边够放这一份里最宽的那一行序号；一行不超过两个时纸面左边界与改前相同<br>怎么验：单元测试（改前红、改后绿）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>435.3 两位数、三位数的序号字号比一位数小，按字宽估算不超过圆点的宽；一位数的字号与改前相同<br>怎么验：单元测试（改前红、改后绿）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>435.4 测试号 1855 那份稿（一行三个）：简历栏、求职信栏每个序号的左边都在看得见的范围里，两位数的字宽不超过圆点宽<br>怎么验：本地真走，在页面里量每个序号的位置并截图，改前改后并排；电脑与 375、中文与英文</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.3 System Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>435.5 一行对上五条以上：页边出「+N」，点它排开剩下的序号，再点或按 Esc 收起；375 上同样<br>怎么验：本地真走，只在浏览器里把页面收到的判定改成五条以上指着同一句（不动库），每步截图</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.3 System Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>435.6 回归：一行只有一个或两个序号的位置与改前相同；点顶上的要求胶囊、点高亮照常亮<br>怎么验：本地真走，量位置并截图</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.3 System Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>问题</td>
+<td>12-11 夜 Frank 看 #435 的对比图：简历栏里工作经历的抬头（职位名那一行，如「Farm Worker」）也涂了颜色、挂着序号。只读查那份测试稿：抬头只被「2 到 3 年经验」那一条标了，模型给的依据是「职位名加起止日期」那一行，12-07（#371）定了日期不标，结果只剩抬头亮着。今天真人的 5 份改写稿里 3 份有抬头被标，45 句引文里 7 句指的是抬头（3 句是年限类，另 4 句没逐条看）</td>
+<td>Frank 12-11「抬头应该不用标吧，只标这个具体的内容」；Frank 12-07「日期不用高亮吧，用户一眼就看出来了」（#371）</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>状态：已上线（00b955dd5，12-11 23:32 换版）。简历栏里，引文指的是工作经历、志愿经历、项目这三类条目的抬头那一行（只有职位名，或职位名后面只跟着起止日期）时，不涂色、不挂序号，只标下面具体的要点。教育、证书、奖项那一行本身就是内容，照旧标。代价（Frank 12-11 知道后定）：年限这类要求在简历栏没有对应的标记，顶上的胶囊照旧在、照旧算对上，点它时简历上没有东西亮；这是 11-29「序号两边完全对应」的一个例外。存下的判定不动，旧稿打开同样不标抬头</td>
+<td>Frank 12-11「可以，并进 #435」</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>435.7 引文是抬头的不出（只有职位名、职位名加起止日期、大小写与空格不同都算）；职位名后面跟着别的字的（要点里正好以职位名开头的一句）照出；教育、证书那一行照出；没有工作经历时与改前相同<br>怎么验：先写单元测试（穷举职位名 × 后面跟的东西，断言性质；改前红、改后绿），变异探针</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>435.8 测试号 1855 那份稿：抬头「Farm Worker」不涂色、不挂序号，下面的要点照旧；顶上「2 到 3 年经验」的胶囊照旧在，点它不报错；电脑与 375、中文与英文<br>怎么验：本地真走，量页面上的高亮与序号并截图，改前改后并排</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.3 System Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>7（页边留宽 2、「+N」2、两位数字号 1、抬头不标 2）；不到 8 点，Frank 12-11 点名做</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="435-实测报告12-11-夜本地">435 实测报告（12-11 夜，本地）</h4>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>做了什么</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>新测试两份（页边摆位 6 条、「+N」组件 7 条），改代码前先跑</td>
+<td>12 条里 11 条红（「普通的一块是圆点」那条本来就该绿）；改后全绿，后补 1 条共 13 条</td>
+</tr>
+<tr>
+<td>2</td>
+<td>相关测试、类型检查、eslint（并进「抬头不标」后整套重跑）</td>
+<td>123 个文件 1370 条全过；类型检查 0 错；eslint 0 错</td>
+</tr>
+<tr>
+<td>3</td>
+<td>变异探针（把实现逐个改坏，看测试红不红；并进「抬头不标」后整套重跑）</td>
+<td>44 个里抓住 44 个</td>
+</tr>
+<tr>
+<td>4</td>
+<td>测试号 1855 那份稿（一行三个），电脑英文 1600 宽，改前改后各量一遍每个序号</td>
+<td>改前简历栏「6」左边在看得见的范围外 7.9 像素、求职信栏「8」在外 13.8 像素，两位数的字 10.7 像素宽、圆点 10.2；改后最左边的离栏边 4.2、4.4 像素，两位数的字 8.5 像素宽；有问题的序号 2 个变 0 个</td>
+</tr>
+<tr>
+<td>5</td>
+<td>同一份稿，电脑中文 1280 宽、375 英文，改前改后</td>
+<td>1280 中文改前被裁 2 个、改后 0 个；375 改前没有被裁的（整页缩小后三个放得下），两位数的字比圆点宽，改后落在圆点里；页面没有横向溢出，网址不变</td>
+</tr>
+<tr>
+<td>6</td>
+<td>只在浏览器里把页面收到的判定改成六条指着同一句（不动库），电脑英文、电脑中文、电脑韩文、375 英文、375 中文</td>
+<td>那一行出两个序号加「+4」；点它排出 4 个序号、都在栏内；点其中一个，顶上对应的要求胶囊亮；按 Esc 这一排收起、投递框还在；再点开、再点收起、回车键能开；读屏名三种语言各是「4 more requirements」「另有 4 条要求」「요건 4건 더」</td>
+</tr>
+<tr>
+<td>7</td>
+<td>回归：只在浏览器里去掉一条要求的引句，使每行不超过两个，改前改后各量一遍</td>
+<td>纸面宽、缩放、每个序号的位置逐项相同，只有两位数的字号变小</td>
+</tr>
+<tr>
+<td>8</td>
+<td>「抬头不标」：新测试一份 5 条，改代码前先跑</td>
+<td>3 条红（「清单是空的与改前相同」「职位名只是另一个词的前半截」两条本来就该绿）；改后全绿</td>
+</tr>
+<tr>
+<td>9</td>
+<td>测试号 1855 那份稿，电脑英文、375 英文、电脑中文、375 中文，改前改后各截一张</td>
+<td>抬头「Farm Worker」不涂色、不挂序号（量页面：简历栏里没有 15 号），下面的要点与序号照旧；顶上「2–3 yrs exp」的胶囊照旧在，点它选中、页面没有报错、投递框还在，简历栏没有东西亮</td>
+</tr>
+<tr>
+<td>10</td>
+<td>今天真人的 5 份改写稿按新规矩只读过一遍（只数个数）</td>
+<td>45 句引文里 7 句是抬头、不再标，落在 3 份稿上；以职位名开头但不是抬头、仍然标的 0 句</td>
+</tr>
+<tr>
+<td>11</td>
+<td>全程</td>
+<td>发送接口 0 次，没有调模型（稿是先前改写好的，重开不重写）</td>
+</tr>
+<tr>
+<td>12</td>
+<td>线上（00b955dd5）登录后的对照屏，Frank 的号（供点测的号，不算真人用户），电脑中文，两份先前改写好的稿，只看只量、没点发送</td>
+<td>第一份：年限那条要求存下的依据是抬头，简历栏里没有它的序号，抬头不涂色；带序号的 3 个都在看得见的范围里。第二份：简历栏有一行对上四条要求，出「1、3、+2」，最左边那个离栏边 4.8 像素；点「+2」排出 4 与 11，都在栏内；点其中一个后这一排还在；按 Esc 只收这一排，投递框还在，网址不变。排开的那一排盖住那一行开头的两三个字，收起后恢复。</td>
+</tr>
+</tbody>
+</table>
+<p>线上登录后的对照屏已补看（实测报告第 12 步）；别的真人账号没点过；375 上「+N」只有 5 像素大（整页在手机上本来就缩得很小，点栏放大后再点），可点范围用样式往外放大到约 17 像素，没有在真手机上按过；一行五条以上的情形是改页面收到的数据造出来的，库里今天的真稿有没有没核实。
+另：页边的先后按要求的编号排，不是按显示的序号（改前就是这样，这次没动）；造出来的那一行所以是「15、1、+4」。
+截图在本机 <code>.claude/verify/r1211/shots435/</code>（不进仓库）。</p>
+<h3 id="434-下一个职位卡推的外省岗薪资比刚投的低一截卡上的薪资也看不出高低">434 「下一个职位」卡推的外省岗薪资比刚投的低一截，卡上的薪资也看不出高低</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>#433 上线后拿真人 1845 的情况在线上库只读核：他投的两个安大略省保安主管是 $38/hr、$37/hr（比本省本职业中位高 73%、68%），卡上排第一的外省岗是不列颠哥伦比亚省 100 Mile House 的 $27/hr（与中位持平），同一省里 Victoria 的 $40/hr 排在第五。原因：省内只按新旧排，薪资不参与排序。另外这张卡的薪资一律黑字，没有接站上的规矩（不低于本省本职业中位的绿色、低于的黑色，「职位信息」卡下面还有一行灰字写比中位高低百分之几），看不出这个岗薪资是高是低</td>
+<td>Frank 12-11「我是说这个颜色，薪资高还是低？不是有颜色吗？」「你给他推的薪资比较低，你给他推啥呢？」；线上库只读（脚本在本机 <code>.claude/verify/r1211/pay433.mjs</code>）</td>
+<td></td>
+</tr>
+<tr>
+<td>功能</td>
+<td>状态：12-11 19:56 提交、19:58 推上线（c3d2c1b62，Frank「提交并推上线」），20:06 核到线上换成这一版，线上走查见最下面。① 外省同名的岗（#433 那一路），每个省里按薪资从高到低排（折算年薪，没写薪资的排最后），薪资一样再按新旧；每省仍最多 5 条、同省同公司只留一条。② 「下一个职位」卡上的薪资接站上那一套：不低于本省本职业中位的绿色，低于的黑色，没有中位的照旧绿色；薪资下面一行灰字写比本省中位高、低百分之几（括号里是中位数），薪资或中位缺一个不出这一行。判法与写法用「职位信息」卡现成的那两个函数，不另写一份。不动的：本省同名岗的顺序（11-13 同城优先、12-02 新帖最前）；省份选项卡仍按岗数排；「接着投这几个」清单的样子</td>
+<td>Frank 12-11「可以,两处一起做」；颜色规矩 Frank 10-12「低于中位 不要显示 绿色」；灰字 Frank 10-11「要知道 高于 还是 低于 百分比」</td>
+<td></td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>434.1 外省同名的岗每个省里薪资高的在前、同薪资新的在前、没写薪资的在最后；本省那一路的顺序没变<br>怎么验：先写单元测试（改前红、改后绿），变异探针；取岗语句在线上库只读跑一遍，拿 1845 那一岗看各省第一条<br>结果（12-11 晚）：新测试 myjobsNextPay 5 条，改前红 4 条（「本省那一句没变」那条本来就该绿）、改后全绿；变异探针 6 个全被抓。线上库只读：1845 那一岗 63 毫秒，不列颠哥伦比亚省第一条从 $27/hr 变成 Victoria 的 $40/hr，其后 $30 到 $36、$28、$28、$27；阿尔伯塔省 $38、$38，魁北克省 $35、$24；另拿 6 个岗跑过，省内先后 0 处不对，每句 39 到 63 毫秒</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a>; <a href="../programming/swebok/software-requirements/4-requirements-specification.html">SWEBOK, Requirements Specification: Test Driven Development (TDD)</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>434.2 卡上的薪资：不低于中位的是绿色、低于的是黑色；有薪资有中位时下面出一行灰字（高、低、持平三种写法），缺一个不出<br>怎么验：先写单元测试（改前红、改后绿）<br>结果（12-11 晚）：新测试 jobsInfoPay 6 条（改前组件不存在、整份红）、applyPage 加 1 条（改前红），改后全绿；变异探针 6 个全被抓</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>434.3 测试号走到发出后的卡：选中的省里第一张是该省薪资最高的同名岗，薪资是绿色、下面有灰字；点另一省同样；没有横向溢出，网址不变<br>怎么验：本地真走，每步截图；375 英文、电脑中文、电脑韩文<br>结果（12-11 晚）：四种界面都走过（多走了 375 中文），见下面的走查报告</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>434.4 回归：本省还有同名岗时卡上不出选项卡、顺序照旧；资格不符那一屏的「接着投这几个」清单照常出<br>怎么验：本地真走，截图<br>结果（12-11 晚）：本省还有同名岗时 375 英文、电脑中文各走一趟，没有选项卡，卡上薪资同样是绿色加灰字；资格不符那一屏 375 英文开过，清单照常出；另看了职位页的「职位信息」卡三个岗（低于中位的两个是正文色、高于的是绿色，灰字都在）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>3（排序 2、卡上薪资 1）；不到 8 点，Frank 12-11 点名做</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>走查报告（12-11 晚，本地开发环境连线上库，测试号 1855，简历是编的；发送那一下全程在浏览器里拦住，没有发出任何邮件。走之前把这个测试号白天点过「不感兴趣」的 7 行删了（只删它自己的行，一个事务里数到 7 行才提交），好让不列颠哥伦比亚省的岗回到卡上。截图在本机 <code>.claude/verify/r1211/shots434/</code>）</p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>截图</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>a-en-375-1-done.png</td>
+<td>375 英文，在曼尼托巴省的保安主管上发出（拦住）。选项卡「QC 2、BC 6、AB 2、ON 1、SK 1」，卡里是 Montréal 的 $35/hr：绿色，下面灰字「57% above the Quebec median for this occupation ($22/hr)」</td>
+</tr>
+<tr>
+<td>2</td>
+<td>a-en-375-2-prov-AB.png、a-en-375-3-skipped-AB.png</td>
+<td>点 AB：Edmonton 的 $38/hr，绿色加灰字；点「不感兴趣」换成同省另一家的 $38/hr</td>
+</tr>
+<tr>
+<td>3</td>
+<td>a-en-375-5-prov-BC.png</td>
+<td>点 BC：第一张是 Victoria 的 $40/hr（这个省最高的），绿色，灰字「49% above the British Columbia median」；没有横向溢出，网址没变</td>
+</tr>
+<tr>
+<td>4</td>
+<td>a-zh-1366-1-done.png、a-zh-1366-3-prov-QC.png</td>
+<td>电脑中文。不列颠哥伦比亚省第一张 $40/hr，绿色，灰字「高于本省本职业中位 49%（$26.92/hr）」；点魁北克省是 $35/hr</td>
+</tr>
+<tr>
+<td>5</td>
+<td>a-ko-1366-1-done.png 到 3-prov-SK.png</td>
+<td>电脑韩文。三个省各看一张，薪资绿色，灰字是韩文那一句</td>
+</tr>
+<tr>
+<td>6</td>
+<td>a-zh-375-1-done.png 到 3-prov-ON.png</td>
+<td>375 中文。选项卡写省码；BC 第一张 $40/hr；ON 是 Newcastle 的 $38/hr，灰字「高于本省本职业中位 73%」</td>
+</tr>
+<tr>
+<td>7</td>
+<td>own-en-375-1-done.png、own-zh-1366-1-done.png</td>
+<td>回归：本省还有同名岗（从不列颠哥伦比亚省的岗发出），没有选项卡，先后照旧（新帖在前，第一张 $28/hr），薪资绿色加灰字</td>
+</tr>
+<tr>
+<td>8</td>
+<td>list-en-375.png（shots433 里那张重拍）</td>
+<td>回归：资格不符那一屏的「接着投这几个」清单照常出，没有选项卡</td>
+</tr>
+<tr>
+<td>9</td>
+<td>info-105313224-en-375.png、info-99822021-zh-1366.png、info-110772806-ko-375.png</td>
+<td>回归：职位页「职位信息」卡。$26/hr 低于中位 2%：正文色加灰字；$40/hr：绿色加灰字；$19/hr 低于中位 2%（韩文）：正文色加灰字</td>
+</tr>
+</tbody>
+</table>
+<p>整套：相关测试 243 个文件 2,592 条全过，类型检查 0 错，eslint 0 错（这三样在最后一次改动之后又跑过一遍）。</p>
+<p>看到的一件事（改之前就说过的代价）：按薪资排之后旧帖会排到前面。拿酒店前台那一组看，不列颠哥伦比亚省第一条是 8 月 30 日发的 $25/hr，12 月 2 日发的 $20/hr 排第四。只推在架、有邮箱的岗。</p>
+<p>本地没验到的：卡上低于中位的岗没碰到（保安主管这一组各省第一张都不低于中位），低于中位不上绿这一条在同一个组件上由职位页那两张图和单元测试盖住。
+写进库的（都只在测试号 1855 名下）：一行「不感兴趣」（99740903）、记住的省、职位 96940075 的草稿投递。</p>
+<p>线上走查（12-11 20:06 到 20:20，offer2pr.com，版本 c3d2c1b62；用 Frank 自己浏览器里登录好的号（user 11），助手没有输密码；发送那一下在页面里拦住：先自己发一个探针确认拦得住，再看到「只查不发」那一次放行，最后那一下被拦；浏览器只记到一次发往发送接口的请求，就是只查不发那一次。没有发出邮件）</p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>截图</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>无（接口返回）</td>
+<td>登录态问取岗接口：从曼尼托巴省的保安主管问不列颠哥伦比亚省，依次 $40、$30 到 $36、$28、$28、$27，每条带折算年薪与中位年薪；从不列颠哥伦比亚省的岗问（本省还有同名岗）：不回省份，顺序仍是新帖在前（$28、$28、$26、$40 …）</td>
+</tr>
+<tr>
+<td>2</td>
+<td>无（读页面）</td>
+<td>电脑中文，从曼尼托巴省的保安主管走到发出后的卡：选项卡「安大略省 2、不列颠哥伦比亚省 7、阿尔伯塔省 2、魁北克省 2、萨斯喀彻温省 1」，安大略省（记住的省）选中；卡上 $38/hr 绿色，下面灰字「高于本省本职业中位 73%（$22/hr）」</td>
+</tr>
+<tr>
+<td>3</td>
+<td>online434-zh-prov-BC.jpg</td>
+<td>点不列颠哥伦比亚省：第一张是 Victoria 的 $40/hr，绿色，灰字「高于本省本职业中位 49%（$26.92/hr）」；网址没变，没有横向溢出</td>
+</tr>
+<tr>
+<td>4</td>
+<td>无（读页面）</td>
+<td>点回安大略省（把记住的省放回原样）：$38/hr，同上</td>
+</tr>
+<tr>
+<td>5</td>
+<td>无（读页面）</td>
+<td>职位页 105313224 的「职位信息」卡：$26/hr 正文色，灰字「低于本省本职业中位 2%（$26.92/hr）」</td>
+</tr>
+</tbody>
+</table>
+<p>线上没点的：英文、韩文界面；375 宽；卡上的「不感兴趣」与「投递」（这两颗钮这一批没动）。留在 user 11 名下的：职位 96940075 的草稿投递（白天那次走查就有），记住的省仍是安大略省。</p>
+<h3 id="433-发出后的下一个职位推了不相干的工种本省同名的岗投完了外省有同名的岗却不推">433 发出后的「下一个职位」推了不相干的工种：本省同名的岗投完了，外省有同名的岗却不推</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>发出一封之后的「下一个职位」卡按「同省、同职业码」取岗。职业码是杂项类时，同一个码下混着不相干的工种：12-11 真人 1845 在安大略省投完两个保安主管（security guard supervisor）后，卡里推的是洗衣房主管，他点开 9 秒关掉，之后没再回来；这个码（62029）在安大略省有邮箱的在架岗只有 5 个，另 3 个是洗衣房、水疗、停车场主管。同名的保安主管外省还有 13 个（不列颠哥伦比亚省 7、阿尔伯塔省 2、魁北克省 2、马尼托巴省 1、萨斯喀彻温省 1），但境内的人不跨省（12-08 #406），一个也没推。同日真人 1843 发出后推荐是 0 条。站上不知道一个人愿意去哪个省：档案里的省是投出后拿刚投那一岗的省填的</td>
+<td>Frank 12-11「那是给他推荐了不对口的工作是么」「本省没有，就只能推荐跨省的了」「但是怎么知道用户去哪个省」；主会话 12-11 当天用户检查，只读查库</td>
+<td></td>
+</tr>
+<tr>
+<td>功能</td>
+<td>① 取岗先看职位名：同省同职业码的岗里，职位名与刚投那一岗相同的排在不同名的前面（「接着投这几个」清单与「下一个职位」卡都生效）。② 只在「下一个职位」卡：本省已经没有同名的岗、外省有同名的岗时，卡头下出一排省份选项卡（通用 Tabs），一省一项、省名后跟岗数，岗数多的省在前，默认选中第一项，卡里是该省同名的岗；点另一省，卡里换成那个省的岗，不跳页。外省有同名岗的省不到 2 个时不出选项卡（只有 1 个省时直接出那个省的岗）。桌面写省全名（界面语言），640 及以下写省码。③ 点过的省按人记下（通用键值表，不写进档案的「目标省」，那一格管省提名判定），下次排第一、默认选中。④ 本省还有同名岗的人、外省也没有同名岗的人：照旧（同省同职业码）。⑤ 埋点：点省份选项卡记 next-prov，带省码。⑥（走查时补）「下一个职位」卡在本省还有同名岗时只出本省同名的这几个，投完或点完「不感兴趣」再取才轮到按省给；原先同一批里同名的后面跟着不同名的，点掉最后一个同名的又被推到洗衣房主管。⑦（走查时补）卡还在屏上时选项卡的先后不变：点了哪个省，那颗钮不挪位；记住的省排第一只在下一次开卡生效。代码位置：服务端分省在子桶 lib/myjobs/next（父桶加上这一块过 1000 行），卡上在子桶 components/apply/next</td>
+<td><a href="../ui-ux/fluent-2/components-react/6-39-tablist.html">Fluent 2, Tablist</a>（Tablist；Layout: Horizontal；Default selection）; <a href="../ai/recommendation-systems/6-3-re-ranking.html">Google, Recommendation Systems, 6.3 Re-Ranking</a>; Frank 12-11「出效果图」「按这个形做」（效果图 6 张，12-11 对话里交）</td>
+<td>已上线（3b62ee369）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>433.1 取岗顺位与分省：同省有同名岗时不给省份清单、同名的排在不同名的前面；同省没有同名岗、外省有时，给出各省与岗数（点过的省第一，其余岗数多的在前，同数按省码），所给的岗都是选中那个省、同名的；带了不在清单里的省码当没带；上报省份的动作只收清单里的 13 个省码<br>怎么验：先写单元测试（改前红、改后绿），变异探针<br>结果（12-11）：新测试 myjobsNextProvs 8 条，改前 8 条全红、改后全绿；变异探针 9 个全被抓</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a>; <a href="../programming/swebok/software-requirements/4-requirements-specification.html">SWEBOK, Requirements Specification: Test Driven Development (TDD)</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>433.2 选项卡的项：桌面是省全名、窄屏是省码，后面的数是岗数；不到 2 个省给空清单；取岗语句里「能推的岗」的条件两句用的是同一段<br>怎么验：先写单元测试（改前红、改后绿）<br>结果（12-11）：新测试 applyNextProvs 4 条、applyPage 里加 1 条（出选项卡、点另一省上报并换岗、选项卡先后不变、网址不变），都先红后绿；变异探针 8 个全被抓</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>433.3 测试号在「下一个职位」卡上把本省同名的岗点掉「不感兴趣」后：卡里出现省份选项卡，默认项下是同职位名的岗；点另一省换成该省的岗，网址不变、没有横向溢出；再发一封（发送那一下在浏览器里拦住，不真发）重开这张卡，上次点的省排第一并选中<br>怎么验：本地真走，每步截图；375 英文、电脑英文、电脑中文、375 中文、电脑韩文<br>结果（12-11）：五种界面都走过，见下面的走查报告</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>433.4 本省还有同名岗的测试号：卡里不出选项卡，第一个是同名的岗；资格不符那一屏的「接着投这几个」清单照常出、没有选项卡<br>怎么验：本地真走，截图<br>结果（12-11）：本省还有同名岗时 375 英文、电脑中文各走一趟，没有选项卡、卡里是同名的岗；资格不符那一屏 375 英文开过，清单照常出、没有选项卡（测试号是永久居民，没有它投不了的岗，这一屏的起始态是在浏览器里补上「身份不符」打开的，清单取的是真接口）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>上线后要数</td>
+<td>发出后「下一个职位」卡是 0 条的占比（12-11 两位投出的人里 1 位是 0 条）；看到省份选项卡的人数、点了的人数（next-prov）、点了之后在外省投出的人数。不挡这次推送。12-11 上线，约 12-18 数</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>5（服务端取岗与分省 2、卡上的选项卡与记住省 2、真走 1）；不到 8 点，Frank 12-11 点名做</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>走查报告（12-11 下午，本地开发环境连线上库，测试号 1855，简历是编的；发送那一下全程在浏览器里拦住，没有发出任何邮件。写进库的只有测试号自己的：点过「不感兴趣」的 7 个岗、记住的省一行。截图在本机 <code>.claude/verify/r1211/shots433/</code>）</p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>截图</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>skip-en-375-1-done.png</td>
+<td>375 英文。投的是不列颠哥伦比亚省的保安主管，发出后「下一个职位」是同省另一家的保安主管，没有选项卡</td>
+</tr>
+<tr>
+<td>2</td>
+<td>skip-en-375-2 到 6-skipped.png</td>
+<td>连点 5 次「不感兴趣」，每次换成同省下一家的保安主管；第 5 个看完时再取一批，卡里出加载、不消失</td>
+</tr>
+<tr>
+<td>3</td>
+<td>skip-en-375-7-skipped.png</td>
+<td>同省同名的点完了：卡头下出选项卡「AB 2、QC 2、MB 1、SK 1」，选中 AB（这个号上一趟点过），卡里是埃德蒙顿的保安主管。选项卡一行排完，没有横向溢出</td>
+</tr>
+<tr>
+<td>4</td>
+<td>skip-en-375-8-prov-QC.png</td>
+<td>点 QC：卡里换成蒙特利尔的保安主管，QC 那颗钮原地变成选中、先后没变，网址没变；请求里看到上报这个省与带省码重取各一次，埋点 next-prov 一条</td>
+</tr>
+<tr>
+<td>5</td>
+<td>skip-en-375-9-again.png</td>
+<td>再发一次（拦住）：选项卡变成「QC 2、AB 2、MB 1、SK 1」，QC 第一并选中</td>
+</tr>
+<tr>
+<td>6</td>
+<td>en-1366-1-done.png、en-1366-2-prov-BC.png</td>
+<td>电脑英文。选项卡写省全名（Quebec、British Columbia、Alberta、Manitoba、Saskatchewan），点 British Columbia 换成该省的岗，先后不变</td>
+</tr>
+<tr>
+<td>7</td>
+<td>zh-1366-1-done.png、zh-1366-2-prov-MB.png</td>
+<td>电脑中文。选项卡写「不列颠哥伦比亚省 7、阿尔伯塔省 2、魁北克省 2、曼尼托巴省 1、萨斯喀彻温省 1」，点曼尼托巴省换成温尼伯的岗</td>
+</tr>
+<tr>
+<td>8</td>
+<td>zh-375-1-done.png、zh-375-2-prov-SK.png</td>
+<td>375 中文。选项卡写省码，上一趟点的 MB 排第一并选中；点 SK 换成萨斯卡通的岗</td>
+</tr>
+<tr>
+<td>9</td>
+<td>ko-1366-1-done.png、ko-1366-2-prov-AB.png</td>
+<td>电脑韩文。选项卡写韩文省名，上一趟点的省排第一；点阿尔伯塔省那一项换成埃德蒙顿的岗</td>
+</tr>
+<tr>
+<td>10</td>
+<td>own-en-375-1-done.png、own-zh-1366-1-done.png</td>
+<td>回归：本省还有同名岗，没有选项卡，卡里是同名的岗</td>
+</tr>
+<tr>
+<td>11</td>
+<td>list-en-375.png</td>
+<td>回归：资格不符那一屏，「接着投这几个」清单照常出，没有选项卡</td>
+</tr>
+<tr>
+<td>12</td>
+<td>v-ko-375-1 到 5.png</td>
+<td>375 韩文（Frank 12-11「你验」之后补）。选项卡写省码；点 MB 换成温尼伯的岗；键盘右方向键选到下一个省、Home 键回到第一个省，卡里的岗跟着换；点卡上的「지원」只换网址里的职位号，开的是那一岗的选择屏</td>
+</tr>
+<tr>
+<td>13</td>
+<td>one113447066-en-375-1-done.png</td>
+<td>只有一个外省有同名岗：在新斯科舍省投的岗，卡里直接是安大略省同名的岗，没有选项卡，地址一行写着省</td>
+</tr>
+</tbody>
+</table>
+<p>另外拿近三天 60 个真实在架岗逐个问过本地接口（只读）：43 个本省还有同名岗、不按省给，7 个出选项卡，3 个只有一个外省，5 个照旧出同职业码的，2 个没有可推的；按省给的每一条都核过（岗都同名、都在选中的省、不超过 5 条、本省不在选项卡里、默认选中第一项），0 条不对，平均 286 毫秒一次。还直接问过本地接口：不带 <code>provs=1</code> 的回包还是只有 picks 一格；省码不是 13 个里的、没带、不是字符串都回 400；没登录回 401。新旧两句取岗语句在线上库只读跑过，各 76、45 毫秒。闸：类型检查 0 错，eslint 0 错，相关测试 241 个文件 2,580 条全过。</p>
+<p>线上走查（12-11 19:00 到 19:15，offer2pr.com，版本 3b62ee369，Frank「验啊」；用 Frank 自己浏览器里登录好的号（user 11），助手没有输密码；发送那一下在页面里拦住，先拿「只查不发」那一次确认发信的请求确实经过拦截才点「发送」，没有发出任何邮件。写进库的只有这个号自己的：职位 96940075 的一行草稿投递、记住的省一行（走完设回 ON）。截图在本机 <code>.claude/verify/r1211/shots433/</code>）</p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>截图</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>无</td>
+<td>不登录：线上下发的脚本里找得到新卡的取岗地址（带 provs=1）与埋点 next-prov；取岗、上报省份两个接口回 401</td>
+</tr>
+<tr>
+<td>2</td>
+<td>无</td>
+<td>登录后只读问线上取岗接口 7 个岗：安大略省的保安主管（109365112）本省还有同名岗，只回同名的 1 条、不给省份；不列颠哥伦比亚省的（110799625）回本省同名 5 条、不给省份；曼尼托巴省的两个（96940075、85135990）回 5 个省与岗数，岗数多的在前，给的都是选中那个省、同名的岗；酒店前台、家禽场工人各一个岗同样按省给；只有一个外省的（113447066）回 1 个省。清单那一路（不带 provs）只回 picks，同名的排第一</td>
+</tr>
+<tr>
+<td>3</td>
+<td>online-zh-1897-1-done.jpg</td>
+<td>电脑中文。在曼尼托巴省的保安主管上点「直接投基础简历」、「发送投递」、确认框里「发送」（拦住）：「下一个职位」卡头下出选项卡「不列颠哥伦比亚省 7、阿尔伯塔省 2、安大略省 2、魁北克省 2、萨斯喀彻温省 1」，选中第一项，卡里是该省的保安主管；选项卡没有横向溢出</td>
+</tr>
+<tr>
+<td>4</td>
+<td>online-zh-1897-2-prov-ON.jpg</td>
+<td>点「安大略省」：卡里换成安大略省纽卡斯尔的保安主管，选项卡先后没变、那一项原地选中，网址没变；请求里看到上报省份 200、带 prov=ON 的取岗 200；再问一次接口，安大略省已排第一并选中</td>
+</tr>
+<tr>
+<td>5</td>
+<td>online-zh-375-prov-BC.jpg</td>
+<td>375 中文（窗口缩不到，用同源内嵌框，宽 372）。同一个岗再走一遍到这张卡：选项卡写省码「ON 2、BC 7、AB 2、QC 2、SK 1」，上一步点的 ON 排第一并选中；点 BC 换成该省的岗，钮没挪位，网址没变，页面与选项卡都没有横向溢出</td>
+</tr>
+</tbody>
+</table>
+<p>没验的：线上英文、韩文界面没点（本地三种语言都点过）；别的真人账号没点过；卡上的「不感兴趣」「投递」在线上没点（会在 Frank 的号上留记录，本地点过）。走查里碰到、与这次改动无关的：两个外省岗带雇主筛选题，脚本走不到发出那一屏，换了别的岗当起点。</p>
+<h3 id="430-上传时放行的简历答完题才被告知写不了超过两页的发不了基础简历带一个形近外文字母的改写被拒">430 上传时放行的简历，答完题才被告知写不了：超过两页的发不了基础简历，带一个形近外文字母的改写被拒</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>12-10 晚真人 1836（#429 上线后第一个走到选择屏的人）在投递框里传了一份 4 页的简历，点「按这个职位改写」，答完 8 题，点生成后 3 秒内被拒，没调模型；改点「直接投基础简历」也发不了，关框走了。两处原因：① 他简历里一处邮编的数字 3 写成了西里尔字母 З（Word 导出的 PDF，文字层里记的就是这个字母，肉眼看是 3，整份只有这一个）。改写接口在调模型前查「版式排不出的字母」，有一个就回 422；这道检查 11-20 起由上传后的确认屏提前标在那一格上，11-23 撤掉「先确认才能改写」时注释写「等并进答题框的新形态做好再接回」，之后没有接回，只剩答完题后的这一道。② 发送前的检查把「超过两页」算硬伤，基础简历屏「下一步」「发送」都不可点；上传时照收、不提示。库里读过的真人默认简历 134 份里 13 份超过两页，发出过的 9 人全是靠改写稿发的；12-05 以来 3 页的原件改写 7 次，稿子都是 2 页；4 页及以上的没有例子。另有一例稿子比原件多页：12-09 真人 1806 原件 2 页、改写稿 3 页，他最后发的是原件。现有测试只测了零件（取数按格交出排不出的字母、422 的错误卡能显示），没有一条从上传走到生成</td>
+<td>Frank 12-10「今日用户和今日改写」「1836什么情况，答完题，怎么生成失败」「不是上传的时候就应该检查出来吧怎么等他上传完之后检查都通过了？到最后又发现又生存不了了吗」「你不能老有这种小问题我一上线就是这种小问题」；主会话 12-10 夜只读查库、对代码（改写路由、发送前检查、确认屏取数）、取原件那一处的字体与字形</td>
+<td>已上线（8bf418481）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>① 页数（Frank 12-11 定）：上传的原件不再因页数拦，「超过两页」对原件降成只提示，不挡发送；改写稿的页数上限是原件的页数、但不低于两页（一页的原件改写成两页照旧放行，12-06 真人 3035 就是这样发出的），发送前只在改写稿超过这个上限时拦，提示写「改写稿页数多于原件」；在线填写的那一份「超过两页不能保存」这次不动。② 提前告知：改写接口加「只查不写」（网址带 dry=1）：走同一个函数里调模型之前的全部检查，不调模型、不占次数、不看额度；选择屏在简历读好后先问这一次，因简历本身被拦的（有版式排不出的字、读不出经历、职位没有正文）当场在两项上面出一行原因，前两种带「在线修改简历」钮（样子照三屏对照的错误卡），「按这个职位改写」不可点、变灰，「直接投基础简历」不等这一问、不受它拦；框里刚传的简历没真读好之前不问（最多等两分钟，页数多的简历要读 20 多秒）。③ 工作经历的地点同现居地一样去掉门牌与邮编，只留市与省（1836 的那个字母就在一段工作的地点里）；库里已读过的简历不重读。④ 形近字母（Frank 12-11「解决啊」）：取简历文字那一步，把夹在英文词里的西里尔形近字母换回它在 Unicode 官方形近表里对应的拉丁字母或数字（З 对 3、А 对 A、о 对 o 等 44 个；对应小写 l 的 3 个不收，因为 I、l、1 分不清）。只在这个词换完后全是英文字母和数字，并且词里原本就有英文字母、或换完是纯数字时才换；整个词都是西里尔文的不动，照旧在选择屏报给本人。哪个字母对哪个，取自官方数据表；什么情况下换，是本站自己定的，标准本身说它的映射只用于检测、不用于显示。库里已读过的简历里只有真人 1836 一份带这种字母，单独改那一行。⑤ 改写稿重排也守页数上限：本人在对照屏手改保存时，排出来的页数超过上限（原件页数、不低于两页）不存，回 422 带页数，编辑栏右上提示；发送那一刻按规则自动改过、重排出来超过上限的，当作排不出，按那条规则拦下。⑥ 生成简历窗口「上传文件的问题」不再列「超过两页」，连带的字段、词条一并删；在线填写的那一份「超过两页不能保存」不动。⑦ 运维「投递质量」页第 ① 条从「PDF 不超过两页」改成同一个上限（改写稿不多于原件、不低于两页）。</td>
+<td>Frank 12-11「上多少传多少页就改写多少页，只要别比他上传的页数多就行了」「不是上传的时候就应该检查出来吧」「这不是邮编吗」；<a href="../economics-business/alis/look-for-work/3-9-8-chronological-resume-outline.html">ALIS, 3.9.8 Chronological resume outline: Work Entry</a>（Employer name City, province）；<a href="../security/unicode-security-mechanisms/confusable-detection.html">UTS #39, 4 Confusable Detection: Prototype、Mixed-Script Confusables</a>；<a href="../security/unicode-security-mechanisms/data-files.html">UTS #39, 7 Data Files: confusables.txt</a>；Frank 12-11「解决啊」</td>
+<td>已上线（8bf418481）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>430.1 一个传了 4 页简历的新用户，在投递框选「直接投基础简历」：发送钮能点，发送接口不因页数拒绝；基础简历屏只留一枚「超过两页」的提示<br>怎么验：先写单元测试（改前红、改后绿）；本地新测试号从投递框传 4 页的简历真走一遍，只查不发，每步截图<br>结果：本地通过（电脑中文 1840、375 英文 1841）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>430.2 原件 4 页的人改写出的稿子页数不超过 4 页，点发送不因页数被拒；一份超过上限的改写稿点发送，被拒并写明「改写稿页数多于原件」<br>怎么验：先写单元测试（改前红、改后绿）；本地真改写一次，数稿子的页数<br>结果：本地通过（1840：原件 4 页，改写稿 3 页，只查不发 200）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>430.3 简历资料里有排不出的字的人，在选择屏（答题之前）就看到是哪几个字，带「在线修改简历」钮，「按这个职位改写」不可点、变灰，「直接投基础简历」照常能点；答题框不打开<br>怎么验：先写页面测试（改前红、改后绿）；本地在测试号自己的那份资料里放一个排不出的字，电脑中文与 375 英文各走一遍<br>结果：本地通过（1840、1841 各 9 项；提示写的是哪几个字，没写哪一格）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>430.4 一组脏简历（工作地点的邮编里夹外文字母、外文姓名、技能里有中文、读不出条目、不是简历、没有简历、职位没正文）：只查不写与真改写回同一个状态码与同一个错误，都不调模型；只查不写放行的，真改写才会走到模型；250 次只查不写不占每日次数、不记额度<br>怎么验：性质测试，不调模型；变异探针<br>结果：通过（tailorStepDry 14 条；探针 17 个全被抓）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>430.5 没有问题的简历走基础简历与改写两条路，每一步与改前一样<br>怎么验：相关测试全过<br>结果：相关测试 245 个文件 2,617 条全过；本地另拿一份 2 页的简历走过（1852：基础简历屏不提页数，只查不发 200；真改写一次，稿 1 页）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>430.6 邮编里夹着一个西里尔形近字母的简历传上去：取出的文字里那个字母已是数字 3，不出任何提示，改写能跑完；整个词都是西里尔文的、希腊字母、中文一个字不动；没有这类字母的简历取出的文字与改前逐字相同<br>怎么验：先写单元测试（改前红、改后绿），含性质测试（纯英文文本不变、换过的文本再换一次不变）；本地新测试号从投递框传那份 4 页简历真走一遍，电脑中文、375 中文、电脑英文、韩文<br>结果：本地通过（单元测试 6 条，探针 6 个全被抓；同一份 4 页简历新号 4 趟各 15 项全过：375 中文 1848、电脑英文 1849、电脑韩文 1854，加两页简历电脑中文 1852；库里读出的资料没有西里尔字母、邮编是数字；真改写一次不被拒）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>430.7 本人手改保存：排出来不超过上限的照存；超过上限的不存、回 422 带页数，编辑栏提示页数超了；发送时按规则重排超过上限的不写回、按那条规则拦下<br>怎么验：先写单元测试（改前红、改后绿）；本地在一份改写稿上手改到超页，点保存看提示<br>结果：本地通过（单元测试：手改保存 4 条、发送时重排 3 条、取上限 2 条，探针 9 个全被抓；本地真点：1849 电脑中文手改到 14 页、上限 4，1852 375 英文手改到 10 页、上限 2，都回 422、提示「未保存：页数多于原件」、稿子没变、侧栏不关）；发送时重排那一处另加 2 条用真排版的测试（与发送接口同样的拼法排一份 6 段、每段 30 条要点的稿：原件 2 页拦下不写库，原件 30 页放行、写回真 PDF），没有经页面真点发送</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>430.8 生成简历窗口：传了超过两页简历的人打开，不再有「上传文件的问题 超过两页」；别的几项问题（出生日期、照片等）照出<br>怎么验：相关测试改过后全过；本地打开窗口截图<br>结果：本地通过（相关测试改后全过，探针 1 个被抓；1849 电脑中文、1848 375 英文打开生成简历窗口，顶上的问题清单里没有「超过两页」这一条）。12-11 下午更正：窗口顶上「确认」钮旁另有一行红字「篇幅超过两页,请删减后保存」，那是在线表单自己的保存规则（超过两页不能保存），不是这一条删掉的那个标记，这一批没动；本地 375 英文那张截图里就有，当时没认出来，已另记 432</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>430.9 运维「投递质量」页：原件 4 页、改写稿 3 页的那一份第 ① 条算通过；原件 2 页、改写稿 3 页的算不通过<br>怎么验：先写单元测试（改前红、改后绿）<br>结果：通过（opsQuality 13 条，新加 1 条先红后绿；探针 3 个全被抓）；12-11 拿线上库只读真跑一遍：发出的改写稿 122 份，只有 2 份超过两页的去取了原件，判不通过 2 份（3236、609，都是稿 3 页、上限 2 页）；页面要管理员号，没打开看</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>430.10 库里 1836 那份已读的简历：那个字母改成 3 之后，用他的资料只查不写不再回「写不进 PDF」<br>怎么验：改前把那一行存一份到本机；改后只读查库，库里不再有夹在英文词里的西里尔字母<br>结果：已做（12-11 11:53：改前那一行存在本机；两处 З 换成 3，一个事务里核过只动 1 行；改后只读查：这份资料里没有排不出的字母，真人简历里夹在英文数字旁的西里尔字母 0 份）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>16（页数 3、提前告知 3、脏简历集与性质测试 2、工作地点与读好才问 2、形近字母 3、重排守页数 2、红条与运维页 1；严重的线上缺陷，封版期间插队）</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>运行记录（12-11，本地开发服务器，新测试号 1837 到 1841，从投递框里传同一份 4 页的简历副本；没有真发送）：</p>
+<ol>
+<li>基础简历那条路（电脑中文 1840，13 项全过）：传完 25 秒后「按这个职位改写」能点，那一问回 200、不出提示；库里 6 段工作的地点都没有数字和外文字母；基础简历屏有「简历超过两页」的黄色提示，发送钮能点；存草稿后只查不发回 200；投递记录仍是草稿。</li>
+<li>被拦的提示（1840 电脑中文、1841 375 英文，各 10 项里 9 项过，没过的一项是脚本找错了字、看截图面板是开了的）：在测试号自己的资料里放一个排不出的字，选择屏出「这些字写不进 PDF」加那个字，「按这个职位改写」灰、强点不动，「直接投基础简历」能点，「在线修改简历」打开填写简历的窗口；走完把那个字拿掉了。</li>
+<li>真改写一次（1840 电脑中文，9 项全过）：答 3 题，137 秒出对照屏；原件 4 页，改写稿 3 页；只查不发回 200。</li>
+<li>本地走出来的两件事：① 第一趟（1837）那一问赶在简历读完之前问，错报「读不出经历」把改写按灰了 —— 「读取中」等满 20 秒就先放行，4 页的简历要读 20 多秒；改成没真读好之前不问（两条页面测试，先红后绿）。② 375 英文那一趟（1841）那一问回了「З 写不进 PDF」，事后库里读出的结果是干净的 —— 本地读简历跑了两遍模型，第一遍把那串地址放进了别的格，第二遍盖掉了。线上每次上传只读一遍（12-08 以来 16 份真人上传，每份 2 次模型调用；本地测试号多数 4 次），这种前后不一只在本地有。但它说明模型把地址放进哪一格每次不一定，只洗「工作地点」一格堵不完；要根治得在取简历文字那一步把夹在英文数字中间的形近字母认回来，这需要知识库先有来源（候选：Unicode 的 UTS #39 形近字符表），等 Frank 定。</li>
+<li>430.7：12-05 以来真人的改写稿 24 份，页数多于原件的 2 份（3236：原件 2 页、稿 3 页；3035：原件 1 页、稿 2 页），两份都是本人在对照屏手改过的。改写那一步会压回原件页数；手改保存时重排的 PDF 不压页数、也不查页数；发送那一刻按规则重排的那一份排在页数检查之后、同样不压。3236 走的是哪一处没有逐行证实。</li>
+<li>第一轮没验的（韩文、375 中文、电脑英文、另一份 2 页的简历）在下面第 7 到第 9 条补了。第一轮花费：简历读 5 次、真改写 1 次，约 0.3 美元。</li>
+<li>形近字母（12-11 中午，新测试号 1848 到 1854，从投递框里传同一份 4 页的简历副本）：375 中文 1848、电脑英文 1849、电脑韩文 1854 各 15 项全过 —— 那一问回 200、选择屏没有任何提示、两颗钮能点；库里读出的资料整份没有西里尔字母，邮编那一处是数字 3；基础简历屏留「简历超过两页」的黄色提示，发送钮能点，只查不发回 200。另拿一份合成的 2 页简历（1852 电脑中文）15 项全过，基础简历屏不提页数。</li>
+<li>真改写两次：1849 电脑中文（原件 4 页，答 3 题，119 秒，稿 2 页，只查不发 200）；1852 375 英文（原件 2 页，答 2 题，18 秒，稿 1 页，只查不发 200）。</li>
+<li>手改超页（430.7）：在对照屏点「修改」，把侧栏里每个文字框都填成约 700 个词，点「保存」。1849 电脑中文：排出 14 页、上限 4，回 422，右上弹出「未保存：页数多于原件」，侧栏不关，库里的稿与 PDF 没变；1852 375 英文：排出 10 页、上限 2，回 422，提示出在底栏上方，稿没变。第一次只填了一个框（个人简介，服务端截到 4,000 字）没撑过 4 页，照存了，这是对的。</li>
+<li>生成简历窗口（430.8）：1849 电脑中文、1848 375 英文从选择屏的「在线修改简历」打开，顶上只有「1 项待核对」，没有「超过两页」。脚本里「面板开了没有」那一项仍是找错字，看截图面板是开了的。</li>
+<li>1836 的存量（430.10）：只读查到那个字母只在他那份简历的读取结果里两处（提纲一行、第一段工作的地点），别的表没有；改前存本机，两处换成 3。</li>
+<li>这一轮改过脚本重跑的：375 中文第一趟截早了（基础简历还在加载），韩文第一趟脚本没认出身份题的「저장 후 계속」，改脚本后各重跑一趟全过。途中改过代码的两处（保存失败词条的函数收简、中文提示的冒号改全角）改后重跑了手改超页那一趟与全部相关测试。</li>
+<li>Frank 12-11「验」之后补验的：运维「投递质量」拿线上库只读真跑（见 430.9）；发送时重排超页加了真排版的测试（见 430.7）。仍没验的：线上没点过（要先上线）；发送没真点（本地发信关着，真点会发给真雇主）；运维页没用管理员号打开看；知识库 Unicode 那几页生成的网页没看（本机 8080 预览 12-11 两次探都没开）。第二轮花费上限约 0.35 美元（那 45 分钟里库里全部模型调用，含 Sonnet 3 次）。</li>
+<li>上线后线上走的（12-11 13:00 到 13:15，offer2pr.com，版本 8bf418481，新测试号 1856、1858 从投递框传同一份 4 页简历副本，没发送）：① 1856 电脑中文基础简历那条路 15 项全过（那一问 200、选择屏没有提示、27 秒后两颗钮能点；读出的资料没有西里尔字母、邮编是数字；基础简历屏留黄色提示、发送钮能点、只查不发 200、投递仍是草稿）；② 1856 电脑英文真改写一次 14 项全过（答 3 题，85 秒，原件 4 页、稿 2 页，只查不发 200；手改把 25 个文字框都填长，排出 14 页、上限 4，回 422，右上弹出「Not saved: more pages than the original」，稿与 PDF 没变，侧栏不关）；③ 1858 375 英文基础简历那条路 15 项全过；④ 1858 375 中文，资料里临时放进一个排不出的字：那一问回 422、选择屏写出「这些字写不进 PDF: 刀」、改写钮不可点、基础简历钮可点，走完把那个字取掉了。花费：Sonnet 2 次约 0.20 美元（那 40 分钟里库里全部调用，其中 1 次是这次的改写）。</li>
+<li>线上这一趟看到、这一批没解决的：从提示里点「在线修改简历」打开的生成简历窗口，4 页简历的人「确认」钮是灰的，旁边红字「篇幅超过两页,请删减后保存」。这是在线表单 11 月定的规则，和 12-11 定的「上传多少页就可以多少页」对不上，记成 432 等 Frank 定。第一趟 ④ 用 1856 跑时脚本等不到选择屏（它已有改写稿，投递框直接开在对照屏），换新号 1858 重走。</li>
+<li>仍没验的：发送没真点（会发给真雇主）；运维「投递质量」页没用管理员号打开看；知识库 Unicode 那几页生成的网页没看。</li>
+</ol>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-12-11 23:52:44-05:00">12/11/2026 23:52:44</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

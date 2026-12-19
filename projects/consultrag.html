@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>ConsultRAG | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="AI consulting assistant whose advisors answer from official documents with hybrid retrieval (BM25 plus vector search) and cite the page.">
+      <link rel="icon" href="../favicon.svg">
+      <link rel="stylesheet" href="../public/atlas.min.css">
+      <link rel="stylesheet" href="../public/kb.css">
+      <meta name="kb:rel" content="../">
+      <meta name="kb:navrel" content="../toc.html">
+      <meta name="kb:tocrel" content="toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../index.html" aria-label="Peng Wang">
+          <img src="../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="consultrag">ConsultRAG</h1>
+
+<p>AI consulting assistant whose advisors answer from official documents with hybrid retrieval (BM25 plus vector search) and cite the page.</p>
+<ul>
+<li><strong>Role:</strong> Architect &amp; Developer (Capstone, solo)</li>
+<li><strong>Organization:</strong> Algonquin College</li>
+<li><strong>Dates:</strong> Mar 2026 – Jun 2026</li>
+<li><strong>Stack:</strong> Python, LlamaIndex, ChromaDB, FastAPI, MinerU, Crawl4AI, Ollama, Azure OpenAI, Next.js, Payload CMS, PostgreSQL</li>
+<li><strong>Source code:</strong> <a href="https://github.com/zhizhunbao/consultrag">https://github.com/zhizhunbao/consultrag</a></li>
+</ul>
+<h2 id="architecture">Architecture</h2>
+<p>The version demonstrated on 2026-05-05 (commit <code>f6daec0</code>), drawn from its source code. Layers run left to right, one per running program: users and the admin, the web app (Next.js with Payload 3 inside it, one program), the engine (FastAPI, a second program), and one data layer split into database, storage and models. Blue arrows are a user's question, orange arrows the ETL the admin starts by hand (crawl, parse with MinerU, ingest), and green arrows the admin's settings.</p>
+<p><img src="media/consultrag/architecture.png" alt="ConsultRAG architecture in layers from left to right: users and the admin; the web app, one Next.js program with Payload 3 inside it, split into its (frontend) pages (chat pages, console pages) and its (payload) part (Payload CMS); the FastAPI engine, a second program, whose answering part holds the API layer, citation query engine and hybrid retriever, and whose ETL part holds the ingestion pipeline, MinerU parser and crawler); and the data layer, split into database (PostgreSQL, ChromaDB), storage (mineru_output, raw_pdfs) and models (Ollama, Azure OpenAI). Blue: a question goes from the chat pages through the API layer, query engine and retriever to ChromaDB and the models. Orange: the console pages start the crawler, which saves PDFs from official websites to raw_pdfs, and start the ingest, where MinerU writes mineru_output and the ingestion pipeline writes the chunks to ChromaDB. Green: the console pages save advisors in Payload CMS."></p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Users</strong><br>用户</td>
+<td>People who <strong>pick an advisor and ask questions</strong> in a web browser, and who can <strong>upload their own PDFs</strong>.</td>
+<td>在浏览器里<strong>选一位顾问并提问</strong>的人，也可以<strong>上传自己的 PDF</strong>。</td>
+<td><a href="https://github.com/zhizhunbao/consultrag/blob/f6daec0/payload-v2/src/app/%28frontend%29/chat/page.tsx"><code>payload-v2/src/app/(frontend)/chat/page.tsx</code></a></td>
+</tr>
+<tr>
+<td><strong>Admin</strong><br>管理员</td>
+<td>The person who <strong>sets up advisors and their sources</strong> in a web browser and <strong>starts each crawl and ingest by hand</strong>.</td>
+<td>在浏览器里<strong>设置顾问及其来源</strong>、并<strong>手动启动每次抓取和入库</strong>的人。</td>
+<td><a href="https://github.com/zhizhunbao/consultrag/blob/f6daec0/payload-v2/src/app/%28frontend%29/engine/page.tsx"><code>payload-v2/src/app/(frontend)/engine/page.tsx</code></a></td>
+</tr>
+<tr>
+<td><strong>Official websites</strong><br>官方网站</td>
+<td>canada.ca, provincial government and Algonquin College pages and PDFs, <strong>the sources the crawler reads</strong>, each read with <strong>its own site profile</strong>.</td>
+<td>canada.ca、各省政府和 Algonquin 学院的网页和 PDF，是<strong>爬虫读取的来源</strong>，每个网站用<strong>自己的站点配置</strong>读取。</td>
+<td><a href="https://github.com/zhizhunbao/consultrag/tree/f6daec0/engine_v2/crawling/sites/"><code>engine_v2/crawling/sites/</code></a></td>
+</tr>
+<tr>
+<td><strong>Local machine</strong><br>本机</td>
+<td>The computer that <strong>ran the whole system</strong> for the demo: <strong>two programs</strong> on ports 3001 and 8001, the databases, the data folders and Ollama.</td>
+<td>演示时<strong>运行整个系统</strong>的电脑：端口 3001 和 8001 上的<strong>两个程序</strong>，以及数据库、数据文件夹和 Ollama。</td>
+<td><a href="https://github.com/zhizhunbao/consultrag/blob/f6daec0/.env.ngrok.example"><code>.env.ngrok.example</code></a>, <a href="https://github.com/zhizhunbao/consultrag/blob/f6daec0/engine_v2/settings.py"><code>engine_v2/settings.py</code></a></td>
+</tr>
+<tr>
+<td><strong>Web app: Next.js + Payload 3</strong><br>网页应用：Next.js 加 Payload 3</td>
+<td><strong>One program</strong>, started with <code>next dev</code>: Payload 3 is <strong>installed inside the Next.js app</strong>, not run on its own, and its code is split into the route groups <code>(frontend)</code> and <code>(payload)</code>.</td>
+<td><strong>一个程序</strong>，用 <code>next dev</code> 启动：Payload 3 <strong>装在 Next.js 应用里面</strong>，不单独运行，代码分成 <code>(frontend)</code> 和 <code>(payload)</code> 两个路由组。</td>
+<td><a href="https://github.com/zhizhunbao/consultrag/blob/f6daec0/payload-v2/package.json"><code>payload-v2/package.json</code></a>, <a href="https://github.com/zhizhunbao/consultrag/tree/f6daec0/payload-v2/src/app/"><code>payload-v2/src/app/</code></a></td>
+</tr>
+<tr>
+<td><strong>(frontend) pages</strong><br>（frontend）页面</td>
+<td>The <strong>pages people use</strong>, which <strong>run in the browser</strong>.</td>
+<td><strong>人们使用的页面</strong>，<strong>在浏览器里运行</strong>。</td>
+<td><a href="https://github.com/zhizhunbao/consultrag/tree/f6daec0/payload-v2/src/app/%28frontend%29/"><code>payload-v2/src/app/(frontend)/</code></a></td>
+</tr>
+<tr>
+<td><strong>Chat pages</strong><br>聊天页</td>
+<td>The <strong>advisor chat</strong>, with <strong>the PDF viewer and citations</strong>, in English and Chinese; it calls the engine directly and saves chats in Payload.</td>
+<td><strong>顾问聊天</strong>页，带 <strong>PDF 查看器和引用</strong>，有英文和中文；它直接调用引擎，聊天记录存进 Payload。</td>
+<td><a href="https://github.com/zhizhunbao/consultrag/blob/f6daec0/payload-v2/src/features/chat/ChatPage.tsx"><code>payload-v2/src/features/chat/ChatPage.tsx</code></a></td>
+</tr>
+<tr>
+<td><strong>Console pages</strong><br>控制台页</td>
+<td>The admin's pages for <strong>advisors, sources, the ingestion pipeline and evaluation</strong>; <strong>each crawl and each ingest</strong> starts here.</td>
+<td>管理员用的页面，管<strong>顾问、来源、入库管线和评估</strong>；<strong>每次抓取和每次入库</strong>都从这里启动。</td>
+<td><a href="https://github.com/zhizhunbao/consultrag/tree/f6daec0/payload-v2/src/app/%28frontend%29/engine/"><code>payload-v2/src/app/(frontend)/engine/</code></a></td>
+</tr>
+<tr>
+<td><strong>(payload)</strong><br>（payload）部分</td>
+<td>The routes of <strong>the same Next.js app</strong> that <strong>belong to Payload</strong>.</td>
+<td><strong>同一个 Next.js 应用</strong>里<strong>属于 Payload 的路由</strong>。</td>
+<td><a href="https://github.com/zhizhunbao/consultrag/tree/f6daec0/payload-v2/src/app/%28payload%29/"><code>payload-v2/src/app/(payload)/</code></a></td>
+</tr>
+<tr>
+<td><strong>Payload CMS</strong><br>Payload 内容管理系统</td>
+<td>The <strong>REST API, login (JWT) and admin panel</strong> over <strong>the records in PostgreSQL</strong>.</td>
+<td><strong>REST API、JWT 登录和管理后台</strong>，建在 <strong>PostgreSQL 里的记录</strong>之上。</td>
+<td><a href="https://github.com/zhizhunbao/consultrag/blob/f6daec0/payload-v2/src/payload.config.ts"><code>payload-v2/src/payload.config.ts</code></a></td>
+</tr>
+<tr>
+<td><strong>Engine: FastAPI + LlamaIndex</strong><br>引擎：FastAPI 加 LlamaIndex</td>
+<td>The <strong>second program</strong>: a <strong>Python FastAPI server</strong> on port 8001, built on LlamaIndex.</td>
+<td><strong>第二个程序</strong>：端口 8001 上的 <strong>Python FastAPI 服务</strong>，基于 LlamaIndex。</td>
+<td><a href="https://github.com/zhizhunbao/consultrag/blob/f6daec0/engine_v2/api/app.py"><code>engine_v2/api/app.py</code></a></td>
+</tr>
+<tr>
+<td><strong>Answering a question</strong><br>回答问题</td>
+<td>The <strong>API layer, citation query engine and hybrid retriever</strong>, the parts <strong>on a user's question path</strong>.</td>
+<td><strong>API 层、带引用的问答引擎和混合检索器</strong>，即<strong>用户提问路径上</strong>的部分。</td>
+<td><a href="https://github.com/zhizhunbao/consultrag/blob/f6daec0/engine_v2/api/routes/consulting.py"><code>engine_v2/api/routes/consulting.py</code></a></td>
+</tr>
+<tr>
+<td><strong>API layer</strong><br>API 层</td>
+<td><strong>Checks the login token</strong> and <strong>enforces the daily query quota</strong>, then serves the advisor and user-document routes; reads each advisor's settings from Payload and logs usage there.</td>
+<td><strong>检查登录令牌</strong>、<strong>执行每日查询额度</strong>，再提供顾问和用户文档的路由；从 Payload 读取每位顾问的设置，并在那里记录用量。</td>
+<td><a href="https://github.com/zhizhunbao/consultrag/blob/f6daec0/engine_v2/api/middleware/auth.py"><code>engine_v2/api/middleware/auth.py</code></a>, <a href="https://github.com/zhizhunbao/consultrag/blob/f6daec0/engine_v2/api/middleware/quota.py"><code>engine_v2/api/middleware/quota.py</code></a></td>
+</tr>
+<tr>
+<td><strong>Citation query engine</strong><br>带引用的问答引擎</td>
+<td><strong>Reranks the retrieved chunks</strong> with a cross-encoder (ms-marco-MiniLM-L-6-v2), labels them Source N, and <strong>prompts one LLM</strong>, streaming the answer back (Server-Sent Events).</td>
+<td>用交叉编码器（ms-marco-MiniLM-L-6-v2）<strong>给检索到的分块重新排序</strong>，标上 Source N，再<strong>向一个大语言模型发提示</strong>，把回答流式传回（Server-Sent Events）。</td>
+<td><a href="https://github.com/zhizhunbao/consultrag/blob/f6daec0/engine_v2/query_engine/citation.py"><code>engine_v2/query_engine/citation.py</code></a></td>
+</tr>
+<tr>
+<td><strong>Hybrid retriever</strong><br>混合检索器</td>
+<td>Runs <strong>BM25 and vector search</strong> (all-MiniLM-L6-v2) over the advisor's collection and the user's own collection, and <strong>fuses the results with Reciprocal Rank Fusion</strong>.</td>
+<td>在顾问的集合和用户自己的集合上同时做 <strong>BM25 和向量检索</strong>（all-MiniLM-L6-v2），再<strong>用倒数排名融合合并结果</strong>。</td>
+<td><a href="https://github.com/zhizhunbao/consultrag/blob/f6daec0/engine_v2/retrievers/hybrid.py"><code>engine_v2/retrievers/hybrid.py</code></a></td>
+</tr>
+<tr>
+<td><strong>Building the knowledge base (ETL)</strong><br>建知识库（ETL）</td>
+<td>The <strong>crawler, MinerU parser and ingestion pipeline</strong>; <strong>the admin starts each run</strong>.</td>
+<td><strong>爬虫、MinerU 解析器和入库管线</strong>；<strong>每次运行都由管理员启动</strong>。</td>
+<td><a href="https://github.com/zhizhunbao/consultrag/blob/f6daec0/engine_v2/api/routes/ingest.py"><code>engine_v2/api/routes/ingest.py</code></a>, <a href="https://github.com/zhizhunbao/consultrag/blob/f6daec0/engine_v2/api/routes/crawl.py"><code>engine_v2/api/routes/crawl.py</code></a></td>
+</tr>
+<tr>
+<td><strong>Ingestion pipeline</strong><br>入库管线</td>
+<td>The second step of an ingest: <strong>splits MinerU's output into chunks</strong> that keep their page and box, <strong>embeds them</strong> with all-MiniLM-L6-v2 and writes them to ChromaDB; sends the chunk records to Payload.</td>
+<td>入库的第二步：<strong>把 MinerU 的输出切成分块</strong>，每块保留页码和位置框，用 all-MiniLM-L6-v2 <strong>转成向量</strong>后写入 ChromaDB；分块记录发给 Payload。</td>
+<td><a href="https://github.com/zhizhunbao/consultrag/blob/f6daec0/engine_v2/ingestion/pipeline.py"><code>engine_v2/ingestion/pipeline.py</code></a>, <a href="https://github.com/zhizhunbao/consultrag/blob/f6daec0/engine_v2/readers/mineru_reader.py"><code>engine_v2/readers/mineru_reader.py</code></a></td>
+</tr>
+<tr>
+<td><strong>MinerU parser</strong><br>MinerU 解析器</td>
+<td>The first step of an ingest: <strong>turns each PDF</strong> into <strong>Markdown and layout JSON</strong>.</td>
+<td>入库的第一步：<strong>把每个 PDF</strong> 转成 <strong>Markdown 和版面 JSON</strong>。</td>
+<td><a href="https://github.com/zhizhunbao/consultrag/blob/f6daec0/engine_v2/api/routes/ingest.py"><code>engine_v2/api/routes/ingest.py</code></a></td>
+</tr>
+<tr>
+<td><strong>Crawler (Crawl4AI)</strong><br>爬虫（Crawl4AI）</td>
+<td><strong>Visits the official websites</strong> with a profile per site and <strong>saves the PDFs it finds</strong>.</td>
+<td>按每个网站的配置<strong>访问官方网站</strong>，并<strong>保存找到的 PDF</strong>。</td>
+<td><a href="https://github.com/zhizhunbao/consultrag/blob/f6daec0/engine_v2/crawling/web_crawler_v2.py"><code>engine_v2/crawling/web_crawler_v2.py</code></a></td>
+</tr>
+<tr>
+<td><strong>Data layer</strong><br>数据层</td>
+<td>Everything <strong>the two programs keep or call</strong>, in three parts: <strong>database, storage and models</strong>.</td>
+<td><strong>两个程序保存或调用</strong>的一切，分三部分：<strong>数据库、存储和模型</strong>。</td>
+<td><a href="https://github.com/zhizhunbao/consultrag/blob/f6daec0/engine_v2/settings.py"><code>engine_v2/settings.py</code></a></td>
+</tr>
+<tr>
+<td><strong>Database</strong><br>数据库</td>
+<td><strong>PostgreSQL</strong> for Payload's records and <strong>ChromaDB</strong> for the vectors.</td>
+<td><strong>PostgreSQL</strong> 存 Payload 的记录，<strong>ChromaDB</strong> 存向量。</td>
+<td><a href="https://github.com/zhizhunbao/consultrag/blob/f6daec0/payload-v2/src/payload.config.ts"><code>payload-v2/src/payload.config.ts</code></a>, <a href="https://github.com/zhizhunbao/consultrag/blob/f6daec0/engine_v2/settings.py"><code>engine_v2/settings.py</code></a></td>
+</tr>
+<tr>
+<td><strong>PostgreSQL</strong><br>PostgreSQL 数据库</td>
+<td><strong>Payload's database</strong>, holding <strong>users, advisors, chats and usage records</strong>.</td>
+<td><strong>Payload 的数据库</strong>，存<strong>用户、顾问、聊天和用量记录</strong>。</td>
+<td><a href="https://github.com/zhizhunbao/consultrag/blob/f6daec0/payload-v2/src/payload.config.ts"><code>payload-v2/src/payload.config.ts</code></a></td>
+</tr>
+<tr>
+<td><strong>ChromaDB</strong><br>ChromaDB 向量数据库</td>
+<td>The <strong>vector database, kept in files</strong>, with <strong>one collection per advisor and one per user</strong>.</td>
+<td><strong>存在文件里的向量数据库</strong>，<strong>每位顾问一个集合，每个用户一个集合</strong>。</td>
+<td><a href="https://github.com/zhizhunbao/consultrag/blob/f6daec0/engine_v2/settings.py"><code>engine_v2/settings.py</code></a></td>
+</tr>
+<tr>
+<td><strong>Storage</strong><br>存储</td>
+<td>The <strong>data folders on disk</strong>: <strong>mineru_output and raw_pdfs</strong>.</td>
+<td><strong>磁盘上的数据文件夹</strong>：<strong>mineru_output 和 raw_pdfs</strong>。</td>
+<td><a href="https://github.com/zhizhunbao/consultrag/blob/f6daec0/engine_v2/settings.py"><code>engine_v2/settings.py</code></a></td>
+</tr>
+<tr>
+<td><strong>mineru_output</strong><br>MinerU 输出文件夹</td>
+<td>Folder of <strong>MinerU's Markdown and layout JSON</strong>, <strong>read by the ingestion pipeline</strong>.</td>
+<td>存 <strong>MinerU 的 Markdown 和版面 JSON</strong> 的文件夹，<strong>由入库管线读取</strong>。</td>
+<td><a href="https://github.com/zhizhunbao/consultrag/blob/f6daec0/engine_v2/settings.py"><code>engine_v2/settings.py</code></a></td>
+</tr>
+<tr>
+<td><strong>raw_pdfs</strong><br>原始 PDF 文件夹</td>
+<td>Folder of <strong>crawled and uploaded PDFs</strong>, <strong>read by the MinerU parser</strong>.</td>
+<td>存<strong>抓取和上传的 PDF</strong> 的文件夹，<strong>由 MinerU 解析器读取</strong>。</td>
+<td><a href="https://github.com/zhizhunbao/consultrag/blob/f6daec0/engine_v2/api/routes/books.py"><code>engine_v2/api/routes/books.py</code></a></td>
+</tr>
+<tr>
+<td><strong>Models</strong><br>模型</td>
+<td>The <strong>language models</strong> that <strong>the citation query engine prompts</strong>.</td>
+<td><strong>大语言模型</strong>，也就是<strong>带引用的问答引擎发提示的对象</strong>。</td>
+<td><a href="https://github.com/zhizhunbao/consultrag/blob/f6daec0/engine_v2/llms/resolver.py"><code>engine_v2/llms/resolver.py</code></a></td>
+</tr>
+<tr>
+<td><strong>Ollama</strong><br>Ollama 本地模型服务</td>
+<td>The <strong>local LLM server</strong> (qwen2.5:1.5b), <strong>used when Azure OpenAI is not configured</strong>.</td>
+<td><strong>本地大语言模型服务</strong>（qwen2.5:1.5b），<strong>没有配置 Azure OpenAI 时使用</strong>。</td>
+<td><a href="https://github.com/zhizhunbao/consultrag/blob/f6daec0/engine_v2/llms/resolver.py"><code>engine_v2/llms/resolver.py</code></a>, <a href="https://github.com/zhizhunbao/consultrag/blob/f6daec0/engine_v2/settings.py"><code>engine_v2/settings.py</code></a></td>
+</tr>
+<tr>
+<td><strong>Azure OpenAI</strong><br>Azure OpenAI 云端模型</td>
+<td>The <strong>cloud LLM</strong> (gpt-4o-mini), <strong>used by default when it is configured</strong>.</td>
+<td><strong>云端大语言模型</strong>（gpt-4o-mini），<strong>配置了就默认使用</strong>。</td>
+<td><a href="https://github.com/zhizhunbao/consultrag/blob/f6daec0/engine_v2/llms/resolver.py"><code>engine_v2/llms/resolver.py</code></a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-it-does">What it does</h2>
+<p>Pick an advisor and ask a question; the answer cites the document and page it came from, with the PDF open beside the chat. Each advisor answers from its own set of official documents (government and college websites), and a user can add PDFs of their own.</p>
+<p>The project started as Textbook RAG, question answering over course textbooks, and became ConsultRAG by the May 2026 demo.</p>
+<h2 id="how-it-works">How it works</h2>
+<ul>
+<li><strong>Hybrid retrieval</strong>: BM25 and vector search fused with Reciprocal Rank Fusion (LlamaIndex QueryFusionRetriever); each chunk is tagged with the retriever that found it</li>
+<li>Cross-encoder reranking, ChromaDB vector store, all-MiniLM-L6-v2 embeddings</li>
+<li>Runs on Azure OpenAI when it is configured, otherwise on a local LLM through Ollama</li>
+<li>Two programs: a Next.js web app with Payload 3 inside it, and a FastAPI engine</li>
+<li>83% test coverage (v1.0 test report)</li>
+</ul>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-12-14 18:38:07-05:00">12/14/2026 18:38:07</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>3. Use Cases | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="LlamaIndex: 3. Use Cases, 11 parts.">
+      <link rel="icon" href="../../favicon.svg">
+      <link rel="stylesheet" href="../../public/atlas.min.css">
+      <link rel="stylesheet" href="../../public/kb.css">
+      <meta name="kb:rel" content="../../">
+      <meta name="kb:navrel" content="../../toc.html">
+      <meta name="kb:tocrel" content="../toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../../index.html" aria-label="Peng Wang">
+          <img src="../../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="3-use-cases">3. Use Cases</h1>
+
+<h2 id="glossary">Glossary</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>3. Use Cases</strong><br>用例</td>
+<td>(context) &quot;LlamaIndex offers <strong>powerful capabilities</strong> for <strong>a wide range of AI applications</strong>.&quot;</td>
+<td>（语境）LlamaIndex 提供<strong>强大的能力</strong>，适用于<strong>范围很广的 AI 应用</strong>。</td>
+<td><a href="https://developers.llamaindex.ai/python/framework/use_cases/#:%7E:text=LlamaIndex%20offers%20powerful%20capabilities%20for%20a%20wide%20range">LlamaIndex, n.d., &quot;Use Cases | Developer Documentation&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="3-1-agents.html">3.1 Agents</a></strong><br>智能体</td>
+<td>&quot;An “agent” is an <strong>automated reasoning and decision engine</strong>. It takes in a user input/query and can <strong>make internal decisions for executing that query</strong> in order to return the correct result.&quot;</td>
+<td>“智能体”是一个<strong>自动化的推理与决策引擎</strong>。它接收用户的输入或查询，并能<strong>在内部做出如何执行该查询的决策</strong>，以返回正确的结果。</td>
+<td><a href="https://developers.llamaindex.ai/python/framework/use_cases/agents/#:%7E:text=An%20%E2%80%9Cagent%E2%80%9D%20is%20an%20automated%20reasoning%20and%20decision">LlamaIndex, n.d., &quot;Agents | Developer Documentation&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="3-2-chatbots.html">3.2 Chatbots</a></strong><br>聊天机器人</td>
+<td>&quot;Instead of single-shot question-answering, a chatbot can <strong>handle multiple back-and-forth queries and answers</strong>, <strong>getting clarification or answering follow-up questions</strong>.&quot;</td>
+<td>和一问一答不同，聊天机器人能<strong>处理多轮来回的提问与回答</strong>，<strong>获取澄清或回答追问</strong>。</td>
+<td><a href="https://developers.llamaindex.ai/python/framework/use_cases/chatbots/#:%7E:text=Instead%20of%20single-shot%20question-answering%2C%20a%20chatbot%20can%20handle">LlamaIndex, n.d., &quot;Chatbots | Developer Documentation&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="3-3-structured-data-extraction.html">3.3 Structured Data Extraction</a></strong><br>结构化数据提取</td>
+<td>(context) &quot;LLMs are capable of <strong>ingesting large amounts of unstructured data</strong> and <strong>returning it in structured formats</strong>, and LlamaIndex is set up to make this easy.&quot;</td>
+<td>（语境）LLM 能够<strong>吸收大量非结构化数据</strong>，并<strong>以结构化格式返回</strong>，LlamaIndex 的设计就是让这件事变得容易。</td>
+<td><a href="https://developers.llamaindex.ai/python/framework/use_cases/extraction/#:%7E:text=LLMs%20are%20capable%20of%20ingesting%20large%20amounts%20of">LlamaIndex, n.d., &quot;Structured Data Extraction | Developer Documentation&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="3-4-fine-tuning.html">3.4 Fine-tuning</a></strong><br>微调</td>
+<td>&quot;Finetuning a model means <strong>updating the model itself over a set of data</strong> to <strong>improve the model in a variety of ways</strong>.&quot;</td>
+<td>微调一个模型，意思是<strong>用一组数据更新模型本身</strong>，从而<strong>在多个方面改进这个模型</strong>。</td>
+<td><a href="https://developers.llamaindex.ai/python/framework/use_cases/fine_tuning/#:%7E:text=Finetuning%20a%20model%20means%20updating%20the%20model%20itself">LlamaIndex, n.d., &quot;Fine-tuning | Developer Documentation&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="3-5-querying-graphs.html">3.5 Querying Graphs</a></strong><br>查询图</td>
+<td>(No definition)</td>
+<td>（无定义）</td>
+<td><a href="https://developers.llamaindex.ai/python/framework/use_cases/graph_querying/">LlamaIndex, n.d., &quot;Querying Graphs | Developer Documentation&quot;</a></td>
+</tr>
+<tr>
+<td><strong><a href="3-6-multi-modal.html">3.6 Multi-modal</a></strong><br>多模态</td>
+<td>&quot;LlamaIndex offers capabilities to not only build language-based applications but also <strong>multi-modal</strong> applications - <strong>combining language and images</strong>.&quot;</td>
+<td>LlamaIndex 提供的能力不只用于构建基于语言的应用，还用于构建<strong>多模态</strong>应用，即<strong>把语言和图像结合起来</strong>。</td>
+<td><a href="https://developers.llamaindex.ai/python/framework/use_cases/multimodal/#:%7E:text=LlamaIndex%20offers%20capabilities%20to%20not%20only%20build%20language-based">LlamaIndex, n.d., &quot;Multi-modal | Developer Documentation&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="3-7-prompting.html">3.7 Prompting</a></strong><br>提示</td>
+<td>&quot;<strong>Prompting LLMs</strong> is a <strong>fundamental unit of any LLM application</strong>.&quot;</td>
+<td><strong>给 LLM 写提示</strong>是<strong>任何 LLM 应用的基本单元</strong>。</td>
+<td><a href="https://developers.llamaindex.ai/python/framework/use_cases/prompting/#:%7E:text=Prompting%20LLMs%20is%20a%20fundamental%20unit%20of%20any">LlamaIndex, n.d., &quot;Prompting | Developer Documentation&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="3-8-question-answering-rag.html">3.8 Question-Answering (RAG)</a></strong><br>问答（RAG）</td>
+<td>&quot;The predominant framework for <strong>enabling QA with LLMs</strong> is <strong>Retrieval Augmented Generation (RAG)</strong>.&quot;</td>
+<td><strong>让 LLM 实现问答</strong>的主流框架是<strong>检索增强生成（RAG）</strong>。</td>
+<td><a href="https://developers.llamaindex.ai/python/framework/use_cases/q_and_a/#:%7E:text=The%20predominant%20framework%20for%20enabling%20QA%20with%20LLMs">LlamaIndex, n.d., &quot;Question-Answering (RAG) | Developer Documentation&quot;, para. 2</a></td>
+</tr>
+<tr>
+<td><strong><a href="3-9-querying-csvs.html">3.9 Querying CSVs</a></strong><br>查询 CSV</td>
+<td>(No definition)</td>
+<td>（无定义）</td>
+<td><a href="https://developers.llamaindex.ai/python/framework/use_cases/querying_csvs/">LlamaIndex, n.d., &quot;Querying CSVs | Developer Documentation&quot;</a></td>
+</tr>
+<tr>
+<td><strong><a href="3-10-parsing-tables-and-charts.html">3.10 Parsing Tables and Charts</a></strong><br>解析表格与图表</td>
+<td>(No definition)</td>
+<td>（无定义）</td>
+<td><a href="https://developers.llamaindex.ai/python/framework/use_cases/tables_charts/">LlamaIndex, n.d., &quot;Parsing Tables and Charts | Developer Documentation&quot;</a></td>
+</tr>
+<tr>
+<td><strong><a href="3-11-text-to-sql.html">3.11 Text to SQL</a></strong><br>文本转 SQL</td>
+<td>(No definition)</td>
+<td>（无定义）</td>
+<td><a href="https://developers.llamaindex.ai/python/framework/use_cases/text_to_sql/">LlamaIndex, n.d., &quot;Text to SQL | Developer Documentation&quot;</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="references">References</h2>
+<p>LlamaIndex. (n.d.). <em>Agents | Developer Documentation</em>. LlamaIndex Framework documentation. Retrieved November 14, 2026, from <a href="https://developers.llamaindex.ai/python/framework/use_cases/agents/">https://developers.llamaindex.ai/python/framework/use_cases/agents/</a></p>
+<p>LlamaIndex. (n.d.). <em>Chatbots | Developer Documentation</em>. LlamaIndex Framework documentation. Retrieved November 14, 2026, from <a href="https://developers.llamaindex.ai/python/framework/use_cases/chatbots/">https://developers.llamaindex.ai/python/framework/use_cases/chatbots/</a></p>
+<p>LlamaIndex. (n.d.). <em>Fine-tuning | Developer Documentation</em>. LlamaIndex Framework documentation. Retrieved November 14, 2026, from <a href="https://developers.llamaindex.ai/python/framework/use_cases/fine_tuning/">https://developers.llamaindex.ai/python/framework/use_cases/fine_tuning/</a></p>
+<p>LlamaIndex. (n.d.). <em>Multi-modal | Developer Documentation</em>. LlamaIndex Framework documentation. Retrieved November 14, 2026, from <a href="https://developers.llamaindex.ai/python/framework/use_cases/multimodal/">https://developers.llamaindex.ai/python/framework/use_cases/multimodal/</a></p>
+<p>LlamaIndex. (n.d.). <em>Parsing Tables and Charts | Developer Documentation</em>. LlamaIndex Framework documentation. Retrieved November 14, 2026, from <a href="https://developers.llamaindex.ai/python/framework/use_cases/tables_charts/">https://developers.llamaindex.ai/python/framework/use_cases/tables_charts/</a></p>
+<p>LlamaIndex. (n.d.). <em>Prompting | Developer Documentation</em>. LlamaIndex Framework documentation. Retrieved November 14, 2026, from <a href="https://developers.llamaindex.ai/python/framework/use_cases/prompting/">https://developers.llamaindex.ai/python/framework/use_cases/prompting/</a></p>
+<p>LlamaIndex. (n.d.). <em>Querying CSVs | Developer Documentation</em>. LlamaIndex Framework documentation. Retrieved November 14, 2026, from <a href="https://developers.llamaindex.ai/python/framework/use_cases/querying_csvs/">https://developers.llamaindex.ai/python/framework/use_cases/querying_csvs/</a></p>
+<p>LlamaIndex. (n.d.). <em>Querying Graphs | Developer Documentation</em>. LlamaIndex Framework documentation. Retrieved November 14, 2026, from <a href="https://developers.llamaindex.ai/python/framework/use_cases/graph_querying/">https://developers.llamaindex.ai/python/framework/use_cases/graph_querying/</a></p>
+<p>LlamaIndex. (n.d.). <em>Question-Answering (RAG) | Developer Documentation</em>. LlamaIndex Framework documentation. Retrieved November 14, 2026, from <a href="https://developers.llamaindex.ai/python/framework/use_cases/q_and_a/">https://developers.llamaindex.ai/python/framework/use_cases/q_and_a/</a></p>
+<p>LlamaIndex. (n.d.). <em>Structured Data Extraction | Developer Documentation</em>. LlamaIndex Framework documentation. Retrieved November 14, 2026, from <a href="https://developers.llamaindex.ai/python/framework/use_cases/extraction/">https://developers.llamaindex.ai/python/framework/use_cases/extraction/</a></p>
+<p>LlamaIndex. (n.d.). <em>Text to SQL | Developer Documentation</em>. LlamaIndex Framework documentation. Retrieved November 14, 2026, from <a href="https://developers.llamaindex.ai/python/framework/use_cases/text_to_sql/">https://developers.llamaindex.ai/python/framework/use_cases/text_to_sql/</a></p>
+<p>LlamaIndex. (n.d.). <em>Use Cases | Developer Documentation</em>. LlamaIndex Framework documentation. Retrieved November 14, 2026, from <a href="https://developers.llamaindex.ai/python/framework/use_cases/">https://developers.llamaindex.ai/python/framework/use_cases/</a></p>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-11-30 16:08:07-05:00">11/30/2026 16:08:07</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>
