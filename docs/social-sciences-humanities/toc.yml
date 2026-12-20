@@ -15,3 +15,7 @@ items:
   items:
   - name: "IRCC"
     href: ircc/toc.yml
+- name: Language
+  items:
+  - name: "Writing Tips Plus"
+    href: writing-tips-plus/toc.yml
