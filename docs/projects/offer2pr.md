@@ -33,6 +33,42 @@ The job board filters by province, occupation, pathway and experience. The emplo
 
 *Employer board on offer2pr.com*
 
+## Features: the paid path
+
+From finding a job to paying, as of 2026-12-21. Tracking event names are in brackets; `#` numbers point to the [dev diary](../offer2pr/index.md).
+
+```
+Find a job
+├─ Job board
+├─ "Today's picks" on My page: ranked by fit (occupation match + hard requirements)
+└─ Alert email: the same picks, one weekly mail spread over 7 days, none 8 pm to 8 am Toronto (#300, #301)
+First job (apply dialog)
+├─ Upload résumé (English or French only; French goes as the original)
+├─ Question box (can skip, #471) [quiz-step, quiz-close]
+├─ The one free tailored rewrite [tailor-start plain]
+└─ Send [apply-sent; target direct = base résumé]
+After sending
+└─ Similar-jobs card, up to 5 [next-shown nN, apply-next pN]
+Second job onward (choice screen defaults to the base résumé)
+├─ Tailored rewrite → preview draft [tailor-start preview]
+├─ Reuse the last rewrite, #462 [ap.chReuse; apply-reuse ok-swap / ok-rewrite]
+└─ Send the base résumé [ap.chBase]
+Upgrade dialog [pricing-open, apply-upsell; shows this job's rewrite gain, then the price]
+├─ When: sending or downloading an unpaid rewrite (send); opening a 4th job after 3 free sends in 24 h (day)
+├─ Close, or switch to the base résumé [upgrade-close close-send / base-send / close-day; base-switch]
+└─ On close, or on returning from checkout: "Why didn't you pay?" [table pay_reasons, source upgrade / stripe]
+    too expensive, no payment method, don't trust card entry, want to see results first, not needed now, other; unanswered = skip
+Pay [pay_steps checkout → paid; member until pro_until]
+```
+
+Prices: one free tailored rewrite for life; members pay CAD 5 for 30 days or CAD 13 for 90 days, 60 rewrites a period. Sending the base résumé is free (3 per 24 h; members 30 a day).
+
+Easy to misread:
+
+- A hard bounce gives the free rewrite back (#275), so the next job's rewrite can go out with no upgrade dialog.
+- `applications.tailor_cv` being set does not mean the rewrite was sent; after switching to the base résumé it is still set. Check `apply-sent` target.
+- `pay_steps` next / choose are the choice screen, not the upgrade dialog.
+
 ## How it's built
 
 - **Python ETL**: crawl → raw → processed → mart, then a loader fills PostgreSQL. Sources include Job Bank (all 10 provinces), Jobillico, Jobboom, GC Jobs, CareerBeacon and selected employer career sites. Jobs refresh every hour.
