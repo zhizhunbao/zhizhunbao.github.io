@@ -20,6 +20,7 @@ Planned, no content yet. The pages under this one follow the groups and pages of
 | [2. Core modules](core-modules/index.md) | 9 |
 | [3. Extension modules](extension-modules/index.md) | 8 |
 | [4. Further resources](further-resources/index.md) | 4 |
+| [Web](web/index.md) (MDN Web Docs reference, from 2026-12-18) | 1 (401 Unauthorized) |
 
 ## References
 

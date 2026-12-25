@@ -1,7 +1,7 @@
 ---
 title: "LMArena"
 description: "LLM Evaluation: LMArena (now Arena), its anonymous battles and Bradley-Terry ratings; the Arena-Rank README quoted, the site's own pages as Summary rows."
-ms.date: 2026-11-10
+ms.date: 2026-12-17
 ---
 
 # LMArena
@@ -29,7 +29,23 @@ ms.date: 2026-11-10
 | **Sampling Policy**<br>抽样策略 | (Summary) How models are picked for battles: public models are sampled **about uniformly, with adjustments**, and the score regression is **reweighted** so the sampling rates do not bias the scores. | （概述）对战时如何选模型：公开模型的抽样**大致均匀、略有调整**，计分回归经过**重新加权**，使抽样比例不会让分数产生偏差。 | [Arena Team, 2024, "Sampling policy"](https://arena.ai/blog/policy) |
 | **Open Datasets**<br>开放数据集 | (Summary) A **portion of the anonymized voting data** (prompts, votes and model pairings) that Arena releases on Hugging Face so that **others can check the leaderboard**; full conversation logs are not released. | （概述）Arena 在 Hugging Face 上发布的**部分匿名投票数据**（提示、投票结果和模型配对），让**他人可以核查排行榜**；完整对话记录不公开。 | [Arena, n.d.-a, "Can I access the evaluation data for research?"](https://lmarena.ai/faq) |
 
+## Text-to-Image Leaderboard
+
+The board dated **Dec 16, 2026** (7,395,175 votes, 90 models), fetched 2026-12-17 after "View all". Rows: the top model, the OpenAI model this site may use, the board's best open model, and the two open models that fit a 24 GB GPU. Text Rendering and Photorealistic are two of the board's category tabs.
+
+| Rank | Model | Score | Cost per image (P50) | Text Rendering | Photorealistic | Source |
+|---|---|---|---|---|---|---|
+| 1 | GPT-Image-2.5 Sunburst | 1,428 | $0.04 | #1, 1,465 | #1, 1,435 | [Arena, 2026, "Text-to-Image Arena"](https://arena.ai/leaderboard/image/text-to-image) |
+| 6 | GPT-Image-2.6 Flare (Medium) | 1,376 | $0.02 | #7, 1,403 | #4, 1,386 | [Arena, 2026, "Text-to-Image Arena"](https://arena.ai/leaderboard/image/text-to-image) |
+| 25 | Qwen-Image-2.1 | 1,227 | $0.04 | #25, 1,248 | #25, 1,230 | [Arena, 2026, "BEST OPEN MODEL"](https://arena.ai/leaderboard/image/text-to-image) |
+| 67 | Z-Image-Turbo | 1,081 | $0.01 | #70, 1,059 | #61, 1,115 | [Arena, 2026, "Text-to-Image Arena"](https://arena.ai/leaderboard/image/text-to-image) |
+| 78 | FLUX.2 [klein] 4B | 1,030 | $0.02 | #81, 1,015 | #78, 1,047 | [Arena, 2026, "Text-to-Image Arena"](https://arena.ai/leaderboard/image/text-to-image) |
+
+The board's header says Qwen-Image-2.1 reaches "**86% of the frontier score**" ([Arena, 2026, "BEST OPEN MODEL"](https://arena.ai/leaderboard/image/text-to-image)).
+
 ## References
+
+Arena. (2026, December 16). *Text-to-image leaderboard* (Overall, Text Rendering and Photorealistic tabs). Retrieved December 17, 2026, from <https://arena.ai/leaderboard/image/text-to-image>
 
 Arena. (n.d.-a). *FAQ*. Retrieved November 10, 2026, from <https://lmarena.ai/faq>
 

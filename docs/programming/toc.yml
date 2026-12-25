@@ -20,7 +20,7 @@ items:
   - name: Next.js
     href: nextjs/toc.yml
   - name: Payload
-    href: payload/index.md
+    href: payload/toc.yml
   - name: React
     href: react/index.md
 - name: Libraries

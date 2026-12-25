@@ -1,0 +1,9 @@
+# SQLite: allowed pages and term checklist
+
+Not published (`docfx.json` excludes `**/README.md`). Source: the SQLite documentation index (https://sqlite.org/docs.html, the SQLite project); SQLite is in the public domain (https://sqlite.org/copyright.html). Index and pages cached 2026-12-17 (`references/official-docs/urls_kb_sqlite_20261217.txt`, 8 pages, `--plain`).
+
+Status (2026-12-17): the index's groups that hold terms are numbered 1 to 7 in its order; each group page names the index's pages that belong to it. Written: the pages the short-video-studio review page needs (SQLite itself, when to use it, write-ahead logging, the sqlite3 shell, how a database file gets corrupted), one row each. The index's group headings carry no definition, so group rows say (No definition).
+
+Left out (no terms): Document Lists And Indexes; Books About SQLite; Advocacy (articles); Upgrading SQLite, Backwards Compatibility (release notes); Obsolete Documents. Inside the kept groups, bindings for one platform (SQLite Android Bindings, System.Data.SQLite), the extension pages for single functions (Csv, Carray, generate_series, Spellfix1, Zipfile, IEEE754, Decimal, UINT, Percentile, Dbstat, FTS3, Vec1), and pages for one historic case (8+3 Filenames, Error and Warning Log, Null Handling, Internal versus External Blob Storage, Memory-Mapped I/O, Shared Cache Mode, Unlock Notify, Fossil, RBU, sqlar, the query planner and VDBE pages, Customizing And Porting, Dynamic Memory Allocation, Virtual Filesystem, Virtual Tables, Android Bindings, Debugging Hints) are not listed; each can be added when wanted.
+
+Row names cut by me: Write-Ahead Log (the page title is Write-Ahead Logging); sqlite3 (the program the Command Line Shell page names); Database Corruption (the page title is How To Corrupt An SQLite Database File). The Write-Ahead Log row quotes para. 4, the first sentence that says what WAL does; paras. 1 to 3 give the rollback journal it replaces.

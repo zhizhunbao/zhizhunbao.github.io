@@ -1,7 +1,7 @@
 ---
 title: "Artificial Analysis"
 description: "LLM Evaluation: Artificial Analysis, its Intelligence Index and benchmarking methodology; terms defined in this site's own words (Summary rows)."
-ms.date: 2026-11-10
+ms.date: 2026-12-17
 ---
 
 # Artificial Analysis
@@ -34,8 +34,26 @@ ms.date: 2026-11-10
 | **Output Speed**<br>输出速度 | (Summary) **Output tokens per second**, reasoning tokens included, over **a request's full duration** from sending it to receiving the final token. | （概述）**每秒输出令牌数**，含推理令牌，按**请求的完整时长**计算，从发出请求到收到最后一个令牌。 | [Artificial Analysis, n.d.-a, "Definitions"](https://artificialanalysis.ai/methodology#definitions) |
 | **Time to First Token**<br>首令牌时间 | (Summary) The seconds between **sending a request** and **receiving the first token** of the response, which for reasoning models is the first reasoning token. | （概述）从**发出请求**到**收到响应的第一个令牌**之间的秒数；对推理模型来说是第一个推理令牌。 | [Artificial Analysis, n.d.-a, "Definitions"](https://artificialanalysis.ai/methodology#definitions) |
 
+## Text-to-Image Leaderboard
+
+AA-Image-T2I v2.1, Overall, fetched 2026-12-17. "The rating is **anchored on FLUX.2 [dev] = 1000**" ([Artificial Analysis, n.d.-d, "Elo Calculation"](https://artificialanalysis.ai/methodology/image#elo-calculation)); pricing is the "**Provider's price (USD) per image generated, multiplied by 1,000**" ([Artificial Analysis, n.d.-d, "Price per 1,000 Images"](https://artificialanalysis.ai/methodology/image#price-per-1000-images)).
+
+| Rank | Model | Elo | 95% interval | Samples | Released | Pricing | Source |
+|---|---|---|---|---|---|---|---|
+| 1 | GPT Image 2.6 Sunburst (max) | 1264 | 1251 to 1277 | 6,154 | Nov 2026 | $210.72 /1k imgs | [Artificial Analysis, n.d.-c](https://artificialanalysis.ai/image/leaderboard/text-to-image) |
+| 2 | GPT Image 2.6 Flare (max) | 1228 | 1217 to 1239 | 8,051 | Nov 2026 | $210.72 /1k imgs | [Artificial Analysis, n.d.-c](https://artificialanalysis.ai/image/leaderboard/text-to-image) |
+| 26 | Ming-Image-0.2-Design | 1093 | 1081 to 1105 | 5,504 | Nov 2026 | Coming soon | [Artificial Analysis, n.d.-c](https://artificialanalysis.ai/image/leaderboard/text-to-image) |
+| 79 | Z-Image Turbo | 934 | 924 to 944 | 9,584 | Dec 2025 | $5.00 /1k imgs | [Artificial Analysis, n.d.-c](https://artificialanalysis.ai/image/leaderboard/text-to-image) |
+| 84 | FLUX.2 [klein] 4B | 836 | 824 to 848 | 7,875 | Jan 2026 | $14.00 /1k imgs | [Artificial Analysis, n.d.-c](https://artificialanalysis.ai/image/leaderboard/text-to-image) |
+
+"Ming-Image-0.2-Design **currently leads among open weights models** on AA-Image-T2I v2.1 with an Elo score of 1093" ([Artificial Analysis, n.d.-c, "Which is the best open weights model on AA-Image-T2I v2.1?"](https://artificialanalysis.ai/image/leaderboard/text-to-image)). Only the max setting of GPT Image 2.6 Flare is on this board.
+
 ## References
 
 Artificial Analysis. (n.d.-a). *Artificial Analysis benchmarking methodology*. Retrieved November 10, 2026, from <https://artificialanalysis.ai/methodology>
 
 Artificial Analysis. (n.d.-b). *Artificial Analysis intelligence benchmarking methodology* (Intelligence Index v5.0.1). Retrieved November 10, 2026, from <https://artificialanalysis.ai/methodology/intelligence-benchmarking>
+
+Artificial Analysis. (n.d.-c). *AA-Image-T2I v2.1 leaderboard*. Retrieved December 17, 2026, from <https://artificialanalysis.ai/image/leaderboard/text-to-image>
+
+Artificial Analysis. (n.d.-d). *Image generation benchmarking methodology*. Retrieved December 17, 2026, from <https://artificialanalysis.ai/methodology/image>

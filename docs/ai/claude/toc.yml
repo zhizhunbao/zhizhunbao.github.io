@@ -438,6 +438,8 @@ items:
         href: claude-platform-docs/models-and-pricing/models/5-1-3-claude-sonnet-5-5.md
       - name: "5.1.4 Claude Haiku 5.5"
         href: claude-platform-docs/models-and-pricing/models/5-1-4-claude-haiku-5-5.md
+      - name: "5.1.5 Claude Sonnet 5.6"
+        href: claude-platform-docs/models-and-pricing/models/5-1-5-claude-sonnet-5-6.md
     - name: "5.2 Specialized Models"
       href: claude-platform-docs/models-and-pricing/specialized-models/index.md
       items:

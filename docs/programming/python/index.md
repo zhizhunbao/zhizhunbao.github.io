@@ -32,7 +32,10 @@ Planned, no content yet. The pages under this one follow the groups and pages of
 | [14. Interactive Input Editing and History Substitution](interactive-input-editing-and-history-substitution/index.md) | 2 |
 | [15. Floating-Point Arithmetic: Issues and Limitations](floating-point-arithmetic-issues-and-limitations/index.md) | 1 |
 | [16. Appendix](appendix/index.md) | 1 |
+| [Python Built-Ins Reference](python-built-ins-reference/index.md) (Python built-ins reference, version 3.15.3) | 1 |
 
 ## References
 
 Python Software Foundation. (n.d.). *The Python tutorial* (Version 3.15.1). Retrieved October 25, 2026, from <https://docs.python.org/3/tutorial/index.html>
+
+Python Software Foundation. (n.d.). *Python built-ins reference* (Version 3.15.3). Retrieved December 18, 2026, from <https://docs.python.org/3/builtins/index.html>

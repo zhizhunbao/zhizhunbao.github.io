@@ -7,3 +7,7 @@ items:
   href: opengl/index.md
 - name: Vulkan
   href: vulkan/index.md
+- name: Video from Still Images
+  href: video-from-still-images/index.md
+- name: Short Video Publishing
+  href: short-video-publishing/toc.yml

@@ -197,3 +197,8 @@ items:
   items:
   - name: "16.1 Interactive Mode"
     href: appendix/interactive-mode.md
+- name: "Python Built-Ins Reference"
+  href: python-built-ins-reference/index.md
+  items:
+  - name: "3. Built-In Functions"
+    href: python-built-ins-reference/built-in-functions.md

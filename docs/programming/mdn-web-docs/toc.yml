@@ -63,3 +63,17 @@ items:
     href: further-resources/resources-for-educators.md
   - name: "4.4 Changelog"
     href: further-resources/changelog.md
+- name: "Web"
+  href: web/index.md
+  items:
+  - name: "HTTP"
+    href: web/http/index.md
+    items:
+    - name: "Reference"
+      href: web/http/reference/index.md
+      items:
+      - name: "HTTP Response Status Codes"
+        href: web/http/reference/http-response-status-codes/index.md
+        items:
+        - name: "401 Unauthorized"
+          href: web/http/reference/http-response-status-codes/401-unauthorized.md

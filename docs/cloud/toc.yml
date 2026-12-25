@@ -6,7 +6,7 @@ items:
   - name: Amazon Web Services
     href: amazon-web-services/toc.yml
   - name: Cloudflare
-    href: cloudflare/index.md
+    href: cloudflare/toc.yml
   - name: Microsoft Azure
     href: azure/toc.yml
   - name: Render

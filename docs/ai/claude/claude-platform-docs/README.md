@@ -215,6 +215,7 @@ Left out (no terms):
 | 5.1.2 [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview) | Overview; How it compares; Specifications; Good to know; Resources; Reference | no |
 | 5.1.3 [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview) | Overview; How it compares; Specifications; Good to know; Resources; Reference | no |
 | 5.1.4 [Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview) | Overview; How it compares; Specifications; Good to know; Resources; Reference | no |
+| 5.1.5 [Claude Sonnet 5.6](https://platform.claude.com/docs/en/models/sonnet-5-6/overview) | About Claude Sonnet 5.6; Guides; Specifications; Compare models; Reference; Additional resources | yes, 2026-12-21 (overview and migration guide read that day; 4 Summary rows; added after the 2026-11-08 page list, so its number follows 5.1.4) |
 | 5.2 [Specialized Models](https://platform.claude.com/docs/en/models/mythos-5-1/overview) | - | no |
 | 5.2.1 [Claude Mythos 5.1](https://platform.claude.com/docs/en/models/mythos-5-1/overview) | How it compares; Specifications; Reference | no |
 | 5.2.2 [Claude Mythos 5](https://platform.claude.com/docs/en/models/mythos-5/overview) | How it compares; Specifications; Resources; Reference | no |

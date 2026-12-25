@@ -203,8 +203,12 @@ def build_sections(sections):
                 dst.write_text(text, encoding="utf-8")
             elif s == ROOT and f.suffix == ".json":
                 # the top menu's data: its links to section pages are outside the root build too
-                dst.write_text(re.sub(r'"([^"#:]*?)\.md(#[^"]*)?"', lambda m: f'"{m.group(1)}.html{m.group(2) or ""}"',
-                                      f.read_text(encoding="utf-8")), encoding="utf-8")
+                text = re.sub(r'"([^"#:]*?)\.md(#[^"]*)?"', lambda m: f'"{m.group(1)}.html{m.group(2) or ""}"',
+                              f.read_text(encoding="utf-8"))
+                # a section's index page is not in the root build either, so docfx leaves its "~/" root prefix
+                # ("~/projects/index.html", a 404 in the browser); the menu sits at the site root, so drop it
+                text = re.sub(r'"(href|topicHref)":"~/', r'"\1":"', text)
+                dst.write_text(text, encoding="utf-8")
             else:
                 shutil.copyfile(f, dst)
             copied += 1

@@ -17,3 +17,5 @@ items:
   href: redis/index.md
 - name: SQL Server
   href: sql-server/toc.yml
+- name: SQLite
+  href: sqlite/toc.yml

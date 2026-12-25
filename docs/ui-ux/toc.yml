@@ -29,11 +29,15 @@ items:
     href: fluent-2/toc.yml
   - name: Material Design
     href: material-design/index.md
+  - name: Primer
+    href: primer/index.md
   - name: Win32 Design
     href: win32-design/toc.yml
 - name: UX
   href: ux/index.md
   items:
+  - name: Filtering
+    href: ux/filtering.md
   - name: GOV.UK Design System
     href: govuk-design-system/toc.yml
   - name: GOV.UK Service Manual
