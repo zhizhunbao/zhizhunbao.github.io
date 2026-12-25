@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>OpenAI | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="OpenAI API documentation, skeleton: the eight top sections of its own navigation; image generation filled in (GPT-Image-2.6 Flare, image pricing, the cost calculator, text-rendering limits).">
+      <link rel="icon" href="../../favicon.svg">
+      <link rel="stylesheet" href="../../public/atlas.min.css">
+      <link rel="stylesheet" href="../../public/kb.css">
+      <meta name="kb:rel" content="../../">
+      <meta name="kb:navrel" content="../../toc.html">
+      <meta name="kb:tocrel" content="../toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../../index.html" aria-label="Peng Wang">
+          <img src="../../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="openai">OpenAI</h1>
+
+<p>Skeleton, following the top navigation of the OpenAI API documentation (eight sections, fetched 2026-12-17). Only the image-generation rows are filled in so far; the rest wait for the pages under them.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Official source</td>
+<td><a href="https://developers.openai.com/api/docs">OpenAI API documentation</a></td>
+</tr>
+<tr>
+<td>Publisher</td>
+<td>OpenAI</td>
+</tr>
+</tbody>
+</table>
+<h2 id="glossary">Glossary</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Term</th>
+<th>Definition</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Overview</strong><br>概览</td>
+<td>&quot;<strong>Get started</strong> with the OpenAI API&quot;</td>
+<td><strong>开始使用</strong> OpenAI API</td>
+<td><a href="https://developers.openai.com/api/docs">OpenAI, n.d.-a, top navigation</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Models</strong><br>模型</td>
+<td>&quot;<strong>Explore models</strong> and compare capabilities&quot;</td>
+<td><strong>浏览模型</strong>并比较能力</td>
+<td><a href="https://developers.openai.com/api/docs/models">OpenAI, n.d.-a, top navigation</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Agents</strong><br>智能体</td>
+<td>&quot;Build <strong>persistent agents</strong> on hosted infrastructure&quot;</td>
+<td>在托管基础设施上构建<strong>持久运行的智能体</strong></td>
+<td><a href="https://developers.openai.com/api/docs/guides/agents">OpenAI, n.d.-a, top navigation</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Tools</strong><br>工具</td>
+<td>&quot;<strong>Connect models</strong> to tools and data&quot;</td>
+<td>把<strong>模型连接</strong>到工具和数据</td>
+<td><a href="https://developers.openai.com/api/docs/guides/tools">OpenAI, n.d.-a, top navigation</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Audio &amp; voice</strong><br>音频与语音</td>
+<td>&quot;Build <strong>speech and realtime voice</strong> experiences&quot;</td>
+<td>构建<strong>语音和实时语音</strong>体验</td>
+<td><a href="https://developers.openai.com/api/docs/guides/audio">OpenAI, n.d.-a, top navigation</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Production</strong><br>生产</td>
+<td>&quot;<strong>Deploy and scale</strong> your API integrations&quot;</td>
+<td><strong>部署并扩展</strong>你的 API 集成</td>
+<td><a href="https://developers.openai.com/api/docs/guides/production-best-practices">OpenAI, n.d.-a, top navigation</a></td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Training</strong><br>培训</td>
+<td>&quot;Build practical skills with <strong>guided API training</strong>&quot;</td>
+<td>通过<strong>带引导的 API 培训</strong>掌握实用技能</td>
+<td><a href="https://developers.openai.com/api/training">OpenAI, n.d.-a, top navigation</a></td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>API reference</strong><br>API 参考</td>
+<td>&quot;Explore <strong>endpoints, parameters, and responses</strong>&quot;</td>
+<td>浏览<strong>端点、参数和响应</strong></td>
+<td><a href="https://developers.openai.com/api/reference/overview">OpenAI, n.d.-a, top navigation</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-overview-images">1. Overview: Images</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Term</th>
+<th>Definition</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.1</td>
+<td><strong>Image generation</strong><br>图像生成</td>
+<td>&quot;The API lets you <strong>generate and edit images from text prompts</strong>&quot;</td>
+<td>这个 API 让你<strong>根据文字提示生成和编辑图像</strong></td>
+<td><a href="https://developers.openai.com/api/docs/guides/image-generation#overview">OpenAI, n.d.-b, &quot;Overview&quot;</a></td>
+</tr>
+<tr>
+<td>1.1.1</td>
+<td><strong>GPT-Image-2.6</strong><br>GPT-Image-2.6</td>
+<td>&quot;GPT-Image-2.6 includes Sunburst <strong>for detailed visual work</strong> and Flare <strong>for fast iteration</strong>.&quot;</td>
+<td>GPT-Image-2.6 包括用于<strong>精细视觉工作</strong>的 Sunburst 和用于<strong>快速迭代</strong>的 Flare。</td>
+<td><a href="https://developers.openai.com/api/docs/guides/image-generation#gpt-image-26">OpenAI, n.d.-b, &quot;GPT-Image-2.6&quot;</a></td>
+</tr>
+<tr>
+<td>1.1.2</td>
+<td><strong>Size and quality options</strong><br>尺寸与质量选项</td>
+<td>&quot;Width and height must be <strong>multiples of 16</strong>, the aspect ratio must be <strong>between 1:3 and 3:1</strong>, and neither edge may <strong>exceed 3840 pixels</strong>.&quot;</td>
+<td>宽和高必须是 <strong>16 的倍数</strong>，宽高比必须<strong>在 1:3 到 3:1 之间</strong>，任何一边都不能<strong>超过 3840 像素</strong>。</td>
+<td><a href="https://developers.openai.com/api/docs/guides/image-generation#size-and-quality-options">OpenAI, n.d.-b, &quot;Size and quality options&quot;</a></td>
+</tr>
+<tr>
+<td>1.1.2.1</td>
+<td><strong>Quality</strong><br>质量</td>
+<td>&quot;<strong>Quality</strong>: <strong>Rendering quality</strong> (for example, <code>low</code>, <code>medium</code>, <code>high</code>)&quot;</td>
+<td><strong>质量</strong>：<strong>渲染质量</strong>（例如 <code>low</code>、<code>medium</code>、<code>high</code>）。</td>
+<td><a href="https://developers.openai.com/api/docs/guides/image-generation#customize-image-output">OpenAI, n.d.-b, &quot;Customize Image Output&quot;</a></td>
+</tr>
+<tr>
+<td>1.1.2.2</td>
+<td><strong>Quality options</strong><br>质量档位</td>
+<td>&quot;Sunburst and Flare in GPT-Image-2.6 and GPT-Image-2.5 support <code>xhigh</code> and <code>max</code> quality settings and <strong>default to <code>auto</code></strong>.&quot;</td>
+<td>GPT-Image-2.6 与 GPT-Image-2.5 的 Sunburst 和 Flare 支持 <code>xhigh</code> 和 <code>max</code> 质量设置，<strong>默认是 <code>auto</code></strong>。</td>
+<td><a href="https://developers.openai.com/api/docs/guides/image-generation#size-and-quality-options">OpenAI, n.d.-b, &quot;Size and quality options&quot;</a></td>
+</tr>
+<tr>
+<td>1.1.2.3</td>
+<td><strong>Low quality for drafts</strong><br>草稿用低质量</td>
+<td>&quot;Use <code>quality: \&quot;low\&quot;</code> <strong>for quick drafts</strong>. For final assets, <strong>compare higher quality settings</strong> to find the right balance of detail, latency, and cost.&quot;</td>
+<td><strong>快速出草稿</strong>用 <code>quality: &quot;low&quot;</code>。定稿素材要<strong>比较更高的质量档</strong>，在细节、延迟和成本之间找平衡。</td>
+<td><a href="https://developers.openai.com/api/docs/guides/image-generation#size-and-quality-options">OpenAI, n.d.-b, &quot;Size and quality options&quot;</a></td>
+</tr>
+<tr>
+<td>1.1.3</td>
+<td><strong>Text Rendering (limitation)</strong><br>文字渲染（局限）</td>
+<td>&quot;Although significantly improved, the model can still <strong>struggle with precise text placement and clarity</strong>.&quot;</td>
+<td>虽然已大幅改进，模型仍可能<strong>难以把文字放准、写清楚</strong>。</td>
+<td><a href="https://developers.openai.com/api/docs/guides/image-generation#limitations">OpenAI, n.d.-b, &quot;Limitations&quot;</a></td>
+</tr>
+<tr>
+<td>1.1.4</td>
+<td><strong>Calculating costs</strong><br>成本计算</td>
+<td>&quot;Select a model, quality, and size to <strong>estimate output tokens and image output cost</strong>.&quot;</td>
+<td>选择模型、质量和尺寸，<strong>估算输出 token 和图像输出成本</strong>。</td>
+<td><a href="https://developers.openai.com/api/docs/guides/image-generation#calculating-costs">OpenAI, n.d.-b, &quot;Calculating costs&quot;</a></td>
+</tr>
+<tr>
+<td>1.2</td>
+<td><strong>Image prompting</strong><br>图像提示</td>
+<td>&quot;Start with the image you need, then describe <strong>the subject, composition, style, and constraints</strong>.&quot;</td>
+<td>从你需要的图像出发，再描述<strong>主体、构图、风格和约束</strong>。</td>
+<td><a href="https://developers.openai.com/api/docs/guides/image-prompting#overview">OpenAI, n.d.-c, &quot;Overview&quot;</a></td>
+</tr>
+<tr>
+<td>1.2.1</td>
+<td><strong>Define the result</strong><br>定义结果</td>
+<td>&quot;<strong>Define the result.</strong> Name the <strong>subject and intended use</strong>, such as a product photograph, advertisement, or diagram. Specify the <strong>composition, aspect ratio, and important placement constraints</strong>. For complex requests, organize the prompt as <strong>scene, subject, details, and constraints, using labeled sections</strong>.&quot;</td>
+<td><strong>定义结果。<strong>写明</strong>主体和用途</strong>，如产品照、广告或图表；写明<strong>构图、宽高比和重要的摆放约束</strong>。复杂的要求按<strong>场景、主体、细节、约束分段，每段加标签</strong>来组织。</td>
+<td><a href="https://developers.openai.com/api/docs/guides/image-prompting#prompting-fundamentals">OpenAI, n.d.-c, &quot;Prompting fundamentals&quot;</a></td>
+</tr>
+<tr>
+<td>1.2.2</td>
+<td><strong>Maintainable format</strong><br>好维护的写法</td>
+<td>&quot;Choose the format that makes the requirements <strong>easiest to read and update</strong> rather than relying on special syntax.&quot;</td>
+<td>选<strong>最容易读、最容易改</strong>的写法，不靠特殊语法。</td>
+<td><a href="https://developers.openai.com/api/docs/guides/image-prompting#prompting-fundamentals">OpenAI, n.d.-c, &quot;Prompting fundamentals&quot;</a></td>
+</tr>
+<tr>
+<td>1.2.3</td>
+<td><strong>Describe visible details</strong><br>写看得见的细节</td>
+<td>&quot;Name <strong>materials, lighting, colors, and the visual medium</strong>. Request <strong>“photorealistic” or “real photograph”</strong> explicitly when that is the goal, and describe framing and texture.&quot;</td>
+<td>写出<strong>材质、光线、颜色和画面媒介</strong>；要真实照片时明说 <strong>“photorealistic” 或 “real photograph”</strong>，并写取景和质感。</td>
+<td><a href="https://developers.openai.com/api/docs/guides/image-prompting#prompting-fundamentals">OpenAI, n.d.-c, &quot;Prompting fundamentals&quot;</a></td>
+</tr>
+<tr>
+<td>1.2.4</td>
+<td><strong>Specify people and actions</strong><br>写清人物与动作</td>
+<td>&quot;Describe <strong>body framing, relative scale, gaze, and interaction with objects</strong>.&quot;</td>
+<td>写清<strong>人物取景、相对大小、视线和与物件的互动</strong>。</td>
+<td><a href="https://developers.openai.com/api/docs/guides/image-prompting#prompting-fundamentals">OpenAI, n.d.-c, &quot;Prompting fundamentals&quot;</a></td>
+</tr>
+<tr>
+<td>1.2.5</td>
+<td><strong>State exclusions</strong><br>写明不要什么</td>
+<td>&quot;State exclusions such as <strong>unwanted text, logos, or watermarks</strong>.&quot;</td>
+<td>写明要排除的东西，如<strong>不要的文字、标志或水印</strong>。</td>
+<td><a href="https://developers.openai.com/api/docs/guides/image-prompting#prompting-fundamentals">OpenAI, n.d.-c, &quot;Prompting fundamentals&quot;</a></td>
+</tr>
+<tr>
+<td>1.2.6</td>
+<td><strong>Iterate deliberately</strong><br>有节制地迭代</td>
+<td>&quot;Refine <strong>one thing at a time</strong> and inspect the result.&quot;</td>
+<td><strong>一次只改一处</strong>，看过结果再改。</td>
+<td><a href="https://developers.openai.com/api/docs/guides/image-prompting#overview">OpenAI, n.d.-c, &quot;Overview&quot;</a></td>
+</tr>
+<tr>
+<td>1.2.7</td>
+<td><strong>Control style and lighting</strong><br>控制风格与光线</td>
+<td>&quot;Describe a photograph through its <strong>subject, framing, light, and texture</strong>.&quot;</td>
+<td>用<strong>主体、取景、光线和质感</strong>来描述一张照片。</td>
+<td><a href="https://developers.openai.com/api/docs/guides/image-prompting#control-style-and-lighting">OpenAI, n.d.-c, &quot;Control style and lighting&quot;</a></td>
+</tr>
+<tr>
+<td>1.2.8</td>
+<td><strong>Check the result</strong><br>检查结果</td>
+<td>&quot;Before you use an image, <strong>check it against your requirements</strong>.&quot;</td>
+<td>用图之前，<strong>对着要求检查一遍</strong>。</td>
+<td><a href="https://developers.openai.com/api/docs/guides/image-prompting#check-the-result">OpenAI, n.d.-c, &quot;Check the result&quot;</a></td>
+</tr>
+<tr>
+<td>1.2.9</td>
+<td><strong>Keep a character consistent</strong><br>保持人物一致</td>
+<td>&quot;For a book with multiple illustrations, create a reusable character reference to help <strong>preserve appearance across scenes, poses, and pages</strong>. <strong>Change the environment and story while repeating the character’s defining details</strong>.&quot;</td>
+<td>一本书有多张插图时，做一份可重复用的人物设定，帮助<strong>在不同场景、姿势和页面之间保持外观</strong>。<strong>换环境和情节，同时重复人物的标志性细节</strong>。</td>
+<td><a href="https://developers.openai.com/api/docs/guides/image-prompting#keep-a-character-consistent">OpenAI, n.d.-c, &quot;Keep a character consistent&quot;</a></td>
+</tr>
+</tbody>
+</table>
+<p>Calculator output for GPT-Image-2.6 (Sunburst and Flare), read 2026-12-17 by setting the calculator by hand; &quot;Per image at 30 USD per million image output tokens. Excludes text and image input tokens and streaming partial images.&quot; (<a href="https://developers.openai.com/api/docs/guides/image-generation#calculating-costs">OpenAI, n.d.-b, &quot;Calculating costs&quot;</a>):</p>
+<table>
+<thead>
+<tr>
+<th>Size</th>
+<th>low</th>
+<th>medium</th>
+<th>high</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1024x1024</td>
+<td>824 tokens, $0.02472</td>
+<td>1,449 tokens, $0.04347</td>
+<td>1,756 tokens, $0.05268</td>
+</tr>
+<tr>
+<td>1024x1536</td>
+<td>664 tokens, $0.01992</td>
+<td>1,132 tokens, $0.03396</td>
+<td>1,372 tokens, $0.04116</td>
+</tr>
+<tr>
+<td>1152x1536</td>
+<td>761 tokens, $0.02283</td>
+<td>1,347 tokens, $0.04041</td>
+<td>1,629 tokens, $0.04887</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-models">2. Models</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Term</th>
+<th>Definition</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.1</td>
+<td><strong>Pricing</strong><br>价格</td>
+<td>GPT-Image-2.6 Flare, Standard, per 1M tokens: Image input <strong>$8.00</strong>, output <strong>$30.00</strong>, cached input $2.00; Text input <strong>$5.00</strong>, cached input $1.25. Batch: Image $4.00, $15.00, $1.00; Text $2.50, $0.625.</td>
+<td>GPT-Image-2.6 Flare 标准档每百万 token：图像输入 <strong>8 美元</strong>、输出 <strong>30 美元</strong>、缓存输入 2 美元；文字输入 <strong>5 美元</strong>、缓存输入 1.25 美元。批处理档：图像 4、15、1 美元；文字 2.5、0.625 美元。</td>
+<td><a href="https://developers.openai.com/api/docs/pricing#image-generation">OpenAI, n.d.-d, &quot;Image generation&quot;</a></td>
+</tr>
+<tr>
+<td>2.2</td>
+<td><strong>gpt-image-2.6-flare</strong><br>GPT-Image-2.6 Flare</td>
+<td>&quot;GPT-Image-2.6 Flare <strong>generates and edits images</strong> from text and image inputs.&quot;</td>
+<td>GPT-Image-2.6 Flare 根据文字和图像输入<strong>生成和编辑图像</strong>。</td>
+<td><a href="https://developers.openai.com/api/docs/models/gpt-image-2.6-flare">OpenAI, n.d.-e</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="references">References</h2>
+<p>OpenAI. (n.d.-a). <em>OpenAI API documentation</em>. Retrieved December 17, 2026, from <a href="https://developers.openai.com/api/docs">https://developers.openai.com/api/docs</a></p>
+<p>OpenAI. (n.d.-b). <em>Image generation</em>. OpenAI API documentation. Retrieved December 17, 2026, from <a href="https://developers.openai.com/api/docs/guides/image-generation">https://developers.openai.com/api/docs/guides/image-generation</a></p>
+<p>OpenAI. (n.d.-c). <em>Image prompting</em>. OpenAI API documentation. Retrieved December 17, 2026, from <a href="https://developers.openai.com/api/docs/guides/image-prompting">https://developers.openai.com/api/docs/guides/image-prompting</a></p>
+<p>OpenAI. (n.d.-d). <em>Pricing</em>. OpenAI API documentation. Retrieved December 17, 2026, from <a href="https://developers.openai.com/api/docs/pricing">https://developers.openai.com/api/docs/pricing</a></p>
+<p>OpenAI. (n.d.-e). <em>GPT-Image-2.6 Flare</em>. OpenAI API documentation. Retrieved December 17, 2026, from <a href="https://developers.openai.com/api/docs/models/gpt-image-2.6-flare">https://developers.openai.com/api/docs/models/gpt-image-2.6-flare</a></p>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-12-25 18:26:18-05:00">12/25/2026 18:26:18</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

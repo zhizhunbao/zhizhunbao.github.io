@@ -1,0 +1,1959 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>CST8915 Quiz 4: Backing Services | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="CST8915 Quiz 4 review as one tree: the two Backing Services lectures (10 and 11) and Lab 8, grouped by topic, with the instructor&#39;s pictures. Local review page, not for publishing.">
+      <link rel="icon" href="../favicon.svg">
+      <link rel="stylesheet" href="../public/atlas.min.css">
+      <link rel="stylesheet" href="../public/kb.css">
+      <meta name="kb:rel" content="../">
+      <meta name="kb:navrel" content="../toc.html">
+      <meta name="kb:tocrel" content="toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../index.html" aria-label="Peng Wang">
+          <img src="../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="cst8915-quiz-4-backing-services">CST8915 Quiz 4: Backing Services</h1>
+
+<h2 id="quiz-tree">Quiz Tree</h2>
+<div class="kb-numbered">
+<h3 id="1-what-backing-services-are">1 What Backing Services Are</h3>
+<h4 id="11-the-pillars-of-cloud-native">1.1 The pillars of cloud native</h4>
+<p><strong>Question:</strong> What are the <strong>five pillars</strong> of cloud native?</p>
+<p><img src="media/cst8915/w10-03.png" alt="The pillars of cloud native, with Backing Services marked (Lecture 10, slide 3)"></p>
+<ul>
+<li>Cloud infrastructure, under the cloud native app</li>
+<li>Five pillars
+<ul>
+<li>Microservices</li>
+<li>Modern design</li>
+<li>Containers</li>
+<li><strong>Backing services</strong></li>
+<li>Automation</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>cloud native</strong></td>
+<td>designed to run in the cloud</td>
+<td>云原生：为在云上运行而设计</td>
+</tr>
+<tr>
+<td><strong>microservices</strong></td>
+<td>small independent services that make up an app</td>
+<td>微服务：组成应用的多个独立小服务</td>
+</tr>
+<tr>
+<td><strong>container</strong></td>
+<td>a package with the app and all it needs to run</td>
+<td>容器：把应用和运行所需打包在一起</td>
+</tr>
+</tbody>
+</table>
+<h4 id="12-definition">1.2 Definition</h4>
+<p><strong>Question:</strong> What is a <strong>backing service</strong>, and which ones are common?</p>
+<p><img src="media/cst8915/w10-04.png" alt="Common backing services (Lecture 10, slide 4)"></p>
+<ul>
+<li><mark class="kb-memorize">Any service the app <strong>consumes over the network</strong> as part of its normal operation</mark></li>
+<li><strong>Externalized</strong> services that offload specific functionalities</li>
+<li>Examples
+<ul>
+<li>Databases, or datastores</li>
+<li>Messaging systems, such as message queues</li>
+<li>Caching systems</li>
+<li>Blob storage</li>
+<li>Authentication and authorization services</li>
+<li>Logging and monitoring tools</li>
+</ul>
+</li>
+<li>Common backing services, as in the picture
+<ul>
+<li>Monitoring</li>
+<li>Storage services</li>
+<li>Streaming services</li>
+<li>Document databases</li>
+<li>Relational databases</li>
+<li>Message brokers</li>
+<li>Distributed caching</li>
+<li>Analytics</li>
+<li>Security services</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>backing service</strong></td>
+<td>any service the app uses over the network as part of its normal operation</td>
+<td>支撑服务：应用在正常运行中通过网络使用的服务</td>
+</tr>
+<tr>
+<td><strong>consume</strong></td>
+<td>to use</td>
+<td>使用</td>
+</tr>
+<tr>
+<td><strong>externalized</strong></td>
+<td>moved outside the app</td>
+<td>外部化的：放到应用之外</td>
+</tr>
+<tr>
+<td><strong>offload</strong></td>
+<td>to hand work over to something else</td>
+<td>把工作交出去</td>
+</tr>
+<tr>
+<td><strong>datastore</strong></td>
+<td>any place that keeps data, such as a database</td>
+<td>数据存储：存放数据的地方，如数据库</td>
+</tr>
+<tr>
+<td><strong>cache</strong></td>
+<td>fast storage for data used often</td>
+<td>缓存：存放常用数据，读取快</td>
+</tr>
+<tr>
+<td><strong>streaming</strong></td>
+<td>data that keeps flowing in, handled as it arrives</td>
+<td>流：数据不断进来，边到边处理</td>
+</tr>
+<tr>
+<td><strong>document database</strong></td>
+<td>a database that stores documents, not table rows</td>
+<td>文档数据库：存文档，不存表里的行</td>
+</tr>
+<tr>
+<td><strong>message broker</strong></td>
+<td>receives messages and passes them on</td>
+<td>消息代理：接收并转发消息</td>
+</tr>
+</tbody>
+</table>
+<h4 id="13-why-use-them">1.3 Why use them</h4>
+<p><strong>Question:</strong> <strong>Why</strong> use backing services?</p>
+<ul>
+<li><strong>Scalability</strong>
+<ul>
+<li>Services scale independently to handle varying workloads</li>
+</ul>
+</li>
+<li><strong>Resilience</strong>
+<ul>
+<li>Offloading functions makes the system more resilient to component failures</li>
+</ul>
+</li>
+<li><strong>Ease of maintenance</strong>
+<ul>
+<li>Simpler codebase by separating concerns</li>
+</ul>
+</li>
+<li><strong>Flexibility</strong>
+<ul>
+<li>Switch providers or technologies without major rework</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>scalability</strong></td>
+<td>can grow or shrink with the load</td>
+<td>可扩展性：能随负载变大变小</td>
+</tr>
+<tr>
+<td><strong>workload</strong></td>
+<td>the amount of work a system has to do</td>
+<td>负载：系统要处理的工作量</td>
+</tr>
+<tr>
+<td><strong>resilience</strong></td>
+<td>keeps working when a part fails</td>
+<td>韧性：某个部分坏了还能继续工作</td>
+</tr>
+<tr>
+<td><strong>ease of maintenance</strong></td>
+<td>easy to look after and update</td>
+<td>易于维护</td>
+</tr>
+<tr>
+<td><strong>separating concerns</strong></td>
+<td>each part does one job</td>
+<td>分离关注点：每部分只管一件事</td>
+</tr>
+<tr>
+<td><strong>flexibility</strong></td>
+<td>easy to change</td>
+<td>灵活性：容易更换</td>
+</tr>
+<tr>
+<td><strong>rework</strong></td>
+<td>changing work already done</td>
+<td>返工、重新修改</td>
+</tr>
+</tbody>
+</table>
+<h4 id="14-factor-4-of-the-twelve-factor-app">1.4 Factor 4 of the Twelve-Factor App</h4>
+<p><strong>Question:</strong> What does <strong>Factor 4</strong> of the Twelve-Factor App say about backing services?</p>
+<p><img src="media/cst8915/w10-08.png" alt="Attached resources, each reached by a URL (Lecture 10, slide 8)"></p>
+<ul>
+<li><mark class="kb-memorize">Treat backing services as <strong>attached resources</strong></mark></li>
+<li>Exposed via an <strong>addressable URL</strong></li>
+<li><strong>Decoupled</strong> from the application, so <strong>interchangeable</strong></li>
+<li>The code makes <strong>no distinction</strong> between local and third-party services</li>
+<li>URL and credentials are <strong>stored in the config</strong></li>
+<li>The picture: one production deploy, four attached resources
+<ul>
+<li>MySQL, <code>mysql://auth@host/db</code></li>
+<li>Outbound email service, <code>smtp://auth@host/</code></li>
+<li>Amazon S3, <code>https://auth@s3.amazonaws.com/</code></li>
+<li>Twitter, <code>http://auth@api.twitter.com/</code></li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Twelve-Factor App</strong></td>
+<td>twelve principles for building cloud apps</td>
+<td>十二要素应用：构建云应用的 12 条原则</td>
+</tr>
+<tr>
+<td><strong>attached resource</strong></td>
+<td>a service plugged in from outside, easy to swap</td>
+<td>附加资源：从外面接上的服务，可随时更换</td>
+</tr>
+<tr>
+<td><strong>addressable URL</strong></td>
+<td>an address the app can reach the service by</td>
+<td>可寻址的 URL：应用靠它找到服务</td>
+</tr>
+<tr>
+<td><strong>decouple</strong></td>
+<td>to make parts independent of each other</td>
+<td>解耦：让各部分互不依赖</td>
+</tr>
+<tr>
+<td><strong>interchangeable</strong></td>
+<td>one can replace the other</td>
+<td>可互换的</td>
+</tr>
+<tr>
+<td><strong>distinction</strong></td>
+<td>difference</td>
+<td>区别</td>
+</tr>
+<tr>
+<td><strong>third-party</strong></td>
+<td>run by another company</td>
+<td>第三方：由别的公司运行</td>
+</tr>
+<tr>
+<td><strong>credentials</strong></td>
+<td>user name and password, or a key</td>
+<td>凭据：用户名密码或密钥</td>
+</tr>
+<tr>
+<td><strong>config</strong></td>
+<td>settings kept outside the code</td>
+<td>配置：放在代码之外的设置</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2-owned-vs-managed">2 Owned vs Managed</h3>
+<h4 id="21-owned">2.1 Owned</h4>
+<p><strong>Question:</strong> What is an <strong>owned</strong> backing service?</p>
+<ul>
+<li>The <strong>development team</strong> deploys, configures and manages the entire service</li>
+<li>Often in on-premises data centers or self-managed cloud environments</li>
+<li>Key characteristics
+<ul>
+<li><strong>Full control</strong>: configurations, updates, performance tuning</li>
+<li><strong>Customization</strong>: high flexibility</li>
+<li><strong>Operational responsibility</strong>: setup, maintenance, scaling, backups, disaster recovery</li>
+<li><strong>Resource intensive</strong>: dedicated people and hardware</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>owned</strong></td>
+<td>your team runs it</td>
+<td>自有：自己的团队运行</td>
+</tr>
+<tr>
+<td><strong>on-premises</strong></td>
+<td>in the company's own data center</td>
+<td>本地：在公司自己的机房</td>
+</tr>
+<tr>
+<td><strong>self-managed cloud</strong></td>
+<td>cloud machines that your own team looks after</td>
+<td>自管云：用云上的机器，但由自己的团队管理</td>
+</tr>
+<tr>
+<td><strong>full control</strong></td>
+<td>you decide every setting</td>
+<td>完全掌控：每项设置都由你决定</td>
+</tr>
+<tr>
+<td><strong>performance tuning</strong></td>
+<td>adjusting settings to make it faster</td>
+<td>性能调优</td>
+</tr>
+<tr>
+<td><strong>customization</strong></td>
+<td>changing it to fit your needs</td>
+<td>定制：按需要修改</td>
+</tr>
+<tr>
+<td><strong>operational responsibility</strong></td>
+<td>the duty to keep it running</td>
+<td>运维责任</td>
+</tr>
+<tr>
+<td><strong>backup</strong></td>
+<td>a spare copy of the data</td>
+<td>备份</td>
+</tr>
+<tr>
+<td><strong>disaster recovery</strong></td>
+<td>getting back to work after a serious failure</td>
+<td>灾难恢复</td>
+</tr>
+<tr>
+<td><strong>resource intensive</strong></td>
+<td>needs many people and much hardware</td>
+<td>资源密集：需要很多人和硬件</td>
+</tr>
+</tbody>
+</table>
+<h4 id="22-managed">2.2 Managed</h4>
+<p><strong>Question:</strong> What is a <strong>managed</strong> backing service?</p>
+<ul>
+<li><strong>Third-party vendors</strong>, often cloud providers, handle infrastructure and maintenance</li>
+<li>You use it through <strong>APIs or dashboards</strong>, without managing the underlying hardware or software</li>
+<li>Key characteristics
+<ul>
+<li><strong>Reduced operational overhead</strong>: the provider handles maintenance, updates and scaling</li>
+<li><strong>Elasticity and scalability</strong>: scales automatically on demand</li>
+<li><strong>High availability</strong>: SLAs with guaranteed uptime and disaster recovery</li>
+<li><strong>Cost structure</strong>: billed on usage, no upfront investment</li>
+</ul>
+</li>
+<li>Monitoring, redundancy and availability are <strong>built in</strong></li>
+<li>The provider operates it <strong>at scale</strong>
+<ul>
+<li>Responsible for performance, security and maintenance</li>
+<li>Guarantees service level performance</li>
+<li>Full support: open a ticket and they fix your issue</li>
+</ul>
+</li>
+<li><mark class="kb-memorize">Cloud-native systems <strong>favor managed</strong> backing services</mark>
+<ul>
+<li>Saves time and labor</li>
+<li>Hosting your own has operational risk: trouble can get expensive fast</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>managed</strong></td>
+<td>the provider runs it for you</td>
+<td>托管：服务商替你运行</td>
+</tr>
+<tr>
+<td><strong>vendor</strong></td>
+<td>a company that sells a service</td>
+<td>供应商</td>
+</tr>
+<tr>
+<td><strong>API</strong></td>
+<td>the way programs call a service</td>
+<td>应用程序接口：程序调用服务的方式</td>
+</tr>
+<tr>
+<td><strong>dashboard</strong></td>
+<td>a web page for viewing and controlling a service</td>
+<td>控制面板</td>
+</tr>
+<tr>
+<td><strong>underlying</strong></td>
+<td>below what you see</td>
+<td>底层的</td>
+</tr>
+<tr>
+<td><strong>operational overhead</strong></td>
+<td>the extra work of keeping a service running</td>
+<td>运维开销：维持服务运行的额外工作</td>
+</tr>
+<tr>
+<td><strong>elasticity</strong></td>
+<td>grows and shrinks quickly with demand</td>
+<td>弹性：随需求快速伸缩</td>
+</tr>
+<tr>
+<td><strong>high availability</strong></td>
+<td>almost always up and running</td>
+<td>高可用：几乎一直能用</td>
+</tr>
+<tr>
+<td><strong>SLA</strong></td>
+<td>service level agreement, the provider's promise on uptime</td>
+<td>服务级别协议：服务商对正常运行时间的承诺</td>
+</tr>
+<tr>
+<td><strong>uptime</strong></td>
+<td>the time a service is working</td>
+<td>正常运行时间</td>
+</tr>
+<tr>
+<td><strong>upfront</strong></td>
+<td>paid before you start</td>
+<td>前期的：开始之前就要付的</td>
+</tr>
+<tr>
+<td><strong>redundancy</strong></td>
+<td>extra copies in case one fails</td>
+<td>冗余：多备几份以防出故障</td>
+</tr>
+<tr>
+<td><strong>built in</strong></td>
+<td>already included</td>
+<td>内置的：已经包含在里面</td>
+</tr>
+<tr>
+<td><strong>at scale</strong></td>
+<td>for a very large number of users</td>
+<td>大规模地</td>
+</tr>
+<tr>
+<td><strong>favor</strong></td>
+<td>to prefer</td>
+<td>偏向、优先选</td>
+</tr>
+<tr>
+<td><strong>operational risk</strong></td>
+<td>the risk of problems when running it yourself</td>
+<td>运维风险：自己运行时出问题的风险</td>
+</tr>
+</tbody>
+</table>
+<h4 id="23-comparison">2.3 Comparison</h4>
+<p><strong>Question:</strong> How do <strong>owned</strong> and <strong>managed</strong> backing services <strong>compare</strong>?</p>
+<p><img src="media/cst8915/w10-11.png" alt="Owned vs managed backing services (Lecture 10, slide 11)"></p>
+<ul>
+<li>Control
+<ul>
+<li>Owned: <strong>full</strong></li>
+<li>Managed: <strong>limited</strong></li>
+</ul>
+</li>
+<li>Operational burden
+<ul>
+<li>Owned: <strong>high</strong>, internal teams</li>
+<li>Managed: <strong>low</strong>, third-party provider</li>
+</ul>
+</li>
+<li>Scalability
+<ul>
+<li>Owned: <strong>manual</strong>, potentially resource-bound</li>
+<li>Managed: <strong>automatic</strong>, based on demand</li>
+</ul>
+</li>
+<li>Customization
+<ul>
+<li>Owned: <strong>high</strong>, tailored</li>
+<li>Managed: <strong>limited</strong> to the provider's setup</li>
+</ul>
+</li>
+<li>Cost structure
+<ul>
+<li>Owned: <strong>upfront</strong> investment, predictable</li>
+<li>Managed: <strong>usage-based</strong>, potentially variable</li>
+</ul>
+</li>
+<li>Compliance
+<ul>
+<li>Owned: easier to control for <strong>strict needs</strong></li>
+<li>Managed: provider-specific, may need vetting</li>
+</ul>
+</li>
+<li>Ideal use case
+<ul>
+<li>Owned: specialized needs or strict control</li>
+<li>Managed: quick setup, low maintenance overhead</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>operational burden</strong></td>
+<td>how much work it is to keep it running</td>
+<td>运维负担</td>
+</tr>
+<tr>
+<td><strong>resource-bound</strong></td>
+<td>limited by the hardware you have</td>
+<td>受现有硬件限制</td>
+</tr>
+<tr>
+<td><strong>tailored</strong></td>
+<td>made to fit your needs</td>
+<td>量身定制的</td>
+</tr>
+<tr>
+<td><strong>cost structure</strong></td>
+<td>how and when you pay</td>
+<td>成本结构：怎么付钱、什么时候付</td>
+</tr>
+<tr>
+<td><strong>predictable</strong></td>
+<td>known in advance</td>
+<td>可预测的</td>
+</tr>
+<tr>
+<td><strong>usage-based</strong></td>
+<td>you pay for what you use</td>
+<td>按用量付费</td>
+</tr>
+<tr>
+<td><strong>variable</strong></td>
+<td>goes up and down</td>
+<td>会变动的</td>
+</tr>
+<tr>
+<td><strong>compliance</strong></td>
+<td>following laws and rules</td>
+<td>合规：符合法律和规定</td>
+</tr>
+<tr>
+<td><strong>vetting</strong></td>
+<td>careful checking before use</td>
+<td>审查：使用前仔细核查</td>
+</tr>
+<tr>
+<td><strong>use case</strong></td>
+<td>a situation where something is the right choice</td>
+<td>适用场景</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3-example-the-order-queue">3 Example: The Order Queue</h3>
+<h4 id="31-rabbitmq-owned">3.1 RabbitMQ: owned</h4>
+<p><strong>Question:</strong> In the Pet Store app, what does the <strong>RabbitMQ order queue</strong> do, and is it owned or managed?</p>
+<p><img src="media/cst8915/w10-06.png" alt="Algonquin Pet Store with the RabbitMQ order queue (Lecture 10, slide 6)"></p>
+<ul>
+<li>The backing service is the <strong>order queue</strong>, powered by <strong>RabbitMQ</strong></li>
+<li>The picture
+<ul>
+<li>Customers use store-front, which calls order-service and product-service</li>
+<li>Employees use store-admin, which calls product-service and management-service</li>
+<li>order-service and management-service both connect to the order queue</li>
+</ul>
+</li>
+<li>Why it is a backing service
+<ul>
+<li><strong>Externalized</strong></li>
+<li><strong>Managed independently</strong> of the main application logic</li>
+<li>Provides a function the app needs: messaging and queuing</li>
+</ul>
+</li>
+<li>What it gives the app
+<ul>
+<li><strong>Asynchronous</strong> processing</li>
+<li>Queues messages in a <strong>reliable</strong> manner</li>
+<li><strong>Decouples</strong> order-service from downstream services</li>
+</ul>
+</li>
+<li><mark class="kb-memorize">RabbitMQ in a container on AKS (Labs 6 and 7) is <strong>owned</strong></mark>
+<ul>
+<li>You handle its setup, configuration, updates and maintenance</li>
+<li>You handle its health monitoring, scaling and failover</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>RabbitMQ</strong></td>
+<td>an open-source message broker</td>
+<td>开源的消息代理软件</td>
+</tr>
+<tr>
+<td><strong>order queue</strong></td>
+<td>orders wait here until they are processed</td>
+<td>订单队列：订单排队等待处理</td>
+</tr>
+<tr>
+<td><strong>managed independently</strong></td>
+<td>run separately from the app</td>
+<td>独立管理：与应用分开运行</td>
+</tr>
+<tr>
+<td><strong>asynchronous</strong></td>
+<td>the sender does not wait for the receiver</td>
+<td>异步：发送方不用等接收方</td>
+</tr>
+<tr>
+<td><strong>downstream</strong></td>
+<td>the services that come after and use the messages</td>
+<td>下游：后面接收消息的服务</td>
+</tr>
+<tr>
+<td><strong>AKS</strong></td>
+<td>Azure Kubernetes Service, managed Kubernetes</td>
+<td>Azure 的托管 Kubernetes</td>
+</tr>
+<tr>
+<td><strong>failover</strong></td>
+<td>switching to a healthy copy when one fails</td>
+<td>故障转移：坏了就切换到正常的副本</td>
+</tr>
+</tbody>
+</table>
+<h4 id="32-azure-service-bus-managed">3.2 Azure Service Bus: managed</h4>
+<p><strong>Question:</strong> What changes when <strong>Azure Service Bus</strong> replaces RabbitMQ?</p>
+<p><img src="media/cst8915/w10-15.png" alt="Algonquin Pet Store with Azure Service Bus in place of RabbitMQ (Lecture 10, slide 15)"></p>
+<ul>
+<li>The same app, with <strong>Azure Service Bus</strong> in place of the RabbitMQ order queue</li>
+<li><mark class="kb-memorize"><strong>Fully managed</strong> messaging system for reliable communication between microservices</mark></li>
+<li>The cloud provider handles scaling, backup and maintenance, relieving you of the operational overhead</li>
+<li>Supports
+<ul>
+<li><strong>Queues</strong>: point-to-point</li>
+<li><strong>Topics/subscriptions</strong>: publish/subscribe</li>
+</ul>
+</li>
+<li>Best when reliability and guaranteed delivery are critical</li>
+<li>Homework: does it solve the RabbitMQ issues of Lab 7?
+<ul>
+<li>RabbitMQ is <strong>stateful</strong>; without persistent storage, a deleted Pod loses its messages</li>
+<li>My Lab 7 answer: <strong>yes</strong>, Service Bus keeps messages durably outside the cluster</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Azure Service Bus</strong></td>
+<td>Azure's managed enterprise message broker</td>
+<td>Azure 的托管企业级消息代理</td>
+</tr>
+<tr>
+<td><strong>fully managed</strong></td>
+<td>the provider does all the running</td>
+<td>完全托管：全部由服务商运行</td>
+</tr>
+<tr>
+<td><strong>relieve</strong></td>
+<td>to take a burden away</td>
+<td>减轻、免去</td>
+</tr>
+<tr>
+<td><strong>queues: point-to-point</strong></td>
+<td>one message goes to one receiver</td>
+<td>队列，点对点：一条消息给一个接收方</td>
+</tr>
+<tr>
+<td><strong>topics/subscriptions: publish/subscribe</strong></td>
+<td>one message goes to every subscriber</td>
+<td>主题和订阅，发布订阅：一条消息给所有订阅者</td>
+</tr>
+<tr>
+<td><strong>guaranteed delivery</strong></td>
+<td>the message will arrive</td>
+<td>保证投递：消息一定送到</td>
+</tr>
+<tr>
+<td><strong>persistent storage</strong></td>
+<td>storage that stays after a restart</td>
+<td>持久化存储：重启后数据还在</td>
+</tr>
+</tbody>
+</table>
+<h3 id="4-azure-backing-services">4 Azure Backing Services</h3>
+<h4 id="41-artificial-intelligence-ai">4.1 Artificial intelligence (AI)</h4>
+<p><strong>Question:</strong> Which Azure services are for <strong>artificial intelligence</strong>, and when do you choose each?</p>
+<p><img src="media/cst8915/w10-19.png" alt="Azure AI backing services (Lecture 10, slide 19)"></p>
+<ul>
+<li><strong>Azure Cognitive Services</strong>
+<ul>
+<li><strong>Pre-built APIs</strong>: vision, language, speech, decision-making</li>
+<li>No complex ML models needed</li>
+<li>Example: an e-commerce app tags images with Computer Vision and analyzes customer reviews with Text Analytics</li>
+</ul>
+</li>
+<li><strong>Azure Machine Learning (AML)</strong>
+<ul>
+<li><strong>Custom</strong> model building, training and deployment, with full control</li>
+<li>Example: a financial app's credit risk or fraud detection model</li>
+</ul>
+</li>
+<li><strong>Azure Bot Services</strong>
+<ul>
+<li><strong>Chatbots</strong>, conversational AI</li>
+<li>Automates customer support and workflow guidance</li>
+<li>Example: a retail website chatbot for product inquiries, order tracking and FAQs</li>
+</ul>
+</li>
+<li><strong>Azure OpenAI Service</strong>
+<ul>
+<li><strong>Pre-trained</strong> language models, such as GPT</li>
+<li>Advanced language processing, content generation, conversational AI</li>
+<li>Example: a content management system generating product descriptions or article summaries</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Azure Cognitive Services</strong></td>
+<td>ready-made AI: vision, language, speech, decisions</td>
+<td>现成的 AI：视觉、语言、语音、决策</td>
+</tr>
+<tr>
+<td><strong>pre-built</strong></td>
+<td>already made, ready to use</td>
+<td>预先做好的</td>
+</tr>
+<tr>
+<td><strong>ML model</strong></td>
+<td>a machine learning model, trained on data</td>
+<td>机器学习模型</td>
+</tr>
+<tr>
+<td><strong>tag</strong></td>
+<td>to label</td>
+<td>打标签</td>
+</tr>
+<tr>
+<td><strong>Computer Vision</strong></td>
+<td>AI that understands images</td>
+<td>计算机视觉：看懂图片的 AI</td>
+</tr>
+<tr>
+<td><strong>Text Analytics</strong></td>
+<td>AI that finds meaning in text</td>
+<td>文本分析：从文字里找出含义的 AI</td>
+</tr>
+<tr>
+<td><strong>Azure Machine Learning (AML)</strong></td>
+<td>build, train and deploy your own models</td>
+<td>构建、训练、部署自己的模型</td>
+</tr>
+<tr>
+<td><strong>credit risk</strong></td>
+<td>the chance that a loan is not paid back</td>
+<td>信用风险：贷款还不上的可能</td>
+</tr>
+<tr>
+<td><strong>fraud detection</strong></td>
+<td>finding fake or dishonest payments</td>
+<td>欺诈检测</td>
+</tr>
+<tr>
+<td><strong>Azure Bot Services</strong></td>
+<td>build chatbots</td>
+<td>做聊天机器人</td>
+</tr>
+<tr>
+<td><strong>chatbot</strong></td>
+<td>a program that chats with users</td>
+<td>聊天机器人</td>
+</tr>
+<tr>
+<td><strong>conversational AI</strong></td>
+<td>AI that talks with people</td>
+<td>对话式 AI</td>
+</tr>
+<tr>
+<td><strong>workflow guidance</strong></td>
+<td>leading users through the steps of a task</td>
+<td>流程引导：带用户一步步完成任务</td>
+</tr>
+<tr>
+<td><strong>inquiry</strong></td>
+<td>a question from a customer</td>
+<td>咨询</td>
+</tr>
+<tr>
+<td><strong>Azure OpenAI Service</strong></td>
+<td>use OpenAI's models on Azure</td>
+<td>在 Azure 上使用 OpenAI 的模型</td>
+</tr>
+<tr>
+<td><strong>pre-trained</strong></td>
+<td>already trained by someone else</td>
+<td>预训练的</td>
+</tr>
+<tr>
+<td><strong>GPT</strong></td>
+<td>OpenAI's language model</td>
+<td>OpenAI 的语言模型</td>
+</tr>
+<tr>
+<td><strong>content management system</strong></td>
+<td>software for writing and publishing web content</td>
+<td>内容管理系统：编写和发布网页内容的软件</td>
+</tr>
+</tbody>
+</table>
+<h4 id="42-databases">4.2 Databases</h4>
+<p><strong>Question:</strong> Which Azure services are for <strong>databases</strong>, and when do you choose each?</p>
+<p><img src="media/cst8915/w10-20.png" alt="Azure databases backing services (Lecture 10, slide 20)"></p>
+<ul>
+<li><strong>Azure SQL Database</strong>
+<ul>
+<li><strong>Relational</strong>, based on Microsoft SQL Server</li>
+<li>Transactions, advanced querying, data integrity</li>
+<li>Example: an e-commerce application for order tracking and customer data</li>
+</ul>
+</li>
+<li><strong>Azure Cosmos DB</strong>
+<ul>
+<li><strong>Globally distributed</strong>, multi-model <strong>NoSQL</strong></li>
+<li>Key-value, graph, document, column-family</li>
+<li>Real-time applications needing high availability and low latency</li>
+<li>Example: social media platforms, seamless across regions</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Azure SQL Database</strong></td>
+<td>managed relational database</td>
+<td>托管的关系型数据库</td>
+</tr>
+<tr>
+<td><strong>relational</strong></td>
+<td>data in tables with rows and columns</td>
+<td>关系型：数据放在行和列的表里</td>
+</tr>
+<tr>
+<td><strong>transaction</strong></td>
+<td>steps that all succeed or all fail</td>
+<td>事务：要么全部成功，要么全部失败</td>
+</tr>
+<tr>
+<td><strong>querying</strong></td>
+<td>asking a database for data</td>
+<td>查询</td>
+</tr>
+<tr>
+<td><strong>data integrity</strong></td>
+<td>the data stays correct</td>
+<td>数据完整性：数据保持正确</td>
+</tr>
+<tr>
+<td><strong>Azure Cosmos DB</strong></td>
+<td>Azure's globally distributed NoSQL database</td>
+<td>Azure 的全球分布 NoSQL 数据库</td>
+</tr>
+<tr>
+<td><strong>globally distributed</strong></td>
+<td>copies of the data in many regions of the world</td>
+<td>全球分布：数据在世界多个区域都有副本</td>
+</tr>
+<tr>
+<td><strong>multi-model</strong></td>
+<td>supports several ways to store data</td>
+<td>多模型：支持多种存储方式</td>
+</tr>
+<tr>
+<td><strong>NoSQL</strong></td>
+<td>not limited to tables</td>
+<td>非关系型：不限于表</td>
+</tr>
+<tr>
+<td><strong>key-value, graph, document, column-family</strong></td>
+<td>the four data models of Cosmos DB on the slide</td>
+<td>课件里 Cosmos DB 的四种数据模型：键值、图、文档、列族</td>
+</tr>
+<tr>
+<td><strong>latency</strong></td>
+<td>waiting time</td>
+<td>延迟：等待的时间</td>
+</tr>
+<tr>
+<td><strong>seamless</strong></td>
+<td>smooth, without interruption</td>
+<td>顺畅、无中断的</td>
+</tr>
+</tbody>
+</table>
+<h4 id="43-storage">4.3 Storage</h4>
+<p><strong>Question:</strong> Which Azure services are for <strong>storage</strong>, and when do you choose each?</p>
+<p><img src="media/cst8915/w10-21.png" alt="Azure storage backing services (Lecture 10, slide 21)"></p>
+<ul>
+<li><strong>Azure Blob Storage</strong>
+<ul>
+<li><strong>Unstructured</strong> data: large volumes of documents, images, videos</li>
+<li>Durable storage</li>
+<li>Example: a media streaming service hosting video</li>
+</ul>
+</li>
+<li><strong>Azure Files</strong>
+<ul>
+<li>Managed <strong>file share</strong>, <strong>SMB</strong> protocol, Windows and Linux</li>
+<li>Structured like a file system</li>
+<li><strong>Legacy</strong> applications, without complex infrastructure</li>
+<li>Example: enterprise applications needing centralized, shared access to data across systems</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Azure Blob Storage</strong></td>
+<td>storage for unstructured data</td>
+<td>存放非结构化数据</td>
+</tr>
+<tr>
+<td><strong>unstructured data</strong></td>
+<td>data without a fixed format, such as videos</td>
+<td>非结构化数据：没有固定格式，如视频</td>
+</tr>
+<tr>
+<td><strong>durable</strong></td>
+<td>lasting, the data is not lost</td>
+<td>持久的：数据不会丢</td>
+</tr>
+<tr>
+<td><strong>Azure Files</strong></td>
+<td>managed file share</td>
+<td>托管的文件共享</td>
+</tr>
+<tr>
+<td><strong>file share</strong></td>
+<td>a folder that many computers can use</td>
+<td>文件共享：多台电脑共用的文件夹</td>
+</tr>
+<tr>
+<td><strong>SMB</strong></td>
+<td>a protocol for sharing files over a network</td>
+<td>网络文件共享协议</td>
+</tr>
+<tr>
+<td><strong>legacy</strong></td>
+<td>old but still in use</td>
+<td>老旧但还在用的</td>
+</tr>
+</tbody>
+</table>
+<h4 id="44-messaging-and-queues">4.4 Messaging and queues</h4>
+<p><strong>Question:</strong> Which Azure services are for <strong>messaging and queues</strong>, and when do you choose each?</p>
+<p><img src="media/cst8915/w10-22.png" alt="Azure messaging and queues backing services (Lecture 10, slide 22)"></p>
+<ul>
+<li><strong>Azure Service Bus</strong>
+<ul>
+<li>Enterprise message broker</li>
+<li><strong>Pub/sub, FIFO queues</strong>, reliable delivery</li>
+<li>Decouples components in large-scale applications</li>
+<li>Example: order processing with reliable communication between microservices</li>
+</ul>
+</li>
+<li><strong>Azure Queue Storage</strong>
+<ul>
+<li><strong>Simple</strong>, cost-effective</li>
+<li>Basic queueing between components, large volumes of messages</li>
+<li>Example: background jobs, queued and processed asynchronously</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>enterprise</strong></td>
+<td>a large company</td>
+<td>大企业</td>
+</tr>
+<tr>
+<td><strong>pub/sub</strong></td>
+<td>short for publish/subscribe</td>
+<td>发布订阅的缩写</td>
+</tr>
+<tr>
+<td><strong>FIFO</strong></td>
+<td>first in, first out</td>
+<td>先进先出</td>
+</tr>
+<tr>
+<td><strong>Azure Queue Storage</strong></td>
+<td>simple, cheap message queue</td>
+<td>简单便宜的消息队列</td>
+</tr>
+<tr>
+<td><strong>cost-effective</strong></td>
+<td>good value for the money</td>
+<td>性价比高</td>
+</tr>
+<tr>
+<td><strong>background job</strong></td>
+<td>work done behind the scenes</td>
+<td>后台任务</td>
+</tr>
+</tbody>
+</table>
+<h4 id="45-authentication-and-authorization">4.5 Authentication and authorization</h4>
+<p><strong>Question:</strong> Which Azure services are for <strong>authentication and authorization</strong>, and when do you choose each?</p>
+<p><img src="media/cst8915/w10-23.png" alt="Azure authentication and authorization backing services (Lecture 10, slide 23)"></p>
+<ul>
+<li><strong>Azure Active Directory (AAD)</strong>
+<ul>
+<li>Identity and access management, secure application access</li>
+<li><strong>Enterprise</strong> authentication and user management</li>
+<li>Example: a corporate intranet application</li>
+</ul>
+</li>
+<li><strong>Azure AD B2C</strong>
+<ul>
+<li>Customer identity management</li>
+<li><strong>Consumers</strong>, public-facing applications, customizable sign-in flows</li>
+<li>Example: an online retail platform with Google and Facebook sign-in</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>authentication</strong></td>
+<td>checking who you are</td>
+<td>身份验证：确认你是谁</td>
+</tr>
+<tr>
+<td><strong>authorization</strong></td>
+<td>checking what you may do</td>
+<td>授权：确认你能做什么</td>
+</tr>
+<tr>
+<td><strong>Azure Active Directory (AAD)</strong></td>
+<td>identity management for employees</td>
+<td>企业员工的身份管理</td>
+</tr>
+<tr>
+<td><strong>intranet</strong></td>
+<td>a company's internal website</td>
+<td>公司内网</td>
+</tr>
+<tr>
+<td><strong>Azure AD B2C</strong></td>
+<td>identity management for customers; B2C is business to consumer</td>
+<td>顾客的身份管理；B2C 是企业对消费者</td>
+</tr>
+<tr>
+<td><strong>public-facing</strong></td>
+<td>open to the public</td>
+<td>面向公众的</td>
+</tr>
+<tr>
+<td><strong>sign-in flow</strong></td>
+<td>the steps a user goes through to sign in</td>
+<td>登录流程</td>
+</tr>
+</tbody>
+</table>
+<h4 id="46-monitoring-and-logging">4.6 Monitoring and logging</h4>
+<p><strong>Question:</strong> Which Azure services are for <strong>monitoring and logging</strong>, and when do you choose each?</p>
+<p><img src="media/cst8915/w10-24.png" alt="Azure monitoring and logging backing services (Lecture 10, slide 24)"></p>
+<ul>
+<li><strong>Azure Monitor</strong>
+<ul>
+<li>Applications, infrastructure <strong>and</strong> networks</li>
+<li>Centralized monitoring with real-time metrics and alerts</li>
+<li>Example: CPU and memory usage of microservices, alerts for abnormal activity</li>
+</ul>
+</li>
+<li><strong>Azure Application Insights</strong>
+<ul>
+<li><strong>Part of Azure Monitor</strong></li>
+<li>Real-time <strong>application</strong> monitoring</li>
+<li>Tracks performance, diagnoses issues, shows usage patterns</li>
+<li>Example: response times of web app endpoints, to find performance bottlenecks</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Azure Monitor</strong></td>
+<td>watches applications, infrastructure and networks</td>
+<td>监控应用、基础设施和网络</td>
+</tr>
+<tr>
+<td><strong>infrastructure</strong></td>
+<td>servers, networks and storage</td>
+<td>基础设施：服务器、网络、存储</td>
+</tr>
+<tr>
+<td><strong>metrics</strong></td>
+<td>numbers measured over time, such as CPU use</td>
+<td>指标：持续测量的数字，如 CPU 使用率</td>
+</tr>
+<tr>
+<td><strong>alert</strong></td>
+<td>a warning message</td>
+<td>告警</td>
+</tr>
+<tr>
+<td><strong>Azure Application Insights</strong></td>
+<td>the part of Azure Monitor for application performance</td>
+<td>Azure Monitor 里专看应用性能的部分</td>
+</tr>
+<tr>
+<td><strong>diagnose</strong></td>
+<td>to find the cause of a problem</td>
+<td>诊断：找出问题原因</td>
+</tr>
+<tr>
+<td><strong>endpoint</strong></td>
+<td>a URL where an app answers requests</td>
+<td>端点：应用响应请求的网址</td>
+</tr>
+<tr>
+<td><strong>bottleneck</strong></td>
+<td>the slow part that holds everything back</td>
+<td>瓶颈：拖慢整体的部分</td>
+</tr>
+</tbody>
+</table>
+<h3 id="5-algonquin-pet-store-on-steroids">5 Algonquin Pet Store (On Steroids)</h3>
+<h4 id="51-core-features">5.1 Core features</h4>
+<p><strong>Question:</strong> What are the <strong>core features</strong> of the Algonquin Pet Store, On Steroids?</p>
+<ul>
+<li><strong>Enhanced</strong> version of the Algonquin Pet Store app, simulates a real-world retail application</li>
+<li>Inspired by the Azure Kubernetes Service quickstart demo</li>
+<li><strong>Containerized microservices</strong>, deployed in Kubernetes
+<ul>
+<li>Scalability, reliability, ease of deployment</li>
+</ul>
+</li>
+<li><strong>Polyglot</strong> architecture: each service in a suitable language
+<ul>
+<li><strong>Node.js</strong>: quick web API development</li>
+<li><strong>Rust</strong>: high-performance operations</li>
+<li><strong>Go</strong>: concurrency in order processing</li>
+<li><strong>Python</strong>: AI</li>
+</ul>
+</li>
+<li><strong>Event-driven</strong> design: RabbitMQ, asynchronous messaging
+<ul>
+<li>Decoupling order creation and processing ensures scalability and <strong>fault tolerance</strong></li>
+</ul>
+</li>
+<li><strong>Integrated AI</strong>: GPT-4 and DALL-E generate product descriptions and images dynamically</li>
+<li>Separate web apps for customers and store admins</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>simulate</strong></td>
+<td>to imitate</td>
+<td>模拟</td>
+</tr>
+<tr>
+<td><strong>Kubernetes</strong></td>
+<td>the system that runs and manages containers</td>
+<td>运行和管理容器的系统</td>
+</tr>
+<tr>
+<td><strong>containerized microservices</strong></td>
+<td>each service runs in its own container</td>
+<td>容器化微服务：每个服务在自己的容器里运行</td>
+</tr>
+<tr>
+<td><strong>polyglot</strong></td>
+<td>using many programming languages</td>
+<td>多语言的：使用多种编程语言</td>
+</tr>
+<tr>
+<td><strong>concurrency</strong></td>
+<td>doing many things at the same time</td>
+<td>并发：同时处理多件事</td>
+</tr>
+<tr>
+<td><strong>event-driven</strong></td>
+<td>services react to messages or events</td>
+<td>事件驱动：服务收到消息或事件后才行动</td>
+</tr>
+<tr>
+<td><strong>fault tolerance</strong></td>
+<td>keeps working despite failures</td>
+<td>容错：出了故障仍能工作</td>
+</tr>
+<tr>
+<td><strong>integrated AI</strong></td>
+<td>AI features built into the app</td>
+<td>集成 AI：应用里自带 AI 功能</td>
+</tr>
+</tbody>
+</table>
+<h4 id="52-architecture">5.2 Architecture</h4>
+<p><strong>Question:</strong> What does <strong>each service</strong> in its architecture do, and in which <strong>language</strong>?</p>
+<p><img src="media/cst8915/w10-27.png" alt="Algonquin Pet Store (On Steroids): Architecture (Lecture 10, slide 27; Lecture 11, slide 10)"></p>
+<ul>
+<li>Customer-facing
+<ul>
+<li><strong>store-front</strong>, <strong>Vue.js</strong>
+<ul>
+<li>Browse products, place orders</li>
+<li>Calls order-service and product-service</li>
+</ul>
+</li>
+<li><strong>order-service</strong>, <strong>Node.js</strong>
+<ul>
+<li>Manages customer orders, sends them to the order queue</li>
+<li>Forwards data to makeline-service</li>
+<li>Example: a customer places an order, and it is immediately queued for processing</li>
+</ul>
+</li>
+<li><strong>product-service</strong>, <strong>Rust</strong>
+<ul>
+<li>CRUD operations on products</li>
+<li>Tells store-front about product availability</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Employee-facing
+<ul>
+<li><strong>store-admin</strong>, <strong>Vue.js</strong>
+<ul>
+<li>Review and complete orders, add or update products</li>
+<li>Calls product-service, makeline-service and ai-service</li>
+</ul>
+</li>
+<li><strong>makeline-service</strong>, <strong>Go</strong>
+<ul>
+<li>Processes orders from the queue</li>
+<li>Marks them completed, stores them in MongoDB</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>AI-powered
+<ul>
+<li><strong>ai-service</strong>, <strong>Python</strong>
+<ul>
+<li>Large language model, <strong>GPT-4</strong>: product descriptions</li>
+<li>Image generation model, <strong>DALL-E</strong>: product images</li>
+<li>Example: an admin requests a creative description for a new pet food product</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><mark class="kb-memorize">Backing services: <strong>RabbitMQ</strong>, <strong>MongoDB</strong>, <strong>OpenAI models</strong></mark>
+<ul>
+<li>Order queue, <strong>RabbitMQ</strong>: messaging backbone for asynchronous communication
+<ul>
+<li>Decouples order placement (order-service) from order processing (makeline-service)</li>
+</ul>
+</li>
+<li>Order database, <strong>MongoDB</strong>: stores completed orders</li>
+</ul>
+</li>
+<li>Simulation
+<ul>
+<li><strong>virtual-customer</strong>, <strong>Rust</strong>
+<ul>
+<li>Generates orders on a schedule</li>
+<li>For stress testing and monitoring system performance</li>
+</ul>
+</li>
+<li><strong>virtual-worker</strong>, <strong>Rust</strong>
+<ul>
+<li>Completes orders, tests makeline efficiency</li>
+</ul>
+</li>
+<li>Run both with <code>kubectl apply -f admin-tasks.yaml</code></li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>store-front</strong></td>
+<td>web app for customers</td>
+<td>顾客用的网页</td>
+</tr>
+<tr>
+<td><strong>order-service</strong></td>
+<td>takes orders and sends them to the queue</td>
+<td>接收订单并送进队列</td>
+</tr>
+<tr>
+<td><strong>product-service</strong></td>
+<td>manages the products</td>
+<td>管理商品</td>
+</tr>
+<tr>
+<td><strong>makeline-service</strong></td>
+<td>processes and completes the orders</td>
+<td>处理并完成订单</td>
+</tr>
+<tr>
+<td><strong>CRUD</strong></td>
+<td>create, read, update, delete</td>
+<td>增、查、改、删</td>
+</tr>
+<tr>
+<td><strong>store-admin</strong></td>
+<td>web app for employees</td>
+<td>员工用的网页</td>
+</tr>
+<tr>
+<td><strong>ai-service</strong></td>
+<td>generates descriptions and images</td>
+<td>生成描述和图片</td>
+</tr>
+<tr>
+<td><strong>MongoDB</strong></td>
+<td>a document database</td>
+<td>文档数据库</td>
+</tr>
+<tr>
+<td><strong>large language model</strong></td>
+<td>an AI model that works with text</td>
+<td>大语言模型：处理文字的 AI 模型</td>
+</tr>
+<tr>
+<td><strong>GPT-4</strong></td>
+<td>makes text</td>
+<td>生成文字</td>
+</tr>
+<tr>
+<td><strong>DALL-E</strong></td>
+<td>makes images</td>
+<td>生成图片</td>
+</tr>
+<tr>
+<td><strong>OpenAI models</strong></td>
+<td>the AI models behind ai-service</td>
+<td>ai-service 背后的 AI 模型</td>
+</tr>
+<tr>
+<td><strong>backbone</strong></td>
+<td>the central part that everything relies on</td>
+<td>骨干：大家都依赖的核心部分</td>
+</tr>
+<tr>
+<td><strong>virtual-customer</strong></td>
+<td>a program that places orders</td>
+<td>自动下单的程序</td>
+</tr>
+<tr>
+<td><strong>stress testing</strong></td>
+<td>testing under heavy load</td>
+<td>压力测试：在高负载下测试</td>
+</tr>
+<tr>
+<td><strong>virtual-worker</strong></td>
+<td>a program that completes orders</td>
+<td>自动完成订单的程序</td>
+</tr>
+</tbody>
+</table>
+<h3 id="6-running-it-on-aks-labs-6-to-8">6 Running It on AKS (Labs 6 to 8)</h3>
+<h4 id="61-labs-6-and-7-who-manages-what">6.1 Labs 6 and 7: who manages what</h4>
+<p><strong>Question:</strong> In <strong>Labs 6 and 7</strong>, what does the provider manage, and what do you manage?</p>
+<p><img src="media/cst8915/w10-25.png" alt="Lab 6: provider managed in red, user managed in black (Lecture 10, slide 25)"></p>
+<p><img src="media/cst8915/w10-26.png" alt="Lab 7: the same, with kubectl (Lecture 10, slide 26)"></p>
+<ul>
+<li>One YAML file, algonquin-pet-store-all-in-one, deploys to AKS</li>
+<li>Lab 7 adds <strong>kubectl</strong>; everything else is the same</li>
+<li><strong>User managed</strong>
+<ul>
+<li>order-service, product-service, store-front</li>
+<li>order-queue</li>
+</ul>
+</li>
+<li><strong>Provider managed</strong>
+<ul>
+<li>Azure Kubernetes Service</li>
+<li>Master node and worker node VMs, size D2as_v4</li>
+<li>Cloud management layer</li>
+</ul>
+</li>
+<li>Below them
+<ul>
+<li>Virtualization layer</li>
+<li>Physical infrastructure layer</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>YAML</strong></td>
+<td>the text format of these deployment files</td>
+<td>这些部署文件用的文本格式</td>
+</tr>
+<tr>
+<td><strong>user managed</strong></td>
+<td>you look after it</td>
+<td>用户管理：由你负责</td>
+</tr>
+<tr>
+<td><strong>provider managed</strong></td>
+<td>Azure looks after it</td>
+<td>服务商管理：由 Azure 负责</td>
+</tr>
+<tr>
+<td><strong>master node</strong></td>
+<td>the machine that controls the cluster</td>
+<td>主节点：控制集群的机器</td>
+</tr>
+<tr>
+<td><strong>worker node</strong></td>
+<td>a machine that runs the containers</td>
+<td>工作节点：运行容器的机器</td>
+</tr>
+<tr>
+<td><strong>VM</strong></td>
+<td>virtual machine</td>
+<td>虚拟机</td>
+</tr>
+<tr>
+<td><strong>cloud management layer</strong></td>
+<td>the cloud's own control software</td>
+<td>云管理层：云平台自己的管理软件</td>
+</tr>
+<tr>
+<td><strong>virtualization layer</strong></td>
+<td>lets one physical machine run several VMs</td>
+<td>虚拟化层：让一台物理机运行多台虚拟机</td>
+</tr>
+<tr>
+<td><strong>physical infrastructure layer</strong></td>
+<td>the real servers and network</td>
+<td>物理基础设施层：真实的服务器和网络</td>
+</tr>
+</tbody>
+</table>
+<h4 id="62-lab-8-who-manages-what">6.2 Lab 8: who manages what</h4>
+<p><strong>Question:</strong> In <strong>Lab 8</strong>, what does the provider manage, and what do you manage?</p>
+<p><img src="media/cst8915/w11-21.png" alt="Lab 8: provider managed in red, user managed in black (Lecture 11, slide 21)"></p>
+<ul>
+<li>Four files deploy to AKS
+<ul>
+<li>config-maps.yaml</li>
+<li>secrets.yaml</li>
+<li>aps-all-in-one.yaml</li>
+<li>admin-tasks.yaml, for the two simulators</li>
+</ul>
+</li>
+<li><strong>User managed</strong>
+<ul>
+<li>Secrets and ConfigMaps</li>
+<li>order-database and order-queue</li>
+<li>ai-service, makeline-service, product-service, order-service</li>
+<li>store-admin and store-front</li>
+</ul>
+</li>
+<li>virtual-customer and virtual-worker, in dotted boxes</li>
+<li><strong>Provider managed</strong>
+<ul>
+<li>Azure Kubernetes Service</li>
+<li>Azure AI Foundry, with Azure OpenAI, GPT-4 and DALL-E</li>
+<li>Master node and worker node VMs, size D2as_v4</li>
+<li>Cloud management layer</li>
+</ul>
+</li>
+<li>Below them
+<ul>
+<li>Virtualization layer</li>
+<li>Physical infrastructure layer</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>config-maps.yaml</strong></td>
+<td>creates the ConfigMap</td>
+<td>创建 ConfigMap 的文件</td>
+</tr>
+<tr>
+<td><strong>secrets.yaml</strong></td>
+<td>creates the Secrets</td>
+<td>创建 Secret 的文件</td>
+</tr>
+<tr>
+<td><strong>aps-all-in-one.yaml</strong></td>
+<td>deploys the whole app</td>
+<td>部署整个应用的文件</td>
+</tr>
+<tr>
+<td><strong>admin-tasks.yaml</strong></td>
+<td>deploys the two simulators</td>
+<td>部署两个模拟程序的文件</td>
+</tr>
+<tr>
+<td><strong>order-database</strong></td>
+<td>MongoDB in this app</td>
+<td>这个应用里的 MongoDB</td>
+</tr>
+<tr>
+<td><strong>Azure AI Foundry</strong></td>
+<td>where Azure OpenAI models are deployed in Lab 8</td>
+<td>Lab 8 里部署 Azure OpenAI 模型的地方</td>
+</tr>
+</tbody>
+</table>
+<h4 id="63-lab-8-kubernetes-resources">6.3 Lab 8: Kubernetes resources</h4>
+<p><strong>Question:</strong> Which <strong>Kubernetes resources</strong> does Lab 8 use, and what is each for?</p>
+<ul>
+<li><strong>Deployment</strong>: <strong>stateless</strong> applications
+<ul>
+<li>Replica management, rolling updates, self-healing</li>
+<li>Web servers, APIs, backend microservices</li>
+</ul>
+</li>
+<li><strong>StatefulSet</strong>: <strong>stateful</strong> applications
+<ul>
+<li>Stable Pod names, persistent storage, ordered scaling and updates</li>
+<li>MongoDB, RabbitMQ</li>
+</ul>
+</li>
+<li><strong>Secret</strong>: <strong>sensitive</strong> information
+<ul>
+<li>API keys, passwords, tokens</li>
+<li>Base64 is encoding: anyone who can read it can decode it</li>
+</ul>
+</li>
+<li><strong>ConfigMap</strong>: <strong>non-sensitive</strong> configuration
+<ul>
+<li>Decouples configuration from code</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Deployment</strong></td>
+<td>keeps a set number of Pods running</td>
+<td>让指定数量的 Pod 保持运行</td>
+</tr>
+<tr>
+<td><strong>stateless</strong></td>
+<td>keeps no data of its own</td>
+<td>无状态：自己不保存数据</td>
+</tr>
+<tr>
+<td><strong>replica</strong></td>
+<td>one of several identical copies</td>
+<td>副本</td>
+</tr>
+<tr>
+<td><strong>rolling update</strong></td>
+<td>replacing the Pods a few at a time</td>
+<td>滚动更新：一次替换几个 Pod</td>
+</tr>
+<tr>
+<td><strong>self-healing</strong></td>
+<td>failed Pods are replaced automatically</td>
+<td>自愈：坏掉的 Pod 自动替换</td>
+</tr>
+<tr>
+<td><strong>StatefulSet</strong></td>
+<td>like a Deployment, for apps that keep data</td>
+<td>类似 Deployment，用于要保存数据的应用</td>
+</tr>
+<tr>
+<td><strong>stateful</strong></td>
+<td>keeps data that must not be lost</td>
+<td>有状态：保存着不能丢的数据</td>
+</tr>
+<tr>
+<td><strong>Pod</strong></td>
+<td>the smallest unit Kubernetes runs, one or more containers</td>
+<td>Kubernetes 运行的最小单位，含一个或多个容器</td>
+</tr>
+<tr>
+<td><strong>Secret</strong></td>
+<td>holds sensitive values, such as API keys</td>
+<td>存放敏感信息，如 API 密钥</td>
+</tr>
+<tr>
+<td><strong>Base64</strong></td>
+<td>a way to write data as text, not encryption</td>
+<td>把数据写成文本的编码方式，不是加密</td>
+</tr>
+<tr>
+<td><strong>ConfigMap</strong></td>
+<td>holds non-sensitive settings</td>
+<td>存放非敏感的设置</td>
+</tr>
+</tbody>
+</table>
+<h4 id="64-lab-8-commands">6.4 Lab 8: commands</h4>
+<p><strong>Question:</strong> Which <strong>commands</strong> does Lab 8 use?</p>
+<ul>
+<li>Deploy, in order
+<ul>
+<li><code>kubectl apply -f config-maps.yaml</code></li>
+<li><code>kubectl apply -f secrets.yaml</code></li>
+<li><code>kubectl apply -f aps-all-in-one.yaml</code></li>
+<li><code>kubectl apply -f admin-tasks.yaml</code></li>
+</ul>
+</li>
+<li>Scale and monitor
+<ul>
+<li><code>kubectl scale deployment order-service --replicas=3</code></li>
+<li><code>kubectl top pods</code></li>
+</ul>
+</li>
+<li>RabbitMQ management UI, without exposing it externally
+<ul>
+<li><code>kubectl port-forward service/rabbitmq 15672:15672</code></li>
+</ul>
+</li>
+<li>MongoDB shell
+<ul>
+<li><code>kubectl exec -it mongodb-0 -- mongosh</code></li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>apply</strong></td>
+<td>create or update what the file describes</td>
+<td>按文件创建或更新资源</td>
+</tr>
+<tr>
+<td><strong>kubectl</strong></td>
+<td>the command-line tool for Kubernetes</td>
+<td>Kubernetes 的命令行工具</td>
+</tr>
+<tr>
+<td><strong>port-forward</strong></td>
+<td>connect a local port to a port in the cluster</td>
+<td>端口转发：把本机端口接到集群里的端口</td>
+</tr>
+<tr>
+<td><strong>exec</strong></td>
+<td>run a command inside a Pod</td>
+<td>在 Pod 里运行命令</td>
+</tr>
+</tbody>
+</table>
+<h4 id="65-lab-8-managed-replacements-my-answer">6.5 Lab 8: managed replacements (my answer)</h4>
+<p><strong>Question:</strong> Which <strong>managed services</strong> can replace RabbitMQ and MongoDB in Lab 8?</p>
+<ul>
+<li>RabbitMQ
+<ul>
+<li><strong>Azure Service Bus</strong></li>
+</ul>
+</li>
+<li>MongoDB
+<ul>
+<li><strong>Azure DocumentDB</strong> (with MongoDB compatibility)</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Azure DocumentDB</strong></td>
+<td>Azure's managed database that works like MongoDB</td>
+<td>Azure 的托管数据库，用法与 MongoDB 相同</td>
+</tr>
+<tr>
+<td><strong>compatibility</strong></td>
+<td>works with the same tools and code</td>
+<td>兼容：能用同样的工具和代码</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-12-02 15:06:17-05:00">12/02/2026 15:06:17</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>Payload | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="Payload: the topics of the Payload 3 documentation with their numbering: 29 topics; the five this site&#39;s projects use are written.">
+      <link rel="icon" href="../../favicon.svg">
+      <link rel="stylesheet" href="../../public/atlas.min.css">
+      <link rel="stylesheet" href="../../public/kb.css">
+      <meta name="kb:rel" content="../../">
+      <meta name="kb:navrel" content="../../toc.html">
+      <meta name="kb:tocrel" content="../toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../../index.html" aria-label="Peng Wang">
+          <img src="../../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="payload">Payload</h1>
+
+<h2 id="glossary">Glossary</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Payload</strong><br>Payload（Next.js 里的内容管理与应用框架）</td>
+<td>&quot;Payload is <strong>a <em>config-based</em>, code-first CMS</strong> and <strong>application framework</strong>.&quot;</td>
+<td>Payload 是<strong>一个「基于配置」、代码优先的内容管理系统</strong>，也是<strong>应用框架</strong>。</td>
+<td><a href="https://payloadcms.com/docs/configuration/overview#:%7E:text=Payload%20is%20a%20config-based%2C%20code-first%20CMS">Payload, n.d., &quot;The Payload Config&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="1-getting-started.html">1. Getting Started</a></strong><br>入门</td>
+<td>(No definition)</td>
+<td>（无定义）</td>
+<td><a href="https://payloadcms.com/docs/getting-started/what-is-payload">Payload, n.d., &quot;What is Payload?&quot;</a></td>
+</tr>
+<tr>
+<td><strong><a href="2-configuration.html">2. Configuration</a></strong><br>配置</td>
+<td>&quot;The Payload Config is <strong>central to everything that Payload does</strong>, allowing for <strong>deep configuration of your application</strong> through a simple and intuitive API.&quot;</td>
+<td>Payload 配置是 <strong>Payload 所做一切的核心</strong>，通过简单直观的 API 实现<strong>对应用的深度配置</strong>。</td>
+<td><a href="https://payloadcms.com/docs/configuration/overview#:%7E:text=The%20Payload%20Config%20is%20central%20to">Payload, n.d., &quot;The Payload Config&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="3-database.html">3. Database</a></strong><br>数据库</td>
+<td>&quot;Payload is <strong>database agnostic</strong>, meaning you can use <strong>any type of database</strong> behind Payload's familiar APIs.&quot;</td>
+<td>Payload <strong>与数据库无关</strong>，也就是说在 Payload 熟悉的 API 后面可以用<strong>任何类型的数据库</strong>。</td>
+<td><a href="https://payloadcms.com/docs/database/overview#:%7E:text=Payload%20is%20database%20agnostic%2C%20meaning%20you">Payload, n.d., &quot;Database&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="4-fields.html">4. Fields</a></strong><br>字段</td>
+<td>&quot;Fields are <strong>the building blocks</strong> of <strong>Payload</strong>.&quot;</td>
+<td>字段是 <strong>Payload</strong> 的<strong>基本构件</strong>。</td>
+<td><a href="https://payloadcms.com/docs/fields/overview#:%7E:text=Fields%20are%20the%20building%20blocks%20of">Payload, n.d., &quot;Fields Overview&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="5-access-control.html">5. Access Control</a></strong><br>访问控制</td>
+<td>&quot;Access Control determines <strong>what a user can and cannot do</strong> with any given Document, as well as <strong>what they can and cannot see</strong> within the Admin Panel.&quot;</td>
+<td>访问控制决定用户对任一文档<strong>能做什么、不能做什么</strong>，以及在管理后台里<strong>能看到什么、看不到什么</strong>。</td>
+<td><a href="https://payloadcms.com/docs/access-control/overview#:%7E:text=Access%20Control%20determines%20what%20a%20user">Payload, n.d., &quot;Access Control&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="6-hooks.html">6. Hooks</a></strong><br>钩子</td>
+<td>&quot;Hooks allow you to <strong>execute your own side effects</strong> during <strong>specific events of the Document lifecycle</strong>.&quot;</td>
+<td>钩子让你在<strong>文档生命周期的特定事件</strong>中<strong>执行自己的副作用</strong>。</td>
+<td><a href="https://payloadcms.com/docs/hooks/overview#:%7E:text=Hooks%20allow%20you%20to%20execute%20your">Payload, n.d., &quot;Hooks Overview&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="7-local-api.html">7. Local API</a></strong><br>本地 API</td>
+<td>&quot;The Payload Local API gives you the ability to <strong>execute the same operations</strong> that are available through REST and GraphQL within Node, <strong>directly on your server</strong>.&quot;</td>
+<td>Payload 本地 API 让你<strong>执行与 REST 和 GraphQL 相同的操作</strong>，在 Node 里<strong>直接在服务器上</strong>执行。</td>
+<td><a href="https://payloadcms.com/docs/local-api/overview#:%7E:text=The%20Payload%20Local%20API%20gives%20you">Payload, n.d., &quot;Local API&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="8-rest-api.html">8. REST API</a></strong><br>REST API</td>
+<td>&quot;A <strong>fully functional REST API</strong> is <strong>automatically generated</strong> from your Collection and Global configs.&quot;</td>
+<td><strong>功能完整的 REST API</strong> 由你的集合与全局配置<strong>自动生成</strong>。</td>
+<td><a href="https://payloadcms.com/docs/rest-api/overview#:%7E:text=A%20fully%20functional%20REST%20API%20is">Payload, n.d., &quot;REST API&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="9-graphql.html">9. GraphQL</a></strong><br>GraphQL</td>
+<td>&quot;In addition to <strong>its REST and Local APIs</strong>, Payload ships with <strong>a fully featured and extensible GraphQL API</strong>.&quot;</td>
+<td>除了<strong>它的 REST 与本地 API</strong>，Payload 还自带<strong>一个功能完整、可扩展的 GraphQL API</strong>。</td>
+<td><a href="https://payloadcms.com/docs/graphql/overview#:%7E:text=In%20addition%20to%20its%20REST%20and">Payload, n.d., &quot;GraphQL Overview&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="10-queries.html">10. Queries</a></strong><br>查询</td>
+<td>&quot;In Payload, &quot;querying&quot; means <strong>filtering or searching</strong> through <strong>Documents within a Collection</strong>.&quot;</td>
+<td>在 Payload 里，「查询」指在<strong>集合内的文档</strong>中<strong>筛选或搜索</strong>。</td>
+<td><a href="https://payloadcms.com/docs/queries/overview#:%7E:text=In%20Payload%2C%20%22querying%22%20means%20filtering%20or">Payload, n.d., &quot;Querying your Documents&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="11-admin.html">11. Admin</a></strong><br>管理后台</td>
+<td>&quot;Payload <strong>dynamically generates</strong> a beautiful, fully type-safe <strong>Admin Panel to manage your users and data</strong>.&quot;</td>
+<td>Payload <strong>动态生成</strong>一个美观、完全类型安全的、<strong>用来管理用户和数据的管理后台</strong>。</td>
+<td><a href="https://payloadcms.com/docs/admin/overview#:%7E:text=Payload%20dynamically%20generates%20a%20beautiful%2C%20fully">Payload, n.d., &quot;The Admin Panel&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="12-custom-components.html">12. Custom Components</a></strong><br>自定义组件</td>
+<td>&quot;In order for Payload to support this level of customization, Payload provides <strong>a pattern for you to supply your own React components</strong> through <strong>your Payload Config</strong>.&quot;</td>
+<td>为了支持这种程度的定制，Payload 提供了<strong>一种让你提供自己的 React 组件的模式</strong>，通过<strong>你的 Payload 配置</strong>来提供。</td>
+<td><a href="https://payloadcms.com/docs/custom-components/overview#:%7E:text=In%20order%20for%20Payload%20to%20support">Payload, n.d., &quot;Swap in your own React components&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="13-ui-components.html">13. UI Components</a></strong><br>界面组件</td>
+<td>&quot;The <code>@payloadcms/ui</code> package contains <strong>the React components</strong> used <strong>throughout the Payload Admin Panel</strong>.&quot;</td>
+<td><code>@payloadcms/ui</code> 包含<strong>整个 Payload 管理后台</strong>里使用的 <strong>React 组件</strong>。</td>
+<td><a href="https://payloadcms.com/docs/ui-components/overview#:%7E:text=The%20%40payloadcms/ui%20package%20contains%20the%20React">Payload, n.d., &quot;UI Components&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="14-authentication.html">14. Authentication</a></strong><br>身份验证</td>
+<td>&quot;Payload provides <strong>a secure, portable way</strong> to <strong>manage user accounts</strong> out of the box.&quot;</td>
+<td>Payload 开箱即提供一种<strong>安全、可移植的方式</strong>来<strong>管理用户账号</strong>。</td>
+<td><a href="https://payloadcms.com/docs/authentication/overview#:%7E:text=Payload%20provides%20a%20secure%2C%20portable%20way">Payload, n.d., &quot;Authentication Overview&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="15-rich-text.html">15. Rich Text</a></strong><br>富文本</td>
+<td>(No definition)</td>
+<td>（无定义）</td>
+<td><a href="https://payloadcms.com/docs/rich-text/overview">Payload, n.d., &quot;Rich Text Editor&quot;</a></td>
+</tr>
+<tr>
+<td><strong><a href="16-live-preview.html">16. Live Preview</a></strong><br>实时预览</td>
+<td>&quot;With Live Preview you can <strong>render your front-end application</strong> directly <strong>within the Admin Panel</strong>.&quot;</td>
+<td>有了实时预览，你可以<strong>渲染你的前端应用</strong>，直接<strong>在管理后台里</strong>渲染。</td>
+<td><a href="https://payloadcms.com/docs/live-preview/overview#:%7E:text=With%20Live%20Preview%20you%20can%20render">Payload, n.d., &quot;Live Preview&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="17-versions.html">17. Versions</a></strong><br>版本</td>
+<td>&quot;Payload's powerful Versions functionality allows you to <strong>keep a running history of changes</strong> over time and extensible to fit <strong>any content publishing workflow</strong>.&quot;</td>
+<td>Payload 强大的版本功能让你<strong>持续保留随时间的修改历史</strong>，并可扩展以适应<strong>任何内容发布流程</strong>。</td>
+<td><a href="https://payloadcms.com/docs/versions/overview#:%7E:text=Payload%27s%20powerful%20Versions%20functionality%20allows%20you">Payload, n.d., &quot;Versions&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="18-upload.html">18. Upload</a></strong><br>上传</td>
+<td>&quot;Payload provides everything you need to enable <strong>file upload, storage, and management</strong> directly <strong>on your server</strong>—including extremely powerful file access control.&quot;</td>
+<td>Payload 提供直接<strong>在你的服务器上</strong>启用<strong>文件上传、存储和管理</strong>所需的一切，包括非常强大的文件访问控制。</td>
+<td><a href="https://payloadcms.com/docs/upload/overview#:%7E:text=Payload%20provides%20everything%20you%20need%20to">Payload, n.d., &quot;Uploads&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="19-folders.html">19. Folders</a></strong><br>文件夹</td>
+<td>&quot;Folders allow you to <strong>group documents across collections</strong>, and are <strong>a great way to organize your content</strong>.&quot;</td>
+<td>文件夹让你<strong>跨集合把文档分组</strong>，是<strong>整理内容的好办法</strong>。</td>
+<td><a href="https://payloadcms.com/docs/folders/overview#:%7E:text=Folders%20allow%20you%20to%20group%20documents">Payload, n.d., &quot;Folders&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="20-email.html">20. Email</a></strong><br>电子邮件</td>
+<td>&quot;Payload has <strong>a few email adapters</strong> that can be imported to <strong>enable email functionality</strong>.&quot;</td>
+<td>Payload 有<strong>几个电子邮件适配器</strong>，导入后即可<strong>启用电子邮件功能</strong>。</td>
+<td><a href="https://payloadcms.com/docs/email/overview#:%7E:text=Payload%20has%20a%20few%20email%20adapters">Payload, n.d., &quot;Email Functionality&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="21-jobs-queue.html">21. Jobs Queue</a></strong><br>任务队列</td>
+<td>&quot;Payload's Jobs Queue gives you a simple, yet powerful way to <strong>offload large or future tasks</strong> to <strong>separate compute resources</strong> which is a very powerful feature of many application frameworks.&quot;</td>
+<td>Payload 的任务队列提供一种简单而强大的方式，把<strong>大型或将来的任务</strong>转交给<strong>独立的计算资源</strong>，这是许多应用框架里非常强大的功能。</td>
+<td><a href="https://payloadcms.com/docs/jobs-queue/overview#:%7E:text=Payload%27s%20Jobs%20Queue%20gives%20you%20a">Payload, n.d., &quot;Jobs Queue&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="22-query-presets.html">22. Query Presets</a></strong><br>查询预设</td>
+<td>&quot;Query Presets allow you to <strong>save and share</strong> filters, columns, and sort orders for <strong>your Collections</strong>.&quot;</td>
+<td>查询预设让你<strong>保存并共享</strong>筛选条件、列和排序方式，用于<strong>你的集合</strong>。</td>
+<td><a href="https://payloadcms.com/docs/query-presets/overview#:%7E:text=Query%20Presets%20allow%20you%20to%20save">Payload, n.d., &quot;Query Presets&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="23-trash.html">23. Trash</a></strong><br>回收站</td>
+<td>&quot;Trash (also known as <strong>soft delete</strong>) allows documents to be <strong>marked as deleted without being permanently removed</strong>.&quot;</td>
+<td>回收站（也叫<strong>软删除</strong>）让文档<strong>被标记为已删除而不被永久移除</strong>。</td>
+<td><a href="https://payloadcms.com/docs/trash/overview#:%7E:text=Trash%20%28also%20known%20as%20soft%20delete%29">Payload, n.d., &quot;Trash&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="24-typescript.html">24. TypeScript</a></strong><br>TypeScript</td>
+<td>&quot;Payload <strong>supports TypeScript natively</strong>, and not only that, <strong>the entirety of the CMS is built with TypeScript</strong>.&quot;</td>
+<td>Payload <strong>原生支持 TypeScript</strong>，不仅如此，<strong>整个 CMS 都是用 TypeScript 写的</strong>。</td>
+<td><a href="https://payloadcms.com/docs/typescript/overview#:%7E:text=Payload%20supports%20TypeScript%20natively%2C%20and%20not">Payload, n.d., &quot;TypeScript - Overview&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="25-plugins.html">25. Plugins</a></strong><br>插件</td>
+<td>&quot;Payload Plugins take full advantage of <strong>the modularity of the Payload Config</strong>, allowing developers to easily <strong>inject custom—sometimes complex—functionality</strong> into Payload apps from a very small touch-point.&quot;</td>
+<td>Payload 插件充分利用 <strong>Payload 配置的模块化</strong>，让开发者从很小的接入点轻松把<strong>自定义的（有时很复杂的）功能注入</strong> Payload 应用。</td>
+<td><a href="https://payloadcms.com/docs/plugins/overview#:%7E:text=Payload%20Plugins%20take%20full%20advantage%20of">Payload, n.d., &quot;Plugins&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="26-ecommerce.html">26. Ecommerce</a></strong><br>电子商务</td>
+<td>&quot;Payload provides <strong>an Ecommerce Plugin</strong> that allows you to <strong>add ecommerce functionality</strong> to your app.&quot;</td>
+<td>Payload 提供一个<strong>电子商务插件</strong>，让你给应用<strong>加上电子商务功能</strong>。</td>
+<td><a href="https://payloadcms.com/docs/ecommerce/overview#:%7E:text=Payload%20provides%20an%20Ecommerce%20Plugin%20that">Payload, n.d., &quot;Ecommerce Overview&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="27-integrations.html">27. Integrations</a></strong><br>集成</td>
+<td>&quot;Vercel Content Link will allow your editors to <strong>navigate directly from the content rendered on your front-end</strong> to <strong>the fields in Payload that control it</strong>.&quot;</td>
+<td>Vercel Content Link 让编辑<strong>直接从前端渲染出来的内容</strong>跳到 <strong>Payload 里控制它的字段</strong>。</td>
+<td><a href="https://payloadcms.com/docs/integrations/vercel-content-link#:%7E:text=Vercel%20Content%20Link%20will%20allow%20your">Payload, n.d., &quot;Vercel Content Link&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="28-production.html">28. Production</a></strong><br>生产部署</td>
+<td>(No definition)</td>
+<td>（无定义）</td>
+<td><a href="https://payloadcms.com/docs/production/building-without-a-db-connection">Payload, n.d., &quot;Building without a DB connection&quot;</a></td>
+</tr>
+<tr>
+<td><strong><a href="29-performance.html">29. Performance</a></strong><br>性能</td>
+<td>(No definition)</td>
+<td>（无定义）</td>
+<td><a href="https://payloadcms.com/docs/performance/overview">Payload, n.d., &quot;Performance&quot;</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="references">References</h2>
+<p>Payload. (n.d.). <em>Payload documentation</em> (Version 3). Retrieved December 17, 2026, from <a href="https://payloadcms.com/docs/getting-started/what-is-payload">https://payloadcms.com/docs/getting-started/what-is-payload</a></p>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-12-25 18:26:18-05:00">12/25/2026 18:26:18</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

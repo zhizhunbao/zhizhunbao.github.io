@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>Offer2PR Development Diary | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="The working log of offer2pr.com: what is being worked on now, each issue with its feature and its tests; one page per day keeps the record.">
+      <link rel="icon" href="../favicon.svg">
+      <link rel="stylesheet" href="../public/atlas.min.css">
+      <link rel="stylesheet" href="../public/kb.css">
+      <meta name="kb:rel" content="../">
+      <meta name="kb:navrel" content="../toc.html">
+      <meta name="kb:tocrel" content="toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../index.html" aria-label="Peng Wang">
+          <img src="../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="offer2pr-development-diary">Offer2PR Development Diary</h1>
+
+<p><a href="../projects/offer2pr.html">Offer2PR</a> 的开发日记。这一页是现在正在处理的内容；做完的移到当天的页面，那是历史记录。每个问题一个编号，回应它的功能用同一个编号，验收标准的编号以它开头。来源一列是这个知识库里的页面。</p>
+<h2 id="正在处理">正在处理</h2>
+<p>每个问题一块，含问题、功能、验收标准三部分。</p>
+<h3 id="628-十一份移民数据停了没更新">628 十一份移民数据停了没更新</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>十一份移民数据停了没更新，网站上放的是旧数</td>
+<td>Frank 12-24（语音）「那都更新一下吧」</td>
+<td>处理中</td>
+</tr>
+<tr>
+<td>问题</td>
+<td>不列颠哥伦比亚省 6 份（停在 12-09）：官网换了证书，新证书的签发机构不在容器系统的名单里，抓官方指南就断，后面几步都没跑</td>
+<td><a href="https://www.welcomebc.ca/">welcomebc.ca</a></td>
+<td>处理中</td>
+</tr>
+<tr>
+<td>问题</td>
+<td>魁北克省 3 份（停在 12-11、11-19）：官方把 PEQ 关闭通告换了说法，并写明不再有新的收件期、已经不能申请；我们只认旧说法。后两份是跟着没跑</td>
+<td><a href="https://www.quebec.ca/immigration/permanente/travailleurs-qualifies/programme-experience-quebecoise">魁北克省 PEQ 页</a></td>
+<td>处理中</td>
+</tr>
+<tr>
+<td>问题</td>
+<td>阿尔伯塔省 1 份（停在 12-04）：今年配额 6,603 已用完，联邦另给了少量超发，已发 6,612；我们要求「已发加剩余等于配额」，把它当错数拦了</td>
+<td><a href="https://www.alberta.ca/aaip-processing-information">阿尔伯塔省 AAIP Processing information</a></td>
+<td>处理中</td>
+</tr>
+<tr>
+<td>问题</td>
+<td>萨斯喀彻温省 1 份（停在 12-03）：整页换成 2027 年。限额行业只写百分比、不再写名额数；收件窗口从 15 行变成 4 行，其中 Retail 那行官方少写一格</td>
+<td><a href="https://www.saskatchewan.ca/residents/moving-to-saskatchewan/live-in-saskatchewan/by-immigrating/saskatchewan-immigrant-nominee-program/sinp-processing-statistics">萨斯喀彻温省 SINP Processing Statistics</a></td>
+<td>处理中</td>
+</tr>
+<tr>
+<td>问题</td>
+<td>通道步骤表 1 份：8 个省的官网改了字，62 处对不上原文就整份不写，停更三天。更新别的数据时才查到</td>
+<td>重跑时发现，12-24</td>
+<td>改好，待上线核</td>
+</tr>
+<tr>
+<td>问题</td>
+<td>魁北克省受监管职业清单换成 11-18 版，折行的位置变了：每页重印的表头混进了 11 个职业的监管机构名，还有几处工作名断在换页处。新旧逐项比对时查到</td>
+<td><a href="https://cdn-contenu.quebec.ca/cdn-contenu/immigration/formulaires/fr/PSTQ/LIS_PSTQ_PTA_Professions_reglementees.pdf">魁北克省受监管职业清单（PDF）</a>；12-24 对比</td>
+<td>改好，待上线核</td>
+</tr>
+<tr>
+<td>问题</td>
+<td>上线后看图发现：萨斯喀彻温省 5,500 是 2027 年的配额，页面标题写成「2026 年配额」，下面写截至 2026-09。官方配额表换成 2027 年，处理时长还是 2026 年第 3 季度，我们把两边当成一个期</td>
+<td><a href="https://www.saskatchewan.ca/residents/moving-to-saskatchewan/live-in-saskatchewan/by-immigrating/saskatchewan-immigrant-nominee-program/sinp-processing-statistics">萨斯喀彻温省 SINP Processing Statistics</a>；正式站截图 12-24</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>问题</td>
+<td>新不伦瑞克省关键工人试点的出处链接，官方换了文件地址，旧地址打不开（内容一字不差）</td>
+<td><a href="https://www.gnb.ca/en/topic/family-home-community/immigration/critical-worker-pilot.html">新不伦瑞克省 Critical Worker Pilot</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>问题</td>
+<td>阿尔伯塔省执法通道的审理进度，官方写「Not applicable」，页面写成「本站未收录」</td>
+<td><a href="https://www.alberta.ca/aaip-processing-information">阿尔伯塔省 AAIP Processing information</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>问题</td>
+<td>职业技能表 1 份（停在 11-16）：定时任务登记了，容器从没启动过</td>
+<td>查容器名单，12-24</td>
+<td>改好，待上线核</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>抓取时系统名单和 httpx 自带的证书名单一起认，校验照常做，不关</td>
+<td><a href="https://www.python-httpx.org/advanced/ssl/">HTTPX, SSL</a>；Frank 12-24（语音）「那都更新一下吧」</td>
+<td>处理中</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>PEQ 关闭通告按句子结构认（收件期那一句里的两个日期），不再认死某个动词；官方写明不再收件的，通道状态改成已关闭，也不再挂到魁北克省的职位上</td>
+<td><a href="https://www.quebec.ca/immigration/permanente/travailleurs-qualifies/programme-experience-quebecoise">魁北克省 PEQ 页</a>；状态词的定义见代码里的通道状态表（已关停的不挂岗位）</td>
+<td>处理中</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>阿尔伯塔省对账：剩余为 0 时，允许已发多于配额；其余照旧拦</td>
+<td><a href="https://www.alberta.ca/aaip-processing-information">阿尔伯塔省 AAIP Processing information</a></td>
+<td>处理中</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>萨斯喀彻温省：名额数没写就留空，不拿百分比去算；官方少写一格的那行只记名额上限，已用和剩余留空</td>
+<td><a href="https://www.saskatchewan.ca/residents/moving-to-saskatchewan/live-in-saskatchewan/by-immigrating/saskatchewan-immigrant-nominee-program/sinp-processing-statistics">萨斯喀彻温省 SINP Processing Statistics</a></td>
+<td>处理中</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>通道步骤表按官网现在的原文逐条改好；魁北克省清单的表头两种折法都认，跨页断开的工作名和机构名各自接回去</td>
+<td>同上两条问题的来源</td>
+<td>改好，待上线核</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>配额按自己的年份记，2027 年的写「2027 年配额」，不带 2026 年季度推出来的截至月；人工核对表里萨斯喀彻温省 2026 年的数从 4,761 改成官方年内追加后的 5,261</td>
+<td><a href="https://www.saskatchewan.ca/residents/moving-to-saskatchewan/live-in-saskatchewan/by-immigrating/saskatchewan-immigrant-nominee-program/sinp-processing-statistics">萨斯喀彻温省 SINP Processing Statistics</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>出处链接换成官网现在挂的地址；官方写「Not applicable」的写成官方未公布</td>
+<td>同上两条问题的来源</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>启动职业技能表的定时任务（12-24 19:17 启动，头一轮跑通：33 项技能、516 个职业）</td>
+<td>Frank 12-24（语音）「那都更新一下吧」</td>
+<td>改好，待上线核</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>628.1 自测：四省现在的官方原文各一条，先红后绿；旧写法照样认；真错的数（剩余不为 0 又对不上、收件窗口认不出行业）照样拦<br>怎么验：数据层自测<br>结果（12-24）：改前红、改后绿；省提名、步骤表、抓取三块自测全过</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>628.2 十一份全部更新到当天，逐个数和官方页面对得上<br>怎么验：重跑，新旧两份逐项比，变了的都去官方原文里找<br>结果（12-24）：都更新到当天。阿尔伯塔省、萨斯喀彻温省两份共 268 个数，官网页面上都找得到；不列颠哥伦比亚省各份重抓后数字没变；魁北克省 516 个职业里 495 个一样，20 个只是官方加注了部委的新名字，1 个是官方改了大小写又加注新名字</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>628.3 用户在网站上看到的是新数：萨斯喀彻温省 2027 年配额 5,500 和 1 月 12、13 日的收件窗口；阿尔伯塔省剩余 0；PEQ 写已关闭，魁北克省的职位上不再出 PEQ<br>怎么验：正式站手机 375 中英文、电脑中英韩真点，截图<br>结果（12-24，正式站）：配额 5,500、阿尔伯塔省剩余 0、PEQ 已从魁北克省的职位、通道页和步骤页撤下，都对上了。还差一处：收件窗口页面只写「1 月窗口」，没写到 12、13 日（库里有日期）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>628.4 别的省、别的来源没有被带坏<br>怎么验：全部数据层闸和自测；换证书名单后把别的抓取各跑一次<br>结果（12-24）：数据层自测和各道闸全过；各抓取容器没有证书报错；21:28 那轮重建 104 个源全部在期。招聘板 CareerBeacon 三天前起拒绝访问，与这次无关</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>5</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="637-正式站时快时慢职位名没有索引">637 正式站时快时慢，职位名没有索引</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>正式站时快时慢：多数页面不到 1 秒，偶尔 4 到 13 秒。中文、韩文打开职位列表时，每个还没译名的职位名都要把 25.9 万行的职位表从头扫一遍，一次几秒，几条同时跑就把数据库占住，别的页面跟着等。职位名这一列没有能用的索引。12-24 22:20 那一阵，这些查询来自本地测试站（直连正式库）</td>
+<td>Frank 12-24「现在这个线上性能 很慢吗」；12-24 连库只读</td>
+<td>完成 12-24</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>给正式库职位表的职位名（不分大小写）加一个索引，按职位名找译名不再扫全表；不锁表、不改数据、不用换版。建表语句在 docs/sql/fix-jobs-title-lower-index.sql</td>
+<td>Frank 12-24「加索引」；<a href="../data/postgresql/the-sql-language/indexes.html">PostgreSQL, Indexes</a></td>
+<td>完成 12-24</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>637.1 网站按职位名查译名时走索引，一次不到 50 毫秒（加之前 1.0 到 1.5 秒）<br>怎么验：连正式库看执行计划，同一句查 4 次计时<br>结果（12-24 22:47，正式库）：3 秒建好，占 4.5 MB；执行计划走 idx_jobs_title_lower，4 次 28 到 35 毫秒（含网络）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.2 Integration Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>637.2 用户打开正式站首页，连着 20 次没有一次等过 3 秒<br>怎么验：正式站计时<br>结果（12-24 22:47，正式站）：首页 20 次最快 0.31 秒、最慢 1.40 秒；雇主页新不伦瑞克省 12 次最慢 0.69 秒。这时本地测试站已不占数据库，不全是索引的功劳。23:29 换版后再测没过：首页、安大略省职位页各有一次等了 24 秒，当时正在灌库，公司在招岗那条查询跑了 90 多秒（灌库停了以后同一条 0.1 秒）。剩下的是灌库期间拖慢线上这一半，做法还没定</td>
+<td>未完成</td>
+<td></td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="到时候再核的">到时候再核的</h3>
+<p>做完的块已在当天页面，只剩下面几条要等上线或等日子；核完把结果写回当天页面，这里删掉那一行。</p>
+<table>
+<thead>
+<tr>
+<th>验收标准</th>
+<th>核什么</th>
+<th>什么时候</th>
+<th>完成</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>545.3</td>
+<td>网站走翻译盒子的调用超时 0 次。12-24 22:55 数过，没过：当天 49 次调用里超时 9 次（整理职位正文 6 次、读简历 3 次），都是等满 90 秒。另有 406 次失败是 22:46 到 22:50 核 #608 时逐家点开 258 个岗造成的，不算用户的；没有写进坏数据。原因待查</td>
+<td>12-24 晚</td>
+<td><a href="2026-12-23.html">2026-12-23</a></td>
+</tr>
+<tr>
+<td>625.5</td>
+<td>已登录的人落到「Google 登录没成功」那个网址的人数，应为 0</td>
+<td>12-25 晚</td>
+<td><a href="2026-12-24.html">2026-12-24</a></td>
+</tr>
+<tr>
+<td>622.2</td>
+<td>点开没有译名的公司，10 分钟内出中文名；超过的逐个看原因</td>
+<td>12-25 下午</td>
+<td><a href="2026-12-24.html">2026-12-24</a></td>
+</tr>
+<tr>
+<td>459.7、462.7</td>
+<td>跳过答题、沿用上一次改写各有几人用</td>
+<td>约 12-28</td>
+<td><a href="2026-12-14.html">2026-12-14</a></td>
+</tr>
+<tr>
+<td>593.2</td>
+<td>第一次选「按这个职位改写」的占比</td>
+<td>约 12-30</td>
+<td><a href="2026-12-23.html">2026-12-23</a></td>
+</tr>
+<tr>
+<td>500.4</td>
+<td>隔天以后还登录着的占比</td>
+<td>约 01-01</td>
+<td><a href="2026-12-18.html">2026-12-18</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="排队">排队</h2>
+<p>按对「有人真的掏钱」的影响排。用户从想投一个岗到付费，按消费者购买决策过程的五个阶段看；「在本站是哪一步」是本站自己的对应，「现在的情况」前四行是 11-28 查库记下的数，第 5 行是 12-22 的。</p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>在本站是哪一步</th>
+<th>现在的情况</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 需求确认</td>
+<td>看到一个想投的岗</td>
+<td>访客七成来自 ChatGPT，落在职位页</td>
+<td><a href="../economics-business/mba/marketing/consumer-markets-and-purchasing-behavior/3-3-the-consumer-purchasing-decision-process.html">OpenStax, Principles of Marketing 3.3: Stage 1: Need Recognition</a></td>
+</tr>
+<tr>
+<td>2 信息搜索</td>
+<td>开投递框，看有哪几种投法</td>
+<td>注册框 7 天打开 237 次，完成 31 次</td>
+<td><a href="../economics-business/mba/marketing/consumer-markets-and-purchasing-behavior/3-3-the-consumer-purchasing-decision-process.html">OpenStax, Principles of Marketing 3.3: Stage 2: Information Search</a></td>
+</tr>
+<tr>
+<td>3 评估备选方案</td>
+<td>用掉免费的那一次改写，和直接投自己的简历比</td>
+<td>用掉免费改写的 28 人里，20 人之后没再开任何岗</td>
+<td><a href="../economics-business/mba/marketing/consumer-markets-and-purchasing-behavior/3-3-the-consumer-purchasing-decision-process.html">OpenStax, Principles of Marketing 3.3: Stage 3: Evaluation of Alternatives</a></td>
+</tr>
+<tr>
+<td>4 购买决定</td>
+<td>第二个岗点发送时弹出的升级框</td>
+<td>走到锁定选择屏的 9 人里没有人点到发送，升级框弹出 0 次</td>
+<td><a href="../economics-business/mba/marketing/consumer-markets-and-purchasing-behavior/3-3-the-consumer-purchasing-decision-process.html">OpenStax, Principles of Marketing 3.3: Stage 4: Purchase Decision</a></td>
+</tr>
+<tr>
+<td>5 购后评价</td>
+<td>付费之后继续用、续不续</td>
+<td>12-22：真实付费 5 人。12-03 记的是：真实付费 2 人，付费后都没有再留下动作（见 #299）</td>
+<td><a href="../economics-business/mba/marketing/consumer-markets-and-purchasing-behavior/3-3-the-consumer-purchasing-decision-process.html">OpenStax, Principles of Marketing 3.3: Stage 5: Post-Purchase Evaluation</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="问题">问题</h3>
+<p>只放还没做的。做完的、关掉的在当天的页面。</p>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>问题</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>651</td>
+<td>雇主类型写错：Alberta Health Services、Nova Scotia Health、Trillium Health Partners 等公立医院与省卫生机构写成「私营企业」。名字里没有 hospital 或 health authority 的认不出来，新接的 30 家带 health 的里大部分是公立</td>
+<td>12-25 05:20 核 617.2 时在雇主页看到</td>
+</tr>
+<tr>
+<td>652</td>
+<td>官网岗的正文整理跟不上。点开时现整理，12-25 当天 25 次里 13 次等满 90 秒超时，弹框一直停在「AI 整理中，先看原文」（YMCA BC 的 Medical Office Assistant 2，正文 8,369 字）。官网岗 20,641 个里只有 758 个有整理版；后台最近每小时整理约 25 个，剩下的要一个月左右。盒子上的 qwen3.8 要 18.3 GB，显存只装下 14.6 GB：显卡共 24 GB，盒子上别的账号跑的两个程序（语音转文字、一个无障碍服务）占了约 7 GB</td>
+<td>Frank 12-25「这个 没整理成功啊」；调用记录与容器日志</td>
+</tr>
+<tr>
+<td>653</td>
+<td>官网岗的职业码一个都没判出来。从 12-24 21:27 起每一轮都在检索候选那一步等满 120 秒超时，11 轮判出 0 个，排着 5,774 个岗；职业向量那个定时任务也是同样超时。这些岗没有职业码就上不了板（617 里等着判的 2,511 个也在内）</td>
+<td>查 652 时看容器日志发现，12-25</td>
+</tr>
+<tr>
+<td>655</td>
+<td>只招内部员工的岗也上了板：YMCA BC 的 Medical Office Assistant 2（Internal Posting）、ISSofBC 的语言教师（Internal Only），外面的人投不了。同一个 YMCA 岗的区写成 Prince Rupert，实际在 Prince George</td>
+<td>看 652 的截图时发现，12-25</td>
+</tr>
+<tr>
+<td>661</td>
+<td>一个岗同时在里士满（不列颠哥伦比亚省）和渥太华招的，城市写渥太华，门牌却是里士满的：MDA Space 有 3 个岗写着 13800 Commerce Parkway, Richmond，另有 1 个区写成里士满。规矩是地点里写着渥太华就整岗归渥太华，门牌照抄了另一处的。全站地址写着省份或邮编、与岗位的省对不上的共 24 个，官网岗只有这 3 个</td>
+<td>12-25 核 #658 时在正式站看到，连库只读数过</td>
+</tr>
+<tr>
+<td>663</td>
+<td>街名缩写带句点的门牌只读到一半：正文写着「857 York Mills Rd. (055), North York, ON」，只取到「857 York Mills Rd」，后面的市和省码丢了；市对不上的整条不留，对得上的补市。官网岗 26 个，Rogers 占 24 个。地点没写错，少了门牌或门牌不全</td>
+<td>12-25 核 #638 时查库看到，拿全部官网岗原文数过</td>
+</tr>
+<tr>
+<td>665</td>
+<td>Gas Bar（加油站）的岗，中文译名写成「燃气酒吧」：Student Gas Bar Attendant 显示成「学生燃气酒吧服务员」</td>
+<td>12-25 核 #662 时在正式站看到，只见到这一个，没数过全站有多少</td>
+</tr>
+</tbody>
+</table>
+<h2 id="分批">分批</h2>
+<p>每一批是一次上线，至少 8 个故事点，不到 8 点不准提交，严重的线上缺陷除外（Frank 12-02）；按排队的先后装，装到 8 点就收。等 Frank 定的、来源还没补齐的新界面和新规则不排进来。上过线的批次记在当天页面的「上线」表里，这里只列还没上的。</p>
+<table>
+<thead>
+<tr>
+<th>批</th>
+<th>功能</th>
+<th>故事点</th>
+<th>开工前要先有</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>四</td>
+<td>628 停更的移民数据（同批其余的都已上线核完）</td>
+<td>5</td>
+<td>无</td>
+</tr>
+</tbody>
+</table>
+<p>12-24 分的（Frank 12-24 语音「那你先分批吧」），按批依次做，每批做完测完等 Frank 说「推上线」。第一、二、三批 12-24 已上线，记在<a href="2026-12-24.html">当天页面</a>；第五、六批 12-25 已上线，记在<a href="2026-12-25.html">当天页面</a>。以前各批的变动在当天的页面。</p>
+<h2 id="规矩">规矩</h2>
+<ol>
+<li>「完成」只用在验过的验收标准上。没验的留在表里，标未完成。这一栏 12-03 以前叫「测试」（Frank 12-03「全部改名」），推送闸认的也是新名字。验收标准的写法（Frank 12-03「补规矩并重写」）：
+<ul>
+<li>第一句写一个场景：在什么情况下、谁做了什么、应当看到什么。句式出自 <a href="../programming/swebok/software-requirements/4-requirements-specification.html">SWEBOK, Requirements Specification: Scenarios</a>：“Given &lt;some context&gt; [and &lt;possibly more context&gt;], when &lt;stimulus&gt; then &lt;outcome&gt; [and &lt;possibly more outcomes&gt;].”</li>
+<li>结果要能实测：写用户看得见或库里数得出的事实，带数字或原文，不写「正常」「没问题」。出处 <a href="../programming/swebok/software-requirements/3-requirements-analysis.html">SWEBOK, Requirements Analysis: Testable</a>：“compliance or noncompliance can be clearly demonstrated”。</li>
+<li>怎么验的（先写测试、连库只读、真改写一次、截图）写在第一句后面的「怎么验」里，验出来的数写在「结果」里，都不写进第一句。</li>
+<li>例：不写「测试号渲一封每周推荐信，桌面与 375、中英文截图」，写「用户在桌面与手机（375）上打开每周推荐信，中英文都排得整齐；点信里的退订链接能退订」。</li>
+<li>新写的一条只写一个场景，情况不同的（出错、空数据、手机）另起一条。没有用户动作的内部改动，把用户换成实际的使用者。</li>
+<li>还写不出场景的（功能没定、清单没拆、要先量先查的），照实写在等什么，不硬凑一句。</li>
+<li>12-03 这一页上当时的 60 条已照此核过一遍，58 条重写了第一句（另 2 条本来就是这个写法）；原来合在一条里的几个场景没有拆，编号不动；按天页面里做完的是历史，不改。</li>
+</ul>
+</li>
+<li>推送按功能算。提交说明写编号；没有验收标准验过的功能不进提交。</li>
+<li>新问题先在这一页编号，不丢下手上的去做新的；Frank 说插队才换。没有日志不许开发（Frank 12-02）：一个编号的问题、功能、验收标准三部分都写齐、挪进「正在处理」之后才动代码，插队的和顺手看到的也一样。</li>
+<li>一个问题和它的功能、验收标准只在一页：处理中在这一页，上线或关闭后整组移到当天的页面。</li>
+<li>「提出」写 Frank 的原话、查库的数或会话交接。「来源」写知识库里的页面；知识库里还没有的如实写明。没有来源的也不许开发（Frank 12-02）：功能一行的来源要指到知识库里的页面，知识库里还没有的先补知识库，补好才开工；修缺陷、Frank 直接定了做法的也一样。验收标准一行的来源同此。此前写的「修明确的缺陷可以先上线，来源事后补」作废。</li>
+<li>每一批是一次上线，至少 8 个故事点，不到 8 点不准提交，严重的线上缺陷除外（Frank 12-02；此前的「不超过 8 点」作废，按排队的先后装到 8 点就收）；单个功能超过 8 点的先拆开。只有整个上线才有用的功能不拆，单独成一批（#234「补充经历」对话式，Frank「这个不能一次性修完吗」）。11-29 当天的三次上线是 18、9、5 点，大小不稳，从下一批起照这条来。8 是起步的数，不是定论：每批记下故事点、从开工到上线的用时、没验的验收标准数、上线后 Frank 又指出的问题数，做满五批后按实际的数调。</li>
+<li>本站是公开的：不写真实用户的姓名、邮箱、电话和简历内容；测试号只写编号。#193 及以前在更早的一张表里，不在本站；那张表所在的目录 11-29 已放进回收站。</li>
+<li>封版（Frank 12-07「按 B 封版」）：封的是新功能，不封登记。新功能、新需求一律不开；新问题照样编号进排队，但不插队，严重的线上缺陷除外（算不算严重拿不准时问 Frank）。清队顺序：① 「正在处理」里已上线、只差验收的，补完验收挪到当天页面；② 「等 Frank 定」的合成一张表一次定完；③ 按对付费的影响从排队里取，一批至少 8 点照旧。解封由 Frank 说。</li>
+<li>交回逐行对照，漏项让推送闸拦（12-14 立；起因：#459、#462 那一批埋点漏一处、「1 秒内」没达到、选择屏两项同亮，都是到最后才对出来；Frank 12-14「你靠我检查，你得给我截图」）。① 子会话交回要带逐行对照表：验收标准、工作清单、埋点清单每行写做了或没做、证据、走在哪一版代码、之后改过有没有重走；没有这张表主会话不收。② 验收标准里带数字的（几秒内、几笔、几处），真走时按数字断言，没达到的照实写，不写「过」。③ 加了新按钮或新埋点的功能，验收标准里单列一条「埋点」：写清事件名与取值，真走看到才算完成；这一条没验，推送闸照拦。④ 新屏、改过样子的屏，第一张截图一出来就发 Frank，不等点头接着做，他说有问题就改。</li>
+</ol>
+<h2 id="按天记录">按天记录</h2>
+<table>
+<thead>
+<tr>
+<th>日期</th>
+<th>记录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="2026-12-25.html">2026‑12‑25</a></td>
+<td>#666、#664、#662（含 #650）、#660、#659、#658、#657、#656、#654、#638、#617</td>
+</tr>
+<tr>
+<td><a href="2026-12-24.html">2026‑12‑24</a></td>
+<td>#627、#626、#625、#622、#621、#615、#614、#613、#612、#611、#610、#620、#609、#606、#605、#619、#618、#607</td>
+</tr>
+<tr>
+<td><a href="2026-12-23.html">2026‑12‑23</a></td>
+<td>#604、#603、#602、#601、#600、#599、#598、#597、#596、#595、#545、#593、#594、#585、#592、#591、#590、#589、#581、#588、#587、#582、#584、#583、#580、#579；做完后从首页挪来的旧块 4 个：#384、#529、#501、#450</td>
+</tr>
+<tr>
+<td><a href="2026-12-22.html">2026‑12‑22</a></td>
+<td>#573、#469、#567、#572、#571、#570、#569、#568、#566、#565、#564、#563、#562、#561、#560、#559、#558、#557、#526、#547、#556、#542</td>
+</tr>
+<tr>
+<td><a href="2026-12-21.html">2026‑12‑21</a></td>
+<td>#550（含 #548、#551）、#555、#554、#553、#552、#539、#369、#527、#541、#533、#534、#535、#536、#538、#355、#543、#544、#397、#398；上线后数完收掉的旧块 6 个：#356、#359、#448、#449、#458、#476；清排队时关闭的 4 条：#399、#360、#364、#549</td>
+</tr>
+<tr>
+<td><a href="2026-12-20.html">2026‑12‑20</a></td>
+<td>#505、#507、#508、#515、#516、#513、#328、#258、#236、#419、#531、#514、#518、#521、#519、#520、#532、#524、#525、#509、#510、#511、#512、#447；清排队时关闭的 4 条：#537、#517、#522、#530</td>
+</tr>
+<tr>
+<td><a href="2026-12-19.html">2026‑12‑19</a></td>
+<td>#528、#523、#475、#404、#463、#460、#499</td>
+</tr>
+<tr>
+<td><a href="2026-12-18.html">2026‑12‑18</a></td>
+<td>#500、#305、#297、#321、#343、#421、#420、#409、#339、#290、#328；12-18 夜关闭的 1 条：#375</td>
+</tr>
+<tr>
+<td><a href="2026-12-17.html">2026‑12‑17</a></td>
+<td>#502、#464、#474、#472、#497、#496、#504、#503</td>
+</tr>
+<tr>
+<td><a href="2026-12-16.html">2026‑12‑16</a></td>
+<td>#491、#490、#489</td>
+</tr>
+<tr>
+<td><a href="2026-12-15.html">2026‑12‑15</a></td>
+<td>#488、#487、#485、#484、#483、#482、#481、#479、#473、#478、#477；上线后关掉的排队行 3 条：#473、#478、#479</td>
+</tr>
+<tr>
+<td><a href="2026-12-14.html">2026‑12‑14</a></td>
+<td>#459、#462、#331、#389</td>
+</tr>
+<tr>
+<td><a href="2026-12-13.html">2026‑12‑13</a></td>
+<td>#302、#312、#313、#281、#304、#347、#303、#308、#322、#366、#461、#432、#431、#455、#444、#442、#451、#453、#454、#298、#299；清排队时关闭的 7 条：#332、#196、#306、#457、#396、#264、#342</td>
+</tr>
+<tr>
+<td><a href="2026-12-12.html">2026‑12‑12</a></td>
+<td>#445、#441、#443、#439、#438、#440、#437、#436</td>
+</tr>
+<tr>
+<td><a href="2026-12-11.html">2026‑12‑11</a></td>
+<td>#435、#434、#433、#430</td>
+</tr>
+<tr>
+<td><a href="2026-12-10.html">2026‑12‑10</a></td>
+<td>#424、#423、#411、#428；上线后关掉的排队行 1 条：#411</td>
+</tr>
+<tr>
+<td><a href="2026-12-09.html">2026‑12‑09</a></td>
+<td>#418、#416、#417、#408、#393；上线后关掉的排队行 4 条：#418、#393、#408、#415</td>
+</tr>
+<tr>
+<td><a href="2026-12-08.html">2026‑12‑08</a></td>
+<td>#414、#412、#401、#403、#407、#406、#405、#395、#394</td>
+</tr>
+<tr>
+<td><a href="2026-12-07.html">2026‑12‑07</a></td>
+<td>#383、#382、#381、#380、#379、#400、#392、#391、#390、#388、#387、#386、#385、#376、#378、#377、#371、#368、#374、#373、#372；清排队时关闭的 1 条：#323</td>
+</tr>
+<tr>
+<td><a href="2026-12-06.html">2026‑12‑06</a></td>
+<td>#370、#357、#367、#363、#362、#361、#365、#352、#276、#337、#353、#350、#349、#336、#274、#346</td>
+</tr>
+<tr>
+<td><a href="2026-12-05.html">2026‑12‑05</a></td>
+<td>#324、#345、#335、#338、#351、#340、#334、#341、#333、#330、#325、#310；清排队时关闭的 28 条：#326、#316、#317、#284、#265、#256、#329、#296、#291、#219、#272、#285、#212、#324、#255、#327、#208、#209、#330、#309、#210、#234、#211、#207、#280、#187、#220、#213</td>
+</tr>
+<tr>
+<td><a href="2026-12-04.html">2026‑12‑04</a></td>
+<td>#254、#318、#314、#319、#300、#301</td>
+</tr>
+<tr>
+<td><a href="2026-12-03.html">2026‑12‑03</a></td>
+<td>#194、#320、#311、#315、#214、#283、#295、#278、#287</td>
+</tr>
+<tr>
+<td><a href="2026-12-02.html">2026‑12‑02</a></td>
+<td>#279、#282、#286、#195、#205、#273、#275、#277、#267、#263、#266、#268、#269、#270、#271</td>
+</tr>
+<tr>
+<td><a href="2026-12-01.html">2026‑12‑01</a></td>
+<td>#261、#237、#229、#253、#260、#257</td>
+</tr>
+<tr>
+<td><a href="2026-11-30.html">2026‑11‑30</a></td>
+<td>#250、#228、#252、#249、#206、#248、#251、#215</td>
+</tr>
+<tr>
+<td><a href="2026-11-29.html">2026‑11‑29</a></td>
+<td>#197 到 #204、#216 到 #218、#221 到 #225、#227、#230 到 #233、#235、#238 到 #247</td>
+</tr>
+</tbody>
+</table>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-12-25 18:18:16-05:00">12/25/2026 18:18:16</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

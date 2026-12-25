@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>1.1 Question Pages | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="GOV.UK Design System (Government Digital Service), 1. Patterns: 1.1 Question Pages; 19 terms.">
+      <link rel="icon" href="../../../favicon.svg">
+      <link rel="stylesheet" href="../../../public/atlas.min.css">
+      <link rel="stylesheet" href="../../../public/kb.css">
+      <meta name="kb:rel" content="../../../">
+      <meta name="kb:navrel" content="../../../toc.html">
+      <meta name="kb:tocrel" content="../../toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../../../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../../../index.html" aria-label="Peng Wang">
+          <img src="../../../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../../../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../../../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="11-question-pages">1.1 Question Pages</h1>
+
+<h2 id="glossary">Glossary</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1.1 Question Pages</strong><br>问题页</td>
+<td>&quot;<strong>Follow this pattern</strong> whenever you need to <strong>ask users questions within your service</strong>.&quot;</td>
+<td>凡是需要<strong>在服务中向用户提问</strong>时，都<strong>采用这一模式</strong>。</td>
+<td><a href="https://design-system.service.gov.uk/patterns/question-pages/#when-to-use-this-pattern">Government Digital Service, n.d., &quot;When to use this pattern&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Information you really need</strong><br>你确实需要的信息</td>
+<td>&quot;You should make sure you know <strong>why you’re asking every question</strong> and only ask users for <strong>information you really need</strong>.&quot;</td>
+<td>你应当确保自己知道<strong>为什么要问每一个问题</strong>，并且只向用户索取<strong>你确实需要的信息</strong>。</td>
+<td><a href="https://design-system.service.gov.uk/patterns/question-pages/#when-to-use-this-pattern">Government Digital Service, n.d., &quot;When to use this pattern&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Question protocol</strong><br>问题规程</td>
+<td>(context) &quot;To help you <strong>work out what to ask</strong>, you can carry out a <strong>question protocol</strong>.&quot;</td>
+<td>（语境）要<strong>弄清该问什么</strong>，可以做一份<strong>问题规程</strong>。</td>
+<td><a href="https://design-system.service.gov.uk/patterns/question-pages/#when-to-use-this-pattern">Government Digital Service, n.d., &quot;When to use this pattern&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Optional information</strong><br>选填信息</td>
+<td>&quot;If you ask for optional information:&quot; &quot;in most contexts, add ‘(optional)’ to <strong>the labels of optional fields</strong>&quot; &quot;for Radios components and Checkboxes components, add ‘(optional)’ to the legend&quot; &quot;Never mark <strong>mandatory fields</strong> with asterisks.&quot;</td>
+<td>如果你要问选填信息：在大多数情形下，在<strong>选填字段的标签</strong>上加“（选填）”；对于单选按钮组件和复选框组件，在图例上加“（选填）”。绝不要用星号标记<strong>必填字段</strong>。</td>
+<td><a href="https://design-system.service.gov.uk/patterns/question-pages/#when-to-use-this-pattern">Government Digital Service, n.d., &quot;When to use this pattern&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Valid responses</strong><br>有效回答</td>
+<td>(context) &quot;On every question page you should:&quot; &quot;make sure it’s clear to users <strong>why you’re asking each question</strong>&quot; &quot;allow users to answer ‘<strong>I do not know</strong>’ or ‘I’m not sure’ if they are valid responses&quot;</td>
+<td>（语境）在每一个问题页上，你都应当：让用户清楚<strong>你为什么问每一个问题</strong>；如果“<strong>我不知道</strong>”或“我不确定”是有效回答，就允许用户这样回答。</td>
+<td><a href="https://design-system.service.gov.uk/patterns/question-pages/#when-to-use-this-pattern">Government Digital Service, n.d., &quot;When to use this pattern&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Question page</strong><br>问题页</td>
+<td>&quot;Question pages must include a:&quot; &quot;<strong>back link</strong>&quot; &quot;page heading&quot; &quot;continue button&quot; &quot;If research shows it’s helpful for users, you can also include a <strong>progress indicator</strong>.&quot;</td>
+<td>问题页必须包含：<strong>返回链接</strong>；页面标题；“继续”按钮。如果研究表明对用户有帮助，还可以加上<strong>进度指示</strong>。</td>
+<td><a href="https://design-system.service.gov.uk/patterns/question-pages/#how-it-works">Government Digital Service, n.d., &quot;How it works&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Information they’ve already provided</strong><br>用户已经提供的信息</td>
+<td>&quot;Make sure to <strong>only ask for a piece of information once</strong> within a single journey. Whenever possible, do not ask a user to <strong>re-enter information they’ve already provided</strong>.&quot;</td>
+<td>务必做到在一段流程里<strong>同一项信息只问一次</strong>。只要有可能，就不要让用户<strong>重新填写已经提供过的信息</strong>。</td>
+<td><a href="https://design-system.service.gov.uk/patterns/question-pages/#how-it-works">Government Digital Service, n.d., &quot;How it works&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Previously entered answers</strong><br>先前填写的答案</td>
+<td>&quot;If the same type of information is needed more than once, make it easier to <strong>reuse previously entered answers</strong> through one of these methods:&quot; &quot;<strong>pre-populating the relevant fields</strong>&quot; &quot;showing carried-forward responses as an option for the user to select&quot;</td>
+<td>如果同一类信息需要不止一次，就用下面的一种方法，让<strong>重复使用先前填写的答案</strong>更容易：<strong>预先填好相关字段</strong>；把沿用下来的回答作为一个选项，供用户选择。</td>
+<td><a href="https://design-system.service.gov.uk/patterns/question-pages/#how-it-works">Government Digital Service, n.d., &quot;How it works&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Back link</strong><br>返回链接</td>
+<td>&quot;Some users <strong>do not trust browser back buttons</strong> when they’re entering data.&quot; &quot;Always include a Back link component at the top of question pages to reassure them it’s possible to <strong>go back and change previous answers</strong>.&quot; &quot;However, do not break the browser back button. Make sure it takes users to the previous page they were on, in the state they last saw it.&quot; &quot;An exception to this is when the user has performed an action they should only do once, like make a payment or complete an application. The browser back button should still work, but show the user a sensible message rather than let them perform the action again.&quot;</td>
+<td>有些用户在填写数据时<strong>不信任浏览器的后退按钮</strong>。问题页顶部一律放一个返回链接组件，让他们放心：可以<strong>回去修改先前的答案</strong>。不过，不要弄坏浏览器的后退按钮。要确保它把用户带回他们刚才所在的那一页，并且是他们最后看到的状态。例外是用户已经做了只应做一次的操作，例如付款或完成一份申请。这时浏览器的后退按钮仍应可用，但要给用户显示一条合理的消息，而不是让他们把这个操作再做一遍。</td>
+<td><a href="https://design-system.service.gov.uk/patterns/question-pages/#back-link">Government Digital Service, n.d., &quot;Back link&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Page heading</strong><br>页面标题</td>
+<td>&quot;<strong>Page headings</strong> can be <strong>questions or statements</strong>.&quot;</td>
+<td><strong>页面标题</strong>可以是<strong>问句或陈述句</strong>。</td>
+<td><a href="https://design-system.service.gov.uk/patterns/question-pages/#page-headings">Government Digital Service, n.d., &quot;Page headings&quot;</a></td>
+</tr>
+<tr>
+<td><strong>One question per page</strong><br>一页一题</td>
+<td>&quot;Asking just <strong>one question per question page</strong> helps users understand what you’re asking them to do, and <strong>focus on the specific question and its answer</strong>.&quot; &quot;To help you follow this approach, you can set the contents of a <code>&lt;legend&gt;</code> or <code>&lt;label&gt;</code> for a page’s input as the page heading. This is good practice as it means that users of screen readers will only hear the contents once.&quot;</td>
+<td><strong>每个问题页只问一个问题</strong>，有助于用户明白你要他们做什么，并<strong>专注于这一个问题及其答案</strong>。为便于采用这一做法，可以把页面输入项的 <code>&lt;legend&gt;</code> 或 <code>&lt;label&gt;</code> 的内容设为页面标题。这是好的做法，因为这样屏幕阅读器用户只会听到一遍这段内容。</td>
+<td><a href="https://design-system.service.gov.uk/patterns/question-pages/#start-by-asking-one-question-per-page">Government Digital Service, n.d., &quot;Start by asking one question per page&quot;</a></td>
+</tr>
+<tr>
+<td><strong>High-level section</strong><br>上一级分节</td>
+<td>(context) &quot;Do not use <strong>the same page heading</strong> across multiple pages.&quot; &quot;The page heading should relate specifically to the information being asked for on the current page, not <strong>any higher-level section</strong> the page is part of.&quot; &quot;If you need to show the high-level section, you can use the <code>govuk-caption</code> style.&quot;</td>
+<td>（语境）不要在多个页面上使用<strong>同一个页面标题</strong>。页面标题应当专门对应当前页所问的信息，而不是该页所属的<strong>任何上一级分节</strong>。如果需要显示上一级分节，可以使用 <code>govuk-caption</code> 样式。</td>
+<td><a href="https://design-system.service.gov.uk/patterns/question-pages/#start-by-asking-one-question-per-page">Government Digital Service, n.d., &quot;Start by asking one question per page&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Hint text</strong><br>提示文字</td>
+<td>&quot;Use hint text to show information that <strong>helps the majority of users answer the question</strong>, like how their information will be used, or where to find it.&quot; &quot;Keep each hint to <strong>a single short sentence</strong>, without any full stops.&quot; &quot;If you need to give a long, detailed explanation, do not use hint text. Screen readers will read out the entire text when users interact with the form element. This could frustrate users if the text is long.&quot; &quot;Do not use links in hint text. While screen readers will read out the link text when describing the field, they usually do not tell users the text is a link.&quot;</td>
+<td>用提示文字来显示<strong>有助于大多数用户回答问题</strong>的信息，例如他们的信息将如何使用，或到哪里去找。每条提示保持为<strong>一个短句</strong>，不加句号。如果需要给出长而详细的解释，不要用提示文字。用户与表单元素交互时，屏幕阅读器会把整段文字读出来；文字一长，用户可能会烦躁。不要在提示文字里放链接。屏幕阅读器在描述字段时虽然会读出链接文字，但通常不会告诉用户这段文字是链接。</td>
+<td><a href="https://design-system.service.gov.uk/patterns/question-pages/#hint-text">Government Digital Service, n.d., &quot;Hint text&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Detailed explanation</strong><br>详细解释</td>
+<td>(context) &quot;If you’re asking a question that needs <strong>a detailed explanation</strong>, use:&quot; &quot;a <code>h1</code> heading that’s <strong>a statement</strong> (for example, ‘Interview needs’) rather than a question&quot; &quot;whatever mix of text, paragraphs, lists and examples best explains your question to users&quot; &quot;a label, above the form input, that asks users a specific question – for example, ‘Do you have any interview needs?’&quot;</td>
+<td>（语境）如果你问的问题需要<strong>详细解释</strong>，就使用：一个写成<strong>陈述句</strong>（例如“面试需求”）而不是问句的 <code>h1</code> 标题；最能向用户解释清楚这个问题的文字、段落、列表和示例的任意组合；一个位于表单输入框上方、向用户提出具体问题的标签，例如“你有什么面试需求吗？”</td>
+<td><a href="https://design-system.service.gov.uk/patterns/question-pages/#asking-complex-questions-without-using-hint-text">Government Digital Service, n.d., &quot;Asking complex questions without using hint text&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Multiple questions on a page</strong><br>一页多题</td>
+<td>&quot;Sometimes it makes sense to <strong>group a number of related questions</strong> on the same page.&quot; &quot;User research will tell you when you can group pages together. For example, if you’re designing an internal service for government users who need to repeat and switch between tasks quickly.&quot; &quot;If you need to ask for multiple related things on a page, use <strong>a statement as the heading</strong>.&quot; &quot;You can style each <code>&lt;label&gt;</code> or <code>&lt;legend&gt;</code> to make the questions easier to scan.&quot;</td>
+<td>有时把<strong>若干相关的问题归在一起</strong>放在同一页是合理的。用户研究会告诉你什么时候可以把几页合并。例如，你在为政府内部用户设计服务，而他们需要快速地重复任务、在任务之间切换。如果需要在一页上问多件相关的事，就用<strong>陈述句作标题</strong>。可以给每个 <code>&lt;label&gt;</code> 或 <code>&lt;legend&gt;</code> 设置样式，让这些问题更容易扫读。</td>
+<td><a href="https://design-system.service.gov.uk/patterns/question-pages/#asking-multiple-questions-on-a-page">Government Digital Service, n.d., &quot;Asking multiple questions on a page&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Continue button</strong><br>“继续”按钮</td>
+<td>&quot;Make sure your ‘Continue’ button is:&quot; &quot;labelled ‘Continue’, not ‘Next’&quot; &quot;<strong>aligned to the left</strong> so <strong>users do not miss it</strong>&quot;</td>
+<td>确保你的“继续”按钮：标为“继续”，而不是“下一步”；<strong>靠左对齐</strong>，以免<strong>用户漏看</strong>。</td>
+<td><a href="https://design-system.service.gov.uk/patterns/question-pages/#continue-button">Government Digital Service, n.d., &quot;Continue button&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Progress indicator</strong><br>进度指示</td>
+<td>&quot;Start by testing your form <strong>without a progress indicator</strong> to see if it’s simple enough that users do not need one.&quot; &quot;Try improving the order, type or number of questions before adding a progress indicator.&quot; &quot;Do not use progress indicators that do all of the following:&quot; &quot;show all questions at once&quot; &quot;allow navigation to previous questions&quot; &quot;show the current question&quot; &quot;These can be problematic because they:&quot; &quot;are often not noticed&quot; &quot;take up lots of space&quot; &quot;do not scale well on small screens&quot; &quot;can distract and confuse some users&quot; &quot;make it hard to write good labels for the steps&quot; &quot;make it hard to <strong>handle conditional sections</strong>&quot; &quot;A number of GOV.UK services have removed this style of progress indicator without any negative effects.&quot;</td>
+<td>先在<strong>不带进度指示</strong>的情况下测试表单，看它是否简单到用户不需要进度指示。在加进度指示之前，先试着改进问题的顺序、类型或数量。不要使用同时具备以下三点的进度指示：一次显示全部问题；允许跳转到先前的问题；显示当前问题。这类进度指示可能带来问题，因为它们：常常没人注意到；占用很多空间；在小屏幕上适应得不好；会让一部分用户分心、困惑；很难给各个步骤写出好的标签；很难<strong>处理按条件出现的分节</strong>。不少 GOV.UK 服务已经去掉了这种样式的进度指示，没有任何负面影响。</td>
+<td><a href="https://design-system.service.gov.uk/patterns/question-pages/#using-progress-indicators">Government Digital Service, n.d., &quot;Using progress indicators&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Step or question indicator</strong><br>步骤或题目指示</td>
+<td>&quot;If people still have difficulty, try adding <strong>a simple step or question indicator</strong> like this one.&quot; &quot;Only include the total number of questions if you can do so reliably. As the user moves through the form, make sure the indicator updates to tell them <strong>which question they are on</strong> and the total number remaining.&quot;</td>
+<td>如果人们仍有困难，再试着加一个像这样<strong>简单的步骤或题目指示</strong>。只有在能可靠做到时，才显示问题总数。用户在表单中前进时，要确保指示随之更新，告诉他们<strong>现在在第几题</strong>，以及还剩多少题。</td>
+<td><a href="https://design-system.service.gov.uk/patterns/question-pages/#using-progress-indicators">Government Digital Service, n.d., &quot;Using progress indicators&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Range slider</strong><br>范围滑块</td>
+<td>&quot;Avoid using range slider questions, where the user needs to <strong>click and drag a selector across a range of answers or values</strong>. These types of controls are <strong>difficult for some users to interact with</strong>.&quot; &quot;If you do use a range slider, you must provide a method for selecting an answer that doesn’t rely on ‘click and drag’ movements.&quot; &quot;This relates to WCAG success criterion 2.5.1 Pointer Gestures.&quot;</td>
+<td>避免使用范围滑块题，这类题要求用户<strong>在一段答案或数值范围上点住并拖动选择器</strong>。这类控件<strong>对一部分用户来说难以操作</strong>。如果确实使用范围滑块，必须提供一种不依赖“点住并拖动”动作的选答方式。这对应 WCAG 成功准则 2.5.1“指针手势”。</td>
+<td><a href="https://design-system.service.gov.uk/patterns/question-pages/#using-range-sliders">Government Digital Service, n.d., &quot;Using range sliders&quot;</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="references">References</h2>
+<p>Government Digital Service. (n.d.). <em>Question pages</em>. GOV.UK Design System. Retrieved December 12, 2026, from <a href="https://design-system.service.gov.uk/patterns/question-pages/">https://design-system.service.gov.uk/patterns/question-pages/</a></p>
+<p>Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</p>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-12-12 16:51:54-05:00">12/12/2026 16:51:54</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

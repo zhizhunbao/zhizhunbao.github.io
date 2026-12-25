@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>Recommendation Systems | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="Recommendation Systems (Google for Developers course): 6 groups and 14 pages, all three levels written, and 7. Evaluation Metrics from the Machine Learning Glossary.">
+      <link rel="icon" href="../../favicon.svg">
+      <link rel="stylesheet" href="../../public/atlas.min.css">
+      <link rel="stylesheet" href="../../public/kb.css">
+      <meta name="kb:rel" content="../../">
+      <meta name="kb:navrel" content="../../toc.html">
+      <meta name="kb:tocrel" content="../toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../../index.html" aria-label="Peng Wang">
+          <img src="../../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="recommendation-systems">Recommendation Systems</h1>
+
+<p>Official source: <a href="https://developers.google.com/machine-learning/recommendation">Recommendation Systems</a>, Google for Developers.</p>
+<h2 id="glossary">Glossary</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Recommendation Systems</strong><br>推荐系统</td>
+<td>&quot;Welcome to <strong>Recommendation Systems</strong>! We've designed this course to <strong>expand your knowledge of recommendation systems</strong> and explain different models used in recommendation, including matrix factorization and deep neural networks.&quot;</td>
+<td>欢迎来到<strong>推荐系统</strong>课程！我们设计这门课，是为了<strong>拓展你对推荐系统的了解</strong>，并讲解推荐中用到的各种模型，包括矩阵分解和深度神经网络。</td>
+<td><a href="https://developers.google.com/machine-learning/recommendation#:%7E:text=Welcome%20to%20Recommendation%20Systems%21%20We%27ve%20designed">Google, 2025, &quot;Introduction&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="1-background.html">1. Background</a></strong><br>背景</td>
+<td>(No definition)</td>
+<td>（无定义）</td>
+<td><a href="https://developers.google.com/machine-learning/recommendation/overview">Google, 2025, &quot;Recommendations: what and why?&quot;</a></td>
+</tr>
+<tr>
+<td><strong><a href="2-candidate-generation.html">2. Candidate Generation</a></strong><br>候选生成</td>
+<td>&quot;Candidate generation is the <strong>first stage of recommendation</strong>. Given a query, the system <strong>generates a set of relevant candidates</strong>.&quot;</td>
+<td>候选生成是<strong>推荐的第一个阶段</strong>。给定一个查询，系统<strong>生成一组相关的候选</strong>。</td>
+<td><a href="https://developers.google.com/machine-learning/recommendation/overview/candidate-generation#:%7E:text=Candidate%20generation%20is%20the%20first%20stage">Google, 2025, &quot;Candidate generation overview&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="3-content-based-filtering.html">3. Content-Based Filtering</a></strong><br>基于内容的过滤</td>
+<td>&quot;Content-based filtering uses <strong>item features</strong> to recommend other items <strong>similar to what the user likes</strong>, based on their previous actions or explicit feedback.&quot;</td>
+<td>基于内容的过滤利用<strong>物品特征</strong>，推荐与<strong>用户喜欢的东西相似</strong>的其他物品，依据是用户以往的行为或明确的反馈。</td>
+<td><a href="https://developers.google.com/machine-learning/recommendation/content-based/basics#:%7E:text=Content-based%20filtering%20uses%20item%20features%20to">Google, 2025, &quot;Content-based filtering&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="4-collaborative-filtering-and-matrix-factorization.html">4. Collaborative Filtering and Matrix Factorization</a></strong><br>协同过滤与矩阵分解</td>
+<td>&quot;To address some of the limitations of content-based filtering, collaborative filtering uses <strong>similarities between users and items simultaneously</strong> to <strong>provide recommendations</strong>.&quot;</td>
+<td>为了弥补基于内容的过滤的一些局限，协同过滤<strong>同时利用用户之间和物品之间的相似性</strong>来<strong>给出推荐</strong>。</td>
+<td><a href="https://developers.google.com/machine-learning/recommendation/collaborative/basics#:%7E:text=To%20address%20some%20of%20the%20limitations">Google, 2025, &quot;Collaborative filtering&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="5-recommendation-using-deep-neural-networks.html">5. Recommendation Using Deep Neural Networks</a></strong><br>用深度神经网络做推荐</td>
+<td>(context) &quot;Deep neural network (DNN) models can <strong>address these limitations of matrix factorization</strong>. DNNs can easily <strong>incorporate query features and item features</strong> (due to the flexibility of the input layer of the network), which can help capture the specific interests of a user and improve the relevance of recommendations.&quot;</td>
+<td>（语境）深度神经网络（DNN）模型可以<strong>解决矩阵分解的这些局限</strong>。DNN 可以很容易地<strong>纳入查询特征和物品特征</strong>（得益于网络输入层的灵活性），这有助于捕捉用户的具体兴趣，提高推荐的相关性。</td>
+<td><a href="https://developers.google.com/machine-learning/recommendation/dnn/softmax#:%7E:text=Deep%20neural%20network%20%28DNN%29%20models%20can">Google, 2025, &quot;Deep neural network models&quot;, para. 2</a></td>
+</tr>
+<tr>
+<td><strong><a href="6-retrieval-scoring-and-re-ranking.html">6. Retrieval, Scoring, and Re-Ranking</a></strong><br>检索、打分与重排</td>
+<td>(No definition)</td>
+<td>（无定义）</td>
+<td><a href="https://developers.google.com/machine-learning/recommendation/dnn/retrieval">Google, 2025, &quot;Retrieval&quot;</a></td>
+</tr>
+<tr>
+<td><strong><a href="7-evaluation-metrics.html">7. Evaluation Metrics</a></strong><br>评价指标</td>
+<td>(No definition)</td>
+<td>（无定义）</td>
+<td><a href="https://developers.google.com/machine-learning/glossary">Google, 2026, &quot;Machine Learning Glossary&quot;</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="references">References</h2>
+<p>Google. (2025, August 25). <em>Candidate generation overview</em>. Recommendation Systems, Google for Developers. Retrieved November 29, 2026, from <a href="https://developers.google.com/machine-learning/recommendation/overview/candidate-generation">https://developers.google.com/machine-learning/recommendation/overview/candidate-generation</a></p>
+<p>Google. (2025, August 25). <em>Collaborative filtering</em>. Recommendation Systems, Google for Developers. Retrieved November 29, 2026, from <a href="https://developers.google.com/machine-learning/recommendation/collaborative/basics">https://developers.google.com/machine-learning/recommendation/collaborative/basics</a></p>
+<p>Google. (2025, August 25). <em>Content-based filtering</em>. Recommendation Systems, Google for Developers. Retrieved November 29, 2026, from <a href="https://developers.google.com/machine-learning/recommendation/content-based/basics">https://developers.google.com/machine-learning/recommendation/content-based/basics</a></p>
+<p>Google. (2025, August 25). <em>Deep neural network models</em>. Recommendation Systems, Google for Developers. Retrieved November 29, 2026, from <a href="https://developers.google.com/machine-learning/recommendation/dnn/softmax">https://developers.google.com/machine-learning/recommendation/dnn/softmax</a></p>
+<p>Google. (2025, August 25). <em>Introduction</em>. Recommendation Systems, Google for Developers. Retrieved November 29, 2026, from <a href="https://developers.google.com/machine-learning/recommendation">https://developers.google.com/machine-learning/recommendation</a></p>
+<p>Google. (2026, April 10). <em>Machine Learning Glossary</em>. Google for Developers. Retrieved October 30, 2026, from <a href="https://developers.google.com/machine-learning/glossary">https://developers.google.com/machine-learning/glossary</a></p>
+<p>Google. (2025, August 25). <em>Recommendations: what and why?</em>. Recommendation Systems, Google for Developers. Retrieved November 29, 2026, from <a href="https://developers.google.com/machine-learning/recommendation/overview">https://developers.google.com/machine-learning/recommendation/overview</a></p>
+<p>Google. (2025, August 25). <em>Retrieval</em>. Recommendation Systems, Google for Developers. Retrieved November 29, 2026, from <a href="https://developers.google.com/machine-learning/recommendation/dnn/retrieval">https://developers.google.com/machine-learning/recommendation/dnn/retrieval</a></p>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-12-03 14:18:24-05:00">12/03/2026 14:18:24</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

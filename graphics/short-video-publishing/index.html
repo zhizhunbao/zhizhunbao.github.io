@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>Short Video Publishing | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="What a small studio needs to publish short image and video posts: digital asset management, music licenses, the official limits of nine platforms (posts and profiles), and UTM links to measure which post brings visitors.">
+      <link rel="icon" href="../../favicon.svg">
+      <link rel="stylesheet" href="../../public/atlas.min.css">
+      <link rel="stylesheet" href="../../public/kb.css">
+      <meta name="kb:rel" content="../../">
+      <meta name="kb:navrel" content="../../toc.html">
+      <meta name="kb:tocrel" content="../toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../../index.html" aria-label="Peng Wang">
+          <img src="../../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="short-video-publishing">Short Video Publishing</h1>
+
+<p>A short post is made from assets (images, music, fonts, templates) and then published to several platforms, each with its own limits and rules. The Glossary gives each in its publisher's words. Kuaishou is not listed: its creator page showed only a sign-in shell (see README).</p>
+<h2 id="glossary">Glossary</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Digital asset management (DAM)</strong><br>数字资产管理</td>
+<td>&quot;Digital asset management (DAM) is <strong>a process</strong> for <strong>storing, organizing, managing, retrieving and distributing digital files</strong>.&quot;</td>
+<td>数字资产管理（DAM）是<strong>一个过程</strong>，用于<strong>存储、整理、管理、检索和分发数字文件</strong>。</td>
+<td><a href="https://www.ibm.com/think/topics/digital-asset-management#:%7E:text=Digital%20asset%20management%20%28DAM%29%20is%20a">IBM, n.d., &quot;What is digital asset management?&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Digital asset</strong><br>数字资产</td>
+<td>(context) &quot;It is any file type of value that is owned by an enterprise or individual, comes in a digital format, <strong>is searchable via metadata</strong> and <strong>includes access and usage rights</strong>.&quot;</td>
+<td>（语境）它是企业或个人拥有的、有价值的任何数字格式的文件，<strong>可以按元数据搜索</strong>，并且<strong>带有访问权和使用权</strong>。</td>
+<td><a href="https://www.ibm.com/think/topics/digital-asset-management#:%7E:text=It%20is%20any%20file%20type%20of">IBM, n.d., &quot;What is digital asset management?&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Encoding and indexing</strong><br>编码与索引</td>
+<td>(context) &quot;To simplify the search for assets, <strong>metadata enables the identification of digital content</strong> through attributes such as <strong>asset type</strong> (for example, white paper), version (for example, new), <strong>media type</strong> (for example, video) and technology used (for example, Photoshop).&quot;</td>
+<td>（语境）为了方便找素材，<strong>元数据通过属性来标识数字内容</strong>，比如<strong>素材类型</strong>（如白皮书）、版本（如新版）、<strong>媒体类型</strong>（如视频）和所用工具（如 Photoshop）。</td>
+<td><a href="https://www.ibm.com/think/topics/digital-asset-management#:%7E:text=To%20simplify%20the%20search%20for%20assets%2C">IBM, n.d., &quot;What is digital asset management?&quot;, DAM process</a></td>
+</tr>
+<tr>
+<td><strong>Asset lifecycle management</strong><br>素材生命周期管理</td>
+<td>(context) &quot;A DAM solution should enable an organization to <strong>manage its digital assets from idea to conception and throughout their lifecycles</strong>. It should also provide <strong>access rights management and permissions</strong>&quot;</td>
+<td>（语境）数字资产管理方案应当让机构能<strong>从构思到成形、在整个生命周期里管理数字资产</strong>，还应当提供<strong>访问权管理和权限</strong></td>
+<td><a href="https://www.ibm.com/think/topics/digital-asset-management#:%7E:text=A%20DAM%20solution%20should%20enable%20an">IBM, n.d., &quot;What is digital asset management?&quot;, Asset lifecycle management</a></td>
+</tr>
+<tr>
+<td><strong>Pixabay Content License</strong><br>Pixabay 内容许可</td>
+<td>(context) &quot;Use Content <strong>without having to attribute the author</strong> … You <strong>cannot sell or distribute Content</strong> (either in digital or physical form) on a Standalone basis.&quot;</td>
+<td>（语境）使用内容<strong>不必署作者名</strong>……<strong>不得单独出售或分发内容</strong>（数字或实物形式都不行）。</td>
+<td><a href="https://pixabay.com/service/license-summary/#:%7E:text=Use%20Content%20without%20having%20to%20attribute">Pixabay, n.d., &quot;Content License Summary&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Mixkit Stock Music Free License</strong><br>Mixkit 免费音乐许可</td>
+<td>&quot;Items under the Mixkit Stock Music Free License can be used in your <strong>commercial and non-commercial projects</strong> for <strong>free</strong>.&quot;</td>
+<td>Mixkit 免费音乐许可下的作品可以<strong>免费</strong>用在<strong>商业和非商业项目</strong>里。</td>
+<td><a href="https://mixkit.co/license/modal/musicFree/#:%7E:text=Items%20under%20the%20Mixkit%20Stock%20Music">Mixkit, n.d., &quot;Stock Music Free License&quot;</a></td>
+</tr>
+<tr>
+<td><strong>YouTube Audio Library</strong><br>YouTube 音频库</td>
+<td>&quot;Music and sound effects from the YouTube Audio Library are <strong>copyright-safe</strong>. The Audio Library is found <strong>exclusively in YouTube Studio</strong>.&quot;</td>
+<td>YouTube 音频库里的音乐和音效<strong>没有版权风险</strong>。音频库<strong>只在 YouTube Studio 里</strong>有。</td>
+<td><a href="https://support.google.com/youtube/answer/3376882#:%7E:text=Music%20and%20sound%20effects%20from%20the">Google, n.d., &quot;Use music and sound effects from the Audio Library&quot;</a></td>
+</tr>
+<tr>
+<td><strong>TikTok Commercial Music Library</strong><br>TikTok 商用曲库</td>
+<td>(context) &quot;Businesses <strong>cannot use the general music library for commercial usage</strong>. Businesses should instead use <strong>the Commercial Music Library</strong> for all commercial TikTok activities&quot;</td>
+<td>（语境）企业<strong>不能把普通曲库用于商业用途</strong>，所有商业性的 TikTok 活动都应当用<strong>商用曲库</strong></td>
+<td><a href="https://ads.tiktok.com/help/article?aid=10005905#:%7E:text=Businesses%20cannot%20use%20the%20general%20music">TikTok, 2025, &quot;About the Commercial Music Library&quot;</a></td>
+</tr>
+<tr>
+<td><strong>YouTube Shorts</strong><br>YouTube Shorts</td>
+<td>(context) &quot;Any videos uploaded on or after this date with a <strong>square or vertical</strong> aspect ratio <strong>up to three minutes</strong> in length will be categorized as Shorts on YouTube.&quot;</td>
+<td>（语境）这个日期及以后上传的、宽高比为<strong>正方形或竖屏</strong>、长度<strong>不超过三分钟</strong>的视频，在 YouTube 上都归为 Shorts。</td>
+<td><a href="https://support.google.com/youtube/answer/15424877#:%7E:text=Any%20videos%20uploaded%20on%20or%20after">Google, n.d., &quot;Understand three-minute YouTube Shorts&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Safe zone (YouTube vertical video)</strong><br>安全区（YouTube 竖屏视频）</td>
+<td>(context) &quot;<strong>Overlays, call-to-actions, and buttons</strong> may appear in <strong>different places</strong> depending on the format, campaign type, and screen.&quot;</td>
+<td>（语境）<strong>浮层、行动按钮和各种按钮</strong>可能出现在<strong>不同位置</strong>，取决于格式、广告类型和屏幕。</td>
+<td><a href="https://support.google.com/google-ads/answer/13547298#SafeZones">Google, n.d., &quot;About video ad specs&quot;, Universal safe zones for video ads on YouTube</a></td>
+</tr>
+<tr>
+<td><strong>Padding (YouTube)</strong><br>补边（YouTube）</td>
+<td>(context) &quot;For best results, <strong>avoid adding padding or black bars</strong> directly to <strong>your video</strong>.&quot;</td>
+<td>（语境）为了效果最好，<strong>不要自己加补边或黑边</strong>，也就是不要直接加在<strong>你的视频</strong>里。</td>
+<td><a href="https://support.google.com/youtube/answer/6375112#:%7E:text=For%20best%20results%2C%20avoid%20adding%20padding">Google, n.d., &quot;Video resolution &amp; aspect ratios&quot;</a></td>
+</tr>
+<tr>
+<td><strong>TikTok photo post</strong><br>TikTok 图文</td>
+<td>(context) &quot;Tap <strong>Photo</strong>, then tap <strong>Upload</strong> to select photos from your device. You can add <strong>up to 35 photos</strong>.&quot;</td>
+<td>（语境）点<strong>照片</strong>，再点<strong>上传</strong>从设备里选照片，<strong>最多可加 35 张</strong>。</td>
+<td><a href="https://www.tiktok.com/support/faq_detail?id=7581826684085606968#:%7E:text=Tap%20Photo%2C%20then%20tap%20Upload%20to">TikTok, n.d., &quot;Making a post on TikTok&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Instagram photo resolution</strong><br>Instagram 照片分辨率</td>
+<td>(context) &quot;Upload a photo with <strong>a width of at least 1080 pixels</strong> with <strong>an aspect ratio between 1.91:1 and 3:4</strong>.&quot;</td>
+<td>（语境）上传的照片<strong>宽度至少 1080 像素</strong>，<strong>宽高比在 1.91:1 到 3:4 之间</strong>。</td>
+<td><a href="https://help.instagram.com/1631821640426723#:%7E:text=Upload%20a%20photo%20with%20a%20width">Instagram, n.d., &quot;Image resolution of photos you share on Instagram&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Instagram reel aspect ratio</strong><br>Instagram Reels 宽高比</td>
+<td>(context) &quot;You can <strong>upload a reel</strong> with an aspect ratio <strong>between 1.91:1 and 9:16</strong>.&quot;</td>
+<td>（语境）可以<strong>上传 Reels</strong>，宽高比<strong>在 1.91:1 到 9:16 之间</strong>。</td>
+<td><a href="https://help.instagram.com/1038071743007909#:%7E:text=You%20can%20upload%20a%20reel%20with">Instagram, n.d., &quot;Reel size &amp; aspect ratios on Instagram&quot;</a></td>
+</tr>
+<tr>
+<td><strong>LinkedIn photos</strong><br>LinkedIn 图片</td>
+<td>(context) &quot;Choose <strong>which files</strong> you'd like to upload (you can select <strong>up to 20 images</strong>).&quot;</td>
+<td>（语境）选<strong>要上传的文件</strong>（<strong>最多可选 20 张图</strong>）。</td>
+<td><a href="https://www.linkedin.com/help/linkedin/answer/a527229#:%7E:text=Choose%20which%20files%20you%27d%20like%20to">LinkedIn, n.d., &quot;Share photos on LinkedIn&quot;</a></td>
+</tr>
+<tr>
+<td><strong>LinkedIn video</strong><br>LinkedIn 视频</td>
+<td>(context) &quot;Maximum video duration: <strong>15 minutes</strong> … Minimum video duration: <strong>3 seconds when uploading from desktop</strong>&quot;</td>
+<td>（语境）视频最长 <strong>15 分钟</strong>……<strong>从电脑上传最短 3 秒</strong></td>
+<td><a href="https://www.linkedin.com/help/linkedin/answer/a548372#:%7E:text=Maximum%20video%20duration%3A%2015%20minutes">LinkedIn, n.d., &quot;Video sharing troubleshooting&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Xiaohongshu: marketing and traffic diversion</strong><br>小红书：营销与导流</td>
+<td>(context) &quot;小红书禁止侵害消费者合法权益或扰乱市场秩序的销售行为，禁止售卖高风险类内容，且<strong>不鼓励发布营销或导流的信息</strong>&quot;</td>
+<td>（语境）（原文为中文）<strong>不鼓励发布营销或导流的信息</strong></td>
+<td><a href="https://www.xiaohongshu.com/crown/community/rules#:%7E:text=%E5%B0%8F%E7%BA%A2%E4%B9%A6%E7%A6%81%E6%AD%A2%E4%BE%B5%E5%AE%B3%E6%B6%88%E8%B4%B9%E8%80%85%E5%90%88%E6%B3%95">小红书, 2021, 《小红书社区规范》第三章</a></td>
+</tr>
+<tr>
+<td><strong>Douyin: traffic diversion</strong><br>抖音：导流内容</td>
+<td>(context) &quot;展示不符合抖音用户协议的商业广告或类似的商业招揽信息、过度营销信息、<strong>导流内容</strong>及<strong>垃圾信息</strong>&quot;</td>
+<td>（语境）（原文为中文）列在禁止项里的有<strong>导流内容</strong>和<strong>垃圾信息</strong></td>
+<td><a href="https://lf3-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/douyin_creator/40db1b96-0eb0-4754-a052-16e8325af350.html#:%7E:text=%E5%B1%95%E7%A4%BA%E4%B8%8D%E7%AC%A6%E5%90%88%E6%8A%96%E9%9F%B3%E7%94%A8%E6%88%B7%E5%8D%8F%E8%AE%AE%E7%9A%84">抖音, n.d., 《抖音社区自律公约》</a></td>
+</tr>
+<tr>
+<td><strong>WeChat Channels: over-marketing</strong><br>视频号：过度营销</td>
+<td>(context) &quot;侵扰用户安宁、造成用户使用体验减损或者影响软件正常使用和运行，如频繁发送骚扰信息、垃圾信息、广告信息，<strong>过度营销或商业推广</strong>。&quot;</td>
+<td>（语境）（原文为中文）<strong>过度营销或商业推广</strong>算侵扰用户</td>
+<td><a href="https://weixin.qq.com/cgi-bin/readtemplate?t=weixin_agreement&amp;s=video#:%7E:text=%E4%BE%B5%E6%89%B0%E7%94%A8%E6%88%B7%E5%AE%89%E5%AE%81%E3%80%81%E9%80%A0%E6%88%90%E7%94%A8%E6%88%B7%E4%BD%BF">腾讯, n.d., 《微信视频号运营规范》4.8.1</a></td>
+</tr>
+<tr>
+<td><strong>Bilibili: external links</strong><br>B站：外链</td>
+<td>(context) &quot;用户不得在动态发布、转发或通过评论发布含有<strong>未经哔哩哔哩许可的外链</strong>、二维码信息、<strong>未经哔哩哔哩许可的商业广告</strong>&quot;</td>
+<td>（语境）（原文为中文）不得发<strong>未经许可的外链</strong>和<strong>未经许可的商业广告</strong></td>
+<td><a href="https://www.bilibili.com/blackboard/help.html#:%7E:text=%E7%94%A8%E6%88%B7%E4%B8%8D%E5%BE%97%E5%9C%A8%E5%8A%A8%E6%80%81%E5%8F%91%E5%B8%83%E3%80%81%E8%BD%AC%E5%8F%91">哔哩哔哩, n.d., 帮助中心，动态使用规范</a></td>
+</tr>
+<tr>
+<td><strong>Instagram bio limit</strong><br>Instagram 简介上限</td>
+<td>&quot;You can write <strong>a bio of up to 150 characters</strong> on your Instagram profile. Please keep in mind that <strong>anyone can see</strong> your bio.&quot;</td>
+<td>你可以在 Instagram 主页上写<strong>最多 150 个字符的简介</strong>。请记住，<strong>任何人都能看到</strong>你的简介。</td>
+<td><a href="https://help.instagram.com/728994388226960#:%7E:text=You%20can%20write%20a%20bio%20of%20up">Instagram, n.d., &quot;Add a bio to your Instagram profile&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Instagram profile website</strong><br>Instagram 主页网址</td>
+<td>(context) &quot;This feature <strong>isn't available on computers</strong>, but it is available on these devices.&quot;</td>
+<td>（语境）（加网址）这个功能<strong>在电脑上不能用</strong>，只能在手机等设备上用。</td>
+<td><a href="https://help.instagram.com/362497417173378#:%7E:text=This%20feature%20isn%27t%20available%20on%20computers">Instagram, n.d., &quot;Add a website to your Instagram profile&quot;</a></td>
+</tr>
+<tr>
+<td><strong>TikTok nickname</strong><br>TikTok 昵称</td>
+<td>&quot;A nickname is <strong>the name on your account</strong>. … Enter your desired nickname. You can enter <strong>up to 30 characters</strong>.&quot;</td>
+<td>昵称是<strong>账号上显示的名字</strong>。……输入想要的昵称，<strong>最多 30 个字符</strong>。</td>
+<td><a href="https://support.tiktok.com/en/getting-started/setting-up-your-profile/changing-your-nickname#:%7E:text=A%20nickname%20is%20the%20name%20on">TikTok, n.d., &quot;Changing your nickname&quot;</a></td>
+</tr>
+<tr>
+<td><strong>TikTok username</strong><br>TikTok 用户名</td>
+<td>(context) &quot;Your username must contain <strong>2 to 24 characters</strong>. Usernames can only contain <strong>letters, numbers, underscores, and periods</strong>.&quot;</td>
+<td>（语境）用户名须为 <strong>2 到 24 个字符</strong>，只能含<strong>字母、数字、下划线和句点</strong>。</td>
+<td><a href="https://support.tiktok.com/en/getting-started/setting-up-your-profile/changing-your-username#:%7E:text=Your%20username%20must%20contain%202%20to">TikTok, n.d., &quot;Changing your username&quot;</a></td>
+</tr>
+<tr>
+<td><strong>TikTok profile website link</strong><br>TikTok 主页网址</td>
+<td>&quot;You can add <strong>a link to a website</strong> on your TikTok profile <strong>if you have at least 1,000 followers</strong>, or if you have <strong>a Verified Business Account</strong>.&quot;</td>
+<td>粉丝<strong>至少 1,000</strong> 或是<strong>经认证的企业号</strong>，才能在 TikTok 主页上加<strong>网站链接</strong>。</td>
+<td><a href="https://support.tiktok.com/en/getting-started/setting-up-your-profile/linking-another-social-media-account#:%7E:text=You%20can%20add%20a%20link%20to%20a%20website">TikTok, n.d., &quot;Adding a website link to your profile&quot;</a></td>
+</tr>
+<tr>
+<td><strong>YouTube handle</strong><br>YouTube 账号名（handle）</td>
+<td>(context) &quot;Is <strong>between 3-30 characters</strong>, except: Han/Hangul: <strong>1-10 characters</strong>&quot;</td>
+<td>（语境）须在 <strong>3 到 30 个字符</strong>之间；汉字、韩文为 <strong>1 到 10 个字符</strong></td>
+<td><a href="https://support.google.com/youtube/answer/11585688#:%7E:text=Is%20between%203-30%20characters">Google, n.d., &quot;Learn about YouTube handles&quot;</a></td>
+</tr>
+<tr>
+<td><strong>YouTube channel profile links</strong><br>YouTube 频道主页链接</td>
+<td>&quot;You can showcase <strong>up to 14 links</strong> on your channel Home tab … <strong>Your first link will be prominently displayed</strong> in the profile section near the subscribe button&quot;</td>
+<td>频道首页最多可展示 <strong>14 个链接</strong>……<strong>第一个链接会醒目地显示</strong>在订阅按钮旁的主页区域</td>
+<td><a href="https://support.google.com/youtube/answer/2657964#:%7E:text=You%20can%20showcase%20up%20to%2014%20links">Google, n.d., &quot;Manage your YouTube channel's profile&quot;, Channel profile links</a></td>
+</tr>
+<tr>
+<td><strong>LinkedIn Page</strong><br>LinkedIn 主页（Page）</td>
+<td>&quot;You can create a LinkedIn Page <strong>for free</strong>, helping you <strong>represent and build your organization's brand</strong> on LinkedIn.&quot; (context) &quot;<strong>You must have a LinkedIn account</strong> to create a page.&quot;</td>
+<td>可以<strong>免费</strong>创建 LinkedIn Page，用来在 LinkedIn 上<strong>代表并建立机构的品牌</strong>。（语境）<strong>须先有 LinkedIn 账号</strong>才能创建。</td>
+<td><a href="https://www.linkedin.com/help/linkedin/answer/a543852#:%7E:text=You%20can%20create%20a%20LinkedIn%20Page%20for%20free">LinkedIn, n.d., &quot;Create a LinkedIn Page&quot;</a></td>
+</tr>
+<tr>
+<td><strong>UTM parameters</strong><br>UTM 参数</td>
+<td>(context) &quot;By adding <strong>utm campaign parameters</strong> to the destination URLs you use in referral links and ad campaigns, you can <strong>view which campaigns refer traffic</strong>.&quot;</td>
+<td>（语境）在推荐链接和广告用的目标网址上加 <strong>utm 活动参数</strong>，就能<strong>看出是哪个活动带来了流量</strong>。</td>
+<td><a href="https://support.google.com/analytics/answer/10917952#:%7E:text=By%20adding%20utm%20campaign%20parameters%20to">Google, n.d., &quot;[GA4] URL builders: Collect campaign data with custom URLs&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Umami UTM insight</strong><br>Umami 的 UTM 分析</td>
+<td>(context) &quot;Use the Umami UTM insight to see views broken down by <strong>the five standard UTM parameters</strong> and <strong>measure how your marketing campaigns perform</strong>.&quot;</td>
+<td>（语境）用 Umami 的 UTM 分析，按<strong>五个标准 UTM 参数</strong>拆开看浏览量，<strong>衡量营销活动的效果</strong>。</td>
+<td><a href="https://umami.is/docs/utm#:%7E:text=Use%20the%20Umami%20UTM%20insight%20to">Umami, n.d., &quot;UTM&quot;</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="shorts-frame-layout">Shorts frame layout</h2>
+<p>Where to put the picture and the text on a 1080x1920 frame. &quot;Official&quot; rows come from Google; &quot;Measured&quot; is one Short opened in a phone-size browser window (412x839, signed out) on 2026-12-23, converted to 1080x1920, so it shows the web player, not the app.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Part of the frame</th>
+<th>Position in pixels</th>
+<th>Basis</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Whole frame</td>
+<td>1080x1920</td>
+<td>Official: <a href="https://support.google.com/google-ads/answer/13547298">About video ad specs</a></td>
+<td>Draw the page at 9:16. Do not place a 4:5 image on a plain colour block: that is padding.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Safe zone for ads</td>
+<td>x 48 to 888, y 288 to 1248 (840x960)</td>
+<td>Official, written for ads: <a href="https://services.google.com/fh/files/helpcenter/ytadsafezones.pdf">Universal Video Ad Safe Zones</a>; the same box was read from Google's <a href="https://services.google.com/fh/files/misc/youtubesafezoneoverlay_vertical_final.png">transparent overlay</a></td>
+<td>Keep an ad's words inside it. For an ordinary Short it leaves the lower third empty, so use row 7.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Outside the safe zone for ads</td>
+<td>Top 288, left 48, right 192, bottom 672</td>
+<td>Official, same source</td>
+<td>Margins an ad must keep free of text.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Buttons (like, comment, share)</td>
+<td>From x 874, y 1279 to 1810</td>
+<td>Measured</td>
+<td>Keep text left of x 880 at this height.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Channel name and title</td>
+<td>From y 1655 down</td>
+<td>Measured</td>
+<td>Leave it as the page's own background, because white text lies on it.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Left and right edges</td>
+<td>About 69 cut off on each side</td>
+<td>Measured: a screen taller than 9:16 fills its height and crops the sides</td>
+<td>Start text at x 80 or later.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Text area for an ordinary Short</td>
+<td>x 80 to 874, y 130 to 1600</td>
+<td>Worked out from rows 4 to 6</td>
+<td>Lay the page out for this box, with larger type and more rows, instead of stretching a 4:5 page. Do not fill a leftover area with a cropped picture. On a cover, the picture goes on top and the text band sits at the bottom edge, under the title.</td>
+</tr>
+</tbody>
+</table>
+<p>Google gives no safe zone for ordinary Shorts, only for ads. The ad zone is the stricter one, because an ad also carries a call-to-action card. Row 7 comes from one web measurement, so check the first post in the phone app.</p>
+<h2 id="references">References</h2>
+<p>Google. (n.d.-a). <em>Use music and sound effects from the Audio Library</em>. YouTube Help. Retrieved December 17, 2026, from <a href="https://support.google.com/youtube/answer/3376882">https://support.google.com/youtube/answer/3376882</a></p>
+<p>Google. (n.d.-b). <em>Understand three-minute YouTube Shorts</em>. YouTube Help. Retrieved December 17, 2026, from <a href="https://support.google.com/youtube/answer/15424877">https://support.google.com/youtube/answer/15424877</a></p>
+<p>Google. (n.d.-c). <em>[GA4] URL builders: Collect campaign data with custom URLs</em>. Google Analytics Help. Retrieved December 17, 2026, from <a href="https://support.google.com/analytics/answer/10917952">https://support.google.com/analytics/answer/10917952</a></p>
+<p>Google. (n.d.-f). <em>About video ad specs</em>. Google Ads Help. Retrieved December 23, 2026, from <a href="https://support.google.com/google-ads/answer/13547298">https://support.google.com/google-ads/answer/13547298</a></p>
+<p>Google. (n.d.-g). <em>Universal video ad safe zones</em> [PDF]. Retrieved December 23, 2026, from <a href="https://services.google.com/fh/files/helpcenter/ytadsafezones.pdf">https://services.google.com/fh/files/helpcenter/ytadsafezones.pdf</a></p>
+<p>Google. (n.d.-h). <em>Video resolution &amp; aspect ratios</em>. YouTube Help. Retrieved December 23, 2026, from <a href="https://support.google.com/youtube/answer/6375112">https://support.google.com/youtube/answer/6375112</a></p>
+<p>IBM. (n.d.). <em>What is digital asset management?</em> Retrieved December 17, 2026, from <a href="https://www.ibm.com/think/topics/digital-asset-management">https://www.ibm.com/think/topics/digital-asset-management</a></p>
+<p>Instagram. (n.d.-a). <em>Image resolution of photos you share on Instagram</em>. Instagram Help Center. Retrieved December 17, 2026, from <a href="https://help.instagram.com/1631821640426723">https://help.instagram.com/1631821640426723</a></p>
+<p>Instagram. (n.d.-b). <em>Reel size &amp; aspect ratios on Instagram</em>. Instagram Help Center. Retrieved December 17, 2026, from <a href="https://help.instagram.com/1038071743007909">https://help.instagram.com/1038071743007909</a></p>
+<p>LinkedIn. (n.d.-a). <em>Share photos on LinkedIn</em>. LinkedIn Help. Retrieved December 17, 2026, from <a href="https://www.linkedin.com/help/linkedin/answer/a527229">https://www.linkedin.com/help/linkedin/answer/a527229</a></p>
+<p>LinkedIn. (n.d.-b). <em>Video sharing troubleshooting</em>. LinkedIn Help. Retrieved December 17, 2026, from <a href="https://www.linkedin.com/help/linkedin/answer/a548372">https://www.linkedin.com/help/linkedin/answer/a548372</a></p>
+<p>Mixkit. (n.d.). <em>Stock Music Free License</em>. Retrieved December 17, 2026, from <a href="https://mixkit.co/license/modal/musicFree/">https://mixkit.co/license/modal/musicFree/</a></p>
+<p>Pixabay. (n.d.). <em>Content License Summary</em>. Retrieved December 17, 2026, from <a href="https://pixabay.com/service/license-summary/">https://pixabay.com/service/license-summary/</a></p>
+<p>TikTok. (2025). <em>About the Commercial Music Library</em>. TikTok Ads Help. Retrieved December 17, 2026, from <a href="https://ads.tiktok.com/help/article?aid=10005905">https://ads.tiktok.com/help/article?aid=10005905</a></p>
+<p>TikTok. (n.d.). <em>Making a post on TikTok</em>. TikTok Support. Retrieved December 17, 2026, from <a href="https://www.tiktok.com/support/faq_detail?id=7581826684085606968">https://www.tiktok.com/support/faq_detail?id=7581826684085606968</a></p>
+<p>Instagram. (n.d.-c). <em>Add a bio to your Instagram profile</em>. Instagram Help Center. Retrieved December 18, 2026, from <a href="https://help.instagram.com/728994388226960">https://help.instagram.com/728994388226960</a></p>
+<p>Instagram. (n.d.-d). <em>Add a website to your Instagram profile</em>. Instagram Help Center. Retrieved December 18, 2026, from <a href="https://help.instagram.com/362497417173378">https://help.instagram.com/362497417173378</a></p>
+<p>Google. (n.d.-d). <em>Learn about YouTube handles</em>. YouTube Help. Retrieved December 18, 2026, from <a href="https://support.google.com/youtube/answer/11585688">https://support.google.com/youtube/answer/11585688</a></p>
+<p>Google. (n.d.-e). <em>Manage your YouTube channel's profile</em>. YouTube Help. Retrieved December 18, 2026, from <a href="https://support.google.com/youtube/answer/2657964">https://support.google.com/youtube/answer/2657964</a></p>
+<p>LinkedIn. (n.d.-c). <em>Create a LinkedIn Page</em>. LinkedIn Help. Retrieved December 18, 2026, from <a href="https://www.linkedin.com/help/linkedin/answer/a543852">https://www.linkedin.com/help/linkedin/answer/a543852</a></p>
+<p>TikTok. (n.d.-b). <em>Changing your nickname</em>. TikTok Support. Retrieved December 18, 2026, from <a href="https://support.tiktok.com/en/getting-started/setting-up-your-profile/changing-your-nickname">https://support.tiktok.com/en/getting-started/setting-up-your-profile/changing-your-nickname</a></p>
+<p>TikTok. (n.d.-c). <em>Changing your username</em>. TikTok Support. Retrieved December 18, 2026, from <a href="https://support.tiktok.com/en/getting-started/setting-up-your-profile/changing-your-username">https://support.tiktok.com/en/getting-started/setting-up-your-profile/changing-your-username</a></p>
+<p>TikTok. (n.d.-d). <em>Adding a website link to your profile</em>. TikTok Support. Retrieved December 18, 2026, from <a href="https://support.tiktok.com/en/getting-started/setting-up-your-profile/linking-another-social-media-account">https://support.tiktok.com/en/getting-started/setting-up-your-profile/linking-another-social-media-account</a></p>
+<p>Umami. (n.d.). <em>UTM</em>. Umami documentation. Retrieved December 17, 2026, from <a href="https://umami.is/docs/utm">https://umami.is/docs/utm</a></p>
+<p>哔哩哔哩. (n.d.). <em>帮助中心</em>. Retrieved December 17, 2026, from <a href="https://www.bilibili.com/blackboard/help.html">https://www.bilibili.com/blackboard/help.html</a></p>
+<p>小红书. (2021). <em>小红书社区规范</em>. Retrieved December 17, 2026, from <a href="https://www.xiaohongshu.com/crown/community/rules">https://www.xiaohongshu.com/crown/community/rules</a></p>
+<p>抖音. (n.d.). <em>抖音社区自律公约</em>. Retrieved December 17, 2026, from <a href="https://lf3-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/douyin_creator/40db1b96-0eb0-4754-a052-16e8325af350.html">https://lf3-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/douyin_creator/40db1b96-0eb0-4754-a052-16e8325af350.html</a></p>
+<p>腾讯. (n.d.). <em>微信视频号运营规范</em>. Retrieved December 17, 2026, from <a href="https://weixin.qq.com/cgi-bin/readtemplate?t=weixin_agreement&amp;s=video">https://weixin.qq.com/cgi-bin/readtemplate?t=weixin_agreement&amp;s=video</a></p>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-12-25 18:26:18-05:00">12/25/2026 18:26:18</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

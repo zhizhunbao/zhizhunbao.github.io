@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>2026-12-24 | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="Offer2PR development diary, record of December 24, 2026: commit cb7e7a828 stops company career-site jobs from being closed by mistake and collects them across Canada; commit b383151e5 keeps pay on one line, makes job table columns resizable, and shows the same address on every page; commit d5128ce93 adds the company-category filter, groups popular cities by province, and recolors every sidebar; commit b051cfe93 makes the phone back button close the open box instead of leaving the page.">
+      <link rel="icon" href="../favicon.svg">
+      <link rel="stylesheet" href="../public/atlas.min.css">
+      <link rel="stylesheet" href="../public/kb.css">
+      <meta name="kb:rel" content="../">
+      <meta name="kb:navrel" content="../toc.html">
+      <meta name="kb:tocrel" content="toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../index.html" aria-label="Peng Wang">
+          <img src="../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="2026-12-24">2026-12-24</h1>
+
+<p>这一天做完的记录：问题、回应它的功能、验过的验收标准。最后做完的排在最前面。</p>
+<h2 id="上线">上线</h2>
+<p>最近的一次排在最前面。时间是提交的时间（多伦多）。</p>
+<table>
+<thead>
+<tr>
+<th>提交</th>
+<th>时间</th>
+<th>带的功能</th>
+<th>故事点</th>
+<th>上线时没验的验收标准</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6e7953b32</td>
+<td>23:17 提交，23:27 核到换好</td>
+<td>#636、#637 的索引（Frank「推上线」，单独一批；索引 22:47 已先建在正式库）</td>
+<td>2</td>
+<td>637.2 灌库时没过，留在首页接着做</td>
+</tr>
+<tr>
+<td>bb0c8537a</td>
+<td>22:36 提交，22:45 核到换好</td>
+<td>#634（Frank「推上线」，单独一批）</td>
+<td>2</td>
+<td>无，22:48 在正式站量过</td>
+</tr>
+<tr>
+<td>645971c96</td>
+<td>22:15 推送，22:22 核到换好</td>
+<td>#635（Frank「推上线」，单独一批）</td>
+<td>1</td>
+<td>无，22:25 在正式站点看过</td>
+</tr>
+<tr>
+<td>e8739282e</td>
+<td>20:58 提交，21:07 核到换好</td>
+<td>#633（Frank「推上线」，单独一批）</td>
+<td>1</td>
+<td>无，21:09 在正式站点看过</td>
+</tr>
+<tr>
+<td>401445281</td>
+<td>20:43 提交，数据层，不换版</td>
+<td>#608、#616、#624、#631，带上 #627 的两行（Frank「推上线」，第四批）</td>
+<td>14</td>
+<td>无，22:55 在正式站核完</td>
+</tr>
+<tr>
+<td>bc2c59903</td>
+<td>20:30 提交，20:39 核到换好</td>
+<td>#623、#629、#630、#632（同一次「推上线」）</td>
+<td>5</td>
+<td>无，20:45 在正式站点看过</td>
+</tr>
+<tr>
+<td>c9b70d2ea</td>
+<td>17:33 提交，17:41 核到换好</td>
+<td>#626（Frank「推上线」，单独一批）</td>
+<td>1</td>
+<td>无</td>
+</tr>
+<tr>
+<td>b051cfe93</td>
+<td>17:02 提交，17:10 核到换好</td>
+<td>#625（严重线上缺陷，单独一批）</td>
+<td>3</td>
+<td>625.5 要看上线后一整天的数，12-25 晚核</td>
+</tr>
+<tr>
+<td>d5128ce93</td>
+<td>13:24 提交，13:30 核到换好，13:34 灌完</td>
+<td>#610、#611、#612、#613、#614、#615、#621、#622</td>
+<td>17</td>
+<td>622.2 要看上线后一天的数，12-25 下午核</td>
+</tr>
+<tr>
+<td>b383151e5</td>
+<td>03:46 提交，03:57 核到换好</td>
+<td>#605、#606、#609、#620</td>
+<td>12</td>
+<td>609.2 换版后在正式站拖过；620.2 要等一轮重建，04:52 重建完核过</td>
+</tr>
+<tr>
+<td>cb7e7a828</td>
+<td>01:39 提交，02:27 灌完</td>
+<td>#607、#618、#619</td>
+<td>11</td>
+<td>607.3 要连看三轮重建，04:52 第三轮核过；618.2、619.3 灌库后在正式站看过</td>
+</tr>
+</tbody>
+</table>
+<h2 id="记录">记录</h2>
+<h3 id="636-表格最下面多出一根横向滚动条">636 表格最下面多出一根横向滚动条</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>雇主页的表格最下面有一根灰色的横向滚动条，几乎占满整条。职位表 11-05 已经藏掉了，通用表格没有跟着改</td>
+<td>Frank 12-24「全站 任何 table 最下面不要出现这个」，附截图</td>
+<td>完成，已上线 6e7953b32</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>通用表格不再画横向滚动条，全站的表都走这一处。表真的比外框宽时照样能左右滑：鼠标按住没有字的地方拖，触控板、Shift 加滚轮、手指也行；这套拖动从职位表搬到通用表格，两边共用一份</td>
+<td>Frank 12-24（见问题行）、11-05「这个删掉吧」「鼠标放到 标准位置非 文字部分可以左右滑动」；CLAUDE.md「通用形态单一出口」；<a href="../ui-ux/fluent-2/components-react/6-28-popover.html">Fluent 2 Popover, Horizontal scroll</a></td>
+<td>完成，已上线 6e7953b32</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>636.1 用户打开雇主页、就业把脉、公司页里的表格，把一列拖宽到放不下，表格最下面没有滚动条<br>怎么验：本地站带系统滚动条的浏览器，中英两种、电脑与 375，量表格外框里滚动条占的高度，应为 0<br>结果（12-24，本地站）：雇主页、职位页中英，就业把脉页中英，1600 宽，拖宽后表比外框宽 758 到 897 像素，滚动条高度都是 0；职业页 375 中英，28 张表都比屏幕宽，滚动条高度都是 0；雇主页、职位页 375 出卡片，没有表；公司页（Tim Hortons，三张表）1600 中英，滚动条高度都是 0，没拖到放不下。23 点补测：公司页、雇主页、就业把脉页中英，拖到比外框宽 510 到 663 像素，滚动条高度都是 0</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>636.2 表格放不下时，用户按住没有字的地方往左拖，看得到最右边那一列；松手不会点开任何东西；点链接和按钮照常<br>怎么验：本地站真拖，雇主表与职位表各一遍<br>结果（12-24，本地站）：雇主、职位、就业把脉三张表中英各拖一遍，按住空白左拖 300 像素表就滑 300，没有弹框打开，网址不变；Shift 加滚轮能滑；点公司名照常打开公司框。相关测试 716 条全过。23 点补测：上面三页按住空白左拖，都看得到最右边那一列，没有弹框打开。正式站（23:28）：雇主页、就业把脉、公司页、职位页中英同样过一遍，滚动条高度都是 0</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="634-英文韩文职位表的职位名被挤窄单词从中间断开">634 英文、韩文职位表的职位名被挤窄，单词从中间断开</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>正式站英文职位表在 1366 宽的电脑上，职位名一列只有 47 像素，「butcher」「provider」断成两截，第一屏断了 85 处；韩文断了 63 处。#623 上线后更窄了：薪资列不管这一屏有没有长薪资，一律留 126 像素</td>
+<td>12-24 20:48 在正式站点量的；<a href="../programming/swebok/software-maintenance/1-software-maintenance-fundamentals.html">SWEBOK, Software Maintenance: 1.6 Categories of Software Maintenance</a></td>
+<td>完成，已上线 bb0c8537a</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>职位表的字号照通用表（正文 13、表头 12.5，原来都是 13.5）；表头箭头前的空格、折行格右边的留白收掉；省下来的宽全给公司、职位、地址三列。自己选了列、放不下时，先收各列右边的空白，不再按表头长短压；日期、NOC、TEER、年薪、时薪这些定长列一律留够整段字，不看第一屏有没有长的。薪资仍只占一行、列宽进来以后不动、14 列不减</td>
+<td>Frank 12-22「宽度就不要动了吧。即使用户切换 sidebar」；12-24「薪资区间容易换行」；12-22「默认顺序和字段都按这个来」；CLAUDE.md「通用形态单一出口」</td>
+<td>完成，已上线 bb0c8537a</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>634.1 用户用英文、韩文在 1366 宽的电脑上打开职位页，职位名断开的单词不比 #623 之前多；中文不比现在多（#562 记的改之前英文职位列 51 像素）<br>怎么验：1280、1366、1440、1536 四档，中英韩逐格数断词，和改之前比</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成：12-24 22:30 本地用站上数据逐格数（带滚动条），新旧同一批岗对照。1366 英文职位名 47 → 66 像素、韩文 53 → 71、中文 84 → 88；断开的单词英文 90 → 16、韩文 66 → 15（官网岗入库之前的首屏）；1280、1440、1536、1920 每档都不比旧版多；1280 英文出的是卡片，不出表</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>634.2 连着换筛选（含公司官网这类长薪资），薪资一条都不切、只占一行，首次打开列宽不跳<br>怎么验：单元测试先红后绿；同上四档逐格量</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成：12-24 22:30 三种语言 1366 连着切 AIP、联邦政府、全部职位，每一列被切 0 格、薪资都只占一行、列宽一像素不变，首访跳动 0.0002 以内。途中补的：官网岗没有截止日期，日期列原先会被量窄、换来源后切掉日期，定长列的保底宽收成一张表。例外：英文首屏碰上中位时薪上百加元的岗，列宽会重分一次（跳动 0.002）。相关测试 279 条全过。22:48 正式站再量：1280、1366 与本地一致，每列被切 0 格</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>2</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="631-公司官网的岗薪资读错了">631 公司官网的岗，薪资读错了</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>GEMTEC 的填埋场工程师等岗写「$500 per year」。原帖里那是健康补贴（Lifestyle spending account），不是工资</td>
+<td>Frank 12-24「这个薪资不对」（附截图）；<a href="https://gemtec.bamboohr.com/careers/362">GEMTEC 原帖</a></td>
+<td>完成，已上线 401445281</td>
+</tr>
+<tr>
+<td>问题</td>
+<td>同一段规则还读错别的：千分位逗号后面多一个空格的只读到一半（Ciena「$111, 900 - $178, 700」只剩「$111,」）；带 K 的丢了 K（「$130K-$180K」只剩「$130」）；夜班补贴、培训费当成工资</td>
+<td>12-24 把全部官网岗的原文跑一遍</td>
+<td>完成，已上线 401445281</td>
+</tr>
+<tr>
+<td>问题</td>
+<td>根因：从正文里找工资有两套办法。招聘板用的那套会排除奖金、补贴、报销；官网岗用的是早先的一套，只看「金额加每年」</td>
+<td>查代码 12-24</td>
+<td>完成，已上线 401445281</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>两套并成一套，官网岗也用会排除奖金和补贴的那套，早先那套撤掉；读不准的留空，不猜</td>
+<td><a href="../programming/swebok/software-design/1-software-design-fundamentals.html">SWEBOK, 1.4 Software Design Principles</a>；Frank 11-13 单一职责</td>
+<td>完成，已上线 401445281</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>631.1 补贴、奖金、夜班津贴不当工资；多一个空格的千分位、带 K 的、只写一头的都读对；以前读对的不变<br>怎么验：自测先红后绿；全部官网岗原文新旧对跑，变了的逐类看原句<br>结果（12-24）：新用例拿旧规则跑红 13 条，新规则全过。官网岗 5,841 份原文：2,736 份显示一样，474 份变了（多为补上区间下限），86 份新读到，31 份不再显示（官网写错数、只写最高、外币或 0）。招聘板 6,407 份：多读到 173 份，变 86 份，少 1 份（官网把 90,000 写成 90,0000）。早先旧规则存下的薪资也清掉重读</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成，已上线 401445281</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>631.2 用户在网站上看 GEMTEC 这几个岗，不再写每年 500 加元；Ciena 的岗写完整的薪资区间<br>怎么验：正式站搜到岗，截图，对原帖</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成（12-24 22:50，正式站）：GEMTEC 的填埋场工程师 4 个岗薪资留空，不再写每年 500；Ciena 48 个岗写了完整区间，4 个原帖没写</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>3</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="624-同一处地址分成两行或后面多带一截正文">624 同一处地址分成两行，或后面多带一截正文</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>① Rogers 的地址写成「8200 Dixie Road (101), Brampton, ON Travel Requirements: None Bac」：从正文里抽地址时连后面的字一起抽了，全站 72 个岗（Rogers 58、Sienna 13、加拿大央行 1）；括号里是门店内部编号，同一栋楼也因此分成几行。② 华为一条写「4321 Still Creek」，一条写「4321 Still Creek Drive」，邮编一样，雇主页分成两行；同一家公司、同一个邮编、一条比另一条少写几个字的全站 34 处</td>
+<td>Frank 12-24 截图「这种怎么处理」；当天数过</td>
+<td>完成，已上线 401445281</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>抽地址到「市, 省码 邮编」为止，内部编号去掉；同一家公司同城同邮编、一条地址是另一条的前半截，短的统一写成长的（有两条长的、分不清是哪一条就不动）。雇主页与职位页取同一格，一起变</td>
+<td>#602、#606；<a href="../projects/offer2pr.html">Offer2PR</a></td>
+<td>完成，已上线 401445281</td>
+</tr>
+<tr>
+<td>不改</td>
+<td>帖子只写了城市、这家公司在那座城又有两处以上的，照旧写「Brampton, ON, Canada」单独一行：不知道是哪一处，不猜（#602）</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>624.1 雇主页 Rogers 的每一行地址到「市, 省码」为止，没有正文、没有内部编号；Dixie Road 只有一行；全站官网岗的地址没有带正文的<br>怎么验：单元测试先红后绿；线下重建后全表数；上线后在正式站点开<br>结果（12-24，副本整套重建）：全部官网岗里地址带正文的 0 条；Rogers 每行到「市, 省码」为止，Dixie Road 一行、9 个岗。单元测试先红后绿。正式站上线后点开</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成（12-24 22:50，正式站）：Dixie Road 一行 9 个岗，没有正文、没有内部编号。例外：Rogers 有两处、共 3 个岗原帖只写街道没写城市（475 Richmond Rd、857 York Mills Rd），记在 #638</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>624.2 雇主页华为温哥华只有一行「4321 Still Creek Drive」，岗数是两行相加；其余 33 处逐条看过，没有把两个地方并成一个；岗的总数不变<br>怎么验：同上<br>结果（12-24，副本整套重建）：华为温哥华一行「4321 Still Creek Drive」、19 个岗；其余逐条看过，没有并错；岗的总数不变。正式站上线后点开</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成（12-24 22:50，正式站）：华为温哥华一行「4321 Still Creek Drive」，20 个岗（比线下多 1 个新岗）</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="616-大型连锁零售的官网没接">616 大型连锁零售的官网没接</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>大型连锁的招聘官网一家都没接，板上只有它们发到政府招聘网的那一点：Costco、Giant Tiger、IKEA、Staples、Winners 板上没有这家公司；Walmart、Home Depot、Loblaw、Best Buy 有公司没有岗；Canadian Tire 58 个、Dollarama 8 个、Sobeys 9 个（各家加盟店自己发的）</td>
+<td>Frank 12-24（语音）「像 Costco，加拿大泰，Gentle Tiger，这些常规的公司都没接进来吧」（听写，按 Canadian Tire、Giant Tiger 办）；12-24 连库只读</td>
+<td>完成，已上线 401445281</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>先逐家看官网能不能抓，能抓的与 #608 同一条路接进来，收全加拿大。12-22 试过一轮：Canadian Tire、Home Depot、Walmart 用的是 Workday，有公开接口（限流，别连着试）；Loblaw 用 Paradox；Costco、Giant Tiger、IKEA、Staples、Sobeys 网站打得开，用什么系统没认出来；RONA、Winners、Best Buy、T&amp;T 拦了程序，用 Frank 的浏览器打开招聘页看：岗从哪个招聘系统来，那个系统有公开接口的就接接口，每小时自动更新；没有的，记下来单独问 Frank。遇到人机验证停下，不绕。<br>12-24 逐家看完：能接的有 Walmart、Loblaw、Sobeys、Starbucks、Staples、Kent、Co-op、Giant Tiger、Dollar Tree、Rexall、RONA、Save-On-Foods、Home Depot、Farm Boy、Canadian Tire、IKEA、Indigo、Best Buy 等；Costco 官网只有 23 个长期收简历的岗位名称，没有门店、没有日期，不是在招的岗；Metro、T&amp;T 的职位接口拦程序。连锁同一个岗位在几百家店发的是同一段正文：正文一样的只整理一次，盒子不多跑<br>#608 里拦程序的科技公司同样办</td>
+<td>Frank 12-24（见问题行）、（语音）「拦的话，你可以用我的浏览器啊」；12-22 试探记录；<a href="../projects/offer2pr.html">Offer2PR</a></td>
+<td>完成，已上线 401445281</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>616.1 每一家都有结论：接上了几个岗，或接不了的原因；拦程序的几家都用浏览器看过才下结论；同一个岗不与政府招聘网来的重复<br>怎么验：逐家跑一遍列表核对；按公司、职位、城市查重<br>结果（12-24，副本整轮重抓）：26 家连锁与大雇主接上 13,163 个岗，每家岗数与接不了的原因见下面「跑一遍的结果」。拦程序的都用 Frank 的浏览器看过。按公司、职位、城市与政府招聘网查重，0 条重复；岗的编号重复 0 条</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.2 Integration Testing</a></td>
+<td>完成，已上线 401445281</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>616.2 用户搜 Costco、Canadian Tire、Giant Tiger，接上的看得到在招岗，点「官网投递」到得了那个岗<br>怎么验：上线后每家抽一个岗点开</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成（12-24 22:50，正式站）：搜 Giant Tiger 有 335 个、Canadian Tire 官网岗 50 个，抽的岗点得开、投递到得了。Costco 官网没有具体岗位，按 616.1 的结论没有接</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>5</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="608616-跑一遍的结果12-24副本">608、616 跑一遍的结果（12-24，副本）</h4>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>家数</th>
+<th>岗数</th>
+<th>名单（收到的加拿大岗数，认出职业码的才进板）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>连锁与大雇主</td>
+<td>26</td>
+<td>13,163</td>
+<td>Walmart Canada 2708、Loblaw Companies Limited 2603、Starbucks 1842、Sobeys 966、Staples Canada 632、Co-op 567、J.D. Irving 541、Sienna Senior Living 486、Giant Tiger 478、Circle K 329、London Drugs 282、RONA inc. 271、Rexall 270、7-Eleven Canada Inc. 247、Save-On-Foods 226、Farm Boy 183、The Home Depot Canada 125、TJX Canada 91、Dollar Tree 90、Canadian Tire 73、IKEA Canada 66、Indigo 37、Dollarama 20、Canada Post 19、Best Buy Canada 7、Loblaw Digital 4</td>
+</tr>
+<tr>
+<td>科技与其他</td>
+<td>236</td>
+<td>5,455</td>
+<td>Amazon 328、MDA Space 205、Calian 198、Accenture 187、Huawei Technologies Canada co. Ltd. 186、Rogers 181、Thomson Reuters 120、TELUS 112、Autodesk 110、TELUS Health 108、Qualcomm 107、L3Harris 102、Ubisoft 101、OpenText 101、Lightspeed Commerce 89、Thales 84、Sephora 80、Clio 74、Clutch 73、Celestica 71、BWXT Canada Ltd 69、CAE 63、Intelcom Courrier Canada 59、Ciena Corporation Canada 57、Tenstorrent 56、Okta 56、Lyft 55、Synopsys 54、Bell 52、Nokia 49、SAP 49、Neo Financial 48、Lockheed Martin 48、Interac 45、Microsoft 43、PointClickCare 42、Restaurant Brands International 39、Telesat 36、Brex 36、Iqvia Inc. 35、Jobber 35、Everest Clinical Research 34、General Dynamics Mission Systems-Canada 34、GEMTEC Consulting Engineers and Scientists Limited 32、Cohere 32、DoorDash 32、Asana 31、Trane Technologies 30、Harris Computer 30、AbCellera 30、Salesforce 29、Stripe 28、Palo Alto Networks 27、Moment Energy 26、Microchip Technology 26、SOTI 26、Uber 26、Semtech Canada Corporation Ottawa Design Centre 25、Workday 24、Cisco Systems Inc 24、Vention 24、Kepler Communications Inc 23、Kabam Games, Inc. 23、Benevity 22、Epic Games 22、Marvell 22、Osedea 22、Motorola Solutions 21、Solink Corporation 19、Geotab 19、Float 19、MongoDB 19、Nasdaq 19、Checkpoint Software Technologies 18、Ericsson Canada Inc. 18、Plusgrade 18、AppDirect 18、Unity 17、Rockwell Automation 17、Mitacs 17、Databricks 17、AlayaCare 17、Airbnb 16、NVIDIA 16、Waabi 15、Hewlett Packard Enterprise 15、Litmus 15、Pontosense 15、Robinhood 15、HP 15、Bank of Canada 14、Achievers Solutions Inc. 14、Behaviour Interactive 14、Lumentum 13、Hopper 13、Faire 13、Blackline Safety 13、Edgecom Energy 12、Trolley 12、Mattr 12、STEMCELL Technologies 12、Solace Systems 11、Trulioo 11、Pinterest 11、Samsara 11、Broadcom 11、March Networks 10、BinSentry 10、Jetson 10、Forma.ai 10、Promise Robotics 10、Vantage Analytics 10、CrowdStrike 10、Appnovation 9、Home Spritz 9、Tailscale 9、Block 9、League 9、Assent 9、Ranovus 8、ContactMonkey 8、7shifts 8、SkipTheDishes 8、Fullscript 7、Snowflake 7、Cadence 7、B3 Systems 7、D2L 7、Behavox 7、Ramp 7、PocketHealth 7、OWL.co 7、Teldio Corporation 6、CapIntel 6、SBQuantum 6、Habitat Learn 6、Showpass 6、Bosch 6、Klue 6、Entrust 5、Information and Communications Technology Council 5、Corinex 5、OTI Lumionics 5、Anyon Systems 5、Borrowell 5、Groupe Meloche 5、PagerDuty 5、Sentry 5、Loopio 5、Zebra Technologies 5、Toast 5、IFS Copperleaf 5、ODAIA 5、Mitel 4、Giatec Scientific Inc. 4、Rewind 4、Cyclic Materials 4、Maple 4、AltaML Inc. 4、Reusables 4、Tali AI 4、Nuvei 4、StackAdapt 4、Intel 4、RBR 4、Pleora Technologies Inc. 3、Intouch Insight 3、Noibu 3、SurveyMonkey 3、Altis Labs 3、Growcer 3、MedChart 3、Remsoft 3、Spoonity 3、EventMobi 3、ApplyBoard 3、Samdesk 3、Pagefreezer 3、Hootsuite 3、Roblox 3、Sophos 3、Expedia Group 3、BlueCat 3、Oracle 3、Dell Technologies 3、Wisedocs 3、Botpress Technologies Inc. 3、Fidus Systems Inc 3、1Password 2、Creyos 2、eleven-x 2、Clir Renewables 2、Fundica 2、Mycroft 2、Andgo Systems 2、Tangent Design Engineering 2、SWTCH Energy 2、CURA 2、TRIUMF Inc. 2、Vive Crop Protection 2、Tulip 2、Canonical 2、Rockstar Games 2、Sony 2、Wave 2、AMETEK 2、Nulogy 2、NTT DATA 2、Cerio 1、Reddit 1、Adobe 1、Carbonhound 1、Samsung 1、Cloud DX 1、Arca 1、ResQ 1、Potloc 1、OneVest 1、Cruxocm 1、Enhanced Medical Nutrition 1、Planetary 1、Arteria AI 1、Venture for Canada 1、Private AI 1、Rose Rocket 1、Waymo 1、Zscaler 1、OpenAI 1、Wise 1、Genetec 1、Ripple 1、Visier 1、Flare 1、LayerZero Labs 1、Dejero 1、SideFX 1</td>
+</tr>
+<tr>
+<td>接上了，眼下没有能收的岗</td>
+<td>52</td>
+<td>0</td>
+<td>只写「加拿大远程」、没写城市的不收（#618 的规矩）：Renesas Electronics Canada 1、Wealthsimple 25、BioRender 12、Auvik 6、Clearco 3、Top Hat 8、KOHO 4、Absorb Software 5、Coconut Software 3、Miovision 5、Introhive 1、#paid 2、Bridgit 2、Plooto 4、Bird&amp;Be 2、Basetwo AI 2、NexScale 1、AOT Technologies 2、Ava Industries 1、Guusto 4、PolicyMe 9、PurposeMed 4、Jane App 20、Lillio 4、Veriday 1、Haemonetics 13、Datadog 2、Instacart 27、Affirm 66、Thinkific 3、Coalition 7、Mozilla 26、GitLab 34、Twilio 3、Dropbox 26、Elastic 24、Coinbase 9、Thumbtack 13、Workleap 6、BeyondTrust 11、Anthropic 6、Scale AI 6、Flipp 9、Webflow 1、Blockstream 9、Parity 1。没有岗：Martello Technologies Corporation、Mavenir、ChargeLab、Perplexity、ZayZoon、Skyworks Solutions Inc.</td>
+</tr>
+</tbody>
+</table>
+<p>接不了的：</p>
+<table>
+<thead>
+<tr>
+<th>公司</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google、Fortinet</td>
+<td>网站写明不许程序读</td>
+</tr>
+<tr>
+<td>Costco</td>
+<td>官网只有 23 个长期收简历的岗位名称，没有门店，没有发布日期</td>
+</tr>
+<tr>
+<td>Metro、T&amp;T、McDonald's、TELUS Digital、CDW、Infosys、Kobo</td>
+<td>浏览器打得开，程序一律被拦，没有公开接口</td>
+</tr>
+<tr>
+<td>IBM</td>
+<td>清单接口公开，加拿大 105 个岗，但只给两行摘要；职位页拦程序，拿不到正文</td>
+</tr>
+<tr>
+<td>Meta</td>
+<td>程序被拦；浏览器里看加拿大只有 2 个岗</td>
+</tr>
+<tr>
+<td>Tim Hortons</td>
+<td>门店的岗在各加盟商自己的招聘系统里，没有总的清单</td>
+</tr>
+<tr>
+<td>Dialogue、Kraken Robotics、D-Wave、PureFacts、FreshBooks、TealBook、Zymeworks、Ambyint、Klir、PrePad、Peak Power、Evans Hunt</td>
+<td>都用 Rippling，出人机验证，不绕</td>
+</tr>
+<tr>
+<td>eSentire、Eddyfi、Field Effect、Arcurve、Pivotree、MindBridge、Novatech、SMART Technologies、Kinaxis</td>
+<td>用 Dayforce 或自家系统，读不到公开清单</td>
+</tr>
+<tr>
+<td>EA、Lululemon、Longo's</td>
+<td>读得到清单，但职位页不写发布日期</td>
+</tr>
+<tr>
+<td>Apple、Ecobee</td>
+<td>自家系统，加拿大各约 30 个岗与几个岗，职位页没有标准数据</td>
+</tr>
+<tr>
+<td>Shopify</td>
+<td>岗不写城市</td>
+</tr>
+<tr>
+<td>Helcim、Vendasta、Princess Auto、Home Hardware</td>
+<td>招聘页上没有能读的职位清单</td>
+</tr>
+<tr>
+<td>BluWave-ai 等用 Collage 的三家</td>
+<td>打开要先登录</td>
+</tr>
+<tr>
+<td>Superna、Syntronic、N-able、Quest、Trellis、NewRocket、InitLive、Edgewater、W3 Business Network</td>
+<td>招聘页打不开、没有入口，或没有岗</td>
+</tr>
+</tbody>
+</table>
+<p>进板以后：约 3,000 个岗的职业码程序没认出来，归类的程序每小时补 100 个，一两天补完再进板；正文整理每小时约 80 条，约两周追平，没整理的先显示原文。抽链接：早先 218 家各抽一个、34 家大户再抽 204 个，后接的十家抽 38 个，都打得开。整轮重抓约 9 分钟。没有用收费的模型。</p>
+<h3 id="608-科技公司没有收全">608 科技公司没有收全</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>现在科技类在招的雇主 197 家，渥太华 16 家，多数靠政府招聘网。直接从公司官网抓岗的只有 48 家。Google、Microsoft、IBM 不在板上，Shopify、Kinaxis 在板上但是 0 个岗<br>补（12-24 做 #618 时看到）：48 家里还有 15 家登记了官网、一个岗都抓不到（地址认不出招聘系统，或是还不会读的系统）：Cisco、Skyworks、N-able、Quest、Syntronic、Superna、Pivotree、RBR、Fidus、Edgewater、BluWave-ai、Trellis、NewRocket、InitLive、W3 Business Network，这一批一起接</td>
+<td>Frank 12-23（语音）「我现在应该包含所有的科技公司了吗」「所以接进来嘛」；12-23 连库只读</td>
+<td>完成，已上线 401445281</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>列一张还没接的科技公司名单，逐家看它的招聘系统能不能抓；能抓的登记进来，和现有 48 家同一条路。对方拦程序访问的不硬抓，记下原因。新接的科技公司收全加拿大的岗，不只留渥太华<br>做法（12-24 逐家查完定的）：① 有公开职位清单的（Workday、Greenhouse、Lever、Ashby、SmartRecruiters、SuccessFactors、Oracle、Eightfold、Phenom 等）登记进现有读法，约 200 家、三千多个加拿大的岗；② 补四种读法：职位页自带 schema.org JobPosting 数据的通用读法、Rippling、UltiPro、Amazon；③ 现有读法补齐：Workday 的职位页存下来只取新岗、超过 2,000 条按省分开取，SmartRecruiters 翻页，Oracle 认公司自己的网址；④ 名单与每家结论存成一张表。Google、Fortinet 的站点写明不许程序读，不接</td>
+<td>Frank 12-23（见问题行）、（语音）「全收全收」（答的是「新接的科技公司，收全加拿大的岗，可以吗」）；<a href="../projects/offer2pr.html">Offer2PR</a></td>
+<td>完成，已上线 401445281</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>608.1 名单里每一家都有结论：已接上几个岗，或接不了的原因<br>怎么验：逐家跑一遍，列表核对<br>结果（12-24，副本整轮重抓）：登记 314 家，235 家新公司收到 17,185 个加拿大的岗（渥太华以外的都收），连同大型连锁一起进板 13,126 个（现在 1,083 个），公司从 35 家到 258 家。没登记的每家都写了原因，见下面「跑一遍的结果」。登记了官网却没岗的 15 家：Cisco 24、RBR 4、Fidus 3 接上了，其余 12 家接不了</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.2 Integration Testing</a></td>
+<td>完成，已上线 401445281</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>608.2 用户在职位页选「公司官网」，看得到新接的公司，渥太华以外的岗也在，点开正文、地点都对，点「官网投递」到得了那个岗<br>怎么验：上线后每家抽一个岗点开</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成（12-24 22:50，正式站）：官网岗 13,139 个、258 家都在站上。每家抽一个岗点开，258 家标题、正文、城市都对；官网投递的链接 258 家都到得了那个岗（251 家程序核，拦程序或限流的 7 家用 Frank 的浏览器看）</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>5</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="635-萨斯喀彻温省的配额卡不见了魁北克省弹框标题还写着-peq">635 萨斯喀彻温省的配额卡不见了；魁北克省弹框标题还写着 PEQ</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>#628 把 5,500 的年份改对成 2027 年以后，萨斯喀彻温省职位弹框里整张配额卡不见了（12-24 21:28 起）。网页取数只认今年开头的行，官方 12 月就给出来年配额的省被滤掉</td>
+<td>正式站截图 12-24 21:31；<a href="https://www.saskatchewan.ca/residents/moving-to-saskatchewan/live-in-saskatchewan/by-immigrating/saskatchewan-immigrant-nominee-program/sinp-processing-statistics">萨斯喀彻温省 SINP Processing Statistics</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>问题</td>
+<td>PEQ 关了以后不再列出，魁北克省职位的弹框标题还写着「(PSTQ) 及 PEQ」</td>
+<td>正式站截图 12-24</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>配额卡取今年及以后的配额，官方提前给出的来年配额照样出卡，标题写来年；弹框标题去掉 PEQ</td>
+<td>同上两条问题的来源</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>635.1 用户点开萨斯喀彻温省职位的省提名弹框，看到「2027 年配额」，全省 5,500、优先及其他行业 4,125、限额行业 1,375；阿尔伯塔省、魁北克省的配额卡照旧；魁北克省标题没有 PEQ<br>怎么验：单元测试先红后绿；新旧取数条件连正式库只读比对；本地站手机 375 中英文、电脑中英韩真点，截图<br>结果（12-24，本地站）：五组都对。新旧比对只多出萨斯喀彻温省 6 行，别的省一行不少、一行不变；单元测试改前红、改后绿。上线后在正式站点看过（22:25）：手机中英文、电脑中英韩五组都对</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="633-职位页侧栏的省份挪到最下面">633 职位页侧栏的省份挪到最下面</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>职位页侧栏里，省份 13 项排在职业大类前面，要往下拉过一整屏才看得到职业大类</td>
+<td>Frank 12-24（语音）「那省分应该放到最下面吧」</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>职位页侧栏的先后改成：全部职位、移民资格、官网投递、热门城市、职业大类、省份。雇主页的省份本来就在最下面，不动</td>
+<td>同上；<a href="../ui-ux/fluent-2/components-react/6-26-nav.html">Fluent 2, Nav</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>633.1 用户打开职位页，侧栏最后一组是省份，职业大类在它上面；两组照样能点、能筛；手机抽屉里先后一样<br>怎么验：单元测试先红后绿；本地站手机 375 中英文、电脑中英韩真点，截图<br>结果（12-24，本地站）：五组都对。省份在最后，职业大类在它上面；点安大略省、点 IT 都能筛；没有报错。单元测试改前红、改后 28 条全过。上线后在正式站点看过（21:09）：手机中英文、电脑中英韩五组都对，点安大略省、点 IT 都能筛</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="632-雇主页从下拉里选了-it侧栏选着的那一项就没了">632 雇主页从下拉里选了 IT，侧栏选着的那一项就没了</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>侧栏选着 AIP 指定雇主或一个城市，再从搜索框前的「公司分类」下拉里选 IT，侧栏那一项被取消，只剩 IT。下拉和侧栏共用一个选中值（#612 这样做的）</td>
+<td>Frank 12-24（语音）「你怎么把 sidebar 的已选给取消掉了？应该是 sidebar 的已选和这个 IT 应该同时作用」（听写）</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>下拉单独一格，和侧栏、搜索框三样叠加。侧栏照旧一次只选一项；换侧栏那一项、点「全部雇主」，下拉里选的都留着。在「全部雇主」里从下拉选一类，侧栏仍停在「全部雇主」</td>
+<td>同上；Frank 12-17「左边 sidebar 那种不叠加，然后只有左边 sidebar 和页面上面的筛选是叠加的」；<a href="../ui-ux/fluent-2/components-react/6-14-dropdown.html">Fluent 2, Dropdown</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>不改</td>
+<td>侧栏自己选着公司分类里的一项时，照旧不出下拉（#629）。#629 里「从下拉选了一类，下拉也收起」作废</td>
+<td>#629</td>
+<td></td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>632.1 用户在侧栏选「AIP 指定雇主」，下拉选 IT：侧栏 AIP 还亮着，下拉写着 IT，表里每一家既是 AIP 指定雇主又是 IT；再换成多伦多，IT 还在，表里都是多伦多的 IT；选回「全部分类」，只剩多伦多<br>怎么验：单元测试先红后绿；本地站电脑中英韩、手机 375 真点，截图</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成。上线后在正式站点看过。AIP 3,392 家，加 IT 剩 134 家；换成多伦多，IT 还在，59 家；头 40 行逐行都是 IT；选回全部分类回到 3,392 家。电脑、手机中英韩都点过</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>632.2 刷新后两个都还在；再打字搜，在两个条件里搜；在「全部雇主」里选 IT，侧栏停在「全部雇主」、下拉不收起；从侧栏点 IT，下拉不出；以前带省份加分类的旧网址打开，两个都生效<br>怎么验：同上</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成。上线后在正式站点看过。刷新后两个都在；再搜 solutions 出 12 家，都是 IT 又是 AIP；全部雇主里选 IT，侧栏不动，945 家；旧网址「安大略加 IT」374 家</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>2</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="630-职位页侧栏多了一组公司分类">630 职位页侧栏多了一组公司分类</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>职位页侧栏同时有「职业大类」和「公司分类」两组，找职位的人只需要前一组（#610 加的，现在改判）</td>
+<td>Frank 12-24（语音）「职位页的 sidebar 不应该有公司分类吗？职业的 sidebar 有一个职业大类就行了嘛」</td>
+<td>改好，等上线</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>职位页侧栏去掉「公司分类」这一组，连同它的筛选参数、查询条件和测试一起删；雇主页的公司分类照旧</td>
+<td>同上；<a href="../ui-ux/fluent-2/components-react/6-26-nav.html">Fluent 2, Nav</a></td>
+<td>改好，等上线</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>630.1 用户打开职位页，侧栏只有职业大类，没有公司分类；点别的组照样能筛；以前带公司分类的旧网址打开是全部职位，不报错；雇主页的公司分类还在、点得动<br>怎么验：单元测试先红后绿；本地站手机 375 中英文、电脑中英韩真点，截图<br>结果（12-24，本地站）：五组都对。侧栏没有公司分类，点职业大类里的 IT 能筛；旧网址打开是全部 29,318 个职位；雇主页的公司分类还在；没有报错</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="629-雇主页侧栏已经选了公司分类中间还摆着同一个下拉">629 雇主页侧栏已经选了公司分类，中间还摆着同一个下拉</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>侧栏点「公司分类」里的一项以后，搜索框前面的「公司分类」下拉还在，和侧栏是同一个筛选，重复</td>
+<td>Frank 12-24（语音）「点公司分类这个 sidebar，中间的页面应该不需要公司分类的下拉」「其他的需要，但是这个肯定不需要」</td>
+<td>改好，等上线</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>侧栏选着公司分类里的一项时，搜索框前不出下拉，只剩搜索框；选着全部雇主、移民资格、热门城市、省份时照旧有。下拉和侧栏是同一个筛选，所以从下拉里选了一类，下拉也收起，换类在侧栏点</td>
+<td>同上；#612；<a href="../ui-ux/fluent-2/components-react/6-14-dropdown.html">Fluent 2, Dropdown</a></td>
+<td>改好，等上线</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>629.1 用户在侧栏点「餐饮住宿」，中间没有分类下拉，只有搜索框；点「AIP 指定雇主」、一个城市、「全部雇主」，下拉都在<br>怎么验：单元测试先红后绿；本地站手机 375 中英文、电脑中英韩真点，截图<br>结果（12-24，本地站）：五组都对。选着餐饮住宿、制造时没有下拉；AIP、多伦多、全部雇主都有。单元测试 17 类逐类查，退掉改动会红</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>629.2 用户在「全部雇主」里从下拉选「餐饮住宿」，名单换成这一类，侧栏亮这一项，下拉收起；刷新后一样；手机上能从位置横条换到别的分类<br>怎么验：同上<br>结果（12-24，本地站）：选了以后下拉收起，刷新后一样；手机从位置横条打开抽屉，换到制造、再回全部雇主都行</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="623-职位表换了筛选以后长的薪资尾巴被切掉">623 职位表换了筛选以后，长的薪资尾巴被切掉</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>1366 宽的电脑上打开职位页，再点侧栏换筛选，「$60K–$80K/yr」只显示到「$60K–$80K/y」，「$100K–$120K/yr」的「/yr」全没了。列宽在第一次打开时定住（#570），薪资列给了 91 像素，长的要 104 到 119。直接打开那个网址不切。#605 只验了默认那一屏，没验换筛选，漏了</td>
+<td>12-24 验第三批时看图发现；本地站量了九种筛选各 50 条</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>薪资列给够宽，换什么筛选都显示全；让出来的宽度从公司、职位、地址里匀，这三列的断词不能因此变多</td>
+<td>#605；<a href="../projects/offer2pr.html">Offer2PR</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>623.1 用户在 1366、1440、1920 宽的电脑上打开职位页，连着换九种筛选，薪资每一条都显示完整、都是一行，公司名与职位名在词中间断开的不比现在多<br>怎么验：单元测试先红后绿；本地站中英韩真点，逐条量，截图<br>结果（12-24，本地站）：1366、1440、1920 三种宽、中英韩、十种筛选，量了约 500 行：薪资被切的 0 条（改之前每种组合 11 到 22 条），公司名与职位名在词中间断开的都不比原来多，横向滑动 0。每种筛选里有 0 到 1 条超过 15 个字的薪资折成两行，全部看得见。手机 375 三语、雇主页不受影响。单元测试先红后绿</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="627-华为两个技术岗职责写得清楚却还扣着">627 华为两个技术岗职责写得清楚，却还扣着</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>华为官网有 17 个岗因为认不出职业扣着没上板（#619 留下的）。逐条读职责，有 3 个写了开发：Co-op Researcher（温哥华）、Principal Scientist - Software/Hardware Co-design（Markham）、Technical Project Assistant（Markham）</td>
+<td>Frank 12-24（语音）「你能认出来吗」「那种还是可以归类的是吗」</td>
+<td>完成，12-24 18:47 随每小时灌库上站；核定表那两行还没提交，随下一批进仓库</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>两个加进核定表：Co-op Researcher 归 21211 数据科学家（官方职责「Develop artificial intelligence models and algorithms」），Principal Scientist 归 21311 计算机工程师（官方职责「Research, design, develop and integrate computer and telecommunications hardware such as microprocessors」）。只对华为生效</td>
+<td>Frank 12-24（语音）「可以」；做法照 #619；<a href="../projects/offer2pr.html">Offer2PR</a></td>
+<td>完成，12-24 18:47 随每小时灌库上站；核定表那两行还没提交，随下一批进仓库</td>
+</tr>
+<tr>
+<td>不改</td>
+<td>Technical Project Assistant 六条职责里只有第一条是写内部工具，其余五条是排进度、开会、记纪要，仍在两类之间，照 #619 的规矩继续扣着。其余 14 个也照旧</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>627.1 核定表加这两行后，全部官网岗里只多认出这两个，别的岗职业一个不变<br>怎么验：新旧两份表各认一遍全部官网岗，比差<br>结果（12-24）：1,283 个官网岗里只变了这两个</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>627.2 用户在正式站搜这两个职位名，看得到，职业一栏分别是数据科学家、计算机工程师，正文、地点、「官网投递」都对<br>怎么验：灌完库后在正式站逐个点开，截图<br>结果（12-24，正式站）：Co-op Researcher 温哥华、数据科学家；Principal Scientist 万锦、计算机工程师（归在工程大类）；正文、地点都对，「官网投递」点了打开投递框，两个官网原帖都还开着</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="626-从公司框点开职位再点投递像没反应">626 从公司框点开职位再点投递，像没反应</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>点了投递，投递框的加载那一小会儿被职位框挡在下面，看不见，加载完才露出来。层级按「打开那一刻开着几个框」算：等待框换成职位框的那一拍两个都数进去，职位框多高了一层，随后的投递框与它一样高，又排在它前面，就被压住</td>
+<td>12-24 测 #625 时看到；Frank 12-24「现在就修」</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>后打开的框一律比当时最上面的那个高一层，换框不多占层；付费框、注册框这些钉在上面的照旧在最上面。实现只在通用弹框桶一处，右侧栏同一套</td>
+<td><a href="../ui-ux/apg/patterns/index.html">APG, Patterns: 1.22 Dialog (Modal)</a>：「A dialog is a window overlaid on either the primary window or another dialog window」</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>626.1 用户从公司框点开职位、再点投递，投递框的加载当场就在最上面，看得见<br>怎么验：单元测试先红后绿；把投递的数据卡住几秒，本地站 375 中英文与桌面真点，截图<br>结果：改前在正式站量到投递框与职位框同为 56 层、被压住；改后本地 375 中文、375 英文、桌面英文都是投递框 54、职位框 52，点完半秒就在最上面。加载图标照 #556 超过 1 秒才出。17:41 换版后正式站中文手机、英文桌面、英文手机重点一遍，都在最上面</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>626.2 同一处连着换十次框，层级不往上涨，付费框仍在最上面；从弹框里开的右侧栏仍盖在弹框上面<br>怎么验：单元测试<br>结果：连换十次仍低过 56，付费框 60 照旧在上；右侧栏原有 5 条测试照过，相关单测 1,167 条全过，返回键那套真页面 96 条重跑也过</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="625-登录后按手机返回键被带回首页从-facebook-来的人登录完落到首页">625 登录后按手机返回键被带回首页；从 Facebook 来的人登录完落到首页</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>① 12-24 有 13 位访客落到「Google 登录没成功」那个网址，全是安卓手机。逐个对过：13 位在这之前都已登录成功，正在看公司框或职位框。12-24 在本地站手机宽度下重现：打开公司框按一次返回就离开雇主页。职位框、公司框打开时不进浏览历史，按返回不关框，退到 Google 那一页，它又把人送回登录回调，凭证已经用掉，就当成失败带回首页，雇主名单和筛选都没了<br>② 登录前的网址超过 200 个字符就不记，登录完落到首页。Facebook 的链接自带一长串参数，当天 39 位里有 6 位因此没回到雇主名单</td>
+<td>Frank 12-24「现在就改」；当天线上日志与 Umami 逐个会话</td>
+<td>完成，已上线 b051cfe93</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>① 职位框、公司框，以及同样只供查看的弹框（移民项目、字段说明、附件、站内信、我的通道）打开时进浏览历史，按返回只关最上面一层，网址不变；点关闭钮、Esc、点框外照旧，关完历史里不留空档。实现只在通用弹框桶一处<br>② 已登录的人再碰到重复的登录回调，送回登录前那一页，不去首页、不出登录框<br>③ 登录前网址的长度上限放到 1000 个字符</td>
+<td><a href="../ui-ux/govuk-design-system/patterns/1-1-question-pages.html">GOV.UK Design System, Question Pages: Back link</a>：「do not break the browser back button. Make sure it takes users to the previous page they were on, in the state they last saw it」</td>
+<td>完成，已上线 b051cfe93</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>625.1 手机宽度登录后在雇主页打开公司框、再点开职位框：按一次返回只关职位框，再按一次关公司框，人还在雇主页，筛选、网址、滚动位置不变；第三次才离开这一页<br>怎么验：先在改之前的代码上重现，再在本地站真点，375 与桌面、中英文，每步截图<br>结果：375 中文、375 英文、桌面英文、桌面韩文都过，滚动位置一点不差。移民项目框、附件、站内信、我的通道两个框也逐个点过；换版后在正式站又走了一遍，都过</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>625.2 用关闭钮、Esc、点框外关框之后，按一次返回就离开这一页，没有按了没反应的空档；连着开关十次也一样；从职位框里点投递，返回先关投递框、再关职位框<br>怎么验：同上，另写单元测试<br>结果：连着开关十次后按一次返回就离开；投递框用返回关、用关闭钮关，底下的职位框都还在；5 个页面同时反复开关 84 次全过。没解决的一处：框开着时刷新页面，之后离开这一页要多按一次返回</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>625.3 已登录的人打开一条用过的登录回调，回到登录前那一页，不出登录框；没登录的照旧出「登录没成功」；站外网址一律不认<br>怎么验：单元测试先红后绿；本地站真走<br>结果：从另一个站跳回用过的回调，已登录的回到原页，没登录的出登录框，站外网址回首页</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>625.4 从 Facebook 那种 218 个字符的网址登录，登录完回到同一个网址<br>怎么验：单元测试先红后绿<br>结果：218 个字符的网址登录后回到同一个网址</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>625.5 上线后一整天，已登录的人落到「Google 登录没成功」那个网址的是 0 位<br>怎么验：12-25 晚用 Umami 逐个会话数；上线前 12-24 是 13 位</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>3</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="622-公司译名翻好了要等同一批十家都翻完才写上网站">622 公司译名翻好了，要等同一批十家都翻完才写上网站</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>核 596.3 时查到：12-23 23:59 有人点开 Prologistics Carriers，00:23 译名就翻好了，00:37 才写上网站，前后 38 分钟。工人一次取十家，十家都翻完才一起交；夜里盒子忙，十家要翻 5 到 15 分钟，排在最前面的也得陪着等。12-24 00:00 到 05:35 新进队又翻完的 58 家里，24 家超过 10 分钟</td>
+<td>12-24 连库只读与翻译容器日志</td>
+<td>完成，已上线 d5128ce93</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>翻好一家就写上一家，不等同批的</td>
+<td>#596 定下的目标；<a href="../projects/offer2pr.html">Offer2PR</a></td>
+<td>完成，已上线 d5128ce93</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>622.1 一批里第一家翻好时，网站上当场就有它的译名，后面几家还没翻完；中途断了，已翻好的不丢<br>怎么验：单元测试先红后绿</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成（12-24，副本里先红后绿）：三家分三次交，交第一家时第二家还没开始翻；第三家时盒子断了，前两家已经交上</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>622.2 用户用中文界面点开一家没有译名的公司，10 分钟内出中文名<br>怎么验：上线后一天，连库只读数点开过的，超过 10 分钟的逐个看原因</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>未完成，12-25 下午核</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="621-全站侧栏的颜色按无障碍标准重排">621 全站侧栏的颜色按无障碍标准重排</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>侧栏的类别（移民资格、热门城市）和下面的选项是同一种灰、同样粗细，分不出层级；鼠标移上去时字对底色只有 4.44 比 1，低于标准的 4.5；移上去与选中是同一个底色；移上去在职位、雇主、我的是发灰的底，在就业把脉是浅蓝的底</td>
+<td>Frank 12-24（语音）「accessibility 这个 sidebar 要考虑一下，所有的全站的这个 sidebar 这种颜色分配」；12-24 本地站量过四处；标准见 <a href="../ui-ux/fluent-2/ux-frameworks-and-guidelines/2-1-accessibility.html">Accessibility</a></td>
+<td>完成，已上线 d5128ce93</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>一级（类别）#111827 加粗；二级分组（省名）#374151 加粗；可选的项 #4b5563 常规；图标与箭头 #4b5563；移上去浅蓝底 #eff6ff、字 #111827；选中蓝底 #dbeafe、字 #1e40af 加粗、左边竖条照留（不只靠颜色）；键盘停留照旧是蓝框。侧栏里不再吃全站按钮「移上去整块变暗」那一层。只改通用侧栏一份样式，职位、雇主、我的、就业把脉、运维与手机抽屉一起变</td>
+<td>同上；层级不能只靠颜色，所以粗细、缩进也分开</td>
+<td>完成，已上线 d5128ce93</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>621.1 五处侧栏与手机抽屉里，各级文字、移上去、选中的字对底色都不低于 4.5 比 1，图标与箭头不低于 3 比 1；类别与选项一眼分得开；移上去与选中不是同一个样子<br>怎么验：本地站逐处量每种状态，中英韩、电脑与 375 截图</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成（12-24，本地站）：职位、雇主、我的、就业把脉四处 × 中英韩 × 1366 与 375 共 24 种，字最低 7.15、图标最低 4.83（电脑 6.94），溢出 0；运维页用 Frank 的浏览器看了中文电脑一种，字最低 7.15、图标最低 7.15。移上去是浅蓝底深字，选中是蓝底蓝字加左边竖条；正式站字最低 7.15，切字与溢出都是 0</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>2</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="615-热门城市没有按省分多伦多排在第-8">615 「热门城市」没有按省分，多伦多排在第 8</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>侧栏「热门城市」10 个城市混在一起，看不出哪个城市在哪个省。次序写死：前 7 个按 12-22 当天的在招岗数，多伦多、渥太华、蒙特利尔是后加的，跟在末尾。多伦多连着北约克等五个区合起来 1,533 个岗，只比素里（1,670）少，却排第 8</td>
+<td>Frank 12-24（语音）「热门城市应该是多伦多排第一，BC 排第二」「应该是有一个省份吧，通过省份去分类，但是这个省份不能点」；看代码与 12-24 连库只读</td>
+<td>完成，已上线 d5128ce93</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>城市按省分组，13 个省和地区每个至少一个城市；省名点了只展开或收起这个省的城市，不筛选（Frank 12-24 改，原先定不折叠、不能点）；省名深色加粗、右边带箭头，城市往里缩一级。安大略省第一、不列颠哥伦比亚省第二，其后按在招岗数：安大略省（多伦多、密西沙加、布兰普顿、渥太华）、不列颠哥伦比亚省（素里、温哥华）、阿尔伯塔省（卡尔加里、埃德蒙顿）、魁北克省（魁北克市、蒙特利尔）、曼尼托巴省（温尼伯）、萨斯喀彻温省（里贾纳、萨斯卡通）、新斯科舍省（哈利法克斯）、新不伦瑞克省（蒙克顿）、纽芬兰与拉布拉多省（圣约翰斯）、育空地区（白马市）、爱德华王子岛省（夏洛特敦）、西北地区（黄刀镇）、努纳武特地区（伊卡卢伊特）。共 20 个城市。下面那组能点的「省份」与它一个次序：职位页那组现在就是这个次序，不用动；雇主页那组现在从西到东排（不列颠哥伦比亚省第一、安大略省第五），改成同一个次序。一次只选一项不变。进来时安大略、不列颠哥伦比亚两省展开，其余收起；选着的城市在哪个省，哪个省就展开。职位页与雇主页同一张</td>
+<td>Frank 12-24（见问题行）、（语音）「热门城市下的省份是不是带折叠？然后最好是满足 accessibility 这种，能有一个比较明显的和城市的区分」；对比度见 <a href="../ui-ux/fluent-2/ux-frameworks-and-guidelines/2-1-accessibility.html">Accessibility</a>；（语音）「每一个省份都有一个主要城市吧，至少有一个」「我肯定要知道每个省下面的那个热门城市嘛」「那个省份的排名，根据下面那个省份保持一致，可以吗」；12-23 正式站看两页侧栏；12-24 连库只读数各省岗数最多的城市；<a href="../ui-ux/fluent-2/components-react/6-26-nav.html">Fluent 2, Nav</a></td>
+<td>完成，已上线 d5128ce93。英文侧栏默认宽 260 改 282（手机抽屉 280 改 296）、韩文 220 改 248，英文多出来的一圈留白去掉，都是为了最长的省名带箭头一行放得下；拖窄时省名折行，箭头一直在</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>615.1 用户在职位页与雇主页侧栏看到城市分在省名下面，次序如上，省的次序与下面「省份」那组一一对得上，两页也一样；点省名只展开或收起、不筛选；键盘停得到省名，回车与空格能开合，读屏读得出是展开还是收起；省名、城市与底色的对比度都不低于 4.5 比 1，箭头不低于 3 比 1；点每个城市照旧筛得出；中英韩、电脑手机一致<br>怎么验：先出图给 Frank 看；单元测试先红后绿；本地站逐项点，截图</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成（12-24，本地站）：两页同一张，13 省 20 城，次序与「省份」那组一一对上（雇主页那组已改）；进来只开两省，选里贾纳后萨省自动开，刷新后还开着；Tab 停得到，回车与空格开合，不筛选，带展开状态；省名 9.86、城市 7.23、箭头 6.94 比 1；20 个城市逐个比了条数，去掉重复帖后与库里一致。途中改掉三处：雇主页网址里城市名只留 12 个字母，夏洛特敦认不出；英文「Newfoundland and Labrador」的箭头被挤没；韩文两个省名折行；正式站：13 省，选里贾纳时萨省自动开，手机抽屉点省名只展开、网址不变</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>3</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="614-同一个东西表头叫公司分类侧栏叫行业">614 同一个东西，表头叫「公司分类」，侧栏叫「行业」</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>雇主表的列叫「公司分类」，侧栏同一个筛选叫「行业」；英文是 Category 与 Industry，韩文也是两个词</td>
+<td>Frank 12-24（语音）「那叫行业分类，还叫公司分类？那个 table 上就起名叫公司分类」</td>
+<td>完成，已上线 d5128ce93</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>全站统一叫「公司分类」：雇主页表头、侧栏、搜索框前的下拉（#612）、职位页新加的那一组（#610）、公司框；英文、韩文同样各用一个词。别处的「行业」若说的是另一件事，不动</td>
+<td>Frank 12-24（语音）「可以」（答的是「全站统一叫公司分类，要记上吗」）；站规文案四闸「术语统一」</td>
+<td>完成，已上线 d5128ce93</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>614.1 用户在雇主页、职位页、公司框里看到的都是「公司分类」，中英韩各只有一个叫法<br>怎么验：搜全部词条逐条对；本地站三语截图</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成（12-24，本地站）：中文「公司分类」、英文「Company category」、韩文「회사 분류」，侧栏、表头、下拉、职位页四处同一个词；公司框里没有这一行，不用改；就业把脉、城市页等处的「行业」说的是另一件事，没动</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="613-在招的公司里有-41-家没有分类">613 在招的公司里有 41 家没有分类</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>雇主板上在招的公司里有 41 家分类是空的，按公司分类筛时，选哪一类都看不到它们。原先写的约 2,800 家不对：那是把「按在招的岗推出分类」的约 2,500 家也算成没有了</td>
+<td>查「分类行业有几个」时发现；12-24 连库逐家重数</td>
+<td>完成，已上线 d5128ce93</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>已有的几步都判不出时，再看公司名里的行业词（车行品牌、诊所、移民事务所）、岗名里的行业词（餐厅）、五个本身就说明行业的职业码；还判不出的留空，不硬塞</td>
+<td>站规「宁可留空不瞎猜」；<a href="../projects/offer2pr.html">Offer2PR</a></td>
+<td>完成，已上线 d5128ce93。改动在副本里，同 #622</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>613.1 在招而没分类的公司明显变少，并报出还剩多少、为什么；新分上的逐家人工看，错的不超过 2 家；原来有分类的一家不变<br>怎么验：拿 41 家的真数据离线跑一遍，逐家看；单元测试</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.2 Integration Testing</a></td>
+<td>完成（12-24，离线）：补上 13 家，逐家看过，0 家看着不对；还剩 28 家，招的是行政、财务、市场、人事、修车这类哪一行都招的岗，公司名也看不出。汽车修理的几个职业码试过没收：套在已有分类的公司上只有四到八成对得上。新规则只在原来判不出时才用，已有分类的走不到这一步；灌库后：原来那批剩 28 家，AkbarJoojeh、Transparent Motorcars 已有分类；另有 6 家是今天新开招的，还没轮到翻译工人认，共 34 家</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>3</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="612-雇主页搜索框前面加公司分类单选下拉">612 雇主页搜索框前面加「公司分类」单选下拉</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>按公司分类筛只在侧栏「行业」里，要往下找；手机上侧栏收着，更看不到。搜索框前面没有</td>
+<td>Frank 12-23 到 12-24（语音）「现在只有一个文本框吗？那我要不要前面加一个公司分类的下拉选」</td>
+<td>完成，已上线 d5128ce93</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>搜索框前面放一个下拉，17 个分类单选，平时显示「全部分类」，选了显示分类名，可选回「全部分类」。与侧栏「行业」是同一个筛选：选哪边，另一边跟着变。侧栏一次只选一项的规矩不变（12-23「还是只能选一个吧」）。手机同样在搜索框前面</td>
+<td>Frank 12-24（语音）「单选下拉」（在单选与多选两个做法里选的）；<a href="../ui-ux/fluent-2/components-react/6-14-dropdown.html">Fluent 2, Dropdown</a></td>
+<td>完成，已上线 d5128ce93。两页与下拉里的「IT」一律按公司分类算（375 家）；雇主页侧栏原来的「IT」还收「有 IT 岗在招的别类公司」，共 469 家，那些公司改到各自的分类里找，旧链接照旧能开</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>612.1 用户在下拉里选「医疗健康」，表里都是这一类，侧栏「行业」同一项亮起；反过来点侧栏，下拉跟着变；再打字搜在这一类里搜；选回「全部分类」恢复；刷新后还在<br>怎么验：先出图给 Frank 看；单元测试先红后绿；本地真点，电脑与 375、中英韩，每步截图</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成（12-24，本地站）：下拉选「医疗健康」表里 50 行全是这一类，侧栏同一项亮；再搜 clinic 仍全在这一类；刷新后还在；选回「全部分类」恢复，搜索词留着；点侧栏「IT」下拉跟着变。电脑上与搜索框同高同行，375 上单独一行、整宽、在上面；中英韩字都不切。17 项逐项的联动由单元测试管；正式站三语、375 与 1366、1920 下拉与侧栏同一项，溢出 0</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>3</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="611-雇主表的公司分类雇主类型挪到雇主名前面">611 雇主表的「公司分类」「雇主类型」挪到雇主名前面</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>雇主表现在的列序是 雇主、地址、在招、公司分类、雇主类型、操作（#604，12-23 23:47 上线）。找公司时先看是哪一类，分类却排在后面</td>
+<td>Frank 12-23（语音）「公司分类和雇主类型是不是放到雇主前面呀」「这两列」</td>
+<td>完成，已上线 d5128ce93</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>列序改成 公司分类、雇主类型、雇主、地址、在招、操作；选了移民项目多出的「指定雇主」仍跟在「在招」后面；默认仍按在招数从多到少。手机卡片不变</td>
+<td>Frank 12-24（语音）「记」（答的是「公司分类和雇主类型两列放到雇主名前面，要记进去吗」）；<a href="../projects/offer2pr.html">Offer2PR</a></td>
+<td>完成，已上线 d5128ce93</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>611.1 用户在电脑上看到的列序如上，点「在招」「雇主」表头排序照常，公司名不因此折得更多；中英韩、1366 与 1920 宽不溢出<br>怎么验：先出图给 Frank 看；单元测试先红后绿；本地站前后截图</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成（12-24，本地站）：中英韩列序一致；点「雇主」「在招」表头排序照常；1366 与 1920 宽溢出 0；正式站三语列序一致</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="610-职位页不能按公司分类筛">610 职位页不能按公司分类筛</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>雇主页侧栏的「行业」就是按公司分类筛（IT、医疗健康、建筑工程等 17 项，#592）；职位页侧栏只有「职业大类」，按岗位分，没有按公司做什么分。想看 Solink、Telesat 这类科技公司的全部岗（含销售、财务），职位页筛不出来</td>
+<td>Frank 12-23（语音）「我觉得用户肯定还是需要一个公司分类的筛选」；12-23 正式站看侧栏</td>
+<td>完成，已上线 d5128ce93</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>职位页侧栏加一组按公司分类筛，词和算法与雇主页同一份。这一组叫什么、放在哪一组后面，做之前先出图给 Frank 看；侧栏现在已有六组，要一并看会不会太长</td>
+<td>Frank 12-23（见问题行）；<a href="../projects/offer2pr.html">Offer2PR</a></td>
+<td>完成，已上线 d5128ce93。叫「公司分类」，17 项，放在「官方渠道」后、「热门城市」前</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>610.1 用户在职位页点「IT」这一类公司，列出的岗都是这类公司的，Solink、Telesat、March Networks、Solace、Fullscript 的岗都在，条数与库里一致；再点取消，刷新后还在；中英韩、电脑手机不溢出；查询不变慢<br>怎么验：单元测试先红后绿；只读比对条数；本地真点，截图</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成（12-24，本地站）：点「IT」1,261 个岗（公立 210、餐饮住宿 7,316），Solink 16、Telesat 32、March Networks 8、Solace 10、Fullscript 7 都在；去掉重复帖后与库里一致；再点取消回到 29,395，刷新后还在；取一页 0.3 到 0.6 秒，与按省、按城市筛同一量级；中英韩、1366、1920 与 375 溢出 0；正式站：1,256 个岗，中英韩一致，手机抽屉「IT」亮着</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>3</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="620-ciena-的地址写成了一句正文中文名译成思科">620 Ciena 的地址写成了一句正文，中文名译成「思科」</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>雇主页第二行 Ciena 的地址是「9000 requirements. Drive continuous improvement in design practices, tools」，中文名是「思科公司加拿大分公司」（思科是 Cisco）。第一批把 Ciena 的岗接上来后才露出来。地址是从正文里抽的：「ISO 9000 requirements. Drive …」跨了一句，把 9000 当门牌、Drive 当街名；中文名是模型译的</td>
+<td>12-24 出第三批的图时看到，连正式库只读核对：在招岗里只有这一条地址是错的</td>
+<td>完成，已上线 b383151e5</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>抽地址不许跨句；Ciena 加进连锁品牌译名核定表，写「讯远通信」</td>
+<td><a href="../projects/offer2pr.html">Offer2PR</a>；译名核定表的办法是 Frank 9-23 定的</td>
+<td>完成，已上线 b383151e5</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>620.1 正文里「…9000 requirements. Drive …」不再抽成地址，「600 March Road」「12 St. Laurent Blvd」照旧抽得出<br>怎么验：单元测试先红后绿；在册地址逐个比前后</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成（12-24，副本）：先红后绿；在册 82 个地址只有错的那一条变了</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>620.2 用户在雇主页看到 Ciena 的地址是「5050 Innovation Drive, Ottawa」，中文名是「讯远通信」<br>怎么验：上线并重建一轮后在正式站看</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成（12-24，正式站，04:52 那轮重建后）：雇主页中英韩与职位页都写「5050 Innovation Drive, Ottawa, ON K2K 0J2」，中文名「讯远通信」、韩文「시에나」；错的那句地址全库 0 条</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="609-职位表的列不能左右拖动">609 职位表的列不能左右拖动</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>雇主页的表能拖列边改宽度，职位页的不能。职位页 9 月 23 日前有过，线上拖了没反应，当时按 Frank 的话撤了；它用的是自己的一套列宽算法，雇主页用的是全站通用表</td>
+<td>Frank 12-23（语音）「那个职位页的那个列的，应该可以左右拖动吧，像雇主页一样」（改了 9 月 23 日「拖动功能去掉吧」）「用户拖完之后，右键刷新要保持，就是记录下来这个宽度」；12-23 看代码</td>
+<td>完成，已上线 b383151e5</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>职位表列边能拖，手感、样子与雇主页一样，直接用通用表那一套，不另写第二份。切筛选、排序、搜索后拖过的宽度不变（#570）；按住表格空白处左右滑、左边几列固定不受影响。拖过的宽度记在这台浏览器里，刷新、下次再来都照拖过的；写在通用表里，雇主页同样记住。换了显示的列或窗口变窄时，拖过的那几列照旧，其余重新分</td>
+<td>Frank 12-23（见问题行）；<a href="../projects/offer2pr.html">Offer2PR</a></td>
+<td>完成，已上线 b383151e5：查清 9 月拖不动的原因是总宽写死，右边都到最窄时让不出来，拖了没反应；改成让不出来就把表撑宽、横滑。没被拖的列最多让到 120 像素，不把字挤断。算法、记住宽度都在通用表里（子目录 width），雇主页与职位页同一份；拖的过程只改屏上的宽，松手才记，不卡。没登录的人拖列边不弹注册框，点表头照旧弹</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>609.1 用户按住职位表任意一条列边左右拖，这一列跟着变宽变窄，隔壁列不被盖住；拖窄后「薪资」仍是一行<br>怎么验：先查清 9 月为什么线上拖不动；单元测试先红后绿；本地站中英韩，1366 与 1920 宽，逐列真拖，前后截图</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成（12-24，本地站）：职位页中英韩 × 1366、1920 与雇主页，逐列左右真拖，要多宽给多宽，左边的列不动、没有列被盖住，拖窄后薪资折行 0；截图在 shots609</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>609.2 拖过之后切侧栏、搜索、排序、往下加载，宽度不变；按住空白处横滑、点格子开职位框照旧；上线后在正式站再拖一次<br>怎么验：本地站逐项点，正式站复核</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成（12-24，本地站与正式站）：切侧栏、搜索、排序、往下加载后宽度不变，空白处横滑、点格子开框照旧；03:58 正式站职位页（中文）与雇主页（英文）逐列真拖，不动左边、不盖列，刷新不闪</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>609.3 用户拖宽一列后刷新页面，第一眼就是拖过的宽度，不先闪回原宽；关掉浏览器再开也在；换中英韩、换显示的列不乱；雇主页同样<br>怎么验：单元测试先红后绿；本地站拖完刷新，逐帧量宽度，电脑中英韩</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成（12-24，本地站）：刷新后逐帧量，第一帧就是拖过的宽度；关掉浏览器再开也在；换英文、去掉一列后拖过的列宽度不变；雇主页同样</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>5</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="606-同一家公司雇主页写到门牌职位页只写城市">606 同一家公司，雇主页写到门牌，职位页只写城市</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>Solink 在雇主页是「110-390 March Rd., Ottawa」，它的 18 个岗在职位页只写「Ottawa, ON」；Telesat 12 个岗也一样。招聘帖里没写街道，雇主页用公司总部地址补上了（#599），职位页没补</td>
+<td>Frank 12-23（语音）「在雇主的地址是完整的，但是在那个职位页显示的地址就不是完整的」（公司名听写成 Starlink，按 Solink 办）「那个地址的话，应该和雇主页的地址保持一致」「就是全站保持一致」；12-23 连库只读</td>
+<td>完成，已上线 b383151e5</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>全站凡是写职位地点的地方（职位表、手机卡、职位框与详情页、相关职位、推荐、我的求职、投递框、公司框里的职位）都读同一个地址，不各算各的。帖子没写街道的岗用雇主页那一套补：同一座城只有一处的才补，异城总部不补。帖子写了街道的照帖子。按地址排序跟着显示的走。给搜索引擎的结构化数据照旧只写市和省</td>
+<td>Frank 12-23（见问题行）；#599 定下的补法</td>
+<td>完成，已上线 b383151e5：全站读职位地点的查询都换成同一个取法；职位表先按显示的地址排好这一页再取整行，不拖慢。另改：手机上「我的收藏」等三张清单原来自己拼「城市, 省」，换成与电脑同一格；写成一句话的薪资在相关职位里折行，不撑宽手机页</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>606.1 Solink、Telesat 的岗在职位表、手机卡、详情页、我的求职里都写到门牌，与雇主页一字不差；相关职位、推荐、投递框、公司框也一样；帖子写了街道的一条不变；同城有两处的不补<br>怎么验：单元测试先红后绿；正式库只读逐行比；本地站电脑与 375、中英韩</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成（12-24，本地站与正式库只读）：Solink「110-390 March Rd., Ottawa, ON, Canada」、Telesat「160 Elgin Street, Suite 2100, Ottawa, ON, Canada」在职位表、手机卡、详情页、相关职位、公司框、我的收藏与雇主页一字不差，中英韩、电脑与 375；写了街道的 27,993 条 0 变化，没写的 539 条补上 169 条；今日推荐、我的投递与投递框里的推荐走同一个取法，单元测试覆盖</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>606.2 职位页打开与按地址排序不变慢<br>怎么验：正式库只读量前后各五次</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.2 Integration Testing</a></td>
+<td>完成（12-24，正式库只读，前后各五次）：默认打开 79 毫秒变 75，按地址排序 396 变 213、388 变 198</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>5</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="605-职位表里薪资区间折成两三行">605 职位表里薪资区间折成两三行</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>电脑端职位表的「薪资」一列允许折行，列又窄。正式站量：中文 1366 宽一屏 50 条全折，「$23–$35/hr」折成三行，「$21/hr」也折两行；1920 宽折 11 条，英文 14 条，韩文 20 条。手机不折。旁边的年薪、中位时薪两列标了不折行，薪资漏了</td>
+<td>Frank 12-23（语音）「那个职位页儿的话，那个薪资如果是区间的话，它容易换行儿啊，现在」；12-23 正式站实量</td>
+<td>完成，已上线 b383151e5</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>「薪资」与年薪、中位时薪一样，任何时候只占一行，列宽按内容给够；让出来的宽度从地址、职位这些能折的列里匀</td>
+<td>Frank 12-23（见问题行）；<a href="../projects/offer2pr.html">Offer2PR</a></td>
+<td>完成，已上线 b383151e5：薪资标为不折行，默认列宽重定（窄列按内容给够，公司、职位、地址平分剩下的）；英文表头「Median $/hr」缩成「Median」，单位格子里本来就有。只有「60% commission per piece」这类写成一句话的才在词间折</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>605.1 用户在电脑上打开职位页，薪资每一条都是一行，整张表不比现在多出横向滚动，公司名与职位名不因此断在单词中间<br>怎么验：单元测试先红后绿；本地站中英韩，1366、1440、1920 宽逐条量，前后截图</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成（12-24，本地站）：中英韩 × 1366、1440、1920 九种，每种 50 条，薪资折行全部 0，表不超出外框；1366 宽公司与职位断在词中间的，中文 40 处减到 11，英文 96 减到 41，韩文 65 减到 42，1440 宽从 29、70、28 减到 1、3、3；单元测试先红后绿，前后截图在 s605-*.png</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="619-公司官网约-330-个岗认不出职业一直上不了板">619 公司官网约 330 个岗认不出职业，一直上不了板</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>公司官网的岗，职业码认不出来的一律扣下不上板，之后也不会自己放出来：认职业码的程序只读已经上板的岗，看不到被扣下的。12-24 整轮重建扣下 330 个（301 个不同的名字）。对过官方名录：约 20 个是法文名，官方法文名录里有、程序只查了英文；其余是公司自己起的名字，官方没有同名的</td>
+<td>做 #618 时查到；扣下是 Frank 09-28 定的「只要数据不全的都不上」</td>
+<td>完成，已上线 cb7e7a828</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>① 查名录时，英文查不到再查官方法文名录；② 其余的由助手看职位内容，逐个对到官方编号，记进一张核定表（公司 + 职位名 → 编号），以后同一家再挂同名的岗自动认得，只对那一家生效；③ 拿不准的、本来就没有具体职业的（通用投递帖、人才库）不放，照旧扣着；不写成「未知」放上去</td>
+<td>Frank 12-24「你可以接法文列表，然后剩下三百个你直接处理吧」「可以，不列出来」；<a href="../projects/offer2pr.html">Offer2PR</a></td>
+<td>完成，已上线 cb7e7a828</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>619.1 法文职位名查得到官方编号，英文原来认得的一个不变；别的渠道因此多认出来的逐条看过，没有认错的<br>怎么验：单元测试先红后绿；全部岗位新旧各认一遍比差</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成（12-24，副本）：测试先红后绿；法文名录只在英文查不到时才用，英文认得的一个不变；待修清单里新认出的 49 个逐条看过，先查出「Capitaine」认成军官、「Planificateur」认成城市规划师，加了「单个词要过半归这一类才认」后，只剩一个「专科医生（耳鼻喉）」按法文名会归成内科，由核定表改归外科；别的渠道新认出的 34 个还缺别的数据，不会因此上板</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>619.2 330 个岗每个都有结论：对到哪个编号，或为什么不放；对出来的编号都在官方名录里，隔开再复核一遍<br>怎么验：逐条列表</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.2 Integration Testing</a></td>
+<td>完成（12-24，副本）：对上 252 个（69 类），依据名逐条核对都在官方名录那一类下；78 个不放：公司自设、横跨几种职业的 52 个，职责仍在两类之间的 17 个，通用投递帖、人才库、实习项目 8 个，岗在英国的 1 个。复核改了几处：Rogers 上门推销的岗改归上门推销员，环保岗改归生物学家，另收回 3 个不放。线下整轮重建新旧同一时刻比：官网岗 836 变 1,085，总数 29,326 变 29,575，多出的 249 个都是官网岗，别的渠道和原有的岗一条没变，重复 0；对上的里有 3 个没写城市，按地点规矩不收</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>619.3 用户在正式站搜 Nokia、Telesat，看得到原来扣着的岗，职业一栏写得对<br>怎么验：上线后各点两个</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成（12-24，正式站）：Nokia 45 个、Telesat 32 个；机械工程师、计算机工程师、IT 经理、网络技术员等都对得上职位名</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>3</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="618-已经接上的公司官网只留了渥太华的岗">618 已经接上的公司官网，只留了渥太华的岗</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>公司官网抓来的岗，除了华为，整理时只留渥太华的，别处的丢掉。12-24 看抓回来的文件：除华为外约有 290 个加拿大别处的岗被丢掉，Sienna 占 232 个，GEMTEC 32 个，Solink 9 个</td>
+<td>记 #617 时发现；看抓取文件</td>
+<td>完成，已上线 cb7e7a828</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>已接的公司官网一律收全加拿大，按公司点名放行的那张表（现在只有华为）撤掉，不留两套规矩；加拿大以外的照旧不收。抓取那一步若也只搜渥太华（如 Rogers 只有 8 个岗），一并放开<br>做法（12-24）：① Workday、SuccessFactors、Eightfold、Oracle 四种招聘系统改按加拿大取；② 地点逐处认「市 + 省」，外国的丢掉（原来 Gloucester, UK 会被当成渥太华）；③ 只写「Canada」「Remote」、没写城市的，本部在渥太华的公司照旧算渥太华，别家照旧不收（没有省，上不了板）；④ 大西洋省与试点社区的岗也按同一把尺子打「指定雇主」「试点」标记，原来一律写空；⑤ Fullscript、IQVIA、Semtech 三家登记的网址认不出招聘系统，清单停在旧的，改成招聘系统的网址<br>五家登记的是母公司整个集团的招聘页（Crank、Kanata Electronic Services、Juniper、CAE、BWXT），放开会把集团别家的岗算到它名下，照旧只留渥太华，母公司归 #608 单独接</td>
+<td>Frank 12-24（语音）「肯定是都保留，不光是渥太华」</td>
+<td>完成，已上线 cb7e7a828</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>618.1 每家公司加拿大各地的岗都在，地点认得对，国外的一个不进；原有渥太华的岗一个不少；同一个岗不与政府招聘网来的重复<br>怎么验：单元测试先红后绿；线下重建后逐家比前后；按公司、职位、城市查重</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.2 Integration Testing</a></td>
+<td>完成（12-24，副本）：各家都收到加拿大各地的岗，国外的 0 个；原有渥太华的岗除公司已撤下的都在；同公司同名同城重复 0 组，与别的渠道重复 0 个；查出「QC」当城市、两个拼错的城市名，已改</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>618.2 用户搜 Sienna，看得到渥太华以外的岗，点「官网投递」到得了那个岗<br>怎么验：上线后抽三家点开</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成（12-24，正式站）：搜 Sienna 出 216 个岗，安大略、不列颠哥伦比亚、萨斯喀彻温、阿尔伯塔四省都有；Sienna、Calian、Rogers 各点开一个，正文在，官网那一页打得开</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>3</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="607-华为-151-个岗上线两个多小时后全被关掉">607 华为 151 个岗上线两个多小时后全被关掉</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>抓公司官网岗的程序和重建职位表的程序写同一个文件（每家的 <code>jobs.json</code>），各跑各的，没有互相等。重建先把省市整理好，抓取随后把文件换成刚抓回的原始行，重建接着读到的就是没整理过的。12-23 22:33:00 整理完，22:33:33 抓取开始，22:37 汇装，22:52 灌库时华为 151 个岗全部关掉。23:43 那一轮又撞上。不只华为：23:55 看，794 个公司官网岗里只有 151 个带省份<br>查清（12-24，读代码）：抓取刚换掉的文件里没有省和城市，汇装的「不全的岗扣下」这一道把它们当成不全，灌库时照扣下名单关掉在架的</td>
+<td>查「科技公司包含全了吗」时发现（12-23 23:55）；连库只读与两边日志</td>
+<td>完成，已上线 cb7e7a828</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>抓取和重建不再改同一份文件：抓回来的原样放着，重建把整理过的写到自己那一份，汇装只读整理过的。抓取中途撞上时，用上一份完整的。被误关的岗照原编号重新打开<br>做法（12-24）：抓取写到原始数据那一层（data/raw/ats），整理那一步读它、写 data/processed/ats；后面各步只读写整理过的那一份，两个程序不再写同一个文件<br>补（12-24 试抓时查到）：清单只翻了一半也会误关后一半的岗。Workday 的总数只有第一页给，原来翻两页就停（Ciena 69 个只抓到 6 个）；Rogers 的搜索页默认次序会变，182 个翻完只收到 136。改成翻到收够源头写的总数，收不够这家本轮不算、用上一份完整的<br>反过来的一种也修：一家公司在加拿大一个岗都不招了，原来当成没抓到、沿用旧清单，旧岗永远不下架（Spectrum Control、Mavenir）。改成源头读得到岗、只是加拿大没有，就写空清单；源头一个岗都读不到，才沿用上一份</td>
+<td><a href="../programming/swebok/software-design/3-software-design-qualities.html">SWEBOK, Software Design Qualities</a>；<a href="../projects/offer2pr.html">Offer2PR</a></td>
+<td>完成，已上线 cb7e7a828</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>607.1 重建跑到一半时抓取把文件换成原始行，汇装出来的岗一个不少、省市都在<br>怎么验：造数据跑，先红后绿</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成（12-24，副本）：自测「整理完再抓一轮」旧代码省份变空、新代码不变；抓取代码里已没有写整理那份文件的地方</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>607.2 用正式数据在线下重建：华为的岗都在，其余公司官网岗不少于上一次整理好的数，别的渠道的岗数不变<br>怎么验：副本里跑，逐公司比</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.2 Integration Testing</a></td>
+<td>完成（12-24，副本）：新旧两套代码同时整轮重建，华为 151 个都在；官网岗 298 变 837，别的渠道一条没变；旧有新没有的 4 个（Fullscript 3、IQVIA 1）公司自己已不挂</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>607.3 用户在正式站打开华为公司页，看得到在招岗；连着三轮重建都不再掉到 0<br>怎么验：上线后每轮数一次</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成（12-24，正式站）：三轮重建（02:27、03:46、04:52 完成）华为都是 160 个，没有掉</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>5</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-12-25 18:18:16-05:00">12/25/2026 18:18:16</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

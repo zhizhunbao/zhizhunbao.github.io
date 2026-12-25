@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>4 Confusable Detection | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="Unicode Security Mechanisms (UTS #39), 4 Confusable Detection: prototype, skeleton, confusable strings, single-script, mixed-script and whole-script confusables and the format of the confusables data file, quoted from the standard.">
+      <link rel="icon" href="../../favicon.svg">
+      <link rel="stylesheet" href="../../public/atlas.min.css">
+      <link rel="stylesheet" href="../../public/kb.css">
+      <meta name="kb:rel" content="../../">
+      <meta name="kb:navrel" content="../../toc.html">
+      <meta name="kb:tocrel" content="../toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../../index.html" aria-label="Peng Wang">
+          <img src="../../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="4-confusable-detection">4 Confusable Detection</h1>
+
+<h2 id="glossary">Glossary</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>4 Confusable Detection</strong><br>形近检测</td>
+<td>The data in [confusables] provide <strong>a mechanism for determining</strong> when two strings are <strong>visually confusable</strong>.</td>
+<td>[confusables] 里的数据提供<strong>一种判定机制</strong>，判定两个字符串什么时候<strong>在视觉上会被混淆</strong>。</td>
+<td><a href="https://www.unicode.org/reports/tr39/#Confusable_Detection">Hadley &amp; Pournader, 2026, 4 Confusable Detection, para. 1</a></td>
+</tr>
+<tr>
+<td><strong>Prototype</strong><br>原型</td>
+<td>The data provides <strong>a mapping from source characters to their prototypes</strong>. A prototype should be thought of as <strong>a sequence of one or more classes of symbols</strong>, where each class has an exemplar character.</td>
+<td>数据提供<strong>从源字符到其原型的映射</strong>。原型应理解为<strong>由一个或多个符号类组成的序列</strong>，每个类有一个代表字符。</td>
+<td><a href="https://www.unicode.org/reports/tr39/#Confusable_Detection">Hadley &amp; Pournader, 2026, 4 Confusable Detection, para. 2</a></td>
+</tr>
+<tr>
+<td><strong>Skeleton</strong><br>骨架</td>
+<td>However, for cases where <strong>the direction with which identifiers will be displayed is unknown</strong>, and for compatibility with earlier definitions of confusability which did not take bidirectional reordering into account, the operation skeleton is defined as <strong>skeleton(X) = bidiSkeleton(LTR, X)</strong>.</td>
+<td>不过，对于<strong>不知道标识符将按什么方向显示</strong>的情形，以及为了与早先没有考虑双向重排的混淆定义兼容，把 skeleton 这一操作定义为 <strong>skeleton(X) = bidiSkeleton(LTR, X)</strong>。</td>
+<td><a href="https://www.unicode.org/reports/tr39/#def-skeleton">Hadley &amp; Pournader, 2026, 4 Confusable Detection</a></td>
+</tr>
+<tr>
+<td><strong>Skeleton</strong><br>骨架</td>
+<td>(context) A skeleton is intended only for <strong>internal use for testing confusability of strings</strong>; the resulting text is <strong>not suitable for display to users</strong>, because it will appear to be a hodgepodge of different scripts.</td>
+<td>（语境）骨架只供<strong>内部检测字符串是否会混淆时使用</strong>；得到的文字<strong>不适合显示给用户</strong>，因为它看起来会是各种文字的大杂烩。</td>
+<td><a href="https://www.unicode.org/reports/tr39/#Data_Collection">Hadley &amp; Pournader, 2026, 6.1 Confusables Data Collection, para. 6</a></td>
+</tr>
+<tr>
+<td><strong>Confusable</strong><br>形近（可混淆）</td>
+<td>The strings X and Y are then defined to be confusable <strong>if and only if skeleton(X) = skeleton(Y)</strong>. This is <strong>abbreviated as X ≅ Y</strong>.</td>
+<td>于是，<strong>当且仅当 skeleton(X) = skeleton(Y)</strong> 时，字符串 X 和 Y 被定义为可混淆。<strong>简记作 X ≅ Y</strong>。</td>
+<td><a href="https://www.unicode.org/reports/tr39/#def-confusable">Hadley &amp; Pournader, 2026, 4 Confusable Detection</a></td>
+</tr>
+<tr>
+<td><strong>Single-Script Confusables</strong><br>同文字形近</td>
+<td>X and Y are single-script confusables if and only if <strong>they are confusable</strong>, and their resolved script sets <strong>have at least one element in common</strong>.</td>
+<td>当且仅当 X 和 Y <strong>可混淆</strong>，并且它们的解析文字集<strong>至少有一个共同元素</strong>时，X 和 Y 是同文字形近。</td>
+<td><a href="https://www.unicode.org/reports/tr39/#single_script_confusables">Hadley &amp; Pournader, 2026, 4 Confusable Detection, Definitions</a></td>
+</tr>
+<tr>
+<td><strong>Mixed-Script Confusables</strong><br>跨文字形近</td>
+<td>X and Y are mixed-script confusables if and only if <strong>they are confusable</strong> but their resolved script sets <strong>have no elements in common</strong>.</td>
+<td>当且仅当 X 和 Y <strong>可混淆</strong>，但它们的解析文字集<strong>没有共同元素</strong>时，X 和 Y 是跨文字形近。</td>
+<td><a href="https://www.unicode.org/reports/tr39/#mixed_script_confusables">Hadley &amp; Pournader, 2026, 4 Confusable Detection, Definitions</a></td>
+</tr>
+<tr>
+<td><strong>Whole-Script Confusables</strong><br>整词换文字形近</td>
+<td>X and Y are whole-script confusables if and only if <strong>they are mixed-script confusables</strong>, and each of them is <strong>a single-script string</strong>.</td>
+<td>当且仅当 X 和 Y <strong>是跨文字形近</strong>，并且各自都是<strong>单一文字的字符串</strong>时，X 和 Y 是整词换文字形近。</td>
+<td><a href="https://www.unicode.org/reports/tr39/#def_whole_script_confusables">Hadley &amp; Pournader, 2026, 4 Confusable Detection, Definitions</a></td>
+</tr>
+<tr>
+<td><strong>Data File Format</strong><br>数据文件格式</td>
+<td>Each line in the data file has the following format: <strong>Field 1 is the source, Field 2 is the target</strong>, and Field 3 is obsolete, always containing <strong>the letters “MA”</strong> for backwards compatibility.</td>
+<td>数据文件的每一行格式如下：<strong>第 1 栏是源，第 2 栏是目标</strong>，第 3 栏已废弃，为向后兼容始终写着<strong>字母“MA”</strong>。</td>
+<td><a href="https://www.unicode.org/reports/tr39/#Confusable_Detection">Hadley &amp; Pournader, 2026, 4 Confusable Detection, Data File Format</a></td>
+</tr>
+<tr>
+<td><strong>4.1 Whole-Script Confusables</strong><br>整词换文字形近</td>
+<td>For some applications, it is useful to determine if <strong>a given input string</strong> has <strong>any whole-script confusable</strong>.</td>
+<td>对某些应用来说，判定<strong>一个给定的输入字符串</strong>有没有<strong>整词换文字的形近串</strong>是有用的。</td>
+<td><a href="https://www.unicode.org/reports/tr39/#Whole_Script_Confusables">Hadley &amp; Pournader, 2026, 4.1 Whole-Script Confusables, para. 1</a></td>
+</tr>
+<tr>
+<td><strong>4.2 Mixed-Script Confusables</strong><br>跨文字形近</td>
+<td>(context) Note that due to <strong>the number of mappings provided by the confusables data</strong>, the above algorithm is likely to flag <strong>a large number of legitimate strings</strong> as potential mixed-script confusables.</td>
+<td>（语境）注意，由于<strong>形近数据提供的映射数量很多</strong>，上述算法很可能把<strong>大量正当的字符串</strong>标成可能的跨文字形近。</td>
+<td><a href="https://www.unicode.org/reports/tr39/#Mixed_Script_Confusables">Hadley &amp; Pournader, 2026, 4.2 Mixed-Script Confusables</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="references">References</h2>
+<p>Hadley, J., &amp; Pournader, R. (Eds.). (2026). <em>Unicode security mechanisms</em> (Unicode Technical Standard #39, Version 18.0.0). Unicode Consortium. <a href="https://www.unicode.org/reports/tr39/">https://www.unicode.org/reports/tr39/</a></p>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-12-11 13:11:59-05:00">12/11/2026 13:11:59</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

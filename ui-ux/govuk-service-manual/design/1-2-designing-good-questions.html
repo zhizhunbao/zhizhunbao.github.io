@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>1.2 Designing Good Questions | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="GOV.UK Service Manual (Government Digital Service), 1. Design: 1.2 Designing Good Questions; 13 terms.">
+      <link rel="icon" href="../../../favicon.svg">
+      <link rel="stylesheet" href="../../../public/atlas.min.css">
+      <link rel="stylesheet" href="../../../public/kb.css">
+      <meta name="kb:rel" content="../../../">
+      <meta name="kb:navrel" content="../../../toc.html">
+      <meta name="kb:tocrel" content="../../toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../../../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../../../index.html" aria-label="Peng Wang">
+          <img src="../../../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../../../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../../../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="12-designing-good-questions">1.2 Designing Good Questions</h1>
+
+<h2 id="glossary">Glossary</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1.2 Designing Good Questions</strong><br>设计好的问题</td>
+<td>&quot;Designing good questions makes it easy for users to <strong>provide the right information</strong> and <strong>understand why they need to provide it</strong>.&quot;</td>
+<td>把问题设计好，用户就容易<strong>提供正确的信息</strong>，并<strong>明白为什么需要提供</strong>。</td>
+<td><a href="https://www.gov.uk/service-manual/design/designing-good-questions">Government Digital Service, 2026, &quot;Designing good questions&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Closed questions</strong><br>封闭式问题</td>
+<td>&quot;Closed questions are <strong>easier to answer than open questions</strong> - especially in government services, where users are often <strong>afraid of being caught out</strong>.&quot; &quot;They’re also more accessible to people who find reading or writing difficult, for example users whose first language is not English.&quot;</td>
+<td>封闭式问题<strong>比开放式问题容易回答</strong>，在政府服务中尤其如此，因为用户常常<strong>害怕答错被抓住把柄</strong>。对读写有困难的人（例如母语不是英语的用户），它们也更易于使用。</td>
+<td><a href="https://www.gov.uk/service-manual/design/designing-good-questions#ask-questions-that-users-understand">Government Digital Service, 2026, &quot;Ask questions that users understand&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Open questions</strong><br>开放式问题</td>
+<td>(context) &quot;An example of a <strong>closed question</strong> is ‘Do you live at more than one address?’. An <strong>open version</strong> of this question would be ‘Tell us about your living arrangements’.&quot;</td>
+<td>（语境）<strong>封闭式问题</strong>的一个例子是“你是否住在不止一个地址？”。这个问题的<strong>开放式版本</strong>则是“请介绍一下你的居住情况”。</td>
+<td><a href="https://www.gov.uk/service-manual/design/designing-good-questions#ask-questions-that-users-understand">Government Digital Service, 2026, &quot;Ask questions that users understand&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Series of simple questions</strong><br>一系列简单问题</td>
+<td>&quot;A series of <strong>simple questions</strong> can be easier to answer than <strong>one complex question</strong>. Especially if parts of it are not relevant to all users.&quot;</td>
+<td>一系列<strong>简单的问题</strong>可能比<strong>一个复杂的问题</strong>更容易回答。当其中某些部分并不适用于所有用户时尤其如此。</td>
+<td><a href="https://www.gov.uk/service-manual/design/designing-good-questions#ask-questions-that-users-understand">Government Digital Service, 2026, &quot;Ask questions that users understand&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Valid answers</strong><br>有效答案</td>
+<td>(context) &quot;Let users answer with ‘<strong>I’m not sure</strong>’ or ‘I do not know’ if these are <strong>valid answers</strong>.&quot;</td>
+<td>（语境）如果“<strong>我不确定</strong>”或“我不知道”属于<strong>有效答案</strong>，就让用户可以这样回答。</td>
+<td><a href="https://www.gov.uk/service-manual/design/designing-good-questions#ask-questions-that-users-understand">Government Digital Service, 2026, &quot;Ask questions that users understand&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Re-framing the question</strong><br>换一种问法</td>
+<td>&quot;If people are struggling to understand a form, think about <strong>re-framing the question</strong> or changing the form structure as well as the language.&quot; &quot;For example, try reversing the question so the user is invited to say ‘no’ rather than ‘yes’ (or the other way round). Sometimes users make <strong>assumptions about what the ‘right’ answer is</strong>.&quot;</td>
+<td>如果人们看不懂表单，除了改措辞，还要考虑<strong>换一种问法</strong>或改变表单结构。例如，试着把问题反过来问，让用户回答“否”而不是“是”（或者反过来）。有时用户会<strong>预设哪个才是“正确”答案</strong>。</td>
+<td><a href="https://www.gov.uk/service-manual/design/designing-good-questions#change-the-questions-until-you-find-what-works">Government Digital Service, 2026, &quot;Change the questions until you find what works&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Radio button or checkbox labels</strong><br>单选按钮或复选框的标签</td>
+<td>&quot;Or try <strong>more descriptive labels</strong> for radio buttons or checkboxes.&quot; &quot;For example, an early version of the register to vote service asked users whether they also lived at a second address. User research showed that some people found it difficult to answer ‘yes’ or ‘no’ to this question because they were not sure what ‘counted’ as a second address.&quot; &quot;It became much easier to answer when the team replaced the ’Yes’ option with two radio buttons - one labelled ‘Yes, I spend time living at two homes’ and the other ‘Yes, I’m a student with home and term-time addresses’.&quot; &quot;If some radio button or checkbox labels are phrased differently from the others, it may make the page more readable if you <strong>separate the options that are different</strong> with an ‘or’.&quot;</td>
+<td>或者试着给单选按钮或复选框写<strong>更具描述性的标签</strong>。例如，选民登记服务的一个早期版本问用户是否还住在第二个地址。用户研究表明，有些人觉得这个问题很难用“是”或“否”来回答，因为他们不确定什么才“算”第二个地址。后来团队把“是”这个选项换成两个单选按钮，一个标为“是，我在两处住所都住”，另一个标为“是，我是学生，有家庭地址和学期地址”，问题就好答多了。如果有些单选按钮或复选框的标签与其他的措辞不同，用一个“或”<strong>把不同的选项隔开</strong>，页面可能更易读。</td>
+<td><a href="https://www.gov.uk/service-manual/design/designing-good-questions#change-the-questions-until-you-find-what-works">Government Digital Service, 2026, &quot;Change the questions until you find what works&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Help text</strong><br>帮助文字</td>
+<td>&quot;Sometimes it’s useful to provide <strong>help text</strong> to explain things like:&quot; &quot;legal jargon&quot; &quot;where to find obscure information&quot; &quot;what format the information should be given in&quot; &quot;what you’ll do with a user’s personal information&quot; &quot;the consequences of making one choice over another&quot; &quot;Only do this if you see in research that <strong>your users need it</strong>.&quot;</td>
+<td>有时提供<strong>帮助文字</strong>来解释下面这类事情是有用的：法律术语；到哪里找不好找的信息；信息应按什么格式填写；你会拿用户的个人信息做什么；选这一项而不选另一项的后果。只有在研究中看到<strong>用户确实需要</strong>时才这样做。</td>
+<td><a href="https://www.gov.uk/service-manual/design/designing-good-questions#add-help-text-where-necessary">Government Digital Service, 2026, &quot;Add help text where necessary&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Hint text</strong><br>提示文字</td>
+<td>(context) &quot;You can do this by:&quot; &quot;adding <strong>hint text inline</strong>, immediately next to the part of the page it relates to&quot; &quot;using the ‘details’ component to reveal <strong>expanding help text</strong> - this is useful if the text is only relevant to a subset of users&quot;</td>
+<td>（语境）你可以这样做：<strong>在行内加提示文字</strong>，紧挨着页面上与它相关的那一部分；使用“details”组件来显示<strong>可展开的帮助文字</strong>，当这段文字只和一部分用户有关时，这样做很有用。</td>
+<td><a href="https://www.gov.uk/service-manual/design/designing-good-questions#how-to-add-help-text">Government Digital Service, 2026, &quot;How to add help text&quot;</a></td>
+</tr>
+<tr>
+<td><strong>More detailed text</strong><br>更详细的文字</td>
+<td>&quot;You might occasionally need to add more detailed text to help users make <strong>particularly complex or difficult decisions</strong>.&quot; &quot;But bear in mind they’re unlikely to read <strong>anything longer than 3 lines</strong>, so try to keep any text brief and action-focused.&quot;</td>
+<td>你偶尔可能需要加上更详细的文字，帮助用户作出<strong>特别复杂或困难的决定</strong>。但要记住，他们不太可能去读<strong>超过 3 行的任何内容</strong>，所以要尽量让文字简短、以行动为中心。</td>
+<td><a href="https://www.gov.uk/service-manual/design/designing-good-questions#how-to-add-help-text">Government Digital Service, 2026, &quot;How to add help text&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Interface</strong><br>界面</td>
+<td>(context) &quot;Do not use help text to <strong>explain the interface</strong>. If you have to do that, you’ve made your service <strong>too complicated</strong>.&quot;</td>
+<td>（语境）不要用帮助文字来<strong>解释界面</strong>。如果非这样做不可，说明你把服务做得<strong>太复杂</strong>了。</td>
+<td><a href="https://www.gov.uk/service-manual/design/designing-good-questions#add-help-text-where-necessary">Government Digital Service, 2026, &quot;Add help text where necessary&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Validation</strong><br>校验</td>
+<td>(context) &quot;Do what you can to help users <strong>avoid failing validation</strong> and getting an error message. Set up your validation so it’s <strong>as tolerant as possible</strong> of users entering information in different ways.&quot; &quot;So, for example, if you’re asking for the user’s National Insurance number the input field should accept either ‘QQ123456C’ or ‘QQ 12 34 56 C’ - stripping out the spaces before it passes the number through to the back end.&quot;</td>
+<td>（语境）尽你所能帮助用户<strong>避免校验不通过</strong>、收到报错消息。把校验设置得<strong>尽可能宽容</strong>，容许用户用不同的方式填写信息。举例来说，如果你要问用户的国民保险号码，输入框应当既接受“QQ123456C”，也接受“QQ 12 34 56 C”，并在把号码传给后端之前去掉其中的空格。</td>
+<td><a href="https://www.gov.uk/service-manual/design/designing-good-questions#help-users-give-you-the-right-information">Government Digital Service, 2026, &quot;Help users give you the right information&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Error messages</strong><br>报错消息</td>
+<td>(context) &quot;You’ll probably need to create <strong>multiple error messages per field</strong>, so they’re as specific to the problem as possible. Focus on telling the user <strong>how to fix the problem</strong> rather than describing what’s gone wrong.&quot;</td>
+<td>（语境）你很可能需要为每个字段准备<strong>多条报错消息</strong>，让它们尽可能针对具体问题。重点是告诉用户<strong>怎样解决问题</strong>，而不是描述哪里出了错。</td>
+<td><a href="https://www.gov.uk/service-manual/design/designing-good-questions#help-users-give-you-the-right-information">Government Digital Service, 2026, &quot;Help users give you the right information&quot;</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="references">References</h2>
+<p>Government Digital Service. (2026, June 24). <em>Designing good questions</em>. GOV.UK Service Manual. <a href="https://www.gov.uk/service-manual/design/designing-good-questions">https://www.gov.uk/service-manual/design/designing-good-questions</a></p>
+<p>Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</p>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-12-12 16:51:54-05:00">12/12/2026 16:51:54</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

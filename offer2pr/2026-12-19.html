@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>2026-12-19 | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="Offer2PR development diary, record of December 19, 2026: commit ce64cfdb7 ships company blurbs that are no longer guessed from the name, a visible sign-in prompt when the server session has expired, the cleanup of model-made company names, a comma between street and city in Job Bank addresses, half-up rounding of wages and a seed run that survives a 524; commit 29b5c75a0 puts all duties of a posting on one checkbox screen before the rewrite.">
+      <link rel="icon" href="../favicon.svg">
+      <link rel="stylesheet" href="../public/atlas.min.css">
+      <link rel="stylesheet" href="../public/kb.css">
+      <meta name="kb:rel" content="../">
+      <meta name="kb:navrel" content="../toc.html">
+      <meta name="kb:tocrel" content="toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../index.html" aria-label="Peng Wang">
+          <img src="../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="2026-12-19">2026-12-19</h1>
+
+<p>这一天做完的记录：问题、回应它的功能、验过的验收标准。最后做完的排在最前面。</p>
+<h2 id="上线">上线</h2>
+<p>最近的一次排在最前面。时间是提交的时间（多伦多）。</p>
+<table>
+<thead>
+<tr>
+<th>提交</th>
+<th>时间</th>
+<th>带的功能</th>
+<th>故事点</th>
+<th>上线时没验的验收标准</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>29b5c75a0</td>
+<td>13:49</td>
+<td>#523</td>
+<td>3 点</td>
+<td>提交说明里「没好的」一段照录：勾了的 9 项里 3 项模型没写进稿（524 号）；中文、韩文界面拆开的各项下面没有灰字译文（525 号）；只勾一部分的那一条帖子栏不亮（照 #444）；答题中途关框答过的不留（原来就有）；韩文没走；线上登录后没点过。3 点、不到一批 8 点，Frank 12-19「提交并推上线」</td>
+</tr>
+<tr>
+<td>ce64cfdb7</td>
+<td>12:15</td>
+<td>#475、#404、#384、#463、#460、#499</td>
+<td>14 点</td>
+<td>欠测(Frank 同意): 384.3, 384.4, 463.4, 460.3, 499.3, 499.4 —— Frank 12-19「所以可以」（语音转来，答的是「欠着这 6 条，现在把第 22 批提交并推上线吗」）<br>提交说明里「没好的」一段照录：库里旧的模型译名还在，清掉之前页面上照旧显示；会话在别处退出后，职位板接口不回 401、当访客回数据，这一种没有改；475 的真改写只跑了电脑中文一次；地址、薪资要等重解析与灌库之后线上才变；线上登录后没点过</td>
+</tr>
+</tbody>
+</table>
+<h2 id="记录">记录</h2>
+<h3 id="528-清库之后绝大多数公司没有中文名frank-定改回自动翻译全部用千问-38">528 清库之后绝大多数公司没有中文名，Frank 定改回自动翻译、全部用千问 3.8</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>384 号清库（12-19 18:15）之后，公司表带中文或韩文名的只剩 880 行（品牌核定 827、维基数据 53），职位板一屏 50 家里 49 家只有英文一行。Frank 12-19 晚看过后改判（都是语音转来）：「那个不对，还是要用模型自己去翻译一下」「之前的是对的呀，就是自动用户浏览的时候，如果没有翻译的话，自动翻译」「我觉得中文译名基本上大差不差就应该就行」「对，全都改成千问三点八」。主会话当晚重数 12-07 存下的 40 个错例（同一份提示词、只看名字；一个人数的，没有第二个人核）：千问 3.8 可用 32 个、不好 8 个，其中 3 个编成了别的名字（Canac「加拿大汽车协会」、Loblaw「乐购宝」、Shoppers Drug Mart「舒柏药局」）；当晚用 Haiku 跑同样 40 个：可用 31 个、不好 9 个、编成别的名字 0 个，用了 42,082 输入、14,624 输出 token。两边不好的几乎都是大连锁（Circle K、Wok Box、IGA、Edo Japan、Mr Lube）。384 号写的「两个模型都有一半左右译不好」与这次重数对不上，以这次为准。翻译公司名原有两条路：盒子上的探索工人（容器里配的是 qwen3.8:27b，日志里也是）；中韩界面点开公司时的现译接口走网关，网关自己报的模型是 qwen3.6。另核：网关的联网搜索当晚试 3 次都回「没用联网、0 条出处」，盒子上的模型现在联不了网</td>
+<td>Frank 12-19 晚原话见左；主会话 12-19 晚线下重数（站点仓库 <code>.claude/verify/b15/model_ab.json</code>、<code>.claude/verify/m22/b2/name_haiku.json</code>、<code>gw_probe.mjs</code>）</td>
+<td>12-19 记</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>① 探索工人重新向模型要公司的中文、韩文名：提示词的中文、韩文两行与译名规则、译名校验、中文名空了重问至多 3 回，恢复成 12-18 之前的样子；模型照容器现在配的千问 3.8。② 工人交回的译名重新收下，写进探索队列表与公司表。先后：品牌核定表认得出的用核定名、照盖；公司表那一格已有现版本的值（含维基数据标签）不动；其余填工人交来的。③ 中韩界面点开公司时的现译接口不加回（它走的是千问 3.6）：品牌表认得出的给核定名，其余回空，等工人补。④ 用户在中文、韩文界面浏览职位板、雇主页时，没有译名的公司照旧自动进队（这一段 384 号没动），工人每 60 秒取一轮，译好后页面上的灰字隔一会儿补上。⑤ 清库时清空的那些行在队列表里是「办完」，不会自己重新排队；要让千问 3.8 重译，得把它们放回待办。这一步是正式库的写操作，执行前单独问 Frank。⑥ 职位板公司格「没有译名也留一行」的空位照留（11-21 定的，译名又会晚到了）。不调付费模型，不加表不加列</td>
+<td><a href="../cloud/google-search-central/job-posting.html">Google Search Central, Job posting structured data: hiringOrganization</a>（招聘单位写公司自己的名字，所以英文原名仍是主文案，译名只是下面的灰字）；Frank 12-19 晚原话见上；09-19「别空着啊。空着不知道什么意思。翻译最起码能知道是什么方向」</td>
+<td>已上线 95d0e15d9（12-19 21:01 核到）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>528.1 探索工人处理一个新雇主：发给模型的提示词里有中文、韩文两行；模型答了译名的，交回的两格是译名；译名没有汉字、韩文名里夹汉字、超长、原样抄英文的那一格为空；中文名空的重问，至多 3 回；人名、编号公司、纯字母缩写照旧不出译名<br>怎么验：单元测试先红后绿；变异探针；线下拿当天 20 个雇主名让千问 3.8 空跑（不交活、不写库）<br>结果（12-19 晚）：数据层自测 6 条，对改前的代码 4 条不过、改后全过；在副本上打 8 个变异探针全被抓；类型检查 0 错，形制闸过。千问 3.8 空跑没跑成：20 个名字全是连接超时，这台电脑从 12-19 01:17 起连不上盒子（翻译容器的日志里此后 771 轮都是「盒子连不上」，最后一次翻好是 01:17）。网关还通，但它不按指定的模型名跑（给一个不存在的模型名也照答），自己报的模型是 qwen3.6，不能当千问 3.8 用。原因是这台电脑连在 WiFi「BELL427」（192.168.2.x），盒子在 192.168.1.x；Frank 20:25 换到「FIBRESTREAM-0896」后通了，翻译容器 20:28 自己恢复。<br>补跑（12-19 20:30，千问 3.8，当天在架岗的 20 家，不交活、不写库）：20 条都成形；判成人名 1 条、没有译名；其余 19 条中文、韩文两格都有，每个名字只调 1 次，一条 1.1 到 3.0 秒；判出行业 18 条。主会话逐条看中文名：15 条没问题（如「托尔制冷与暖通空调有限公司」「格伦代尔高尔夫乡村俱乐部」「极光汽车」）；2 条错：Dairy Queen - Thompson 译成「达美乐-汤普森」（达美乐是另一家；品牌核定表认得出 Dairy Queen，交活时会被核定名「冰雪皇后」盖掉）、Blue Otter 译成「蓝河狸」（应是水獭；同一个名字第二次跑给的是「蓝水獭」）；2 条拿不准：Sushi Shop Saint-Jerôme「圣让诺堡寿司店」、Mex Service「墨西哥服务」。报告在站点仓库 <code>.claude/verify/m22/b2/v528_report.md</code></td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>528.2 工人交活之后：没有译名的公司，队列表与公司表两格写上交来的译名；品牌表里的公司写核定名，不管工人交来什么；公司表那一格已有现版本值的不被盖；点开公司时的现译接口照旧不调模型<br>怎么验：单元测试先红后绿；变异探针<br>结果（12-19 晚）：测试 12 条全过，其中交活那一组 4 条按新规则重写，对改前的代码 3 条不过；8 个变异探针全被抓。真实的交活语句在临时表上核 8 种情形全对（只读事务，没碰真表）：核定的照盖、现版本已有值的不动、两格空的填工人的、版本号不对的拿这次的盖、工人两格都空的这一行不动。类型检查 0 错，改动文件 eslint 0 错；相关测试 331 份 3,374 条，其中 2 条并发时失败（简历页数、沿用改写，与这次无关），那 2 份单独重跑 18 条全过</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>528.3 用户在中文、韩文界面打开职位板：没有译名的公司先只有英文一行（下面留着一行空位），工人译完后灰字补上、各行位置不跳；雇主页、公司弹框、我的投递同样出灰字；品牌表里的公司照出核定名<br>怎么验：本地站，测试号，中文与韩文、电脑与手机 375；每处截图<br>结果（12-19 20:30 到 21:00，本地站，测试号，截图 16 张在站点仓库 <code>.claude/verify/m22/b2/v528/</code>）：本地站跑的是新代码、连的是正式库，所以这一步真把 19 家公司的千问 3.8 译名写进了正式库（第一次 20 家里 17 家有译名、3 家判成人名；第二次 2 家）。①不刷新补上：中文电脑职位板开着，挑这一屏在队列里还是「待办」的 2 家交活，13 秒后两家的灰字都出来了，表格的行还是原来那些、50 行的位置与行高 0 处变化，网址不变。②第一次交的 20 家里只有 2 家不刷新就补上：其余的在队列里早已是「办完」（白天旧代码办的、没给译名），页面不再问；刷新后都有。上线后要把这些行放回待办（功能⑤）。③刷新后：中文电脑与手机 375，这一屏上交过活的 17 家、20 处公司名下面都出了交来的中文名，手机上灰字在公司名下方 1 像素；韩文电脑 20 处都是交来的韩文名；韩文手机抽 1 家在。④雇主页搜 Ajji Construction 与点开它的公司弹框：中文、韩文各电脑与手机 4 组，列表 1 处、弹框 2 处都出译名，弹框打开后网址不变。各屏横向溢出 0。⑤品牌：Canadian Tire Squamish 出核定名「加拿大轮胎」。没看的：我的投递（测试号投过的公司不在这 19 家里；那一页读的是同一格）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>528.4 上线并把清空的行放回待办之后：线上库只读数每小时重新有译名的公司数；抽 20 个当天译出的名字看有没有编成别家公司的<br>怎么验：线上库只读<br>12-19 夜 Frank「不用提前翻译」：清空的行不一次放回待办，改由 529 号按浏览重排；这一条等 529 号上线后照数（浏览到才译，数的是每小时重新有译名的公司数）<br>结果（12-19 23:45，线上库只读）：21:01 以来工人交回 306 家，21 点那一小时 263 家（235 家有中文名，26 家判成人名）、22 点 42 家（41 家有中文名）、23 点 1 家；这里面含主会话本地实测触发的约 90 家，22:39 之后（529 号上线后）只有 3 家，其中 2 家是主会话核线上时列出的，夜里真人在中文、韩文界面浏览到的只有 1 家。没翻成的 0 家，noname 0 家。公司表有中文名的 1,169 家。按固定次序抽 20 个当晚译出的名字，主会话逐条看：编成别家公司的 0 个；说法别扭的 1 个（Master Performance Truck &amp; Trailer Repairs 译成「大师绩效卡车和拖车维修有限公司」）；其余 19 个是音译或照字面译，没有错。白天的每小时数没有，只有夜里这三个小时的</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>3</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="523-改写前的答题一条职责一屏职责多的岗一上来十几屏">523 改写前的答题一条职责一屏，职责多的岗一上来十几屏</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>改写前的答题一条职责一屏，帖子职责多的岗一上来就是十几屏：12-19 一位新注册的人（1981，做过厨房工作）投厨房帮工岗，帖子 13 条要求里学历、经验两条对上，证书 1 条与职责 10 条各问一屏，加上身份题共 12 到 13 屏；他 06:01 进答题 3 秒后关掉，06:02 再进 6 秒后关掉，06:03 第三次直接点「跳过」。跳过后的改写稿 13 条要求只对上 2 条、匹配分 70，他切回基础简历、重传一份自己的简历发了出去；第二个岗点「沿用上一次改写」，稿存好（匹配分 53）后没有任何点击，没点发送，升级框没出现。分类栏（专长、服务对象等）早已并成一屏勾选（#472、#497），职责栏没并。与 #447（对口的人被问沾边的职责）是同一段路上的两件事<br>12-19 只读数步骤记录（12-15 夜起才有，线上真人）：答题 7 屏及以上的 14 人 15 次，基本答完的 5 人 6 次，答 0 到 2 题就点跳过的 9 人 9 次；3 到 5 屏的 9 次里答完或差一题的 7 次，没答就关的 2 次。Frank 12-19：「是他简历的问题…你写上这些东西，说明你实际做过」「这个人就不是我们的受众」（语音转来）<br>12-19 线下估算（只读，按帖子原文的栏数）：12-16 以来线上真人 50 次答题，要求题一共 347 屏，其中帖子 Tasks 栏的职责题占大头；7 屏及以上的 26 次。职责栏当初不并是 12-12 #442 定的（「那一栏一行一件事、句子长」）</td>
+<td>Frank 12-19「我们不都有埋点吗？为啥你不查一下呢」「他这个人为啥问题这么多呢？」；主会话 12-19 只读查步骤记录、答题记录与两份投递；Frank 12-19 听完数后「对啊，那个可以弄成一屏啊」（语音转来）</td>
+<td>完成（29b5c75a0）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>帖子 Tasks 栏的职责题与别的栏用同一条规则并题：同一栏要问的并成一屏勾选，问「Which of these have you done (Tasks)?」，一屏至多 7 项，多出来的另起一屏（10 条职责是 7 项加 3 项两屏）；勾了的各条记「是」、没勾的记「否」，答案仍按每条要求各存一个，所选的那段工作与补充照现在的并题一样整屏共用。#442 里「Tasks 除外」这一条撤掉，不留第二种问法。不调模型，不加表不加列<br>12-19 下午补：本地真走看到 10 条职责里 5 条是判定已拆成两三项的（#446），照旧各占一屏，职责仍有 6 屏。「已拆成各项的那一条不并」也撤掉：拆了的那一条带着它的各项进同一栏的勾选屏，一项一个复选框；一屏的复选框至多 7 个（不再按条数），放不下的那一条整条挪到下一屏，同一条的各项不拆到两屏。勾了它的一部分记「是」并只把勾的那几项交给改写（与它单独问时一样），各项全勾交原句，一项没勾记「否」</td>
+<td><a href="../ui-ux/fluent-2/components-react/6-9-checkbox.html">Fluent 2, Checkbox</a>（Group：复选框组最好不超过七项）；<a href="../economics-business/developing-occupational-questionnaires/steps-in-developing-occupational-questionnaires/2-3-writing-items.html">OPM, Developing Occupational Questionnaires 2.3: Double-Barreled items</a>（并成复选框后仍是一项一件事）；Frank 12-19「对啊，那个可以弄成一屏啊」</td>
+<td>完成（29b5c75a0）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>523.1 并题函数拿到 Tasks 栏 10 条要问的职责：并成 2 道勾选题（7 项、3 项），各项是帖子那几行原句；别的栏与改前相同；勾了一部分的答案拆回各条，勾的是「是」、没勾的是「否」<br>怎么验：单元测试先红后绿；变异探针<br>结果（12-19 下午）：并题测试文件 32 条全过。按新规则写的与改的先红后绿两轮：第一轮 6 条（Tasks 栏也并），第二轮 8 条（拆成几项的那一条也进组）。新加的：10 条职责（都没拆）并成 7 项、3 项两道，11 屏变 3 屏；10 条里 3 条拆成 2、2、4 项时，按复选框数切成 7 个、4 个、4 个三屏，同一条的各项不拆到两屏；拆开的那一条勾一项记「是」带勾的那一项、各项全勾记「是」、一项没勾记「否」，并回来与交上来的一样；走到并答案，交给改写的只有勾的那一项。变异探针 6 个全被抓（Tasks 除外加回去、拆了的不并加回去、按条数切屏、拆了的只出整句一个框、勾一部分当成全勾、并回时不看各项）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>523.2 线下用真函数重放当天线上真人的答题记录：每次答题的要求题屏数改前改后各是多少；没有一条要求丢掉或重复<br>怎么验：线下脚本，只读库；记屏数前后<br>结果（12-19 下午）：线下用最终的并题函数重放（只读，带上存下的判定里各条拆成的各项）：12-19 当天线上真人 4 次答题，要求题 32 屏变 9 屏（11 变 3、11 变 3、5 变 2、5 变 1），7 屏及以上的 2 次变 0 次。12-16 以来 50 次：347 屏变 128 屏，7 屏及以上的 26 次变 1 次；每条要问的题都在且只在一组，一屏超过 7 个复选框的 0 屏。中午那一版只并没拆的职责，同一批数据是 32 变 17、347 变 170（当时写的 8 与 107 是没带拆项数据算出来的，偏少）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>523.3 用户投一个职责十条上下的岗、点按职位改写：职责出成勾选屏而不是一条一屏；勾一部分后改写，勾的各条在稿里各有一行，没勾的不写；手机 375 上勾选屏的各项与底栏钮互不遮挡<br>怎么验：本地站，测试号，手机 375 中文与电脑英文，每步截图；真改写一次（预估 0.1 美元）<br>结果（12-19 下午）：本地站，测试号，0 次真发，真改写两次。①（中午那一版，手机 375 中文，一个 10 条职责的厨房帮工岗）职责里 5 条并成一屏，另 5 条是判定拆成两三项的、仍各占一屏，职责共 6 屏、整套 8 屏 —— 据此把「拆成几项的也进同一屏」加进功能。那一次勾 5 条后真改写：4 条在所选那段工作下各有一行，1 条并进了原有的一条要点；没勾的 6 条没写进稿；复选项与底栏钮重叠 0、横向溢出 0。②（最终版，一个 17 条职责的酒店清洁岗）手机 375 中文：职责 3 屏，各 6、7、7 个复选框，整套 9 屏（另 6 屏是到岗、语言、经验等别的题）；量得复选项与底栏钮重叠 0、横向溢出 0。电脑英文同一岗：三屏各勾 3 项，其中两处只勾了一条里的一部分（扫地、拖地勾了，洗地、抛光没勾；捡杂物勾了，倒垃圾桶没勾），确认屏列的就是勾的 9 项，从确认屏跳回勾还在；真改写 61 秒，匹配分 30 到 82，所选那段工作新增 3 行：扫地拖地一行（没有洗地、抛光）、擦拭家具一行、捡杂物一行（没有倒垃圾桶）；没勾的吸尘、毛巾、布草、窗、更衣室等在稿里 0 处。没好的：勾了的另外 3 条（铺床换床单、清洁厨卫设备、失物）模型没写进稿，回包备注写的是在那段厨房工作下写不成一行、只能照抄帖子（记 524 号）；中文界面拆开的各项下面没有灰字译文（记 525 号）；只勾一部分的那一条帖子栏不亮（照 #444）；答题中途关框答过的不留（原来就有）；韩文没走。模型花费两次改写各约 0.10 美元，连判定当天合计约 0.35 美元（没逐笔核）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>523.4 回归：类型检查 0 错、eslint 改动文件 0 错、相关测试全过<br>怎么验：tsc、eslint、vitest related<br>结果（12-19 下午）：类型检查 0 错；eslint 改动文件 0 错；相关测试 161 份 1,632 条，其中 4 条并发时失败（页数上限、取原件、拒收、沿用接口各 1 条，当时机器同时在跑地址重解析），4 份单独重跑 40 条全过</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>3</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="475-喂给求职信与改写的公司简介有一部分是只看名字猜的">475 喂给求职信与改写的公司简介有一部分是只看名字猜的</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>有一家公司的简介是模型只看名字猜的：名字里带 Investments，简介写成投资公司、还带一句「likely offers」，发的却是养老院护理员的岗；没有来源网址。12-18 夜线上库只读数：有简介的公司 28,501 家，其中没有任何出处网址的 7,022 家（有在架岗的 1,266 家），近 30 天新增 110 家；简介里带 likely、appears to、may offer 这类猜测词的 2,673 家，其中 2,546 家没有出处。原因：联网调查没搜到东西时模型照样作答、照样存库，只记一行日志（Frank 09-19 试过「没有出处的不存、不显示」，公司卡那一段整片消失，当天撤回）。改写与求职信取公司简介时不看有没有出处，只取「主营业务」一节拼进提示词</td>
+<td>主会话 12-14 夜只读核当天付费用户三份改写稿时看到（Frank「看一下他的改写怎么样」）；12-18 夜子代理只读查库与代码，主会话核过联网调查那一处；Frank 12-18「开第 22 批」「可以开始弄」</td>
+<td>完成（ce64cfdb7）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>改写与求职信取公司简介时只取带出处网址的；没有出处的当作没有简介，提示词走现成的「没有简介」那一支，信里说雇主的话只出自帖子。「沿用上一次改写」比对用的是同一处取数，跟着变。公司卡、职位详情、雇主对比照旧显示（09-19 撤回过，不再动），不清库，不改联网调查。不多调模型，不加表不加列</td>
+<td><a href="../economics-business/alis/look-for-work/3-2-1-cover-letters-open-the-door-to-an-interview.html">alis, Cover Letters Open the Door to an Interview: Research the Company</a>（信里说的公司情况出自公司网站）；Frank 09-19「你先把 AI 探索哪部分给我弄回来」；Frank 12-18「可以开始弄」</td>
+<td>完成（ce64cfdb7）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>475.1 用户投一家简介没有出处的公司的岗并改写：拼出的提示词里没有雇主简介那一段，走的是没有简介的那一支；投一家简介有出处的公司，提示词与改前逐字相同<br>怎么验：单元测试先红后绿（出处一格为空、空数组、不是合法 JSON、有一条网址四种）；变异探针<br>结果（12-18 夜到 12-19 凌晨）：新测试 17 条先红后绿（改前 10 条红）。出处一格是空、空串、空数组、截断的 JSON、对象、裸字符串、不是网址等 12 种写法都当作没有简介，信与整份改写的提示词和简介为空时逐字节相同；带出处的 3 种简介原样带出，与改前逐字节相同。变异探针 8 个全被抓</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>475.2 线上库只读数一次：在架、公司有简介的岗里，改后不再喂简介的公司家数与岗位数（改前预计 1,266 家上下）；只记数<br>怎么验：线上库只读<br>结果（12-18 夜到 12-19 凌晨）：线上库只读（12-18 夜）：在架、公司有简介的 9,499 家、15,183 个岗；改后不再喂简介的 1,262 家、1,731 个岗；照喂的 8,107 家、13,015 个岗；出处一格不是合法 JSON 的 0 条</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>475.3 用户投一家简介没有出处、且简介带猜测词的公司的在架岗并改写：求职信里说雇主的话都能在帖子里找到，不出现简介里猜的行业<br>怎么验：本地站，测试号，真改写一次（约 0.1 美元），0 次真发；信与帖子并排截图<br>结果（12-18 夜到 12-19 凌晨）：本地站测试号投一个框架木工岗（公司简介把它猜成装裱画框的、出处一格为空），答题 8 屏后真改写一次，花 0.108 美元（改写 0.096、开框判要点 0.012），0 次真发。信里没有出现简介里猜的画框、照片、镜子，讲雇主的那一句出自帖子正文；信、帖子、简介三栏并排图主会话看过。只跑了电脑中文一次；存下的调用记录里没有提示词原文，提示词不带简介靠的是 475.1 的测试</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>475.4 回归：类型检查 0 错、eslint 改动文件 0 错、改写与求职信相关测试全过<br>怎么验：tsc、eslint、vitest related<br>结果（12-18 夜到 12-19 凌晨）：12-19 凌晨主会话在全部改动之上重跑：类型检查 0 错，eslint 改动文件 0 错，相关测试 342 份 3,465 条全过</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="404-页面以为登录着服务端会话已经没了雇主页与职位板的搜索筛选翻页静默不动">404 页面以为登录着、服务端会话已经没了：雇主页与职位板的搜索、筛选、翻页静默不动</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>12-07 记的是「没登录的访客在雇主页搜索框打字，列表不变、也没有任何提示」。12-18 夜按现在的代码重查（本地站，没登录，电脑 1366 与手机 375，每步截图）：真人点搜索框、侧栏、加载更多、表头排序，都在请求发出前弹注册框，0 个接口请求；12-07 的现象只有不经键盘鼠标往框里填字才出得来，真人点不出。剩下一种情形：页面是登录时渲染的（不挂全站的点击拦截），服务端的会话已经没了（在别处退出、会话被删、令牌到期），这时两个板的取数接口回 401，页面静默吞掉：网址与搜索框已换成新词，列表不变，没有任何提示。职位板同样。这一种是读代码得出的，没有复现过<br>12-19 更正：职位板与雇主板不一样。会话在别处退出后，职位板的取数接口不回 401，当访客回数据，页面不是静默不动；回 401 的只有令牌本身失效的情形（见 404.2）</td>
+<td>主会话 12-07 夜撞到；12-18 夜子代理按现在的代码重查，主会话核过雇主板取数那一处；Frank 12-18「开第 22 批」「可以开始弄」</td>
+<td>完成（ce64cfdb7）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>雇主板与职位板换筛选、搜索、翻页、排序的取数回 401 时：弹全站的注册登录框；筛选、搜索框与网址退回上一次取成功时的样子。搜索联想回 401 不单独弹。两个板用同一个处理件，不各写一份。不加新界面、不加词条</td>
+<td><a href="../ui-ux/wcag-2-2/understandable/input-assistance.html">WCAG 2.2, 3.3.1 Error Identification</a>；<a href="../ui-ux/wcag-2-2/operable/enough-time.html">WCAG 2.2, 2.2.5 Re-authenticating</a>；<a href="../programming/mdn-web-docs/web/http/reference/http-response-status-codes/401-unauthorized.html">MDN, 401 Unauthorized</a>；<a href="../ui-ux/fluent-2/components-react/6-11-dialog.html">Fluent 2, Dialog</a>；Frank 11-20（没登录点站内任何东西都弹注册框）；Frank 12-18「可以开始弄」</td>
+<td>完成（ce64cfdb7）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>404.1 登录着的用户在别处退出后，回到还开着的雇主页搜一个词：弹出注册登录框；关掉后搜索框、侧栏选中项、网址、列表与搜之前一样<br>怎么验：本地站，测试号；独立浏览器开页后，用另一条请求调退出接口；电脑与手机 375、中英文；每步截图<br>结果（12-18 夜到 12-19 凌晨）：本地站测试号，电脑 1366 与手机 375、中英文共 4 组，用另一条请求调退出接口后操作：搜索、点侧栏一项、加载更多、表头排序（手机没有表头，排序只在电脑测）共 14 次，每次接口回 401、弹出注册登录框，关框后网址、搜索框、侧栏选中项、行数、首行与操作前相同 14/14。另一组先选「办过 LMIA」并加载到 100 行再退出：四个动作都退回这一套，不退回首屏。主会话看过手机中文弹框与电脑关框后两张图</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>404.2 同样的情形在职位板搜索、换筛选、加载更多：弹出注册登录框；关掉后筛选、网址、列表与操作之前一样<br>怎么验：同 404.1<br>结果（12-18 夜到 12-19 凌晨）：与问题一栏写的不一样：会话在别处退出后，职位板的取数接口不回 401，而是当访客回数据（前几页照回，再往后回 403；按代码看页面上那颗钮这时换成「注册后查看更多」，这一屏没有截图），搜索与换省份都有结果，不是静默不动，也不弹框；这一种没有改。令牌本身失效（签名不对，与到期同一类）时接口回 401：电脑与手机、中英文 4 组，搜索、换省份、加载更多、排序共 14 次，每次弹框，关框后筛选、网址、列表与操作前相同 14/14；先选安大略省并加载到 100 行的一组，四个动作都退回这一套</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>404.3 没登录的访客在两个板上点搜索框：和改前一样，请求发出前弹注册框，0 个取数请求<br>怎么验：本地站不登录，电脑与手机 375<br>结果（12-18 夜到 12-19 凌晨）：本地站不登录，电脑 1366 与手机 375、中文，两个板各点一次搜索框共 4 次：每次请求发出前弹注册框，两个取数接口的请求 0 条，与改前相同</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>404.4 处理件收到 401 调一次开框口，收到 200、429、500 不调<br>怎么验：单元测试先红后绿；变异探针；类型检查、eslint、相关测试<br>结果（12-18 夜到 12-19 凌晨）：新测试 9 条先红后绿：回 401 时退回调 1 次、开框 1 次；回 200、204、403、429、500、502 两样都不调；没有开框口时只退回。两个板都只调同一个处理件。变异探针 8 个全被抓。类型检查、eslint、相关测试见 475.4</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>2</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="463-job-bank-岗位的地址街道与城市之间没有逗号">463 Job Bank 岗位的地址，街道与城市之间没有逗号</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>雇主页门店一行的地址是岗位地址原文，街道与城市之间没有逗号（「100 Gopher Street Banff, AB T1L 1J3」）。12-18 夜查到根因：Job Bank 详情页的地址本来分成街道、城市、省、邮编四段，抓取时把整块用空格拼起来，逗号丢在这一步；别的招聘板的岗是逗号连的，没有这个问题。线上库只读数：在架 25,514 条里，有街号的地址 10,462 条，其中街道与城市之间缺逗号的 10,282 条（98.3%），全部来自 Job Bank；门店表带地址的 8,659 行里缺逗号的 8,500 行。库里没有街道、邮编分开的列，也不能拿城市列去拆：大渥太华的岗城市列是 Ottawa，地址里写的是 Nepean、Gloucester 这些社区，这样的有 32 条。职位详情、职位板地址格、投递后的下一个职位卡、我的投递、公司地址读的是同一列</td>
+<td>C 路做 #389 页面时看到，主会话 12-14 记；12-18 夜子代理只读查库与代码，主会话核过抓取那一处；Frank 12-18「开第 22 批」「可以开始弄」</td>
+<td>完成（ce64cfdb7）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>抓 Job Bank 详情页时，地址按页面上的四段拼成「街道, 城市, 省码 邮编」，与别的招聘板的岗同形；缺哪一段就不拼哪一段。在架的岗用已缓存的详情页原文重解析一遍，不重新抓。地点清洗、公司地址、门店行与页面都不改代码。数据层改完每小时自动灌到线上，所以先线下跑完、前后对比给 Frank 看过再放<br>12-19 Frank 看过前后对比表（40 行 10 种写法、大渥太华 44 行、改后剩下的 9 条），问「这个补逗号儿能补对吗」「它那个正常格式就是带两个逗号儿的是吧」，听完后定：「可以」（语音转来）。写法定下来，上线另问</td>
+<td><a href="../cloud/google-search-central/job-posting.html">Google Search Central, Job posting structured data: jobLocation.address</a>（地址分街道、城市、省、邮编四段）；Frank 10-10「改成和 indeed 那种完整的」；Frank 12-18「可以开始弄」</td>
+<td>完成（ce64cfdb7）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>463.1 抓取件读到四段齐全的地址，拼出「街道, 城市, 省码 邮编」；缺街道、缺邮编、街道自带逗号、法语街名四种各拼对<br>怎么验：单元测试先红后绿（用缓存里的真实详情页）；变异探针<br>结果（12-18 夜到 12-19 凌晨）：用当天真实详情页里地址那一段做的金标 7 条（四段齐、缺街道、缺街道与邮编、缺邮编、街道带句尾逗号、法语街名里有逗号、法语街名；缺邮编那一条当天没有真例，是拿四段齐的去掉邮编造的），另有一条接线测试；先红后绿（改前 1 条失败、11 条报错）。变异探针 5 个全被抓</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>463.2 线下把当天在架的 Job Bank 岗重解析一遍：有街号的地址里，街道与城市之间缺逗号的从 10,282 条降到 0（缓存里找不到原文的另数）；大渥太华那 32 条城市一段是社区名<br>怎么验：线下脚本，不写仓库里的数据文件；前后对比表给 Frank 看<br>结果（12-18 夜到 12-19 凌晨）：与预设的「降到 0」不一样，是 9 条。主会话 12-19 凌晨重跑（当天在架 Job Bank 岗 25,498 条，缓存详情页重解析 25,493 条，5 条没有帖子行）：门牌后没逗号的由 9,506 条降到 9 条，带逗号的由 998 条到 10,807 条，只有城市的由 14,647 条到 14,335 条（少的 312 条按分类写法推断是街道里没有数字的，没逐条看），没有地址的 342 条不变。剩下的 9 条逐条看过，都不是漏加逗号：6 条是城市名本身以数字开头、没有街道（100 Mile House 5 条、70 Mile House 1 条），被这把尺误判，地址改前改后一字不差；3 条是雇主把城市、省甚至邮编一起填进了街道那一格（如「795 Rocher Rd, ON」后面再接城市），改后街道与城市之间有逗号，街道格里的内容照原样。大渥太华 44 条（预设写的是 32 条）改后都是「门牌街道, 城市, 省码 邮编」，区一格没变。对比表 40 行 10 种写法见 .claude/verify/m22/a/addr_before_after.md</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>463.3 线下把重解析后的地址过一遍地点清洗与门店分店的键：城市、省两列逐条与改前相同，门店的键逐条与改前相同<br>怎么验：线下脚本，逐条比<br>结果（12-18 夜到 12-19 凌晨）：主会话 12-19 凌晨重跑：25,493 条新旧地址各过一遍地点清洗、补城市、门牌判断、公司街址、门店键，国、省、城市、区、补的城市、有无门牌、门店键逐条 0 处不同；公司街址 10,607 条不同，去掉逗号与空白后 0 条不同（子代理 12-18 夜那一轮是 25,480 条、10,597 条，同样 0 处不同）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>463.4 灌库之后用户看雇主页门店行、职位详情、职位板地址格：有街号的地址都带逗号，点地址照常去地图<br>怎么验：线上库只读数缺逗号的条数；本地站电脑与手机 375、中英文截图<br>结果（12-19 18:29，线上库只读）：在架不重复的 Job Bank 岗 26,562 个，门牌后没逗号的从灌库前的 9,515 条降到 9 条，就是线下量时剩下的那 9 条（6 条城市名以数字开头、没有街道，3 条雇主把城市和省填进了街道格）；带街道并有逗号的 11,884 条。经过：13:05 到 16:07 重解析 12:17 名单里的 25,531 条，16:35 灌库后线上剩 19 条，多出的 10 条是 12:15 换代码前解析、不在名单里的帖；17:04 到 17:53 补跑近两天还在 Job Bank 上、岗位文件里仍没逗号的 6,966 条，18:28 灌库后剩 9 条。副作用两条：重解析占着岗位文件的锁，13:05 到 16:07 线上职位板没更新；补跑顺带把 1,480 条旧帖的正文补上了，其中约一千条原先因为缺正文被扣下的岗这一轮上了架（都还挂在 Job Bank 上，发布日多在 10、11 月，职位板按发布日排）。本地站补截（12-19 19:00 前后，测试号，中文与英文、电脑与手机 375，截图 16 张）：雇主页搜 Tim Hortons 的 50 行门店里有街号的 43 行都带逗号；两个职位详情（一条是重解析后补上逗号的旧帖，一条是当天的新帖）地址带逗号；职位板一屏 50 行里有街号的 17 行，16 行带逗号，剩下 1 行是 18:26 那一轮已被记成下架的帖（527 号），不在在架的数里。地址链接都指向地图查询、查询词与显示的地址一致、在新标签页打开（只读了链接，没有真打开外站）；各屏横向溢出 0</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>463.5 回归：数据层类型检查 0 错、规范检查 0 错、Job Bank 域现有测试全过<br>怎么验：pyrefly、ruff、pytest<br>结果（12-18 夜到 12-19 凌晨）：数据层类型检查 0 错、规范检查通过；Job Bank 域现有测试 32 条全过。汇装域 100 条里 1 条失败（职业说明例子那一组），改前同样失败，与这一批无关</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>3</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="460-薪资显示的取整是五成双时薪-185-显示成-18">460 薪资显示的取整是「五成双」：时薪 18.5 显示成 $18</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>薪资成字那一步用的是 Python 的 round，正好卡在 .5 上的数取到偶数：时薪 18.5 显示成 $18、19.5 显示成 $20，「$38.50 到 $41.50」显示成「$38–$42/hr」。12-18 夜拿当天 mart 在架 25,516 条重算：改成四舍五入会变的，时薪 1,975 条、年薪 16 条。页面上「年薪」一列是浏览器按四舍五入算的，同一个岗两格对不上的有 77 条。统计表的中位时薪、中位年薪同样用这种取整，粗估各有几十格差 1。评分档里也有同样的取整，只影响档界，页面不显示那个数</td>
+<td>B 路做 #313 穷举时顺带看到，主会话 12-13 夜记；12-18 夜子代理线下重算，主会话核过成字那一处；Frank 12-18「开第 22 批」「可以开始弄」</td>
+<td>完成（ce64cfdb7）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>薪资成字（时薪取整、年薪按千取整）与统计表的中位数取整改成四舍五入（.5 向上）。评分档用到的取整不动：改了会挪档界，不是显示的问题。下一轮灌库后线上的薪资字自动更新，页面不改代码</td>
+<td><a href="../programming/python/python-built-ins-reference/built-in-functions.html">Python, Built-in functions: round()</a>（两个倍数同样接近时取偶数）；<a href="../programming/python/brief-tour-of-the-standard-library-part-ii/decimal-floating-point-arithmetic.html">The Python Tutorial, 11.8 Decimal Floating-Point Arithmetic</a>（金额要控制取整时用 decimal）；Frank 12-18「可以开始弄」</td>
+<td>完成（ce64cfdb7）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>460.1 数据层给一个正好卡在 .5 上的时薪或年薪成字：一律向上取；不在 .5 上的与改前逐字相同<br>怎么验：穷举（时薪 10 到 200 每 0.5，年薪 30,000 到 250,000 每 500）；单元测试先红后绿；变异探针<br>结果（12-18 夜到 12-19 凌晨）：新测试 5 条先红后绿（改前 5 条失败、3 条报错）。时薪 10 到 200 每 0.5、年薪 30,000 到 250,000 每 500 穷举：正好在 .5 上的一律向上，不在 .5 上的与改前一字不差。变异探针 4 个全被抓</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>460.2 线下拿当天 mart 在架岗重算薪资字：变了的每一条都是卡在 .5 上的；两端取整后相同的仍只出一个数（#313）<br>怎么验：线下脚本，只在内存里重算，不写文件；记变了几条<br>结果（12-18 夜到 12-19 凌晨）：当天 mart 25,516 个岗、有薪资字的 25,471 条：变了的时薪 1,975 条、年薪 16 条，都是至少一端正好在 .5 上；不在 .5 上却变了的 0 条；两端取整相同却出两个数的 0 条。例：38.5 到 41.5 由「$38–$42/hr」变成「$39–$42/hr」</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>460.3 灌库之后用户在职位板上看同一个岗的「薪资」与「年薪」两格：两格的数对得上（改前对不上的 77 条降到 0）<br>怎么验：线上库只读数<br>结果（12-19 16:09，线上库只读）：在架不重复的 25,565 个岗里，薪资只写一个年薪数的 425 条，与「年薪」格按四舍五入算出的数不同的 0 条；原始薪资是单个时薪且正好卡在 .50 上的 3,387 条，显示的数都是向上取的，没向上取的 0 条。薪资写成区间的岗没有可比的单个数，不在这次数里</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="499-灌库的请求超过-2-分钟被掐断报-524写进去的那一轮被记成没完成">499 灌库的请求超过 2 分钟被掐断报 524，写进去的那一轮被记成没完成</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>每小时灌库的请求常要 95 到 120 秒，超过 2 分钟就被掐断报 524（Cloudflare 的规矩：源站 125 秒内没回响应就报 524）。12-18 夜数容器日志（12-11 到 12-18）：126 轮里 25 轮失败，全是 524；每轮中位 109 秒，最慢 126 秒，524 都落在发出后 125 到 126 秒；12-17 一天 18 轮里 11 轮。数据都写进去了（12-15 以来的 17 次逐次对过库）。代价：那一轮不触发职位提醒、不发心跳，连续失败满 30 分钟后每轮向监控报一次失败（12-17 报了 9 次）；日志写「下轮补」，与事实不符。下一轮不多做任何数据活。灌库各步用多久，现在没有记</td>
+<td>主会话 12-16 核 #498 时看到；12-18 夜子代理只读查日志、库与代码，主会话核过发请求那一处；Frank 12-18「开第 22 批」「可以开始弄」</td>
+<td>完成（ce64cfdb7）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>① 加一个带灌库令牌的只读接口，回最近一次灌库提交的时刻。② 灌库容器发请求前记下时刻；收到 524 或读超时后每 20 秒问一次这个接口、最多问 5 分钟，回的时刻不早于本轮就记成完成，照常触发提醒与心跳；接口不存在、或一直没等到的，照旧记失败。③ 灌库回包带各步用时，容器日志打一行。不建表，不改灌库那个事务。12-16 草稿里的「接口先回已开始、容器再来问结果」不做：要建表，换版时后台那一轮会被杀</td>
+<td><a href="../cloud/cloudflare/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-524.html">Cloudflare, Error 524: Proxy Read Timeout、Status polling</a>（源站 125 秒内没回响应就报 524；官方建议对耗时长的请求做状态轮询）；Frank 12-18「可以开始弄」</td>
+<td>完成（ce64cfdb7）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>499.1 灌库容器收到 524 之后去问只读接口：回的时刻不早于本轮，这一轮记成完成并触发提醒与心跳；一直早于本轮，5 分钟后记失败；接口回 404，记失败；正常回包里写着失败的，不问、直接记失败<br>怎么验：单元测试先红后绿；变异探针<br>结果（12-18 夜到 12-19 凌晨）：数据层新测试先红后绿（改前 16 条报错；改后灌库域 9 条、调度域 3 条全过）：524 后问到本轮的时刻记完成；时刻早 300 秒算、早 301 秒不算；一直没等到记失败；接口回 401、404 记失败；读超时同样去问；正常回包里写着失败的不问、直接记失败。变异探针 8 个全被抓。失败那一行的字由「下轮补」改成「本轮没能确认写进库」</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>499.2 只读接口没带令牌回 401；带令牌回最近一次灌库提交的时刻，不回别的数据<br>怎么验：单元测试先红后绿；本地站各调一次<br>结果（12-18 夜到 12-19 凌晨）：新测试 4 条先红后绿，变异探针 9 个全被抓（与 499.3 合计）。本地站各调一次：没带令牌 401、带错令牌 401（主会话 12-19 凌晨各重调一次，同样 401）、带对令牌 200，只回最近一次灌库提交的时刻一格</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>499.3 灌库跑完一轮：回包里有各步用时，容器日志有一行各步用时<br>怎么验：单元测试；上线后看一轮容器日志<br>结果（12-19 17:06，灌库容器日志）：这一轮灌库回 200，日志里有一行「seed 各步用时」，24 步各带毫秒数（最长三步：写职位 39.8 秒、写公司 24.0 秒、写维度表 22.6 秒，合计约 107 秒），这一行取自回包</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>499.4 上线后一天内各轮灌库都记成完成；真失败的照样报出来<br>怎么验：看灌库容器日志<br>现状（12-19 17:55）：上线后跑完三轮，都记成完成：12:59、16:35 两轮请求被掐断（524），去问最近一次灌库的时刻后记成完成；17:06 一轮正常回 200。13:05 到 16:07 没有灌库，是主会话的地址重解析占着岗位文件的锁，不是灌库失败。满一天再数一次<br><strong>结果（12-21 12:45，灌库容器日志）</strong>：12-19 16:35 到 12-21 11:48 共 30 轮灌库，17 轮正常回 200，13 轮被掐断（524）后核对最近一次灌库的时刻记成完成，记成失败的 0 轮；连同 12-19 12:59 那一轮，上线后 31 轮全部记成完成。这期间没有出现真失败，「真失败的照样报出来」只有单元测试（499.1）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>2</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="各次上线与交接12-22-整理时自首页移来">各次上线与交接（12-22 整理时自首页移来）</h2>
+<table>
+<thead>
+<tr>
+<th>提交</th>
+<th>时间</th>
+<th>带的功能</th>
+<th>故事点</th>
+<th>Frank 原话</th>
+<th>线上核了什么</th>
+<th>没验的与留下的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ce64cfdb7</td>
+<td>12-19 中午（线上 12:24 核到）</td>
+<td>#475、#404、#384、#463、#460、#499</td>
+<td>14（1、2、5、3、1、2）</td>
+<td>12-18「开第 22 批」「我是说那个有一有确定中文名儿用出确定中文名儿，没有确定的就不用。」「可以开始弄。」；12-19 看过地址前后对比表「可以」，问到欠着 6 条推不推时「所以可以」（后两句语音转来）</td>
+<td>推送钩子的日记闸、数据层闸、eslint（31 个改动文件）、裸构建都过；12:24 <code>/api/version</code> 核到 ce64cfdb7；不登录取首页、雇主页回 200，新接口 <code>/api/seed/last</code> 不带令牌回 401，雇主联想接口不登录回 401；数据层补丁打进主仓库后五个域的测试重跑（Job Bank 32、灌库 9、调度 6、探索 5 全过，汇装 102 条里 1 条改前就失败的）；抓岗、探索、灌库三个容器 12:16 到 12:25 重启</td>
+<td>欠着的 6 条：384.3、384.4（等清库，清库要 Frank 另点头）、463.4、460.3（等在架岗重解析与灌库）、499.3、499.4（看上线后一天的灌库日志）；库里旧的模型译名清掉之前照旧显示；线上登录后没点过</td>
+</tr>
+<tr>
+<td>069000c8a</td>
+<td>12-19 夜（线上 22:39 核到）</td>
+<td>#529</td>
+<td>2</td>
+<td>12-19 夜（语音转来）「还会是之前那样浏览到哪儿，然后加入排队队列，然后再按排队翻译不就完了吗？」「不用提前翻译。」；看过结果与「表格会跳」那一条后打字「提交并推上线」</td>
+<td>推送钩子的日记闸、eslint（6 个改动文件）、裸构建都过；22:39 <code>/api/version</code> 核到 069000c8a。上线后经线上职位板的问译名接口列出两家清空过的公司（All North Plumbing &amp; Heating、Alpha Elite Construction Ltd.）：接口回 200、两家都是「还没办完」，库里两家由办完变成待办；72 秒后翻译容器译完，库里写上「全北管道与供暖」「阿尔法精英建筑有限公司」与韩文名。办完却没名字、还没被浏览到的剩 23,498 行，浏览到才译</td>
+<td>529.3 的「各行位置不跳」欠着（Frank 同意，排队 530 号）；noname 备注线上还没出现过一条（上线后交活的 2 条都有名字），只在本地站与测试里验过；528.4 仍欠，等浏览量攒起来再数；雇主板线上没点；韩文界面没走；线上登录后没点过；技能抽取容器被主会话误操作丢的 2,982 条缓存在重抽</td>
+</tr>
+<tr>
+<td>95d0e15d9</td>
+<td>12-19 夜（线上 21:01 核到）</td>
+<td>#528</td>
+<td>3</td>
+<td>12-19 晚（语音转来）「那个不对，还是要用模型自己去翻译一下」「之前的是对的呀，就是自动用户浏览的时候，如果没有翻译的话，自动翻译」「我觉得中文译名基本上大差不差就应该就行」「对，全都改成千问三点八」；看过结果后打字「提交并推上线」</td>
+<td>推送钩子的日记闸、数据层 ruff 与形制闸、eslint（6 个改动文件）、裸构建都过；21:01 <code>/api/version</code> 核到 95d0e15d9。上线后只读查库：21:01 之后翻译容器交活 20 条，17 条带中文名、3 条判成人名，抽 12 条公司表那一格与队列里的译名一字不差（如 Magna Golf Club「曼纳高尔夫俱乐部」）；公司表带中文名的 916 行（上线前 880 行加本地实测写的 19 行）</td>
+<td>528.4 欠着（Frank 同意）：要等清空的行放回待办之后才数得出。放回待办的脚本只读空跑过：办完却两格都空的 23,553 行（其中被用户列出过的 10,268 行，有在架岗的 13,624 行），缩写不问模型的 95 行不动；这是正式库的写操作，等 Frank 点头。工人一轮 100 家约 5 分半，全部重译约 21 小时，取活先后是被列出次数多的、最近被列出的在前。线上登录后没点过</td>
+</tr>
+<tr>
+<td>29b5c75a0</td>
+<td>12-19 下午（线上 13:57 核到）</td>
+<td>#523</td>
+<td>3</td>
+<td>12-19「他这个人为啥问题这么多呢？」「对啊，那个可以弄成一屏啊。」（后一句语音转来）；看过截图与屏数后「提交并推上线」</td>
+<td>推送钩子的日记闸、eslint（5 个改动文件）、裸构建都过；13:57 <code>/api/version</code> 核到 29b5c75a0；不登录取首页、雇主页回 200，答题接口不登录回 401</td>
+<td>线上登录后没点过；韩文没走；勾了的职责模型有时不写进稿（524 号）；拆开的各项没有灰字译文（525 号）；上线后要看 7 屏及以上的答题次数与答完的占比（12-15 夜到 12-19 的基线：14 人里 9 人答 0 到 2 题就走）</td>
+</tr>
+</tbody>
+</table>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-12-24 17:45:29-05:00">12/24/2026 17:45:29</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

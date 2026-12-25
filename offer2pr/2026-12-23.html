@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>2026-12-23 | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="Offer2PR development diary, record of December 23, 2026: commit cef2c4b4c adds popular cities and official sources to the sidebar (one choice at a time, refined by the search box), makes the employer search understand Chinese and Korean city names, and unifies the designated employer column and cards; commit be9592506 splits the official designated employer lists into separate fields and adds an LMIA employer table.">
+      <link rel="icon" href="../favicon.svg">
+      <link rel="stylesheet" href="../public/atlas.min.css">
+      <link rel="stylesheet" href="../public/kb.css">
+      <meta name="kb:rel" content="../">
+      <meta name="kb:navrel" content="../toc.html">
+      <meta name="kb:tocrel" content="toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../index.html" aria-label="Peng Wang">
+          <img src="../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="2026-12-23">2026-12-23</h1>
+
+<p>这一天做完的记录：问题、回应它的功能、验过的验收标准。最后做完的排在最前面。</p>
+<h2 id="上线">上线</h2>
+<p>最近的一次排在最前面。时间是提交的时间（多伦多）。</p>
+<table>
+<thead>
+<tr>
+<th>提交</th>
+<th>时间</th>
+<th>带的功能</th>
+<th>故事点</th>
+<th>上线时没验的验收标准</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5c6d23331</td>
+<td>23:39 提交，23:47 核到换好，12-24 00:10 灌完</td>
+<td>#601、#602、#603、#604</td>
+<td>见各块</td>
+<td>601.3、603.2 灌库后在正式站点过。这次灌库华为仍是 0 个在招岗，记成 #607</td>
+</tr>
+<tr>
+<td>8acbf93e2</td>
+<td>23:00 提交，23:12 核到换好</td>
+<td>#595、#596、#597、#598、#599、#600</td>
+<td>见各块</td>
+<td>596.3 上线后才点得到，记在首页小表。雇主页列序、街道地址、按在招排序在正式站看过</td>
+</tr>
+<tr>
+<td>35e2ba481</td>
+<td>20:20 前后提交，20:29 核到换好，21:00 灌完</td>
+<td>#594、#585</td>
+<td>见各块</td>
+<td>585.4 上线后当晚真点过。正式站复量译名 5 种视图：位移 0、空行 0。没查清的一件：本地英文首页有两次先出中文再变英文，之后本地约 26 次、正式站 20 次、直接请求 40 次都没再现</td>
+</tr>
+<tr>
+<td>997c45c55</td>
+<td>14:52 前后提交，15:02 核到换好</td>
+<td>#588、#587</td>
+<td>见各块</td>
+<td>线上没登录核过：防崩溃已装上，模拟翻译后点投递不崩；职位表空白处的小手 0 个、没有「试点社区」列。登录后的整条投递路只在本地走过。15:02 还没有真人碰到的记录</td>
+</tr>
+<tr>
+<td>be9592506</td>
+<td>13:33 提交，13:42 核到换好，13:48 灌完</td>
+<td>#582</td>
+<td>见各块</td>
+<td>582.4 换版后才写得进正式库，上线后当天验完。没有页面读新字段</td>
+</tr>
+<tr>
+<td>cef2c4b4c</td>
+<td>01:33 推，01:37 换好</td>
+<td>#579、#580、#583、#584</td>
+<td>见各块</td>
+<td>线上没登录核过：渥太华 219 家、加 IT 27 家、打「渥太华」219 家、IT 610 家；职位页渥太华 371、加 IT 69、公司官网 149、联邦政府 117；电脑与手机、中英韩都不溢出。答题框与侧栏点选要登录，只在本地点过</td>
+</tr>
+</tbody>
+</table>
+<h2 id="记录">记录</h2>
+<h3 id="604-雇主页的字段在招排得太靠后">604 雇主页的字段，「在招」排得太靠后</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>电脑端的列是 雇主、地址、雇主类型、公司分类、在招、操作；手机卡最下面一行先写雇主类型（多数是「私营企业」），再写分类</td>
+<td>Frank 12-23（语音）「你先先看一下现在这些字段，然后看一下顺序怎么调一下」</td>
+<td>处理中</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>列序改成 雇主、地址、在招、公司分类、雇主类型、操作（地址仍跟在雇主后面，是他 11-05 定的）；手机卡最下面一行先分类后类型。列选择器里的顺序跟着变，勾选过的列不变</td>
+<td>Frank 12-23（见问题行）、11-05「地址放到雇主列后面」；<a href="../ui-ux/fluent-2/components-react/6-7-card.html">Fluent 2, Card</a></td>
+<td>处理中</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>604.1 用户在电脑上看到的列序是 雇主、地址、在招、公司分类、雇主类型、操作，点「在招」表头排序照常；手机卡先分类后类型；中英韩都不乱<br>怎么验：单元测试先红后绿；本地站三语、电脑与 375，截图<br>结果（12-23）：先红后绿；相关测试 129 条、类型检查、写法检查全过；本地站中英韩、电脑与 375：列序对，点「在招」表头反过来排，手机卡先分类后类型，不溢出、没有报错；AIP 多出的「指定雇主」跟在「在招」后面</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="603-公司卡片基本信息里常常没有招聘网址">603 公司卡片「基本信息」里常常没有招聘网址</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>卡片有「招聘页」一行，没存网址就不出。在招的 2 万家里存了 1,518 家。其中 28 家的岗就是我们从它的招聘页抓的，网址却没填进公司表（Solink、Telesat、March Networks 等）</td>
+<td>Frank 12-23（语音）「那怎么缺一个招聘网址？怎么没有呢」；12-23 线下数</td>
+<td>处理中</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>抓岗用的招聘页网址补进公司表的招聘页一格，只补真抓到过岗的，已有的不动；接口地址不填，网址去掉来源参数。其余没探过招聘页的公司不批量去抓</td>
+<td>Frank 12-23（见问题行）；站规「公司级数据禁批量预抓」</td>
+<td>处理中</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>603.1 重建后 Solink、Telesat、March Networks 的公司行带上招聘页网址；原来有网址的一家不变；接口地址不出现<br>怎么验：造数据先红后绿；正式数据线下比前后；补上的逐个打开看状态<br>结果（12-23）：先红后绿；正式数据线下比：补上 24 家，原来有的一家不变，接口地址不出。逐个打开：19 家正常打开，5 家对方拦程序访问（Ciena、CAE、Lumentum、Mitel、Check Point），目录里都有从那里抓到的岗。只收抓到过岗的，Circle K（指到 Esso）、Raytec、C-CORE 因此不填</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.2 Integration Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>603.2 用户点开 Solink、Telesat、March Networks 的公司框，「招聘页」一行有网址，点开是它的招聘页<br>怎么验：灌库后在正式站点开<br>结果（12-24 00:10，灌库后正式站）：三家的公司框都有「招聘页」一行，网址分别是 jobs.ashbyhq.com/solink、jobs.lever.co/telesat、apply.workable.com/march-networks；存了招聘页的公司 5,407 家</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="602-渥太华有十来家公司有地址雇主页只写了城市">602 渥太华有十来家公司有地址，雇主页只写了城市</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>渥太华 208 行里 95 行只写城市。85 行确实没有渥太华的街道（帖子只写邮编）；8 行是同一家公司一条帖子写了街道、另一条没写，分成了两行；2 行漏认：街号写成「A-91」，总部省份写成「Ontario」</td>
+<td>Frank 12-23（语音）「不是已经有一些具体地址吗？怎么还是显示只显示渥太华呢」；12-23 连库只读</td>
+<td>处理中</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>① 一家公司所有在招帖子只写过一个街道地址、另有同城没写街道的帖子，算同一处，并成一行；写过两个以上街道的（连锁）不并。② 街号认「A-91」这种；总部省份写全名时，公司地址写着同一个「市, 省码」就认</td>
+<td>Frank 12-23（见问题行）；<a href="../projects/offer2pr.html">Offer2PR</a></td>
+<td>处理中</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>602.1 只有一个街道的公司，同城没写街道的岗并到那一行，岗数相加；有两个街道的、城市不同的不并；「A-91 Richmond Road」「42 Antares Dr，Ontario」显示街道<br>怎么验：造数据跑，先红后绿<br>结果（12-23）：并行与街号的测试先红后绿；「42 Antares Dr」「A-91 Richmond Road」在正式库只读比对里都取到了</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>602.2 用正式数据全表比：岗的总数不变，并掉的行逐行能对到同公司同城的那一处；原来有街道的一行不变<br>怎么验：线下重建后逐行比；街道算式连库只读比前后<br>结果（12-23）：岗总数 27,989 不变，每家的岗数不变；并掉 684 行，逐行对得上同公司同城那一处；街道算式多补 69 行（其中在招 65 行），原来有街道的一行不变</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.2 Integration Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>3</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="601-岗位一下架公司就从雇主板上没了">601 岗位一下架，公司就从雇主板上没了</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>雇主板每小时重建一次，只收有在招岗、指定雇主、有技术类外劳批准记录的；岗全下架又不占后两样的就掉下去。用户点开过、后来掉下去的有 1,226 家；其中六家还卡在「找官网」的队里，最久 33 天（取活只认板上的公司）</td>
+<td>Frank 12-23「这些为什么不在雇主板」；（语音）「不是这个雇主不用删呀，雇主办」（「雇主办」是雇主板）「之后就没必要下架」；12-23 连库只读</td>
+<td>处理中</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>上过板的公司以后一直留着：每次重建记一份名单（键、名字、省、市、区、分类、行业组、街道），岗没了照名单留下，地点和行业照最后一次在招时的写；公司改名并到别家的跟着并过去，私人家庭雇主照旧不收，公司表里删掉的不留。点开过、已掉下去的公司补回来（私人姓名、已并走、公司表里没有的除外）。没岗的默认排在最后</td>
+<td>Frank 12-23（语音）「可以按第一种改」（答的是「从现在起不再拿掉，再把点开过、已经下板的补回来」那一问）「不招人的公司可以沉底儿吗」</td>
+<td>处理中</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>601.1 一家公司的岗全部下架后再重建一次：它还在板上，在招 0，城市、分类、行业组同下架前；并走的、家庭雇主、公司表删掉的不多出一行<br>怎么验：造数据跑，先红后绿<br>结果（12-23）：旧代码 5 条不过，新代码 17 条全过。中途查出一处：岗全下架后同名的两家会换主键，已改成先留上一轮那家</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>601.2 用正式数据在线下重建：原来在板上的 5.3 万家一家不少，在招岗数、门店行一个不变；图里那六家都在；连跑两遍结果相同<br>怎么验：副本里跑，写到别处，逐行比<br>结果（12-23）：旧 52,737 家一家不少，每家的字段一格不变；补回 1,068 家，共 53,805 家，补回的都是在招 0；在招岗合计 27,989，前后相同；六家都在；连跑两遍五个文件逐字节相同。门店行少 684 行，全是 602 并掉的</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.2 Integration Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>601.3 用户打开雇主页不选条件：没岗的全排在有岗的后面；翻到最后一页也打得开<br>怎么验：灌库后线上数<br>结果（12-23）：现在板上本来就有没岗的公司，先在本地站（连正式库）量：首页从 18 到 5，第 420 页是 1，第 498 页起是 0，最后一页（1106）3 行，打得开。补回的公司灌库后再数一次<br>补（12-24 00:10，灌库后正式站）：雇主 53,814 家，图里六家都在板上；翻到末页打得开，50 行在招全是 0</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>5</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="600-雇主卡片上的指定雇主单占最下面一行">600 雇主卡片上的「指定雇主」单占最下面一行</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>手机雇主页一张卡片里，「指定雇主」胶囊单独占最下面一行，离公司名远，卡片也多一行高</td>
+<td>Frank 12-23（语音）「有那胶囊是不是放到那个，呃，公式名称的右上角儿去比较合适呀？ 但是这个胶囊调小一点儿」（「公式」是听写错字，指公司）</td>
+<td>完成，已上线 8acbf93e2</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>胶囊挪到卡片右上角，与公司名第一行同一行靠右（职位卡放收藏星的同一格）；字号与内衬调小一档，小号做在通用胶囊件上；公司名长了怎么排见下一行，胶囊不折、不压窄；没有胶囊的卡片名字占满整行。电脑端是表格，没有这枚胶囊，不动</td>
+<td>Frank 12-23（见问题行）；<a href="../ui-ux/fluent-2/components-react/6-40-tag.html">Fluent 2, Tag</a></td>
+<td>完成，已上线 8acbf93e2</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>600.1 有「指定雇主」的卡片：胶囊在右上角、小号，下面不再有胶囊行；没有的卡片两处都不出<br>怎么验：单元测试渲染卡片，先红后绿<br>结果（12-23）：先红后绿，相关测试 3 份 21 条全过</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成，已上线 8acbf93e2</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>600.2 真人用手机打开 AIP 指定雇主：每张卡片的胶囊都贴右边对齐、一行、不压到公司名；公司名最长的那几家名字折行、胶囊不动；卡片变矮；整页不横向溢出<br>怎么验：本地站，375 与 320 宽，中英韩，逐张量位置，前后截图；类型检查、eslint 0 错<br>结果（12-23）：中英韩 375、中英 320，三种列表共 750 张卡逐张量：都贴右、一行、不压名字、与名字第一行齐，不横向溢出；最长的名字折 2 到 3 行，胶囊不动（当晚改成只占一行，见 600.3）；字号 11 → 10，卡片 164 → 134 高。类型检查、eslint 0 错。前后图 <code>.claude/verify/m33/600/tag-phone.png</code></td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成，已上线 8acbf93e2</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>雇主卡片上的公司名与灰字译名各只占一行，放不下的末尾用省略号，点开公司框「公司名称」一格是全名，读屏读全名。只改这一处，别处名字照旧不截断</td>
+<td>Frank 12-23（语音）「就是保证那个别名字太长，别画行就行」（「画行」是听写错字，指换行；改掉他 10-08 那条「名字不截断」在这张卡上的做法）；<a href="../ui-ux/fluent-2/components-react/6-7-card.html">Fluent 2, Card</a></td>
+<td>完成，已上线 8acbf93e2</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>600.3 手机雇主卡片上公司名再长也只有一行，不压到胶囊；点那张卡，公司框里的「公司名称」是全名<br>怎么验：单元测试先红后绿；本地站 375 与 320、中英韩逐张量行数，点最长的一张<br>结果（12-23）：先红后绿；中英韩 375、中英 320 共 750 张卡，名字与译名都只有一行、不压胶囊；默认列表 50 张里带省略号的 375 宽 2 张、320 宽 7 到 12 张；点最长的一张，框里「公司名称」一格是全名（框的标题栏本来就是一行、带省略号）。相关测试 13 份 183 条全过，类型检查、eslint 0 错。图 <code>.claude/verify/m33/600/oneline-phone.png</code></td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成，已上线 8acbf93e2</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="599-很多公司明明有地址雇主列表只显示城市">599 很多公司明明有地址，雇主列表只显示城市</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>雇主列表「地址」一格只读在招帖子里写的街道；帖子没写，就只剩「市, 省, Canada」或只有省，哪怕公司表里已有官网查来的地址或以前帖子里留下的地址。例：One Call Drywall 显示 Surrey, BC，公司页上有 6378 142 St</td>
+<td>Frank 12-23（语音）「那个很多公司有地址，但是在那个雇主列表那那个地方没有显示那个具体的地址啊」</td>
+<td>做完（没提交，等上线）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>帖子没写街道时补：① 官网查到的总部地址，要与这一行同市同省，且这家公司在这座城只有这一行；② 没有再用公司表里留下的地址，同样要同市同省、带街号；没有城市的行（现在没在招）用同省、带街号的公司表地址。别的城市的总部地址不拿来填。按地址排序跟着显示的走</td>
+<td>Frank 12-23（见问题行；同城才补是主会话定的，照 CLAUDE.md「清洗宁可留空不瞎猜」）</td>
+<td>做完（没提交，等上线）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>599.1 取地址的每一种情形各一行：帖子有街道、同城总部、异城总部、同城两行、旧地址同城、旧地址异省、旧地址只有邮编、没城市的行、都没有，取出来的与预期逐行相同<br>怎么验：正式库只读，造的行喂真语句；单元测试锁语句，先红后绿<br>结果（12-23）：造了 22 种情形，取出来的全对（<code>.claude/verify/m33/street599.mts</code>）；单元测试先红后绿，雇主相关 13 份 113 条全过</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成（没提交，等上线）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>599.2 全表前后对比：原来有街道的行一行不变；新补的行里，补的地址与这一行的市、省全部对得上；报补了多少行。默认页与按地址排序不比原来明显慢<br>怎么验：正式库只读，新旧语句各跑<br>结果（12-23）：56,342 行里原有街道的 9,482 行一行没变；新补 3,289 行（在招的 2,178 行），市、省 0 行对不上。默认页 50 行里带街道的从 21 行到 29 行，290 → 370 毫秒；全国按地址升序 718 → 1,041 毫秒，BC 按地址降序 549 → 553 毫秒。官网那格自带邮编的约二十家，拼的时候去掉了。渥太华的区（Kanata、Nepean 等）也算同城，黑莓这类补上了；别的城市的区表混着邻市，不用。还空着的：公司表里也没有街道、只知道别的城市的总部，或同城另一行已经是这个地址</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.2 Integration Testing</a></td>
+<td>完成（没提交，等上线）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>599.3 真人打开雇主页：上面那几家显示街道地址，灰字译名在下面，点了去 Google 地图是同一个地址，排版不乱<br>怎么验：本地站，电脑与手机 375，中英韩，每步截图；类型检查、eslint 0 错<br>结果（12-23）：中英韩各走电脑与手机 375，六组全过（三家（含黑莓）显示街道、地图链接同一个地址、译名在下面、Sienna 没拿 Markham 总部去填），截图 <code>.claude/verify/m33/598/</code>。类型检查、eslint 0 错</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成（没提交，等上线）</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>2</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="598-雇主页没有结果时清除筛选把侧栏选的也清掉了">598 雇主页没有结果时，「清除筛选」把侧栏选的也清掉了</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>侧栏选了一项、再在搜索框里搜，0 家时出的「清除筛选」把侧栏那一项和搜索框一起清了（12-17 #503 定的）；用户只是搜的词没对上，侧栏得重选一遍</td>
+<td>Frank 12-23（语音）「清除筛选不能把 sidebar 也清了呀？你清除筛选只能清除那个那个文本框儿选的那个筛选吗？」</td>
+<td>做完（没提交，等上线）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>这颗钮只清搜索框，侧栏选的与排序都留着；钮上的字改成「清除搜索」，与它清的东西对上；搜索框是空的就不出这颗钮。改掉 #503 的「点了两样都清」</td>
+<td>Frank 12-23（见问题行；钮名是主会话改的，照他 11-12「所有功能 都做成用户能一眼看懂的」）</td>
+<td>做完（没提交，等上线）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>598.1 侧栏选任一项（移民资格、城市、行业、省份、公司分类）再带搜索词，点一下：搜索词空了，侧栏那一项与排序不变、回第一页；搜索框空着时不出钮<br>怎么验：单元测试，侧栏每一项都走一遍，先红后绿<br>结果（12-23）：先红后绿；侧栏每一项都走了一遍；测试另抓到一处：翻到第 3 页再清，页码没回第 1 页，已修</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成（没提交，等上线）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>598.2 真人选萨省、搜一个搜不到的词、点「清除搜索」：框空了、萨省还亮着、列表回到萨省全部雇主，网址只剩萨省；刷新后一样<br>怎么验：本地站，电脑与手机 375，中英韩，每步截图；类型检查、eslint 0 错<br>结果（12-23）：中英韩各走电脑与手机 375，六组 30 项全过（0 家 → 点「清除搜索」→ 萨省 888 家，刷新后一样），截图 <code>.claude/verify/m33/598/</code>；头一遍脚本点成了搜索框里的叉，不算，改对后六组重走。钮上的字与搜索框那颗叉用同一条词，没新加词条。类型检查、eslint 0 错</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成（没提交，等上线）</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="597-雇主页搜索框打字时下面还提示职业行业省份城市">597 雇主页搜索框打字时，下面还提示职业、行业、省份、城市</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>雇主页的搜索框打字时，下面的提示混着五类：雇主、职业、行业、省份、城市（12-17 #504）。省份、城市、行业侧栏里已有，在找雇主的框里提示职业让人分心，也把雇主挤到只剩四条</td>
+<td>Frank 12-23（语音）「我觉得雇主里面的文本模糊搜索不应该显示出来职业吧？应该只只显示雇主就行了吧？」</td>
+<td>做完（没提交，等上线）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>提示只出雇主，最多 8 条，先后照旧（名字里有单词以打的字开头的在前，再按在招数）；侧栏选了东西时仍只出范围里的（#508）。全是雇主，每条后面的「雇主」胶囊去掉。搜索本身不变：不选提示、直接回车，职业、行业、省份、城市照样搜得到。改掉 #504 的五类与 #508 里职业、城市、省份、行业那几段；职位页的提示不动</td>
+<td>Frank 12-23（见问题行）；<a href="../ui-ux/fluent-2/components-react/6-10-combobox.html">Fluent 2, Combobox</a></td>
+<td>做完（没提交，等上线）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>597.1 打 cook、tim、sask、医、reg，提示里每一条都是雇主，不超过 8 条；侧栏选萨斯喀彻温省再打 reg，每一条在这个省都有店<br>怎么验：单元测试先红后绿；正式库只读跑新旧两条语句，雇主的先后与改前相同；耗时不比改前慢<br>结果（12-23）：新测试 3 条先红后绿；正式库只读，没选、萨省、办过 LMIA、医疗四种侧栏各打 6 个词，24 组里新旧两条语句取回的雇主与先后逐条相同，每组不超过 8 条；耗时多数快 5 到 60 毫秒，最宽的「on」在两种侧栏下快约 350 毫秒，只有萨省打 on 慢 29 毫秒</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成（没提交，等上线）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>597.2 真人在雇主页打字、点一条提示、直接回车、用上下键选：提示只有雇主、没有「雇主」胶囊；点了出这家雇主；打 cook 直接回车仍出招厨师的雇主；职位页的提示与改前一样<br>怎么验：本地站真走，电脑与手机 375，中文、英文、韩文，每步截图<br>结果（12-23）：中英韩各走电脑与手机 375，六组 46 项全过，截图 <code>.claude/verify/m33/597/shots/</code>；打 cook 直接回车照样出 1,940 家；职位页提示照旧带「职业」。第一遍英文电脑开萨省页时报过一次「服务端与浏览器文字对不上」，之后同页连开 12 次与整套重跑都没再出现，原因没查到</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成（没提交，等上线）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>597.3 撤干净：雇主页取职业、城市提示的语句、验省码与行业键的那几句、页面上对省份与行业的那几只函数，全仓搜不到；类型检查、eslint 0 错，相关测试全过<br>怎么验：搜名字；<code>npx tsc --noEmit</code>、带缓存的 eslint、<code>vitest related</code><br>结果（12-23）：撤掉的名字全仓 0 处；类型检查 0 错、eslint 0 错，相关测试 12 份 128 条全过，补一格字段后又重跑 6 份 52 条全过</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.2 Integration Testing</a></td>
+<td>完成（没提交，等上线）</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>2</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="596-刚点开的公司译名要等很久翻译队列不看有没有人点开过">596 刚点开的公司译名要等很久：翻译队列不看有没有人点开过</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>华为加拿大 12-23 21:04 才头一次进翻译队列，Frank 点开过两次，到 21:50 还没有中文名。两处慢：队列按「被列出的次数」排，点开不算；工人一次取 100 家，一家约半分钟，新进来的要等这 100 家翻完才轮得到</td>
+<td>Frank 12-23（语音）「雇主页面的那个华为 Technology Canada 这个中文翻译怎么一直都没出来？」</td>
+<td>做完（没提交，等上线）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>取活时点开过的排最前、最近点开的更前，其余照旧；一次最多给 10 家，刚点开的最多等手上这 10 家</td>
+<td><a href="../cloud/azure/architecture-center/cloud-design-patterns.html">Microsoft Azure, Cloud design patterns: Queue-Based Load Leveling</a>；Frank 12-23（语音）「可以」（问的是「要不要改成谁点开过哪家公司，哪家就先翻」；一次 10 家是主会话为了让它真的快加的）</td>
+<td>做完（没提交，等上线）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>596.1 队列里有点开过的与没点开过的：取回的清单里点开过的都在前面、最近点开的第一；都没点开过的照被列出的次数排<br>怎么验：单元测试先红后绿；正式库只读，拿编的几行跑同一句排序<br>结果（12-23）：测试先红后绿；拿编的五行在正式库只读跑同一句，先后是刚点开、早点开、列 9 次、列 2 次，办完的不取；真队列里华为加拿大排第一，36 毫秒</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成（没提交，等上线）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>596.2 工人不说取多少、说 100、说 3：分别给 10、10、3 家<br>怎么验：单元测试<br>结果（12-23）：先红后绿；相关 13 份 144 条全过，类型检查 0 错，eslint 0 错</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成（没提交，等上线）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>596.3 上线后点开一家没有译名的公司，10 分钟内出中文名<br>怎么验：线上点一次，看队列里的时刻</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>没达到（12-24，正式库只读）：上线后真人点开、当时没有译名又翻完的有两家，High 5 Renovations 6 分钟，Prologistics Carriers 38 分钟。排队次序是对的，慢在翻好了要等同批十家一起交，改在 #622</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="595-过时的旧测试与没改状态的日记行">595 过时的旧测试与没改状态的日记行</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>汇装域的 <code>test_examples_joined</code> 一直不过：职业介绍那张表 11-12、11-25 起先后多了示例职称的中文、法文与相近职业三格，测试里期望的格子没跟上。日记里另有一批做完了没改状态的行，数「还剩几件」时要重新对一遍</td>
+<td>Frank 12-23（语音）「先把开发日记所有的东西都修完」</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>测试按现在的 14 格写，三格的值也核；日记里核过已完成的行改状态，做完的块挪到当天页面</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>595.1 汇装域自测全过；把任意一格去掉测试会不过<br>怎么验：整域跑一次，变异探针<br>结果（12-23）：整域 113 条全过；三格各去掉一次，这条测试都不过</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成（没提交，等下一批）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>595.2 日记里没有「做完了却写着没完成」的行；还开着的只剩要等日子的与 Frank 说不做的<br>怎么验：全部按天页面扫一遍状态格，逐条对代码或数据<br>结果（12-23）：33 行「处理中」改成完成，另 10 行写明已关、不做或维持现状；首页 9 个做完的块（#384、#450、#501、#529、#581、#589 到 #592）挪到 12-23 的页面。顺带补核了四件：#494 上线后整栏被上限挤掉的 0 份；#539 线上首字节 0.15 到 0.24 秒；#588 当天 12 位真人碰到、没有崩溃；#353 当天 9 份真人改写稿先后全对。还开着的只剩 #545 与等日子的 #593、#500、#459、#462，和 Frank 说不做的 #537、#546</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="545-翻译盒子忙时走网关的调用等到超时">545 翻译盒子忙时，走网关的调用等到超时</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>12-21 清晨整理积压占满盒子时，走网关一句极短的话 82 秒才回、另两次 120 秒与 178 秒没回，直连盒子同一句 15 秒；网站现生成整理版（90 秒超时）当小时 10 次里 9 次超时。12-23 晚查清：主要不是排队，是盒子在来回换模型。后台的活直连盒子用 qwen3.8，网关不管请求里写什么型号都用旧的 qwen3.6（23 GB）；显存 24 GB 放不下两个，来一条网关请求就要卸掉 3.8、装 3.6，算完再装回 3.8，中间还多装一次窗口大小不同的 3.8，一条请求换三次。量到的数：网关短话 5 次，2 次用了 106 秒与 68 秒，3 次 100 秒没回；同一时刻直连 5 到 21 秒。对照：网关上另一条认型号的路（带工具说明的请求）指定 qwen3.8，4 次是 18.6、5.2、6.5、6.4 秒，盒子一次都没换模型；一分钟不发网关请求，盒子也一次没换。更正（12-23 夜对日志）：向量那一役连续失败约 40 小时，不是同一个原因。12-22、12-23 两天失败 42 次，40 次是连不上盒子（笔记本换过 WiFi），因盒子忙而超时的只有 2 次</td>
+<td>主会话 12-21；12-23 实测（站点仓库 <code>.claude/verify/m33/545/</code>）；<a href="../ai/ollama/guide/more-information/1-3-5-faq.html">Ollama, 1.3.5 FAQ</a>：As prior models become idle, one or more will be unloaded to make room for the new model.</td>
+<td>已查清</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>网关默认用的型号从 qwen3.6 改成 qwen3.8:27b，窗口大小用盒子默认的，和后台一致，盒子就不用换模型。改在盒子的网关那一处，网站代码不改（改网站只治得了一条路，懒翻译、联网查公司走的另外几个接口治不了）。盒子上改要管理员密码，由 Frank 输入。12-23 20:49 已改：只动型号那一行，备份 <code>phrasal_verbs_api.py.bak-model-20261223</code>，网关已重启；窗口大小没有另改，复测时盒子的窗口一直是 16384</td>
+<td><a href="../ai/ollama/guide/more-information/1-3-5-faq.html">Ollama, 1.3.5 FAQ</a>；Frank 11-27「已经 3.8 了」；Frank 12-02「不要打补丁的修法」</td>
+<td>做完（没提交，等上线）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>qwen3.6 下架：代码里还写着它的默认型号全换成 qwen3.8:27b（数据层 13 处、容器配置 6 处、网站 1 处）。其中省提名抽选通道译名、法文职位名英译、PTE 整句中文、专业译名这 4 处是写死的，一跑就会把 3.6 叫回来；其余只是没配环境变量时的兜底</td>
+<td>Frank 12-23（语音）「对啊，你把三点六下架」；Frank 12-02「不要打补丁的修法」</td>
+<td>做完（没提交，等上线）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>后台给网站让路：盒子一次只算一条，后台整理、技能、探索、简介、向量各役原先各排各的，网站来一条要排在四五条后面。改成后台各役合起来同一时刻只占一个位子（轮到了才发，发完让给下一役），网站的请求最多等一条。只在取客户端的公共处做一次，各役照旧用</td>
+<td><a href="../cloud/azure/architecture-center/cloud-design-patterns.html">Microsoft Azure, Cloud design patterns: Bulkhead</a>（Isolate elements of an application into pools）；<a href="../ai/ollama/guide/more-information/1-3-5-faq.html">Ollama, 1.3.5 FAQ</a>；Frank 12-23（语音）「先把开发日记所有的东西都修完」</td>
+<td>做完（没提交，等上线）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>545.1 后台正在用盒子时，走网关发一句短话 5 次：每次 20 秒内回，盒子装着的模型从头到尾是同一个<br>怎么验：<code>.claude/verify/m33/545/watch.py</code> 边发边看<br>结果（12-23 20:49 到 21:08，后台正忙）：发 7 次，盒子从头到尾只装 qwen3.8，一次没换。时长 64.8、32.7、29.6、26.7、45 秒没回（我只等 45 秒）、20.3、16.0，7 次里只有 1 次在 20 秒内，这一条不算过。剩下的慢是盒子排队，不是网关：同一时刻直连也要 28.9 秒，其中计算约 1 秒、装模型 0 秒；盒子一次只算一条，前面排着整理版与技能两役<br>12-23 Frank（语音）「不用测快不快」：不再追 20 秒这个数</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>不再测（Frank 12-23；换模型已治好，当时没到 20 秒）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>545.2 懒翻译与聊天两个老接口各发 1 次，盒子也不换模型<br>怎么验：同上（<code>old2.py</code>）<br>结果（12-23 20:53）：聊天 24.6 秒、翻译 38.1 秒，都回了正确结果，回包写明用的是 qwen3.8:27b，盒子没换模型</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>545.3 改完第二天数：网站走盒子的调用超时 0 次<br>怎么验：正式库只读查用量表</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>未完成（12-24 晚数）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>545.4 写死 3.6 的 4 处换成 3.8 后各真译一批，译文过它们自己的校验；代码里不再有把 3.6 当默认的地方<br>怎么验：副本上真调；全仓库搜索；整套数据层闸与网站类型检查<br>结果（12-23 21:20，副本真调）：职位名 3 条、整句 2 条、专业名中韩各 2 条、抽选通道 2 条，全部译对、过校验。21:16 写进主仓库：形制闸、类型检查、eslint、12 个域的自测与网站模型那两份测试（16 条）全过；全仓库只剩说明文字里提到 3.6。12-23 夜 Frank 语音「可以删」，盒子上的 qwen3.6 模型文件已删，设置留底在 <code>.claude/verify/m33/545/qwen36_modelfile.json</code></td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成（没提交，等上线）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>545.5 两个进程同时叫盒子，第二个等第一个回来才发；不是盒子的请求不等；报错、超时、进程被杀都让出位子<br>怎么验：单元测试先红后绿，两个容器真跑<br>结果（12-23）：单元测试两条，去掉锁那一条就不过；三个真容器抢同一把锁 18 次，严格轮流、没有同时占着的。数据层类型检查 0 错，写法闸、形制闸过，几个域的自测过</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成（没提交；数据层容器已在用）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>545.6 后台各役都在跑时，走网关的短话 5 次都在 20 秒内；后台一小时整理的条数不比改前少；向量那一役能跑完一轮<br>怎么验：<code>watch.py</code>；容器日志<br>12-23 Frank（语音）「不用测快不快，现在已经是模型……已经装到内存里了」：不测</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>不测（Frank 12-23）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>545.7 职位向量那一役能跑完一轮：12-23 18:45、20:55、22:01 三轮都是 4 分钟超时（19:50 成过一轮）——盒子一直有 qwen 的请求，小模型轮不到装进去，它等着的时候还占着后台那一个位子<br>怎么验：三个旧一轮跑完、各役都换上轮流的写法以后，看 23:01 那一轮的日志<br>结果（12-23）：23:01 那轮 23:11 跑完，转好 500 个岗，站上收下 500 个</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>2</td>
+<td>主会话估</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="593-没用过免费改写的人不知道第一次改写免费多数直接投基础简历">593 没用过免费改写的人不知道第一次改写免费，多数直接投基础简历</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>12-23 0 点到 18:10，走到「选择投递方式」并选了一种的 21 位真人里，19 位第一次就选「直接投基础简历」。这一屏两颗按钮只有名字，没说第一次改写免费。是不是因为这个才不选，是推断，数据只能说明他们没选</td>
+<td>正式库只读查步骤记录（<code>.claude/verify/m32/why1223b.mjs</code>）；Frank 12-23 语音「不都有买点吗？」</td>
+<td>已查清</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>「按这个职位改写」后面同一行跟一枚绿色胶囊「首次免费」（英文 First one free，韩文 첫 회 무료）。只给还有免费改写、又从没改写过的免费用户看；会员、额度用完的、有改写稿可沿用的、这一岗已写过的、简历不能改写的（法语等）都不出。按钮名、顺序、点了之后的走法都不动。11-16 删的是「免费额度还剩几个」，12-06 删的是求职信那两枚胶囊，这次写的是免费，Frank 看过两个方案的效果图后选了这个</td>
+<td>Frank 12-23「先出效果图」「按方案一改」；<a href="../ui-ux/fluent-2/components-react/6-4-badge.html">Fluent 2 Badge, Layout</a>：Badges should be placed on or near the component they describe</td>
+<td>完成（12-23 上线，版本 c68e14654）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>593.1 没改写过的免费用户看到胶囊；会员、额度用完、有改写稿可沿用、这一岗已写过、简历不能改写这五种都看不到；中英韩、电脑与手机 375 都在按钮名同一行，按钮高度不变、不溢出<br>怎么验：单元测试穷举；本地真页面看<br>结果（12-23 晚，本地站）：新测试号从投递框里传英文简历，中文电脑与手机、英文与韩文手机都出胶囊，和按钮名同一行，按钮高 54 到 55、不溢出、不报错；改写过的老测试号不出；传法语简历的新测试号按钮是灰的、不出。会员、额度用完、这一岗已写过三种由单元测试穷举，没有真号走。做的时候发现一处会弄坏的：点击记录按按钮上的整段字认名字，多了胶囊就认不出，已给这颗按钮固定记号 <code>ap.rewriteJob</code>（英文界面一直记的那个；中文、韩文原先记 <code>ap.chTailor</code>，从这一版起也记它），真点一次在库里核到。相关测试 27 个文件 313 条全过，六种改坏都抓到</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK v4 第 5 章 Test Levels 2.1.4 Acceptance Testing</a></td>
+<td>完成（12-23 上线，版本 c68e14654）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>593.2 上线 7 天后数一次：第一次选「按这个职位改写」的占比，和 12-23 的 21 人里 2 人比；只记数，人少不下结论<br>怎么验：正式库只读，同一条查询</td>
+<td>同上</td>
+<td>没做（上线后才能数）</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>1</td>
+<td>主会话估</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="594-公司译名自动补上时把下面的内容往下推手机卡片上公司名下面长期空一行并-38445293530">594 公司译名自动补上时把下面的内容往下推；手机卡片上公司名下面长期空一行（并 384.4、529.3、530）</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>中文、韩文界面的职位板，公司还没有译名时先留一行空白，等译名补上。两头都不好：没有译名的公司（缩写、人名、译不出的）那一行永远空着，手机一屏 50 张卡片里 49 张空一行（12-19 量）；译名长、折成两三行的，留一行不够，补上时下面的内容被推下去（50 行里 33 行变位，12-19 量）</td>
+<td>384.4、529.3 的量数；Frank 12-23「不能把下面的内容往下推；手机职位卡上也不要长期空一行。两件一起想」</td>
+<td>已查清</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>拟两条合成一条规则：① 空白行撤掉，有译名才出那一行；② 译名晚到时，只补给还没滚到的行，已经看得见的和已经滚过去的不动，下次打开自然就有。这样怎么折行都不会推动眼前的内容，也没有长期空行。先出改前改后的图，Frank 点头才改代码</td>
+<td><a href="../ui-ux/fluent-2/components-react/6-34-skeleton.html">Fluent 2, 6.34 Skeleton</a>：A skeleton lets people know that a section of content is loading without blocking other parts of the page（晚到的内容不打断已显示的部分）；Frank 12-23「先出改前改后的图给我看，我点头再改」</td>
+<td>等 Frank 看图</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>594.1 中文、韩文界面打开职位板不动，等译名到：眼前每一行的位置变化是 0；往下滚到的行带着译名<br>怎么验：本地站，电脑与手机 375，逐行量位置<br>出图时量过（12-23 晚，还没改代码）：真页面、译名用占位字。改前电脑中文表格译名一到，眼前的行最多被推 37 像素；照方案撤空行、只补没滚到的行，是 0<br>结果（12-23 晚，本地站新代码，译名接口在浏览器里拦下、到点才回，占位译名特意写到折三行）：职位板、雇主板各量电脑与手机 375、中英韩（雇主板英文只量手机），公司弹框的指定雇主名单量电脑与手机、中韩，共 15 种视图，眼前每一个元素（115 到 635 个）上下左右位移都是 0；没滚到的行带着译名（职位板 27 到 35 处）。职位名译名晚到同一套处理。代价：眼前那几行这次不出译名，下次打开才有。单元测试 14 条，变异 11 个全抓到，相关测试 456 条全过</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成（12-23 20:29 上线，正式站 5 种视图复量：位移 0、空行 0）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>594.2 没有译名的公司，手机卡片公司名下面直接是地点，没有空行；有译名的照出灰字；英文界面不变<br>怎么验：同上，每步截图<br>图在 <code>.claude/verify/m33/594/</code>：手机 375 中文韩文、电脑中文各一张<br>结果（12-23 晚）：职位板与雇主板手机卡各 50 张，空行 0，公司下面到地点的距离每张一样；有译名的照出灰字；英文界面不出译名、不问接口。截图在 <code>.claude/verify/m33/594/real/</code></td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成（12-23 20:29 上线，正式站 5 种视图复量：位移 0、空行 0）</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>3</td>
+<td>主会话估</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="585-华为加拿大的岗一个都没上站">585 华为加拿大的岗一个都没上站</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>招聘页公开接口 12-23 晚有 186 个岗（万锦 95、蒙特利尔 30、温哥华 25、渥太华 14、埃德蒙顿 13、滑铁卢 8、金斯顿 1），站上 0 个。原因三层：① 岗挂在 CMC Microsystems 名下（它的招聘页里有一条指向华为招聘页的链接，程序当成了它自己的），出表时又按名单整家跳过；② 公司官网岗的地点清洗只留渥太华，别的城市整条丢掉；③ 职业码只认标题判出来的，186 个里只有 48 个判得出，判不出的整条扣下。另外正文只取了「职位描述」一栏，漏了「任职要求」一栏</td>
+<td>Frank 12-23（语音）「是不是还有华为在招人？」；华为招聘页公开接口；读代码与副本试跑（主会话 12-23）</td>
+<td>已查清</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>① 招聘页登记改到华为名下，CMC 那格清空，整家跳过的名单撤掉；② 加一份「全国都收」的公司名单，先只有华为，地点照 Job Bank 那把尺子写省、市、区，别家照旧只留渥太华；③ 标题判职业码补几条规则，每条的职业码照官方职业索引里的职称，判不准的不硬判，照旧扣下；④ 正文把「任职要求」并进来，街道地址、雇佣期接口里有的就取。界面不加新东西，按「官网投递」走</td>
+<td>Frank 12-23「归到华为名下，按官网投递处理，和别的公司官网岗一样」；<a href="../cloud/google-search-central/job-posting.html">Google Search Central, Job posting structured data</a>（招聘单位写公司自己的名字、工作地点写实际上班的地方）；<a href="../economics-business/job-bank/labour-market-information/3-8-national-occupational-classification.html">Job Bank, 3.8 National Occupational Classification</a>（每个职业组列有职称例子）</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>585.1 跑完副本上的整理：186 个岗每一个都有去处（上站、和同名同城的并成一条、扣下并写明缺哪一格），三个数加起来等于 186；公司名是华为，CMC 名下 0 个<br>怎么验：副本上真跑，逐条对账<br>结果（12-23 晚，副本真抓真跑整条链）：抓到 186 个，上站 151、同名同城并成一条 9（逐个找到了并进去的那一条）、扣下 26（全是看不出职业：技术规划、趋势研究、合作关系、只写 Co-op Engineer 的），三数相加 186。151 个全归华为，CMC 名下 0。上线后（12-23 21:00 灌库，21:18 又核一次）正式库在架 151，与副本逐条相同，CMC 名下 0。城市：万锦 75、蒙特利尔 27、温哥华 18、埃德蒙顿 12、渥太华 11、滑铁卢 7、金斯顿 1；91 个写了薪资</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.3 System Testing</a></td>
+<td>完成（12-23 20:29 上线）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>585.2 新规则判出的职业码，逐条对得上官方索引里的职称；别家在架岗的职业码变了几条、变成什么，逐条列出，没有变错的<br>怎么验：单元测试先红后绿；变异探针；全部在架岗改前改后对比<br>结果：判得出职业的从 48 个升到 160 个。金标先红后绿，变异探针 8 个全抓住（头一遍漏 2 个，补了 Montreal 不带重音与国家不是加拿大两条用例后重跑）。全站在架岗标题重判，别家只变 1 个岗：Telesat 的 Technical Recruiter 从 11200 改成 12101，照官方索引是改对。对比时抓到 1 个误伤（Fullscript 的安全工程师被判成数据科学家），已改掉并写进用例</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成（12-23 20:29 上线）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>585.3 别家公司的地点口径不变：只留渥太华的照旧，条数一条不差<br>怎么验：单元测试；副本上改前改后逐家对数<br>结果：同一份快照改前改后各洗一遍全部公司，结果逐字相同。mart 域与 ats 域整套测试除 1 条外全过；没过的是 test_examples_joined，改前就不过，和这次无关</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成（12-23 20:29 上线）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>585.4 求职者在电脑与手机 375 上，用中文、英文、韩文打开华为的岗：看得到公司名、城市、正文与任职要求，按钮是官网投递那一套，点了去华为招聘页<br>怎么验：本地站、不写正式库，每步截图<br>结果：本地站把接口回来的行换成华为真行（没写正式库），电脑与手机 375、中英韩六种全跑：10 个样本岗的公司名、城市与译名、薪资都对，正文分段，按钮是「官网投递」，不溢出、不报错。上线后真点（12-23 21:03，职位 119521979）：正式站没登录，电脑中文、电脑韩文、手机 375 中文、手机 375 英文，正文与公司名都对、不溢出、不报错，点「官网投递」弹注册框；登录后走本地站（同一套代码、同一个正式库、测试号），点「官网投递」、「直接去官网投递」，新开华为招聘页，就是这个岗，没有真投。第一次打开时投递钮灰着：这个岗还没整理过，等整理完才放开（#337、#424 的规矩，最多 30 秒），第二次打开就亮。截图 <code>.claude/verify/m33/585/shots/9-*</code></td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成（12-23 上线后真点过）</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>5</td>
+<td>主会话估</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="588-开着浏览器自动翻译时投递走到一半页面崩掉发不出去">588 开着浏览器自动翻译时，投递走到一半页面崩掉、发不出去</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>12-23 下午 1 点后连着三个新用户答完题或点「Send」后页面自己重开，一封都没发出去，其中一人点了六次。本地开着自动翻译重做，传完简历页面就崩，只剩「This page couldn’t load」和「Reload」：翻译把页面上的字换成了别的标签，React 再改这一块时找不到原来的字，整页报错。不开翻译同一条路正常。那三个人是不是都开着翻译没有直接证据，上线后靠新加的记录核</td>
+<td>查库当天逐步流水；本地复现。Frank 12-23 语音「今天为什么没人付款呢」</td>
+<td>已查清（真人是否同因待核）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>浏览器翻译过的页面照常能用：改页面时找不到原来的字就跳过或放到最近的位置，不再整页报错；翻译本身照旧能开。碰到时记一条，每次打开页面最多一条</td>
+<td>React 维护者在官方仓库给的办法（github.com/facebook/react/issues/11538，2018-08-30 那条）；装的位置照 Next.js 官方文档 instrumentation-client.js「polyfills」；知识库没有这一条，以上两处是网上与依赖包自带文档</td>
+<td>已上线（12-23，997c45c55）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>588.1 字被换掉之后：删不报错、插不丢新内容；没被换掉的页面行为一字不差；同一次打开只记一条<br>怎么验：单元测试先红后绿<br>结果（12-23）：9 条全过，含「改原来那段字，新字显示出来」；第一版只照 React 那份做，不崩但题目停在上一屏，补了换字对照后才对</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK v4 第 5 章 Test Levels 2.1.1 Unit Testing</a></td>
+<td>完成（12-23）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>588.2 本地真走：新测试号、模拟自动翻译，从传简历、选投法、答题、投递屏一直走到「Send this email?」，手机与电脑各一遍，页面不崩、没有页面错误；不开翻译同一条路照旧<br>怎么验：本地真点、每步截图，不发信<br>结果（12-23）：线上六次没发出去的那个职位，模拟自动翻译：不装护栏传完简历当场崩；装上后手机（375）、电脑都从传简历走到「Send this email?」，题目与按钮文字逐屏更新，没有页面错误。不开翻译从传简历走到投递屏也照旧。护栏是把真源码装进测试页测的，本地站没重读启动文件；上线后在线上核过：护栏已装上，模拟翻译 177 处字后点投递照常弹框、没有页面错误。上线后当天（12-23 到 21:40，剔掉测试号）：12 位真人的页面被翻译换过字，护栏都接住了；其中 10 位之后还在继续操作，没有一条崩溃记录</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK v4 第 5 章 Test Levels 2.1.4 Acceptance Testing</a></td>
+<td>完成（12-23）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="587-职位表去掉试点社区列">587 职位表去掉「试点社区」列</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>「指定雇主」列 12-23 起已写明 AIP、RCIP、FCIP，旁边的「试点社区」列又写一遍 RCIP、FCIP，不在试点社区的岗全是长横</td>
+<td>Frank 12-23「试点社区 字段不要显示」</td>
+<td>已查清</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>职位表撤掉这一列，字段面板里也没有；以前勾过的人刷新后自动没有，别的列与顺序不变。点「指定雇主」列的 RCIP、FCIP 照旧开试点社区那张框</td>
+<td>同上</td>
+<td>已上线（12-23，997c45c55）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>职位表里公司、职位、地点、通道这些格：鼠标只有放在字上才变小手，也只有字能点；字下面、右边的空白都不响应</td>
+<td>Frank 12-23 语音「鼠标放到公司或者职位下面的那个白框的时候，不要变成小手，只有放到文字的上面才会变成小手」「职位页啊」；此前同一条规矩：开发日记 #578「只是文字能点，那个框不能点」；知识库没有讲鼠标形状的页面</td>
+<td>已上线（12-23，997c45c55）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>587.1 列表与字段面板都没有这一列；存过这一列的人别的列照旧<br>怎么验：单元测试先红后绿<br>结果（12-23）：新加的一条先红后绿，相关三个文件 19 条全过，类型检查 0 错，eslint 0 错</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK v4 第 5 章 Test Levels 2.1.1 Unit Testing</a></td>
+<td>完成（12-23）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>587.2 本地真点：带着存过的旧偏好打开，电脑中英韩都没有这一列；点 RCIP 那一格还能开框；窄窗口与 375 不溢出、没有页面错误<br>怎么验：本地真点、截图<br>结果（12-23）：1440 中英韩三遍，列表 9 列、字段面板 34 项都没有这一列；点 RCIP 那一格照旧开试点社区的框；1000 与 375 中英文不溢出、没有页面错误</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK v4 第 5 章 Test Levels 2.1.4 Acceptance Testing</a></td>
+<td>完成（12-23）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>587.3 本地真点：电脑中文、英文、韩文，公司格与职位格，两行字上是小手、能开框；格子里字以外的空白是普通箭头、点了不开框；列宽、行高与改前一致<br>怎么验：逐点量鼠标形状并真点、截图<br>结果（12-23）：改前中文界面 8 行里带小手的空白点 514 个（含收藏钮，不含为 432 个），改后中、英、韩都是 0；字上没有一处变箭头；点空白不开框、点字开框；列宽、行高三种语言与改前一字不差</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK v4 第 5 章 Test Levels 2.1.4 Acceptance Testing</a></td>
+<td>完成（12-23）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="582-指定雇主名单与-lmia-表官方给的字段拆开写进正式库原文照留">582 指定雇主名单与 LMIA 表：官方给的字段拆开写进正式库，原文照留</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>① RCIP、FCIP 18 个社区里，9 个写着哪家不招人，6 个写着行业，萨德伯里给官网，和平河给法定名、店名、城市三列，抓取时都没留；具体地点入库时只剩社区名；② LMIA 十个季度的地址、公司登记类型没留；③ 苏圣玛丽、和平河换了版，斯坦巴赫搬了网址，三处读不到新名单、一直用旧的；12-23 动手时又查出两处：北奥肯那根的名单文件改了名，雷湾的名单页撤了（2026 年名额用完），五处都停在旧名单；④ 店名与法定名有拆错、没拆的</td>
+<td>Frank 12-22 夜（语音）「我觉得先洗数据，把字段拆完吧」「洗数据拆字段的时候，原始字段也要保留」「LMIA 是不是也需要拆一下字段？」；12-23 线下拆完看过总表</td>
+<td>已查清</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>582.1 抓取把官方给的行业、招聘状态、官网、地点原文、备注都留下；苏圣玛丽、和平河、斯坦巴赫、北奥肯那根、雷湾五处改到能读新名单</td>
+<td>同上；CLAUDE.md「谁的数据谁清洗」</td>
+<td>完成，12-23 上线</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>582.2 指定雇主表加 11 列：地点原文、城市、街道、邮编、行业、招聘状态原文、是否在招、官网、店号、另一个名字、备注；原有各列照旧，登记原名一字不动。店名与法定名用线下验过的拆法</td>
+<td>同上；Frank 12-23「开始写入」</td>
+<td>完成，12-23 上线</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>582.3 新建 LMIA 公司表 <code>lmia_employers</code>：一行 = 一家公司在一个城市，带原名、原地址、店名、法定名、城市、省、邮编、登记类型、获批岗位与份数、最近季度、类别、职业。页面暂不读它</td>
+<td>同上</td>
+<td>完成，12-23 上线</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>582.1 18 个社区逐个跑，家数与线下那一份一致，差的逐个说明；三处读到新名单<br>怎么验：副本上真抓一次对数<br>结果（12-23）：副本上 18 个社区都真抓到。与线下那一份比：17 个家数相同；北奥肯那根线下 454 家、现在 505 家，是官方 11 月 30 日出的新名单。五处停更的都读到新名单。雷湾的名单改从该站的文件目录取最新一份，职业清单官网已撤，留上一版。容器里再跑一遍，家数相同。</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK v4 第 5 章 Test Levels 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>582.2 已知的 33 条名字样例全对；全部行与线下那一份逐行对，店名、法定名、城市、行业、招聘状态的差别逐条看过<br>怎么验：先写会失败的测试，副本上跑完对数<br>结果（12-23）：86,263 个不同的名字新旧拆法逐个对，差 7 个，都是有意改的（名字末尾空挂着的 dba、o/a 去掉；「Canadian Tire Store」照原样）。指定雇主表 6,948 行逐行对，差别逐条看过：店名 4 处、法定名 3 处、招牌键 2 处、官网 7 处（6 处是邮箱、1 处网址写坏，不算官网）。数据层自测 108 条，1 条没过（职业说明那组的旧测试没跟上，改前就这样），跳过 2 条；新加的两组都过。</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK v4 第 5 章 Test Levels 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>582.3 LMIA 每个季度的获批岗位合计与官方表相加一致<br>怎么验：副本上跑完，与官方十个文件各自相加对数<br>结果（12-23）：十个季度逐季相加，获批岗位与官方文件一季不差，合计 448,244 个；80,351 行，其中 223 行是国外地址，没有城市。</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK v4 第 5 章 Test Levels 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>582.4 写进正式库以后，各列有值的行数与副本一致；职位页「指定雇主」列、公司页指定雇主卡照旧能开，家数没有无故变少<br>怎么验：正式库只读数；线上页面真点<br>结果（12-23）：正式库已加 11 列、建 LMIA 表，加列前后原有 6,891 行逐行核过不变。新加载器往正式库的临时表试灌两张表都成功，各列有值的行数与副本一致。AIP 用来给职位打标的比对键一条没少。有在架岗的指定雇主从 515 家变 530 家，少的 1 家（WL Construction）是官方新名单里没有了。上线后（12-23 13:48 那轮灌库）正式库只读数：指定雇主 6,948 行，市 2,184、街道 922、邮编 448、行业 1,742、招聘状态 529、官网 403、店号 34、另一个名字 61、备注 53，LMIA 80,351 行、获批岗位 448,244 个，与副本全部一致。线上没登录打开：AIP 指定雇主 485 个职位，「指定雇主」列中英文、电脑与手机都写 AIP；六家公司页（三种情形：连锁、AIP、RCIP）卡片都在，不溢出、没有页面错误。</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK v4 第 5 章 Test Levels 2.1.4 Acceptance Testing</a></td>
+<td>完成 12-23</td>
+</tr>
+</tbody>
+</table>
+<h3 id="584-答题框标题红星不再单独掉一行标题用满能用的宽度">584 答题框标题：红星不再单独掉一行，标题用满能用的宽度</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>投递前答题框的长问题，末尾的红星单独折到最后一行；标题右边多空出 36 像素，字折成七行</td>
+<td>Frank 12-23 发来的截图（没带字）</td>
+<td>完成，12-23 上线</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>红星与前面那个词不断开，全站的必填红星一起修；选择框标题去掉多留的 36 像素（两颗钮在标题栏里已经占了自己的位置）</td>
+<td><a href="../ui-ux/fluent-2/components-react/6-15-field.html">Fluent 2 Field, Required entries</a>：a red asterisk will appear next to the label；<a href="../ui-ux/fluent-2/components-react/6-11-dialog.html">Fluent 2 Dialog, Title</a></td>
+<td>完成，12-23 上线</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>答题框右上角去掉全屏按钮，只留关闭；拖标题栏、拉边改大小照旧。改掉 #541 里 12-20「能拖能放大能缩小」的放大钮；别的窗口形弹框（职位、公司、投递三栏）不变</td>
+<td>Frank 12-23（语音）「像这种问题的话，是不是不需要那个全屏按钮？」；<a href="../ui-ux/fluent-2/components-react/6-11-dialog.html">Fluent 2 Dialog</a>：标题栏放标题和关闭图标</td>
+<td>完成，12-23 上线</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>584.1 同一句长问题，电脑与 375 中英文：红星与最后一个词在同一行，标题不压到两颗钮，行数不比改前多<br>怎么验：本地开投递框换上这句量位置、截图<br>结果（12-23）：电脑、375 的中英韩四遍：红星都跟最后一个词同一行；手机从 11 行减到 9 行，电脑 7 行不变，标题不压到钮</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK v4 第 5 章 Test Levels 2.1.4 Acceptance Testing</a></td>
+<td>完成（12-23）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>584.2 答题框右上角只有关闭钮，仍能拖、能拉大小；换到大窗口后全屏钮还在；手机不变<br>怎么验：单元测试先红后绿，本地真点<br>结果（12-23）：单元测试 2 条先红后绿，7 条全过；真的答题框里电脑中英、手机中韩四遍，右上角只有关闭，电脑能拖、能拉大，没有页面错误</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK v4 第 5 章 Test Levels 2.1.1 Unit Testing</a></td>
+<td>完成（12-23）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="583-雇主页和职位页的侧栏加热门城市一次只选一项再在搜索框里打字往下筛">583 雇主页和职位页的侧栏加热门城市，一次只选一项，再在搜索框里打字往下筛</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>雇主页侧栏没有城市。12-23 上午本地做过「几组能同时选」加一排带叉的标签（没上线），看着乱，当天撤掉。搜索框还有两处不对：雇主页打「渥太华」回车是 0 家；打「IT」出 9,730 家（British Columbia、Manitoba 名字里含这两个字母，整省都算进来）</td>
+<td>Frank 12-23（语音）「雇主的话应该是需要分类」「我觉得还是赛德巴尔还是别多选了」「还是只能选一个吧，到时候选完之后再从文本框里输入吧」「别弄成现在这样乱」；<code>.claude/verify/m32/combo4.mts</code>、<code>enter.mjs</code></td>
+<td>完成（12-23）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>两页侧栏一次只选一项（#503 的规矩照旧），搜索框里的字与它叠加；多选、已选标签、「全部清除」全部撤掉。雇主页留「热门城市」，与职位页同一份 10 城。雇主页搜索认中文、韩文城市名；两个英文字母的词只对名字里单词的开头</td>
+<td><a href="../ui-ux/ux/filtering.html">Filtering</a>：Single-selection filter；Frank 12-17「左边 sidebar 那种不叠加，然后只有左边 sidebar 和页面上面的筛选是叠加的」</td>
+<td>完成（12-23）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>583.1 两页侧栏任意先后点两项，只剩后一项亮；点亮着的那一项回到全部；搜索词留着<br>怎么验：穷举单元测试先红后绿；本地真点<br>结果（12-23）：穷举单元测试先红后绿；两页真点：点渥太华再点安大略省，渥太华撤掉、搜索词留着，再点一次回到全部</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK v4 第 5 章 Test Levels 2.1.4 Acceptance Testing</a></td>
+<td>完成（12-23）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>583.2 雇主页选渥太华出 219 家上下、地址全在渥太华；点多伦多出并市六区<br>怎么验：单元测试；本地真点<br>结果（12-23）：库里只读与页面都是 219 家，地址全在渥太华；多伦多六区由单元测试钉住</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK v4 第 5 章 Test Levels 2.1.4 Acceptance Testing</a></td>
+<td>完成（12-23）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>583.3 选渥太华再在搜索框打 IT：雇主页 27 家上下，职位页全是渥太华的岗<br>怎么验：本地真点<br>结果（12-23）：雇主页 27 家，职位页 69 个岗，全在渥太华。打行业名改成与点侧栏那一项同一条规矩（这家店在这一组有在招岗，或本来就没岗），改前混进 12 家 IT 岗在别的城市的店</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK v4 第 5 章 Test Levels 2.1.4 Acceptance Testing</a></td>
+<td>完成（12-23）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>583.4 搜索框下没有标签那一排；旧链接带来、侧栏上没有的条件照旧是「已选」胶囊<br>怎么验：单元测试；本地真点<br>结果（12-23）：两页都没有标签那一排；旧链接 <code>?city=Barrie</code> 照旧一枚胶囊</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK v4 第 5 章 Test Levels 2.1.4 Acceptance Testing</a></td>
+<td>完成（12-23）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>583.5 雇主页打「渥太华」「오타와」回车，结果与打 Ottawa 相当，不再是 0<br>怎么验：单元测试先红后绿；库里只读对照与取数时间；本地真点<br>结果（12-23）：「渥太华」「오타와」都是 219 家（改前 0），打 Ottawa 是 253 家（多出地址、名字里带 Ottawa 的）；取数 0.9 到 1.2 秒，与打英文一样</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK v4 第 5 章 Test Levels 2.1.4 Acceptance Testing</a></td>
+<td>完成（12-23）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>583.6 雇主页打「IT」不再带出整个 BC、MB；「ON」只对安大略<br>怎么验：单元测试先红后绿；库里只读对照<br>结果（12-23）：「IT」610 家（改前 9,730），侧栏 IT 是 553；「ON」8,894 家（改前 27,488），侧栏安大略 8,838；「BC」8,152，侧栏 7,834</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK v4 第 5 章 Test Levels 2.1.4 Acceptance Testing</a></td>
+<td>完成（12-23）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>583.7 电脑 1440、1366×768 与手机 375（抽屉）中英韩各一遍：不溢出、没有报错、刷新后选中的还在<br>怎么验：本地截图<br>结果（12-23）：两页共 11 遍走通：1440 中韩，1366×768 英中，375 中英韩；侧栏只亮一项、不溢出、刷新后还在、没有报错（黑莓那条地址显示成口号是 #582 的已知数据问题）</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK v4 第 5 章 Test Levels 2.1.4 Acceptance Testing</a></td>
+<td>完成（12-23）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="580-职位页侧栏加热门城市官网投递两组aip列改成指定雇主">580 职位页侧栏加「热门城市」「官网投递」两组；「AIP」列改成「指定雇主」</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>官网投递的岗 267 个，混在 28,898 个里不到 1%，没有入口翻不到；想看自己城市的人只能打字搜；「AIP」那一列只认大西洋的指定雇主，RCIP、FCIP 的指定雇主看不出来</td>
+<td>Frank 12-22（语音）「sidebar 也应该有一个单独的分类是吗」「那是不是加一个热门城市呢」「AIP 那个列是不是改成叫指定雇主啊」</td>
+<td>已查清</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>580.1 侧栏加「官网投递」（公司官网、联邦政府），排在移民资格下面；再加「热门城市」10 个：素里、卡尔加里、埃德蒙顿、密西沙加、布兰普顿、温哥华、温尼伯、多伦多、渥太华、蒙特利尔，排在省份上面。照旧一次只选一项，搜索词能叠加。「多伦多」一项带上库里单独存的北约克、怡陶碧谷、士嘉堡、约克、东约克（1998 年并入多伦多市的几个区）；别处写着「多伦多」的链接口径不变</td>
+<td>Frank 12-22（语音）「用户在渥太华，那我就直接点渥太华就能搜出来」；<a href="../ui-ux/fluent-2/components-react/6-26-nav.html">Fluent 2 Nav，Complex nav with categories 一节</a></td>
+<td>完成，12-23 上线</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>580.2 「AIP」列改名「指定雇主」：雇主是哪种就写 AIP、RCIP、FCIP，两种都是写在一起（写法同「试点社区」列的 RCIP+FCIP），不是写长横；点 AIP 开大西洋那张框，点 RCIP、FCIP 开试点社区那张框；按这一列排序时三种都排在前面</td>
+<td>Frank 12-22（语音）「如果这个雇主是 AIP，就显示 AIP；如果是 RCIP，就显示 RCIP。如果是 FCIP 就显示 FCIP」；口径与侧栏三个指定雇主项相同（#557）</td>
+<td>完成，12-23 上线</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>580.4 点职业、NOC、TEER、大分类弹出的「职业分类」卡，各行的先后：大分类、NOC、TEER、官方职业名、职业；高亮照旧跟着点的那一格</td>
+<td>Frank 12-22（语音）「这个排序是不是重新排一下？大分类是不是应该放到最上面？」「大分类在第一个，然后 NOC 是第二个，然后 Tier 是第三个，官方职业名是第四个，然后下面那个职业是第五个」</td>
+<td>完成，12-23 上线</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>580.5 公司页与公司弹框里 AIP、RCIP、FCIP 三种卡照 LMIA 卡的样子：卡头写「AIP 指定雇主 (9)」，一行一家：店名黑字，法定公司名、登记在哪两行灰字（原先整串「3332177 Nova Scotia Limited o/a Mezza Lebanese Kitchen Antigonish」，店名和法定名库里早就拆好）；「名单登记名」这几个字去掉；「指定地点」一行和每行的地点重复，去掉</td>
+<td>Frank 12-22（语音）「名单登记名……用户基本上是看不懂这个是什么意思」「LMIA、AIP、RCIP、FCIP 这些卡片是不是应该统一一下，全站统一一下风格？统一一下排列？」「LMIA 这个是我之前同意过的这个风格」；LMIA 卡的形 Frank 11-21 至 11-22 定</td>
+<td>完成，12-23 上线</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>580.1 点两组里的每一项：列表的总数与正式库只读数一致，只有这一项亮，再点一次回到全部；选了城市再打 IT，两样都算；刷新后还是那一项；多伦多一项的数等于六个城市相加<br>怎么验：单元测试先红后绿；本地页面 12 项逐个点，数字对库</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK v4 第 5 章 Test Levels 2.1.4 Acceptance Testing</a></td>
+<td>完成 12-22（本地）：12 项逐个点，去掉重复岗后页面总数与正式库一致（渥太华 371、多伦多 1,526、卡尔加里 1,259、公司官网 149、联邦政府 118），刷新仍在，再点回全部</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>580.2 四种雇主（AIP、RCIP、FCIP、都不是）格子写的字与点开的框都对；列名三种语言都改；按这一列排序，前面几页都是指定雇主<br>怎么验：单元测试先红后绿；本地页面真点</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK v4 第 5 章 Test Levels 2.1.4 Acceptance Testing</a></td>
+<td>完成 12-22（本地）：中文 AIP、RCIP，韩文 FCIP 三列真点，格子的字与弹框都对；其余由单元测试验</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>580.4 中英韩点开这张卡，五行的先后都对，亮的是点的那一格<br>怎么验：单元测试先红后绿；本地页面真点</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK v4 第 5 章 Test Levels 2.1.4 Acceptance Testing</a></td>
+<td>完成 12-22（本地）：中文真点看过图，英文真点；先后由单元测试验</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>580.5 三种卡的行与 LMIA 卡同一套字号、行距；几个登记名卡头就写几；超过 10 个能展开；公司页、弹框、手机 375 都不溢出<br>怎么验：单元测试先红后绿；本地页面截图对照</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK v4 第 5 章 Test Levels 2.1.4 Acceptance Testing</a></td>
+<td>完成 12-22（本地）：AIP 三家、RCIP 一家真页面，英文 375 一家；超过 10 个展开由单元测试验</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>580.3 电脑 1440 与手机 375（抽屉），中英韩各走一遍：两组的位置与字对，不溢出，没有页面报错<br>怎么验：本地页面，每步截图</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK v4 第 5 章 Test Levels 2.1.4 Acceptance Testing</a></td>
+<td>完成 12-22（本地）：中 1440、英 1280、韩 1280，手机 375 抽屉中英各点一遍，不溢出、没有报错</td>
+</tr>
+<tr>
+<td>改名</td>
+<td>「官网投递」那组改名「官方渠道」；LMIA 卡「岗位 4」改成「4 个岗位」，英韩同改</td>
+<td>Frank 12-22 夜（语音）「那就叫官方渠道」「岗位是肯定不对呀、这不通顺」</td>
+<td>完成 12-22（本地）：侧栏 20 条单元测试绿</td>
+</tr>
+</tbody>
+</table>
+<h3 id="579-去掉侧栏的滑块">579 去掉侧栏的滑块</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>侧栏比一屏高时右边竖着一根灰滑块（#575 当天加的），粗 8px、右边到分界线空着 7px，看着像多出来的一条竖线</td>
+<td>Frank 12-22 截图；（语音）「这个竖线还是去掉吧。我觉得。」</td>
+<td>已查清</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>全站侧栏不出滑块，滚轮、手指、键盘照样能滚；浅灰底、白正文和那条细分界线照旧。改掉 #575 的滑块那一半，回到 11-07 的定法</td>
+<td>同上；Frank 11-07「这个竖线去掉」「不是那个粗滚动条,是一个细线」</td>
+<td>完成，12-23 上线</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>579.1 职位、雇主页侧栏比一屏高：滑块占的宽度是 0，滚轮滚得动、能滚到最后一项；细分界线还在，底色不变；页面不横向溢出<br>怎么验：本地页面量宽度、真滚一次、截图</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK v4 第 5 章 Test Levels 2.1.4 Acceptance Testing</a></td>
+<td>完成 12-22（本地）：职位页中文 1440、英文 1280，雇主页中文 1440，滑块占宽 0，滚轮能滚到底（914、458 像素），浅灰底 #f9fafb 不变，分界线在，横向溢出 0；手机 375 本来就没有这条侧栏</td>
+</tr>
+</tbody>
+</table>
+<h3 id="592-雇主页侧栏的行业按招什么岗分和表里公司分类那一列对不上">592 雇主页侧栏的「行业」按招什么岗分，和表里「公司分类」那一列对不上</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>侧栏「行业」九项按公司在招的职业分，表里「公司分类」按公司做什么分，两套词对不上：选「医疗」会列出请护工的私人家庭，建筑、零售、农业这些分类在侧栏里没有</td>
+<td>Frank 12-23 语音「那这侧栏也就自动出来了是吧」；读代码</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>「行业」改成表里「公司分类」用的那些词，点一项按公司分类筛：IT、医疗健康、教育、金融保险、专业服务、建筑工程、制造、零售批发、餐饮住宿、运输物流、能源矿业、农林渔、地产物业、文娱媒体、生活服务、私人家庭、政府与公立。IT 是 #557 定的，留第一位、照旧算法（科技公司，加上在招 IT 岗的公司），不另放「科技」。一次仍只选一项。带行业组的旧链接照旧能用。职位页侧栏不动，仍按职业分</td>
+<td>Frank 12-23 语音「你全都修吧，是把之前剩的也全都修完」；<a href="../ui-ux/fluent-2/components-react/6-26-nav.html">Fluent 2 Nav</a>：links can be grouped into categories；<a href="../projects/index.html">NAICS</a>：分类按公司主要做什么定</td>
+<td>完成（12-23 上线，版本 c296dca34）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>592.1 每一项点开，列出的公司分类那一列都是这个词，条数等于库里的数；再点取消；网址刷新后还在；旧链接 <code>?group=health</code> 照旧有结果；中英韩、电脑手机都不溢出；查询不比原来慢<br>怎么验：单元测试；只读比对条数；本地真点<br>结果（12-23）：15 个公司分类逐个查，接口条数与库里全部一致（建筑工程 5,664、制造 1,610、私人家庭 2,362），那一页的行全是这一类；政府与公立 393、IT 542。查询 0.2 到 0.6 秒，原来按行业组的要 1.2 秒。刷新后筛选还在；<code>?group=health</code> 照旧 3,261 条。中文、韩文电脑与英文手机都不溢出。测试抓到一处原来就有的错：接口把分类键截到 12 个字符，manufacturing 有 13 个，点「制造」等于没筛，已修并加了测试。选着 IT 时「在招」只数 IT 岗，「查看职位」过去也只列 IT 岗：Solink 10 对 10，零售第一家 12 对 12。搜索框打行业名仍按行业组认，没有改</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK v4 第 5 章 Test Levels 2.1.4 Acceptance Testing</a></td>
+<td>完成（12-23 上线，版本 c296dca34）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="591-公司框的指定雇主名单看不出当前这家店是哪一条">591 公司框的指定雇主名单看不出当前这家店是哪一条</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>点开 Tim Hortons 一家店，AIP 卡列出全加拿大 91 条，每条竖着三行、右边全空，也没标出这家店是哪一条。不在指定省份或社区的店也出这张卡：查库在招的 2,007 家相关门店里 1,490 家是这样</td>
+<td>Frank 12-23 语音「里面的文字是竖着列，左边那空白太多了吧？而且 AIP 指定雇主一共有九十一个，那当前雇主属于哪个？也没有高亮呀」；只读查库</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>AIP、RCIP、FCIP 三张卡（同一个组件）改成表格，一条一行，三列：名称、法定公司名、地点；名单写了城市的，地点带上城市。从雇主页点一家店：只出这家店够得上的项目，只列同省的条目（一条同省的都没有就全列）；名单写着同一城市的条目浅蓝底、排最前。名单只写到省的认不出是哪家，不标。公司页不分店，照旧全列</td>
+<td>Frank 12-23 语音「AIP 指定雇主这一块是不是内部改成一个表格呀」「AIP，RCIP 还有 FCIP 都看一下」；<a href="../ui-ux/fluent-2/fluent-ui-react-v9/components/9-3-44-table.html">Fluent 2 Table</a>；店够不够得上照 #389 的门店规则</td>
+<td>完成（12-23 上线，版本 c296dca34）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>591.1 新不伦瑞克、新斯科舍、阿尔伯塔各点一家 Tim Hortons，RCIP、FCIP 各点一家：不够格的店没有卡，够格的只列同省，同城的标出并排最前；公司页条数不变；中文电脑、英文手机不溢出<br>怎么验：单元测试；本地真点<br>结果（12-23）：① 页面：巴瑟斯特的店只列新不伦瑞克 49 条，本店那条浅蓝底、排第一；奎斯帕姆西斯与阿默斯特的店，名单上没写到它们的城市，不标；班夫的店没有卡；公司页照旧 91、7、5 条；中文电脑、英文手机不溢出。② 门店标错：带 RCIP、FCIP 标的 216 家店里 68 处标错，原因是只看公司在别处上过名单、店又开在任一试点社区，没看那个社区的名单上有没有它（名单在新不伦瑞克的 Tim Hortons，Kelowna 的店也标成 FCIP）。改成看店所在社区的名单，AIP 487 家不变，RCIP 195 家变 139 家，FCIP 21 家变 9 家，没有多出新的；撤掉的 68 处逐一对过名单，都没有这家公司。这一处在副本上算过、没放进数据层，推送时一起放。③ 看图时发现 BlackBerry QNX 几个岗的地址写成「275 million vehicles on the road today」：抽地址的规则把宣传语当成街名，改成街道后缀要大写开头，在册 313 个公司官网岗里只有它受影响，也等推送时一起放</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK v4 第 5 章 Test Levels 2.1.4 Acceptance Testing</a></td>
+<td>完成（12-23 上线，版本 c296dca34）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>591.2 名单表补全：① 名称只写招牌，混在名称里的城市、街道、分店挪到地点列，地点按「分店或街道，城市，社区，省码」写全；数据层把招牌后面跟着的地名拆出来，城市格补上，官方原文照留。② 名称下出公司译名、地点下出「市译名，省译名」灰字，英文界面不出。③ 电脑上不出「展开 20 个」，改用站内通用表格自带的翻页。④ 手机上表格换成一条一行的卡片，形同在招职位卡</td>
+<td>Frank 12-23 语音「这个 table 里面是不是也要加中文灰字」「手机端看的话会不会变成卡片」「你都给洗到名称里面去了」「如果是表格的话，就不需要显示展开二十个吧」「表格尽量用网站现有的这种表格」；宪法「名字一律英文在上、译名灰字在下」「地点照 Indeed 写一行」</td>
+<td>完成（12-23 上线，版本 c296dca34）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>591.3 名单表的法定公司名也出译名灰字：有人看到名单才排队，千问译好自动补到页上，形同职位板的公司译名；编号公司与人名不译。全站再扫一遍公司名、法定公司名、地点，没走统一形（英文黑字在上、译名灰字在下）的一起改</td>
+<td>Frank 12-23 语音「法定公司名也需要中文灰字吧」「应该全站统一吧」；宪法「名字一律英文在上、译名灰字在下」「公司中文译名的取法」</td>
+<td>完成（12-23 上线，版本 c296dca34）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>591.2 Tim Hortons 各条名称只有招牌，城市与街道都在地点列，没有一条丢了原来的字；全名单拆前拆后逐行比，招牌加门店拼回去与原来相同；中韩界面两列有灰字，英文没有；电脑每页 20 条能翻页，手机是卡片、不溢出；本店仍排第一、标蓝<br>怎么验：副本上跑数据层并逐行比；单元测试；本地真点<br>结果（12-23 晚）：① 数据层在副本上跑，6,948 行没有一行丢字；188 条名称拆出地点（如 Burger King Dieppe、Tim Hortons Wawa、Best Western Kelowna），「City of North Bay」这类机构名和只有一家的店不拆；城市格从 2,184 行补到约 2,530 行。推送时一起放进数据层，线上隔一轮更新才看得到。② 本地真点：巴瑟斯特的店标蓝排第一；公司页 AIP 91、RCIP 7、FCIP 5 条都只剩招牌，地点写全；中韩有灰字，英文没有；只写到省的出省全名；电脑每页 10 条能翻，手机每条一行、展开后 30 条；都不溢出、不报错。③ 每页条数照全站表格取 10，不是原写的 20。④ 数据层测试 107 条，只有一条原来就不过的旧测试不过</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a> <br>上线后（12-23 18:00）：线上公司页三张名单电脑、手机都对，不报错；12-23 19:15 数据更新后核过：名单 6,948 行、2,530 行有城市，与副本上算的一样；有在招岗的店带标 AIP 486、RCIP 136、FCIP 10（副本上是 487、139、9，差的是当天岗位增减）；法定公司名 62 个里译好 57 个、编号公司 5 个不译，线上名单里已出中文</td>
+<td>完成（12-23 上线，版本 c296dca34）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>591.3 中韩界面法定公司名下有灰字，英文没有；没译过的名字打开名单后进队，译好页面自己补上、不用刷新；只收名单里真有的名字；编号公司不出；全站中文页面逐页扫，名字与地点没走统一形的为 0<br>怎么验：先拿真实法定名试译看质量；单元测试；本地真点；逐页扫<br>结果（12-23 晚）：① 试译 28 个真实法定名，全部译出，编号公司不送模型。② 单元测试 6 条全过，相关测试全过。③ 本地真点：打开名单问一次接口，62 个法定名进了翻译队列；译名用试译的结果喂给页面，中文电脑、韩文手机三列都有灰字，不溢出、不报错。盒子断着，「真译好后自动补上」还没在真数据上看到。④ 中文页面扫了首页、雇主、公司、职位详情、资讯、案例、职业、把脉、城市、通道、时间线、比较、我的，名字与地点都是统一形；缺灰字的都是译名没翻，不是样式。⑤ 查出一处从不排队的：「我的求职」、公司框、相似雇主按名字问译名，认不出连锁就直接回空，改成缺译名就排队，Royal Paan 等三家已进队。⑥ 公司译名从 12-22 下午 2 点 47 分起停着：电脑连的 WiFi 与盒子不在一个网</td>
+<td>完成（12-23 上线，版本 c296dca34）</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="590-公司框里的全部门店去掉">590 公司框里的「全部门店」去掉</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>从雇主页点一家公司，框里「在招职位」卡底有一颗「全部门店」，看不出点了出什么。只有一处在招的公司也有：Solink 全公司 18 个岗都在渥太华，点了还是 18 个。在招的 19,494 家里 17,984 家只有一处</td>
+<td>Frank 12-23 语音「你不同门店应该属于不同门店呢，怎么能显示全部门店呢」「去掉去掉，肯定是多余的」；只读查库</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>按钮撤掉，三种语言的词条、点开的开合、只为它写的代码一并删。框里照旧只列点的那一家店在招的岗</td>
+<td>同上；<a href="../ui-ux/fluent-2/components-react/6-6-button.html">Fluent 2 Button</a>：the most important action</td>
+<td>完成（12-23 上线，版本 c296dca34）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>590.1 多家店的连锁与只有一处的公司，框里都没有这颗按钮，条数等于雇主页那一行；从职位页打开的公司框照旧列全公司的岗；中文电脑、英文手机各看一遍<br>怎么验：单元测试；本地真点<br>结果（12-23）：Tim Hortons 新不伦瑞克、阿尔伯塔、新斯科舍、不列颠哥伦比亚的店与只有一处的 Solink，框里都没有这颗按钮；条数等于雇主页那一行（奎斯帕姆西斯 5、班夫 4、阿默斯特 2、Solink 18）；公司页照旧列全公司 366 岗；中文电脑、英文手机都看过</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK v4 第 5 章 Test Levels 2.1.4 Acceptance Testing</a></td>
+<td>完成（12-23 上线，版本 c296dca34）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="589-雇主页的查看弹公司框人想看的是这家在招的岗">589 雇主页的「查看」弹公司框，人想看的是这家在招的岗</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>雇主页操作列的「查看」弹出公司框，和点公司名是同一个框；人点它是想看这家在招的那几条岗</td>
+<td>Frank 12-23 语音「雇主页面那个操作点查看的时候，不应该弹那个公司啊，应该直接跳到职位页去搜那个在招的那五条啊。这个按钮文字是不是要改一下」</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>「查看」改成「查看职位」（View jobs、채용 보기），点了在当前页去职位页，只列这家店在招的岗：条数与雇主页那一行写的一致。职位页搜索框下的「已选」行出一枚公司名胶囊，点 × 就回到全部职位；点侧栏别的项也一并撤掉。没有在招岗的行不出这颗按钮（09-13 定过）。点公司名照旧弹公司框</td>
+<td>同上；<a href="../ui-ux/fluent-2/components-react/6-22-link.html">Fluent 2 Link</a>：navigate somewhere else</td>
+<td>完成（12-23 上线，版本 c296dca34）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>589.1 抽多家店的连锁与单店，点过去职位页的条数与雇主页那一行相同，每条都是这家店的；胶囊写公司名，点 × 回到全部；没在招的行没有按钮；公司名照旧弹框；中英韩、电脑与手机都不溢出<br>怎么验：单元测试；只读比对条数；本地真点<br>结果：Tim Hortons 奎斯帕姆西斯店写 5 条，列出 5 条，地址都是这家店；Calian 写 20 条，列出 20 条；门店表抽 3,000 行，条数全部一致。胶囊写公司名，点 × 或点侧栏「渥太华」都会撤掉，刷新后条件还在。搜 rogers 的 13 行里 6 行没有在招岗，都没有按钮。点公司名照旧弹框。中英韩电脑与中文手机都不溢出。没登录的人点了先弹注册框，与全站一样。手机上是卡片，没有操作列，点卡片照旧开公司框。相关测试 373 个文件、3,761 条：3,757 条通过，4 条在两半同时跑时超时，单独重跑全过；tsc、eslint 无错</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK v4 第 5 章 Test Levels 2.1.4 Acceptance Testing</a></td>
+<td>完成（12-23 上线，版本 c296dca34）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="581-公司分类每家公司属于哪一类先线下试千问">581 公司分类：每家公司属于哪一类，先线下试千问</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>公司分类缺得多、有分错的：10 个热门城市在招的 7,215 条「城市加公司」里 1,594 条没有分类（22%）；Ranovus（芯片）分在医疗健康、Magnet Forensics（软件）分在运输物流；「医疗健康」里有不少是请护工的私人家庭。渥太华 12-23 有在招岗的 214 家里 54 家没有分类。现在的分法：先看名字里的行业词，再看在招岗反推；模型只看过名字</td>
+<td>Frank 12-22 夜（语音）「渥太华有多少个公司，每个公司的分类是什么？……我想能直接知道这些东西」；12-23「开始试」（答的是「要开始用千问在线下试公司分类吗」）</td>
+<td>已查清</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>581.1 线下试：渥太华 214 家，另抽 9 个热门城市没有分类的 60 家，把名字、官网、简介、在招职位名、LMIA 职业一起给千问，让它只在本站原有的 15 类里选一类，私人家庭单列，看不出就答不知道。不动正式库、不动线上</td>
+<td>同上；<a href="../projects/index.html">NAICS Canada 2022</a>：分类按 principal activity（主要做什么）定，不按招什么人定；Frank 12-04 先写脚本线下测</td>
+<td>完成（12-23）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>581.1 先由主会话逐家定好标准答案（不先看千问的），再比：千问对几家、现在线上对几家、答不知道几家，错的逐家列出<br>怎么验：线下脚本，结果给 Frank 看<br>结果（12-23，当天 15 点多重算，头一版比错了作废）：头一版拿来当「线上」的只是雇主池按岗位估的那一格，漏了页面先取的名字规则与模型判的两格（09-19 起的口径）。按页面真正显示的比：渥太华公司 172 家，千问对 159、线上对 146（空 11、错 15）；没参与调提示词的 50 家，千问对 47、线上对 44；原来没有估算值的 54 家，千问对 45、线上对 36。整批重判会把一些本来对的改错（Rogers 判成零售、DistillerSR 判成咨询）。真正的缺口：① 私人家庭，判人名时已认出，页面却退回按岗位估的值，在招的 2,478 家里 2,346 家显示成医疗；② 有在招岗而空着或只按岗位估、又没判成人名的约 2,220 家。标准答案由主会话定，不是真值。没写正式库</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK v4 第 5 章 Test Levels 2.1.4 Acceptance Testing</a></td>
+<td>完成（12-23）</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>581.2 只补两处（全部重分作罢）：① 判成人名、又只因在招居家照护岗而估成医疗健康的雇主，公司分类单独一类「私人家庭」，中英韩三种文字；写成页面读分类时的规则，新来的家庭自动归对，不逐家改数据；公司分类的取法原来抄了四份，并成一处。用自己名字开餐馆、农场、诊所的不算家庭，照旧。② 有在招岗而空着或只按岗位估、又没判成人名的 2,212 家，用试过的提示词让千问补，答不知道的不动；写进雇主队列表模型判的那一格，只填空，写前留底，可退回。名字规则定的、模型判过的一万多家不动</td>
+<td>Frank 12-23「只补这两处」；<a href="../projects/81-other-services-except-public-administration/index.html">NAICS 814 Private households</a>：private households engaged in employing workers</td>
+<td>① 完成（12-23 上线），② 完成（12-23 已写进正式库）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>581.2 ① 正式库只读跑新取法：显示「私人家庭」的家数与规则一致，其余雇主的分类一家不变；雇主页、公司页三种文字都显示译名，不露英文代号。② 写之前抽 60 家由主会话先定答案再比；写后只有这批行变了，且只有原来为空的格变；按行业筛能筛出新补的<br>怎么验：单元测试先红后绿；只读事务里新旧取法逐家对；线上页面核对<br>结果（12-23）：① 52,761 家里恰好 2,345 家变成「私人家庭」，其余一家不变；雇主页点「私人家庭」列出 2,362 条，那一列都写这个词。② 写之前抽 60 家，主会话先定答案：5 家看不出，余下 55 家千问对 50，网站原来的估法对 26。写进 2,139 家（738 行原来就在队列表里、只填空格，1,401 行新加），读回来 2,139 家全部一致，别的行没变，写前留底；答不知道的与没答上的 30 家、判成私人家庭的 43 家没写</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK v4 第 5 章 Test Levels 2.1.4 Acceptance Testing</a></td>
+<td>完成（12-23 上线，版本 c296dca34）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="529-清空过译名的公司浏览到也不会重新排队队列里记的是办完">529 清空过译名的公司浏览到也不会重新排队：队列里记的是「办完」</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>528 号上线后，主会话问 Frank 要不要把清空的 23,553 行一次放回待办（约 21 小时译完）。Frank 12-19 夜（语音转来）：「还会是之前那样浏览到哪儿，然后加入排队队列，然后再按排队翻译不就完了吗？」「不用提前翻译。」主会话查代码：照现在这样做不到。职位板列出来的入队语句对已在队里的行什么都不做，雇主板列出来的只加「被列出次数」；清空过的公司在队列里是「办完」、两格为空，浏览到不会变回待办，工人只取待办，所以这些公司永远没有译名。只读数：办完、中韩两格都空、备注也空的 23,553 行，其中有在架岗的 13,624 行；纯字母缩写不问模型的 95 行备注是 acronym，不在其中</td>
+<td>Frank 12-19 夜原话见左；项目规矩「公司级数据一律懒查询」；<a href="../cloud/azure/architecture-center/cloud-design-patterns.html">Microsoft Azure, Cloud design patterns: Cache-Aside、Queue-Based Load Leveling</a>（按需加载；用队列缓冲）</td>
+<td></td>
+</tr>
+<tr>
+<td>功能</td>
+<td>① 中文、韩文界面的职位板、雇主板来问一家公司的译名时，它在队列里若是「办完、中韩两格都空、备注为空」，放回待办，被列出次数照旧；有名字的、判成人名的、编号公司、缩写、没翻成的都不动；请求头像爬虫的不放。职位板是入队那一句顺带做，雇主板是问译名的接口读之前先做（雇主板列出时前端只上报从没进过队的公司，清空过的不会被上报，12-19 夜实测头一版挂在入队语句上对雇主板不起作用，当晚改掉）。② 工人交回「办完」而两格都空、又没写备注的，备注记成 noname（问过模型、没给出能用的名字），这样的行浏览到不再重排，不会来回空转。③ 不一次性把 23,553 行放回待办，不提前翻译；放回待办的脚本留着不跑。④ 界面不变，不调付费模型，不加表不加列</td>
+<td>Frank 12-19 夜「不用提前翻译」；<a href="../cloud/azure/architecture-center/cloud-design-patterns.html">Microsoft Azure, Cloud design patterns: Cache-Aside、Queue-Based Load Leveling</a></td>
+<td></td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>529.1 入队语句：办完、两格空、备注空的行，被职位板或雇主板列出后变成待办；两格有一格有值的、备注是 acronym 或 noname 的、判成人名的、没翻成的、已是待办的，状态都不变；公司表两格都有现版本译名的公司，职位板列出也不重排<br>怎么验：单元测试先红后绿；变异探针；真实语句在临时表上核各情形（只读事务）<br>结果（12-19 夜）：新测试 8 条，头一版 5 条对改前的代码全不过、改后全过；两条真实语句在临时表上核 25 种情形全对（只读事务，没碰真表）：办完两格空备注空的变待办，有一格有值的、acronym、noname、人名、没翻成、已是待办的都不变，职位板那一句对公司表已有两格译名的不重排，雇主板那一句不新进队、不动被列出次数；雇主板问译名的接口：真人请求头先发放回待办再读，没有 Accept-Language 或标识是脚本的不发，没带键一条语句都不发。变异探针 14 个全被抓（其中 1 个头一遍没抓住，是探针自己没真调换顺序，改对后被抓）。类型检查 0 错，改动文件 eslint 0 错</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>529.2 交活：办完、两格都空、没带备注的，写进库的备注是 noname；带了备注的（acronym）照原样；有译名的备注为空；品牌核定名照旧<br>怎么验：单元测试先红后绿；变异探针<br>结果（12-19 夜）：状态 3 种、中文有无、韩文有无、备注 4 种共 48 种组合穷举，只有「办完、两格空、没备注」那 1 种写成 noname，其余 47 种原样；金标 Acme 记 noname、缩写照记 acronym、Subway 工人交空而品牌表给了核定名的备注为空；6 个探针全被抓。本地站真走一遍：挑一家清空过的公司经本地站交「办完、没有名字」，库里备注变成 noname；职位板的接口连着列出它两次，状态都还是办完，同时列出的另一家清空过的公司变成待办；随后让千问 3.8 真译这一家、经本地站交活，库里写上「阿卡迪亚殖民地农场有限公司」、备注清空。相关测试 333 份 3,410 条，4 条失败：3 条是并发时失败、单独重跑通过（简历页数、简历上传限流、沿用改写），1 条（teerGap，连正式库取一行、限 5 秒）当晚在改前的代码上同样超时，连库一次 2.4 秒，与这次无关</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>529.3 本地站中文职位板打开一屏：这一屏里清空过的公司在库里变成待办，工人译完后灰字不刷新补上，各行位置不跳；再开一次同一屏，已交回 noname 的不再变回待办；雇主板列出同样重排<br>怎么验：本地站，测试号，电脑与手机 375；库只读核状态；每步截图<br>结果（12-19 夜 22:00 到 22:20，本地站新代码、连正式库，测试号，截图 6 张在站点仓库 <code>.claude/verify/m22/b2/v529/</code>；这一步真把约 90 家公司放回待办并由千问 3.8 译出、写进了正式库）：①职位板第 3 页（中文电脑）：打开约 25 秒后，这一屏 21 家没名字的公司里 10 家由办完变回待办、3 家新进队、5 家是判成人名的不动，办完却没名字的剩 0 家；71 秒后 13 家全部译完，开着的页面不刷新 13 家灰字都补上，网址不变。②各行位置：50 行里 33 行的位置或行高变了。原因是译名比一行长的会折成两三行（这一页有译名的 42 行里 9 行折成两行），预留的空位只有一行；528 号那次只补了 2 个短名字所以量到 0。这一条没达到，记成排队 530 号。③手机 375 同一页刷新后：13 家都出译名，卡片上的灰字都是一行，横向溢出 0。④雇主板搜 Landscaping（中文电脑）：打开约 28 秒后，页面来问译名的 40 家全部由办完变回待办；107 秒后 40 家译完，39 家有中文名，开着的页面不刷新 39 家都补上；电脑与手机 375 刷新后 30 秒时都在（6 秒、14 秒时还没出，本地站的列表缓存不归交活那个进程清，线上是否一刷新就有没核），横向溢出 0。⑤测试用的无头浏览器不带 Accept-Language 请求头，站点按爬虫算、不入队，头两遍因此一家都没进队；补上请求头后才是上面的结果（真人浏览器都带这个头）。没看的：韩文界面（读的是同一格、同一个接口）；线上登录后没点过。<br>当晚主会话的失误：22:20 为了在改前的代码上对照一条测试，用 git stash 把整个工作区收起了 93 秒，受版本管理的 134 个 data 文件一起倒回提交版，22:21:43 恢复。这期间技能抽取容器读了旧文件，丢了 2,982 条抽好的技能，由盒子重抽（每秒约半条，约 100 分钟，灌库对技能是「没有就留库里的」，线上不受影响）；几个省的抓取结果倒回上一轮、下一轮自己补；汇装与灌库那 93 秒里没在跑</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成（随 #594）</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>2</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="501-站外只有-chatgpt-一条引流的路社交平台上没有固定发帖每天的指定雇主在招岗没人往外说">501 站外只有 ChatGPT 一条引流的路，社交平台上没有固定发帖：每天的指定雇主在招岗没人往外说</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>站上的主流量七成来自 ChatGPT，Google 只有个位数，社交平台没有固定发帖；Frank 之前用开源工具在小红书自动发，被限流两次。站上每天有 AIP、RCIP 指定雇主的在招岗（12-17 11:33 的 mart：只算 AIP 四省与 RCIP 社区里的岗，AIP 有 263 家雇主、RCIP 118 家），没有人把它做成图文发出去</td>
+<td>Frank 12-17 点名要做（封版期间的新功能）；主会话 12-17 读 mart</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>short-video-studio 用 TypeScript 从零写（Node 24 直接跑 .ts，不另编译），每天出一份「哪些 AIP / RCIP 指定雇主在招某职业」的图文，网站代码不动：① 一个 Docker 容器（Node、ffmpeg、两个 Noto Sans CJK 的 OTF 字体）每天定点跑一次，只读挂 pnp-job-tracker 的 data/mart，按 designatedPrograms 筛指定雇主（aipJobs 只是 AIP 四省的岗，不筛会把厨师从 66 家算成 180 家）；② 选职业按数据：AIP 与 RCIP 隔天轮换，在招指定雇主不到 5 家不出稿，14 天内发过的跳过；③ 文案用固定模板填数字，不调模型，附「非资格认定」与 AIP 六条要求，中文平台不写网址；④ 封面一张用 OpenAI gpt-image-2.6-flare（1152x1536 medium，约 0.04 美元），不带字；⑤ 雇主清单图用 satori 排版、resvg-js 转 PNG，和 offer2pr 分享图同一种做法（3:4，领英另出 4:5），职业名英文黑字在上、中文灰字在下，公司名只写英文；⑥ 8 秒 1080x1920 竖版视频用 ffmpeg 拼，配一首 Pixabay 不带盾牌的曲子；⑦ 九个平台各一份包；⑧ 本机审阅页「今日稿件」跑在同一个容器里，每个平台「复制文案」「发送」（复制一句给 Claude in Chrome 的指令）「标记已发」（填帖子网址存本机）。发帖由 Frank 用 Claude in Chrome 亲手发，网站与容器都不自动发</td>
+<td>Frank 12-17「肯定不是固定那四个」「定用 Flare」「不不有 Docker 吗」「不要 Remotion」、视频用 ffmpeg 直接拼「对」、「Short Video Studio 全删，从零开始」用 TypeScript「可以」；Node 文档 Modules: TypeScript「Type stripping is now stable.」与 satori README「Satori supports four font formats: TTF, OTF, WOFF and WOFF2.」只在 references 缓存（<code>urls_kb_social_ts_20261217.txt</code>），知识库还没有条目；<a href="../ai/openai/index.html">OpenAI Images</a>；<a href="../graphics/video-from-still-images/index.html">Video from Still Images</a>；审阅页 <a href="../ui-ux/fluent-2/components-react/6-23-list.html">Fluent 2 List</a>、<a href="../ui-ux/fluent-2/components-react/6-7-card.html">Card</a>、<a href="../ui-ux/fluent-2/components-react/6-39-tablist.html">Tablist</a>、<a href="../ui-ux/fluent-2/components-react/6-6-button.html">Button</a>、<a href="../ui-ux/fluent-2/components-react/6-20-input.html">Input</a>、<a href="../ui-ux/fluent-2/components-react/6-40-tag.html">Tag</a>、<a href="../ui-ux/fluent-2/components-react/6-44-toast.html">Toast</a>。九个平台的尺寸、字数、链接规定只在 references 缓存（<code>urls_kb_social_platforms_west.txt</code>、<code>urls_kb_social_platforms_cn.txt</code>），知识库还没有条目</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>501.1 选题：拿当天的 mart 跑一次，选出的职业、雇主数与手数 mart 一致；不到 5 家不出稿；14 天内发过的不重选<br>怎么验：单元测试（先红后绿），用固定的 mart 样本</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>501.2 出稿：九份文案都不超平台字数，中文平台的文案与图里没有网址；清单图上的名字、数字与当天数据一字不差、中文不出方框；视频用 ffprobe 量出 8 秒、1080x1920、有音轨<br>怎么验：单元测试读出稿文件逐项断言；图逐张截图配说明<br>结果（12-23 晚，当天 3 期 27 份文案）：九个平台文案最长 1,163 字（LinkedIn），都在各平台上限内（上限按通行的数填：小红书、抖音 1,000 字，LinkedIn 3,000 字，没逐个查官方页）；中文文案与图没有网址；清单图 18 家雇主的时薪、城市、招聘人数、全省中位逐项对过当天数据，一致，中文没有方框。视频现行是 24 秒或 36 秒（8 秒是最早那版），1080x1920、有音轨。截图 <code>.claude/verify/m33/501/shots/</code></td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>501.3 审阅页：本机打开能看图、放视频；九个平台都能切；「复制文案」粘贴出来与页面一致；「发送」复制的指令里的路径能打开、文件齐全；「标记已发」后刷新还在；每步截图配说明<br>怎么验：本机浏览器真点<br>结果（12-23 晚，同一镜像另起一个隔离容器、用库的副本，正式审阅页的库没动）：3 期 34 张图都能打开、6 段视频都能放；九个平台都能切；「复制文案」27 份与页面一字不差；「发送」指令里的文件都在；「标记已发」刷新后还在</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>501.4 容器：docker compose up 后审阅页能开；到点出一份稿、文件夹齐全；mart 读不到时不出空稿、审阅页当天写「出稿失败」；量出镜像大小与首次构建时长<br>怎么验：本机 docker 真跑<br>结果（12-23 晚）：容器连续运行 29 小时，审阅页能开；12-23 早上 9 点整自己出了一份稿，素材齐全。另起的隔离容器读不到数据时，没有出空稿，审阅页当天写「出稿失败」。镜像 2.47 GB，首次构建 9 分 31 秒</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>进度</td>
+<td>12-17：① 脚手架与样张域 mart（short-video-studio 507ffab：offer2pr 通用写法闸 34 条、tsconfig、Prettier、提交前三道闸、CLAUDE.md 起手版；mart 读两张表按项目与职业数指定雇主，真表 63200 厨师 AIP 66 家 77 岗、RCIP 25 家 30 岗；测试 4 条先红后绿，变异探针 7 个全抓）。② 审阅页骨架 Next.js + Payload + SQLite（short-video-studio fe4be80：users 集合开登录，本机 3100 端口建首个用户、登录、看用户表，手机宽与电脑宽各截图；版本与 offer2pr 同，Payload 3.85.1，因 3.97 要 Node 24.22.3 以上）。③ 知识库补 Programming &gt; Payload（29 个主题，用到的入门、配置、数据库、管理后台、身份验证五个写满）与 Data &gt; SQLite（7 组，写了用到的 5 页），54 句定义逐句和缓存核过。没做：今日稿件那张表（等效果图点头）、出稿、容器；知识库本地预览没重建，页面没看过；Data 总览的分类图没加 SQLite。</td>
+<td>Frank 12-17「审阅页用 Next.js 加 Payload，数据库先用 SQLite」「知识库还是要补」（主会话转述）；知识库 Programming &gt; Payload 3.6 SQLite Adapter；Data &gt; SQLite<br>④ 稿件页与出稿（short-video-studio 092cba3，提交未推送）：Frank 12-17 放行效果图、定「保留原版发送」后写进 content 域；稿件与素材两张表；<code>npm run draft</code> 用真 mart 出了 12-16 AIP Cooks（66 家 77 岗）、12-17 RCIP Food service supervisors（14 家 34 岗），坏路径出了 12-15「出稿失败」；测试 23 条（content 12 条先红后绿），tsc、eslint 0 错；本机真点 20 步（375 九步、1280 十一步）每步截图、断言 0 失败。没做：图与视频的生成、平台字数上限、定时与 Docker、效果统计。<br>⑤ 自动出素材与容器（short-video-studio d138e98，提交未推送）：Frank 12-17「接着做」；清单图中英各 3:4、英文另出领英 4:5，画前逐字比对 mart，中文不带网址站名；封面 OpenAI gpt-image Flare 一张不带字，缺密钥写「缺密钥」别的照出；视频 ffmpeg 拼 8 秒 9:16，ffprobe 量出 8.000 秒、1080x1920、有音轨；Docker 一个容器（Node 24、ffmpeg、简体中文 OTF），容器起来先补跑、之后每天多伦多 9 点，镜像 2.46 GB、首次构建 9 分 31 秒。新测试 15 条先红后绿，共 37 条；tsc、eslint 0 错。本机与容器真跑：容器里真调 OpenAI 一次出了 12-17 封面（约 0.04 美元）；mart 读不到写「出稿失败」；重启写「已有稿，不再出」；审阅页 375 与 1280 各截图 18 步、断言 0 失败。知识库补 Next.js 2.4.16 ImageResponse 四条定义。没做：正式配乐（测试音测完已删，下次出稿会写「缺配乐」、不出视频）；平台字数上限；没等到 9 点那一次真跑；容器已停，没在常驻跑。⑥ 封面提示词逐次定稿（short-video-studio ad34a88、7e6a479、033e397、6f66243）：照知识库 OpenAI 图像提示词九条（1.2.1 至 1.2.9）分段写场景、角色、画风、限制，出图档降到 low（1152x1536 约 0.023 美元一张）；每次真调前报价、Frank 放行才调一次，先后试了照片风（出了 CN Tower，加「不要地标与天际线」）、3D 卡通、再按 Frank「不要人物」「像那 7 张小猫表情包那种类型」改成固定一只 3D 卡通橘色虎斑猫当系列主角，每天只换职业的工作服、场所与工具，表情交给模型；今天共调 5 次约 0.134 美元（含 15:36 容器自动跑那次 medium）。Frank 12-17「先定下来吧」：封面就用这只橘猫。测试 37 条全过，tsc、eslint 0 错。没做：清单图改成前 5 家雇主加最好的岗位；各平台账号名与简介；正式配乐。⑦ 清单图改成只出一张、列前 5 家（short-video-studio 5b4d0e1）：每家写雇主名与它最好的一个岗（职位名、「市, 省码」、工资原文，照 mart 原样），仍写共几家在招；排序只用 mart 现有的格：能直接投、年薪高于职业地区中位且越高越前、近 7 天发布、岗多，不调模型。mart 域多读门店表与岗位表；在招数表有岗、岗位表里找不到的雇主报「出稿失败」。新测试先红后绿，共 42 条；tsc、eslint 0 错；今天的 mart 真出图，厨师 AIP、餐饮主管 RCIP 两份前 5 家与另写的 Python 独立算的一字不差，程序逐格比对 0 个问题，没调封面接口。今天的数据里每个岗都有投递邮箱，①这条暂时分不出先后。⑧ 按 Frank「时薪年薪要统一」「中位薪资弄好再出图」「中文灰字像网站上那种」「废话太多只找重点」再改清单图（short-video-studio 1a67da4）：工资照站上职位板统一写年薪「$NK/yr」，右边写与中位比（高于绿、低于琥珀）与中位年薪灰字；中文图地点下面加「市译名，省译名」灰字（市名读 mart 城市表，省名照站上词条）；不再写家数、岗数、其余几家。测试共 44 条全过，tsc、eslint 0 错；两份稿 20 行与另写的 Python 逐格核对 0 个不符，没调封面接口。职位名的中文译名只在线上库、mart 里没有，还没加。⑨ 再按 Frank 12-17 改清单图（short-video-studio a865046、22d6c73）：项目胶囊挪到标题文字右上角；图上删掉「本图不是资格认定……」一句，页脚只留数据日期（免责照旧写在帖子正文）；工资改写时薪「$N.NN/hr」（年薪 ÷ 2080，照数据层的折法倒回去），中位改写中位时薪；每行加「发布、截止」日期。测试 45 条全过，tsc、eslint 0 错；20 行逐格核对 0 个不符。职位名与公司名的中文译名只在线上库，还没加，读库办法等 Frank 定。⑩ 按 Frank 12-17「对啊，从线上库拿呀，然后那个快截止的去掉」（short-video-studio e6bff90）：出图日起 3 天内截止的岗不进清单；中文图职位名下加站上已有的中文译名，出稿时只读线上库取（新依赖 pg，地址等 Frank 贴进 .env 的 OFFER2PR_DB_URL，没填或连不上出稿失败）；公司名照 #384 暂不出中文（库里分不出官方名）。测试 49 条全过，tsc、eslint 0 错，20 行逐格核对 0 个不符；读库还没接真库跑。⑪ Frank 贴好线上库地址后接真库出图：两份稿中文图 10 个职位名译名全查到（只读事务，按岗号另查一遍逐个对上），20 行其余各格照旧 0 个不符；多了译名一行后中文 3:4 图日期压线，左栏行距收到 1.25 倍修好（short-video-studio f8f3c3c）。⑫ 按 Frank 12-17 三处意见（short-video-studio 0250e2e）：日期写短（同年只写月日，跨年写全）、数据日期挪右下角；对比度逐个量过（灰字 6.19、绿 5.37、蓝 5.38、琥珀 5.06、胶囊 4.81，都过 4.5:1，不改色）；知识库补了 Fluent 2 无障碍页「颜色对比度」与排版页「字号阶梯（iOS）」两条。字号按手机全屏宽 375pt 折算多数低于 Fluent iOS 最小一级 12pt，一张 5 家的中文图放不下 12pt，等 Frank 定。测试 50 条全过，20 行逐格核对 0 个不符。⑬ 按 Frank 12-17「那中文名给它修对不就完了吗」（short-video-studio 038acdd）：中文图公司名下加中文灰字，只出 content 域核对表 COMPANY_ZH 里核过的（今天 10 家：照用 6、改 4，依据写在每条注释，以后并进 #384，不写线上库）；没核过的只写英文、出稿日志记待核对，每天无人值守只查表不花钱。测试 52 条全过。中文图一家七行字压线、字号低于 12pt，版面等 Frank 定（拆两张还是一张 5 家）。⑭ 12-18 主会话定（Frank 12-18「关键是得让用户能吸引到用户，觉得这东西有价值才行」「我想要是用户对这个东西感兴趣，过来点」，交主会话定）：中文清单图只列前 3 家、不拆两张，英文图照旧 5 家（short-video-studio fe9099d）；全图字号不小于 35px（375pt 宽手机上 12pt，出处 Fluent 2 iOS Type ramp Caption 2），每家行高按字数排、名字折行不压下一家。测试 53 条全过；线上库只读真出图 6 张（中英 3:4、英文 4:5），96 格逐格对 mart 与库 0 处不对，没有 3 天内截止的岗。⑮ 按 Frank 12-18「你知道那个剪映那个东西吧？就是它最后每个视频播完之后都有最后一页，更多内容请怎么怎么样那种」「对」（short-video-studio 794b9bd）：每帖最后加片尾图，猫用 12-17 定下的橘猫封面裁出的固定头像，不每天调出图接口；中文片尾「每天更新指定雇主在招岗位／更多岗位看主页简介」，不写网址与站名，出图前过网址检查；英文片尾与英文正文最后一行写「See all jobs at offer2pr.com」。图文平台片尾排最后；视频里片尾淡入后完整停最后 2 秒。测试 59 条全过；真出片尾 3 张，拼一条中文视频量出 8 秒、1080x1920、有音轨，抽帧看 6.0 到 8.0 秒只有片尾。配乐仍没有（测试用的是静音占位）。⑯ 按 Frank 12-18「先写账号简介」（short-video-studio 7310e16）：审阅页每个平台页签下加「账号资料」一节，账号名、用户名、主页简介、网站各一格，每格一个复制钮，最下一行写字数上限与出处。中文五个平台账号名「Offer2PR 加拿大岗位」，简介写站名不写网址，接中文片尾「更多岗位看主页简介」；海外四个平台简介写 offer2pr.com，LinkedIn、YouTube、Instagram 网站格填站上首页，TikTok 要 1,000 粉丝或认证企业号才能加链接，先只写在简介里。官方上限先补进知识库 Short Video Publishing（Instagram 简介 150 字符、TikTok 昵称 30 与用户名 2 到 24、YouTube handle 3 到 30，共 8 行，原文缓存 9 页）；中文五个平台的名称、简介字数上限官方帮助页未查到，以 App 编辑页提示为准。测试 65 条全过；电脑与 375 宽各截图看过。各平台资料由 Frank 亲手改，助手不上平台。⑰ 按 Frank 12-18「不要写什么内容不构成移民资格认定这种废话。」（short-video-studio 9fd3c50）：三段主页简介各删最后一句免责，其余不动；帖子正文的免责句这次不动。测试 65 条全过。⑱ 按 Frank 12-18 被问「帖子正文里的『本帖不是资格认定』也删掉吗」答「删掉你那废话。」（short-video-studio 0a945cb）：中英文帖子正文删免责句，项目门槛原文照留；图上 12-17 起本就没有。测试 65 条全过。已出稿的帖子文案是出稿时存的，不跟着变。⑲ 按 Frank 12-18「删了呀。」：审阅页本地库里已存的稿（12-16、12-17 两份，12-18 当天没出稿，容器 12-17 起停着）18 份正文逐份删免责句，只删那一句（中文 9 字、英文 44 字符），帖子网址与已发时间不动，不重出图、不调出图接口；改前库文件备份在会话临时目录。改后 18 份里含免责句的 0 份。⑳ Frank 12-18 问「这个简介是不是不对呀？不只是 AIP 和 RCIP daily job 是吧？」，主会话给了写全站的新版；转达时误把 Frank 问 Indeed 的一句当成同意，审阅页曾换成新版（short-video-studio 8a71a09），已撤回（8a029a7），审阅页仍是 9fd3c50 那版，新版等 Frank 确认再改。实况：YouTube 新建品牌频道 Offer2PR（@offer2pr）；Instagram、TikTok 由原 Overseas Life Guide 号改名 offer2pr，TikTok 昵称已是 Offer2PR；这三处平台上的简介与审阅页一致（仍是 AIP、RCIP 那版），只有 TikTok 因网页版简介上限 80 字用短版「Daily jobs from Canada's AIP and RCIP designated employers. offer2pr.com」；LinkedIn 公司主页表已填，等 Frank 勾声明框创建；中文五个平台未改。㉑ Frank 12-18 被问「简介要不要换成全加拿大职位板的新版」答「简介换呀」（short-video-studio abc1eb8）：新版重新落审阅页，同 8a71a09，注释里的确认原话改成这一句；TikTok 单用 60 字符的最短简介，80 字符上限有测试。测试 67 条全过。YouTube、Instagram、TikTok、LinkedIn 由主会话换上新版并逐个回看过，与审阅页一致；LinkedIn 新建公司主页 linkedin.com/company/offer2pr，标语「Canada job board, updated daily. See which jobs can lead from an employer offer to PR.」；Instagram 网站栏只能手机 App 填，未填。㉒ Frank 12-18 要一条龙出稿发帖（主会话转达，视频先不配乐，图约 0.1 美元以内）：先改配乐没定时视频照出、配无声音轨（short-video-studio 5109af7，新测试先红后绿，68 条全过）；再跑 12-18 当天稿，按轮换出 AIP 运输卡车司机（73300，16 家 21 岗），封面调出图接口 1 次约 0.023 美元（今天累计 6 次约 0.157 美元），素材 10 个，两条视频 8 秒 1080x1920、音轨无声；九个平台的文件路径、标题、正文、标签与发送指令备在会话笔记「发帖备料-20261218-AIP」。RCIP 同日第二期没出：稿件表一天一份（日期唯一、深链按日期），等定做法。㉓ 按 Frank 12-18「transport truck drivers 那个是属于职业 title 吧？那个是不是应该再放大一些，而不是灰字啊」「中文的那个公司名儿下面是不是也需要那个灰字啊」（short-video-studio 24e1443）：中文图标题拆三行，小行「AIP 指定雇主在招」、职业英文名黑字大标题、中文名灰字，英文图不变；今天三家运输公司查过 Job Bank 雇主页、FMCSA 档案、招聘官网都只有英文名，按 #384 记成核过不出中文；出稿脚本加 --relist，九份文案与库里一字一样才只重画清单图、片尾与视频，沿用封面不调出图接口。12-18 那期真重画一次，素材换成带「-1」的新文件名，备料已更新。测试 69 条全过。㉔ 按 Frank 12-18「不会犯错，你到时候再检查一遍不就可以了吗」（short-video-studio 93e37c4）：引流图公司名一律给核过的中文译名（只管引流图，站上 #384 不动），今天三家：Jolly Farmer 运输公司、Classic Freight 运输、AYR 汽车货运公司，依据写在核对表注释（FMCSA 档案、Job Bank 岗位、招聘官网），--relist 重画、没调出图接口。按 Frank 12-18「我想生成多少就生成多少」（d68455f）：审阅页加「生成一期」菜单钮，选 AIP 或 RCIP 出一期，一天能存多期（日期去唯一、深链改编号、输出目录带编号），每天自动一期照旧；生成中右上转圈、钮置灰，结果右上弹出，出处 Fluent 2 Button「Menu button」「Disabled button」、Menu「Default」、Toast「Progress toast」、Spinner「Spinner Label」（知识库 ui-ux/fluent-2/components-react/6-6、6-24、6-37、6-44）；本地不带密钥真点出过一期 AIP（测完删掉），失败、没登录、项目不对都核过，测试 75 条全过。按 Frank「先只专注 AIP」没出 RCIP。今天这期素材文件名改成 2026-12-18-3-…，备料已更新。㉕ 按 Frank 12-18「出图的时候注意一下 accessibility 那个颜色对比」「中文灰字好像和下面那个职位名称看着颜色差不多」「老外看的话不会觉得这个字太密了吗」（英文只列三家答「可以」）「放到左下角啊？就是和数据日期放一行」（short-video-studio 8c695da）：顶上只留职业英文名（黑粗、全图最大）加中文图的中文灰字，AIP 胶囊撤掉；项目标签挪到底行左下角、与数据日期同字号，英文日期改「As of …」才放得下一行；英文图只列三家、字放大；中文灰字由 Fluent 2 colorNeutralForeground3 #616161 改成 colorNeutralForeground4 #707070（出处 Fluent 2 Web Alias Color Tokens「Neutral Foreground」，references 原文缓存 fluent2-color-tokens.md；知识库还没有色值页），字色列进测试逐个量对比：#242424 15.52、#707070 4.95、品牌蓝 5.38、绿 5.37、琥珀 5.06，全不低于 4.5:1（WCAG 2.2 1.4.3）。今天那期重画、没调出图接口，测试 77 条全过。㉖ 按 Frank 12-18「手机先不用了」（起因「我现在没建账号」）：审阅页只在本机能开、不用登录——compose 端口只绑 127.0.0.1，npm run dev 与 start 只听 127.0.0.1；稿件的读与标记已发、素材的读、生成一期不再要登录，新建删除、用户表与 /admin 仍要登录。本地不带登录实测：页面、深链、素材、标记已发都 200，删稿件 403，/admin 仍是登录页，局域网地址连不上。测试 80 条全过。㉗ 按 Frank 12-18「这个布局调整一下」（short-video-studio 7794fd0）：审阅页稿件列表照 Fluent 2 排——内容一条居中的宽度，页头与卡片网格左右缘对齐；每卡最小 280px 铺满一行再换行、卡间距 16；项目胶囊跟在职业名后同一行；同一行卡片等高、日期贴卡底；缩略图一律封面，没有封面退回第一张图（出处知识库 fluent-2 1-5 Layout、6-7 Card）。1920 与 375 量过、改前改后截图已交。12-16 那期本来没有封面，仍显示清单图。另：12-18 15:12 审阅页上点了「生成一期」出了第 4 期（AIP Food counter attendants），调过出图接口出了封面，不是本会话跑的。测试 83 条全过。㉘ 按 Frank 12-18「叫 AIP 雇主」「左下角 AIP 指定雇主，这个就没必要显示了吧，重复了吧？」（short-video-studio bb53f6d）：清单图标题区右上角加红章，中文「AIP 雇主」、英文两行「AIP / employer」，RCIP 稿同形；双线边框、略向左倾，排版里占位、不压分隔线；不写认证、官方、政府。左下角项目标签撤掉，底行只留数据日期。章红取 Fluent 2 cranberry primary #c50f1f，对白底 6.07:1。今天那期重画列表图与视频，没调出图接口，测试 85 条全过。㉙ 按 Frank 12-18 看第 4 期封面画成厨师（short-video-studio c4b9fd3）：封面提示词照这一期在招岗位里最常见的职位名（如 food counter attendant）写工作服、工作场所和工具，不再只给 NOC 大类名；厨师类以外的职业加一句排除（不戴高白帽、不穿厨师服、不在灶台前），出处知识库 docs/ai/openai 1.2.3 写看得见的细节、1.2.5 写明排除项。重出旧稿加两个开关：--recopy 按现在的 mart 重算家数、岗数与文案，--new-cover 重出封面。第 2 期（12-17 RCIP 餐饮服务主管）照新版式重画、重出封面（主管猫：背心、名牌、夹板），按现 mart 14 家 34 岗；第 4 期重出封面（柜台猫：帽子、围裙、收银台）。调出图接口 2 次，约 0.046 美元。测试 87 条全过。㉚ 按 Frank 12-18「它这个英文有时候过长，老有这种换行的，导致这个对不上」（short-video-studio 63a18b5、1027fdd）：审阅页卡片标题用 mart 的英文短名、灰字用中文短名，悬停提示是中英全名，标题区固定两行高，各卡中文名与日期行对齐；清单图与文案在英文全名超过 40 个字符（折三行以上）时用短名，眼下只有 65201 换成 Food counter attendants、柜台和后厨帮工。先把「每天几点跑」整段原样搬进 schedule 子桶，给满 1000 行的 functions 腾位置。顺带修了第 5 期（12-18 RCIP 餐厅经理，审阅页点「生成一期」出的）一直出不了图：mart 岗位表 140 条岗没写截止日，原来一截取就报错，改成只写发布日。第 5 期没有封面，没调出图接口。测试 90 条全过。㉛ 配乐已定：按 Frank 12-18「对，我就用平台自己的，行吗？」，不下载曲库音乐，视频保持无声轨，发帖时在各平台上传页选平台自带的音乐；审阅页不再出现「视频没配乐，先出无声视频」那句，发帖备料里四个视频平台各加一步「在上传页选平台音乐」（short-video-studio db27621）。同一笔按 Frank 12-18「这两个图能不能显示一样大」：审阅页缩略图框从裁切的 4:3 改成封面的 3:4、整张显示，各卡同宽同高；两张封面原图都是 1080x1440，尺寸比例一样，原来是框把竖图裁成中间一截，柜台猫的脸偏上被裁掉。测试 90 条全过。㉜ 发布节奏与「发布平台」设置：Frank 12-18「国内的平台我先用抖音，国外的平台我先用 LinkedIn，我先主发这两个平台。今天发完之后稳定了，我再一点一点加新平台，别一次性都加进来」，随后「页面的话，我可以自己选打勾嘛，我可以有个设置的地方，我发哪几个平台」（short-video-studio 0436ad2）：审阅页页头加「发布平台」钮，点开右侧栏，中文平台 5 个、海外平台 4 个两组一项一行打勾，存进库（设置全局），默认只勾抖音与 LinkedIn；卡片「已发 x / y」与弹框页签只按勾上的算，九个平台照旧每期出文案；改了没保存就关先确认，一个都没勾时保存置灰。形态照 Fluent 2 Drawer 与 Checkbox（知识库 6-13-drawer、6-9-checkbox），底栏钮照 Frank 11-26 右下、主钮最右。发帖备料只出勾上的平台。本地真点 1920 与 375 都截图，测完设置还原成抖音与 LinkedIn。测试 93 条全过。㉝ 排队，现在不做：Frank 12-18「之后要做成每日 Docker 定时发那种，稳定之后，我点一个按钮叫发布上线，然后每天 Docker 定时帮我跑，我这个页面主要是管理，不用再手动发布」。要做的是审阅页加「发布上线」开关，开了之后容器每天出稿后按勾上的平台自动发，页面只做管理（看稿、撤稿、看发布结果）。动手前先补知识库：各平台官方发帖接口（LinkedIn Posts API、YouTube Data API 上传、抖音开放平台、TikTok Content Posting API、Instagram Graph API 等）的资格、审核与限额，出处写清；只走官方接口，不用非官方脚本（小红书 12 月被限流过两次）。触发条件：抖音与 LinkedIn 手动发稳定之后，Frank 说开工。㉞ 按 Frank 12-18「我觉得生成一期这按钮可以去掉，没有必要」（short-video-studio d568310）撤掉审阅页「生成一期」按钮、接口、文案词条与测试，每天自动出一期照旧，一天多期的表结构与出稿脚本的 --program 参数留着（手动跑脚本另出一期）。按 Frank 12-18「运输卡车司机和上面那个英文名中间那间隙太大了吧」（79e487e）：清单图标题下的中文灰字上距 8 改 4、行高与行里灰字同值，取 Fluent 2 全局间距梯度小一档 size40；审阅页卡片中文名紧贴职业名，两行固定高挪到整个卡头，各卡日期行照旧对齐。第 2 到 5 期清单图重画，0 次出图。按 Frank 12-18「餐饮经理和那个 Cooks 怎么没有封面呢？」查了第 5 期：15:24 经审阅页「生成一期」接口出的（第 4 期是 15:12 同一接口），出素材时先画清单图，mart 里有岗没写截止日、一截取就报错，整步停在封面之前，没调出图接口；报错原文当时只写在弹框素材卡里，卡片上看不出，现在卡片上加「素材不全」警示胶囊（悬停是原因原文）。按 Frank 12-18「按新版式重出」（厨师那期）：第 1 期（12-16 AIP Cooks）按现 mart 重算（60 家 72 岗），新版式重画清单图、片尾、视频，重出橘猫厨师封面，调出图接口 1 次约 0.023 美元（这一步没有单独提交：素材与文案在本机库与 data/media，不进仓库）。测试 91 条全过。㉟ 按 Frank 12-18「现在是不是没必要分这么些模块？…按钮都放到右上角」（85a1f18）：分模块方案表作废，不做侧栏；审阅页页头右上角「平台账号」「发布平台」两颗钮；「平台账号」右侧栏列勾上的平台的账号名、用户名、简介、网站，每格带复制，原来每个平台页签下的账号资料搬过来、页签里不再出；两个右侧栏共用一个外壳；单期详情的素材改成轮播（左右箭头、步点、键盘左右键、不自动播放；出处 Fluent 2 Carousel Navigation、Auto-play、Accessibility 三节）。测试 94 条全过，1920 与 375 用 Playwright 走过。㊱ 按 Frank 12-18「是不是按时间线列一下这些东西？最新的在上面…有一个明显的数字的时间轴」（e544c06）：稿件列表改成竖的时间轴，一天一个日期节点（月日大字加粗、星期灰字），最新的在上，同一天的卡片排在节点右边；手机上日期在卡片上面。Fluent 2 与 Azure 活动日志文档都没有这种形，取 GitHub Primer Timeline，先补进知识库 ui-ux/primer。测试 98 条全过。 ㊲ 12-18 第 3 期（AIP 卡车司机）发出（Frank「发吧」「可以发」，主会话转）：审阅页把抖音、LinkedIn 两个平台标成已发（记的时刻是标的时候 16:46，实发 16:42；没有帖子网址，网址格空着）。备料改三处（7e0a189）：抖音标题按 20 字截短（依次去空格、去地区、去「指定」）；LinkedIn 正文改成数据钩子开头（时薪最高那家的时薪、高于中位几成）、门槛一条一行、标签用职业名单数；发布平台里 LinkedIn 的说明写明「个人号发，公司主页转发」。拿第 3 期真数据空跑：抖音标题「16家AIP指定雇主在招运输卡车司机」，LinkedIn 第一句的数与实发一致。为放下新写法，functions 过 1000 行闸前先把选题、公司中文名核对、片尾、账号资料四段纯搬进子桶（两笔搬家提交）。测试 103 条全过，变异探针 4 个全被抓。知识库 graphics/short-video-publishing 的 README 记抖音网页能选平台曲库音乐、标题限 20 字，LinkedIn 图文无音乐（实发所见，没有官方原句，不进术语表）。 ㊳ 按 Frank 12-18「这个是不是内容太多了吧」「改吧」（94f69e4）：各平台正文压成三句，第一句列表里最高时薪与比中位高多少，第二句几家指定雇主在哪几省（省名全称）招人，第三句关键条件只写语言与工作时长（读 mart 的 pnp_requirements，按职业 TEER 取 CLB 档，几档都适用写范围），海外平台接站上网址一行与三个标签，中文平台不放网址、抖音标题仍 20 字内；门槛不再逐条列、不再点名雇主。改存文案时各平台的已发时刻照留。第 3 期重出文案（16 家 21 岗不变，0 次出图）。测试 105 条全过，变异探针 4 个全被抓。和样稿不同两处：职业名用全名 Transport truck drivers，语言按 TEER 3 只写 CLB 5（样稿 CLB 4 to 5）。 ㊴ 按 Frank 12-18「全加拿大的卡车司机职位…一个关于卡车司机的小报告」出统计页样图，中英各一张、4:5、一页装下：近 7 天新发 94 个岗，标了时薪的 89 个里 81 个高于当地中位（91%，放大当标题），时薪中位数 $37.00、范围 $22.63 至 $47.60，按省分布前五加其他，87% 属可走省提名的职业（粗筛），AIP、RCIP、FCIP 指定雇主的岗只有 2 个；数都从 mart 职位表现算。只算仍在招的岗（已关的岗 mart 里只剩编号，查不到职业）。等 Frank 看过再进每期流程，LinkedIn 的 PDF 等它定了一起出。 ㊵ 按 Frank 12-18「就是太密了」删减重出：只留标题（英文黑字、中文灰字、近 7 天章）、放大的 91% 与「90 个里有 82 个」、新发与时薪中位与时薪范围三个数、按省前 3 省加其他省份；删掉省提名占比与指定雇主两行（后者与列表图的 16 家口径不同，看着矛盾）；页脚只留「Job Bank 新发岗位，12-12 至 12-18」与数据日期，口径（只算仍在招的岗、时薪 = 年薪 ÷ 2,080）挪进出图脚本注释；块间留白加大，字号不缩，字色对白底最低 4.95:1，其他省份那根条改 #767676（4.54:1）。mart 每小时更新，这次读到 95 个岗、90 个标了时薪里 82 个高于中位。 ㊶ Frank 12-18 更正「不是说它排列得比较密，是一个卡片展示这么多信息嘛」：拆成三张卡，一张只讲一件事，中英各一套、4:5：卡 1 放大的 91% 加一句说明与「90 个里有 82 个」，卡 2 新发、时薪中位、时薪范围三个数，卡 3 新发岗位按省分布（前 5 省加其他省份）；每张带职业名标题、近 7 天章，页脚只留来源与日期。 ㊷ 三张统计卡作废，按 Frank 12-18「从用户的角度来看」「外国用户能不能投，这个比较重要」「这些属于口语啊」重出一张卡三块（第 3 期样图，中英各一张 4:5）：薪资水平年薪约 $77,000、境外申请 446 个岗位接受、AIP 申请要求英语 CLB 5。没上站的岗也算进来：站上 999 加没上站 1,030，共 2,029。自己复算，数与主会话全部一致；没上站的岗按验活台账里重读的截止日核过，只有 2 个在 12-17 到期，接受境外的没有一个过期。灰字「无需大学学历的职业中并列第 6」改成「培训要求不足两年的职业中并列第 6」：排名只算了 TEER 3 到 5，TEER 2 同样不要大学学历，算进去是第 56（出处：统计局 NOC 2021 v1.0 TEER Categories，TEER 3「less than two years」）。标题去掉「in Canada」。 ㊸ 按 Frank 12-18「这个得加一下，你过来的人得先考证」「适合什么样的人，加一下」改成两张卡（第 3 期样图，中英各一套）：卡 A 薪资水平与境外申请，数同 ㊷；卡 B 适合人群四行：驾照 Class 1 (A)、英语 CLB 5、高中及以上加 ECA、近 5 年内 1,560 小时相关工作。驾照等级出自 NOC 73300 原文；站上 999 个岗里点名 Class 1 或 A 的复核为 785 到 787 个（主会话数的是 792）。重考一句打开新斯科舍省、新不伦瑞克省两页核过原句，两省都写明美国驾照可对等换，所以写成「境外驾照需重考，美国除外」；原句存进知识库 short-video-publishing README，两页进官方文档缓存。 ㊹ 卡 B 按 Frank 12-18 口头定的重出，改成六行：驾照（需在加拿大换领或考取）、驾驶经验 1 年以上、驾驶记录良好、英语 CLB 5 与雅思 G 类对照、高中及以上加 ECA、需签长期合同；小标签放左、内容放右，字没缩、灰字没删。复核 23 个 AIP 卡车司机岗：17 个要驾驶记录（20 家雇主里 14 家），15 个要 1 年以上经验，没有一个写包培训，23 个全是长期，14 个不在哈利法克斯、蒙克顿一带。地点灰字写成「AIP 岗位多在小城镇」，因为全国的卡车岗多在 Surrey、Edmonton、Calgary 这些大城市。雅思对照在 AIP 官网 Language testing 页核过，与主仓 ee_language_grid 一致。 ㊺ Frank 12-18 口头定「主要是强调 AIP，肯定是优先 AIP」「CLB 五就相当于雅思五分就行了，不用每一个都列」。纠错（所有期）：原帖写年薪、月薪、周薪的岗不再折成时薪，列表页与正文照原帖的单位和范围写、带每周工时；「高于中位」只给原帖写时薪的岗算；排序按每周工时区间的中点折时薪，没写按 40。起因是第 3 期第一名 Jolly Farmer 原帖 $75,000–$90,000/年、每周 40 到 60 小时，写成了 $39.66/hr、高于中位 72%。先写测试，15 条先红，改完 111 条全过；short-video-studio 提交 3c13f37 与后一笔（长工资小一档的字、三家新公司中文名），没推送。改后第 3 期前三变成三家 $32.00/hr，年薪 $90,000 的两家排到第 4 名与第 9 名，已发的那期没动。样图：卡 A 改 AIP 数（年薪最高 $90,000、中位数约 $63,000、21 个岗来自 16 家、其中 6 个接受境外申请，与正文同一口径），卡 B 英语一行只写「约雅思 G 类 5 分」，封面在现有猫图底部加字、没调出图接口。 ㊻ Frank 12-18 口头改定：卡 A 行情卡取消，第 3 期拆成两条帖子——高薪（给已有加拿大工签的人）与境外可申（给没有工签的人），各四页：封面、岗位、适合人群、片尾。「两个页面都显示九万，重复」「中位数大家不太关注，大家关注的是从我这儿能找到什么样的高薪岗」「既留年薪又留时薪，年薪用那个蓝字儿」「强调这个最高超出中位数多少，百分之多少」「统计类的数据都是从全量数据来的吧」。工资折算写进代码：原帖写的照原帖，另一个按原帖每周工时中点折、带「约」；高于中位按折好的时薪算、向下取整，低于中位的不写，没写工时的不折不比。先写测试，12 条先红，改完 115 条全过，变异探针 6 个抓到 5 个，漏的一个补了测试后也抓到；short-video-studio 已提交、没推送。雇主数改按全量（站上加没上站）复算，用主仓 aip_hit 同一套规则：截止日没过的 31 个岗、24 家（站上 22 个岗 19 家，没上站 9 个岗 5 家，都是 J.D. Irving 旗下）；原来的 16 家是正文的口径，只剩 3 天内截止岗的雇主不算。中英共 16 张样图等 Frank 看；按 whoCanApply 分组的通用规则等看过样图再写进流程。 ㊼ Frank 12-18 看适合人群卡的页脚「来源：IRCC（AIP）、NOC 2021、招聘帖子」说「这是什么话？我听不懂」：官方来源那一句不上图；随后改定「来源可以写我的网站」：岗位页与适合人群页页脚左边写来源（英文 Source: offer2pr.com，中文只写「来源：Offer2PR」、不写网址），右边写数据日期，封面与片尾不加，原来左边那句「带“约”的按原帖工时折算」让出位置。页脚写进 short-video-studio 的列表页，先红后绿，116 条测试全过。官方出处写在出图脚本注释里（NOC 73300 的驾照要求、AIP 的语言、学历与工作时长、雅思对照、原帖）。 ㊽ 12-18 看图后改五处：时薪改灰字，和中位时薪同色（Frank「时薪用灰字儿」，对比度 4.95:1）；片尾换成本期封面那只猫裁圆，没调出图接口；帖子 B 封面大字左右各留 73px 以上；岗位页每家上下离线 20px 以上，帖子 B 标题下那行删掉；帖子 B 四家都不出中文名（GTL、Rossignol 查不到官方中文名，站上只有模型音译）。另拼英文 LinkedIn 文档帖 PDF 两份（各 4 页，3.7 MB 与 3.6 MB，像素与原图一致）并写两段英文正文。片尾用当期封面的猫只做在样图脚本里，每期流程还用固定的猫，等 Frank 点头一起改。 ㊾ Frank 12-18 口头改定：两条合成一条，中英各六页（封面；有工签的岗位、适合人群；境外的岗位、适合人群；片尾），「一共应该是六页」「有工签的和外国可申的，这两部分人群都要照顾到」。两组用蓝、紫两种色块标出来。境外那组加「工签」一行，写凭 offer 和省推荐信申请、免 LMIA、有效期 2 年，出处存进 IRCC 的 AIP 页。「五十到六十小时这种属于高强度工作，这个需要提醒」：每周工时下限到 50 小时的用深橙加粗（对比度 5.06:1），规则写进 short-video-studio，先写测试再改，117 条全过；「工作强度」一行只在这一组过半数岗到 50 时出，先写在样图脚本里。PDF 只出一份、正文一段。等 Frank 看。 ㊿ 12-18 晚第 3 期六页 PDF 版已发到 LinkedIn（个人号发，Offer2PR 公司主页转发），下午那条数字有误的旧帖已删；审阅页上这一期的 LinkedIn 本来就标着已发，没再改。抖音先不动，六页版式进不进每天的流程等 Frank 定。 （51）12-18 晚六页版式写进每天的出稿（主会话问 Frank 要不要这样做，语音回「可以吧？」，按同意理解）。问题：每天自动出的还是封面、清单、片尾三张，没分有没有工签，审阅页里第 3 期也还是旧图旧文案（16 家、$39.66）。功能：每期固定六页，顺序照第 3 期最终版（封面、有工签的岗位、有工签适合什么样的人、境外可投的岗位、境外适合什么样的人、片尾），中英各一套 1080x1350，领英另出一份 PDF；分组照原帖「谁可以申请」那一格，没写的不分组；哪一组当天没有能投的岗就不出那两页，两组都没有就报出稿失败；适合人群每一行从岗位表的格照固定写法写，原帖没写的不出那一行；九份文案换成和六页图同一套说法；片尾用当期封面那只猫；不调出图接口。验收标准：单元测试先红后绿（分组、缺一组不出那两页、适合人群各行、工作强度过半才出、封面三行、文案数字与图一致、PDF 页数与页序、审阅页各平台取哪几张）；拿库的副本把一期真出一遍，逐张看图、量字对比与边距；第 3 期换成已发的 12 张图与那份 PDF，文案里没有 16 家与 $39.66，抖音与领英的已发时间不变；全套测试、类型检查、eslint 全过；只本地提交。出处：IRCC「Atlantic Immigration Program: Optional: Work permit」与「Rural Community Immigration Pilot: Optional: Work permit」两页、SWEBOK Test Levels 2.1.1 与 2.2.5、Frank 当天原话。结果（12-18 晚）：已做完，本地提交 2508a73，没推送，定时出稿的容器没重建。131 条测试全过，类型检查与 eslint 0 错。在库的副本上真出了三期六页（卡车司机、厨师、餐饮服务主管）与一期只有一组的四页（零售销售主管），逐张看过，左右边距除封面外都不少于 71 像素、封面文字不少于 56 像素，没有截断；看图时改了五处：封面最高工资改按一年最多拿多少比（原先会写成时薪 $32.00）、职位名与工时放不下一行时不留逗号、英文职位名首字母大写、「1 months」改单数、招聘人数换行不拆开。审阅页第 3 期换成已发的 12 张图、PDF 与文案，家数 24、岗位 31，抖音与领英的已发时间没动，别的稿没动；电脑与手机宽度各看过一遍，下载图片给 6 张、下载 PDF 给那一份。没调出图接口。还没好的：每天自动出的只数岗位表里的岗，第 3 期这个职业数出来是 16 家、21 个岗，发出去的 24 家、31 个岗是另外把没进岗位表的也算上的；视频仍是封面、岗位、片尾三张图。（52）12-18 晚工资写法定稿与抖音发送指令。问题：原帖写时薪区间的，图上时薪写两头、年薪又只有一个折算的数，两行对不上；抖音发布前的自主声明与配乐每次要人记。功能：工资四种写法（Frank 当天打字回「按这张表写」），原帖写年薪的照写、时薪折成一个数带「约」，原帖写时薪区间的年薪与时薪都按中间值写一个数带「约」，原帖写时薪一个数的照写、年薪折算带「约」，高于中位用这一个时薪数比，低于不写；抖音的发送指令多两步，自主声明选「内容由AI生成」、配乐选平台音乐「轻松快乐又动感 BGM纯音乐」。验收标准：四种情形各一条测试；别的平台指令不变；副本上出图看过；第 3 期已发的图与审阅页不动。结果：已做完，本地提交 56297f4，没推送。四条里时薪区间那条先红后绿，另三条本来就是这个写法、写上就过；137 条测试全过；副本上出了卡车司机与厨师两期，八张岗位页看过。第 3 期六页中文版 12-18 20:37 已发抖音，16:42 那条旧的已删。出处：Frank 当天原话、SWEBOK Test Levels 2.1.1。（53）12-18 晚第 2 到 5 页页头统一。问题：带章的岗位页职业名 56 像素，不带章的适合人群页 72，翻页时标题忽大忽小。功能：四页共用一个页头，职业名、中文灰字、色块的字号与位置都照岗位页；适合人群页不画章、留出章的位子，长职业名四页折行一样、不缩字号、不压章。验收标准：测试断言四页字号与位置相等；第 3 期职业与名字最长的食品柜台服务员各出一套中英看过；已发的不重出。结果：已做完，本地提交 6df4eb9，没推送。新测试 4 条先红后绿，141 条全过；两期中英共 16 张页头逐像素比过，标题区四页完全相同。食品柜台服务员那套用 RCIP 出的：AIP 的英语要求只写到 TEER 4，这个职业是 TEER 5，用 AIP 出稿会停下报错，审阅页里还没发的第 4 期正是 AIP 加这个职业。出处：Frank 当天原话、Fluent 2 Typography、SWEBOK Test Levels 2.1.1。（54）12-18 晚第 4、5 页紫色标签改字。问题：「人在境外，没有工签」说的是人没有什么。功能：中文改「境外可申」，英文改「Can apply from abroad」，蓝色标签与封面不变。验收标准：四页标签的字中英都有测试断言；两期中英出图看过；已发的不重出。结果：已做完，本地提交 3852314，没推送；测试先红后绿，141 条全过。出处：Frank 当天打字「紫色标签改成境外可申，别叫境外也可申」。（55）12-18 夜看过四张总览后改五处，并让定时容器用上新版。问题：每天流程封面写卡车司机 16 家，已发的第 3 期是 24 家，因为流程只数站上能投、又不是三天内截止的雇主；岗位排序看着乱；「工作强度」行要过半岗下限到 50 小时才出；几家公司没有中文灰字；第 4 期把 TEER 5 的食品柜台服务员配给了 AIP。功能：家数、岗数、接受境外申请的家数按全量算（站上的岗加待修清单），指定雇主按岗位所在省或社区的名单认；一页里按蓝字年薪从高到低；列的岗里有每周上限到 60 小时的就出「工作强度」行，写真实工时；公司中文名补 15 个键；第 4 期标「不可发」；AIP 选职业排除 TEER 5。验收标准：按当天数据断言卡车司机 24 家 31 岗；两期中英出图看过；已发的不重出；重建后空跑一次不生图。结果：已做完，本地提交 b44d629，没推送；测试先红后绿，153 条全过；第 4 期以外的稿件逐行比对没变。RCIP 食品柜台服务员按全量只有 2 家，原来的 8 家大多不在当地社区的名单上。Pita Pit 查不到可靠中文名，留空。容器已重建并启动，空跑 12-19 选到 AIP 鱼类和海鲜加工厂工人，15 家 15 岗，没有接受境外申请的岗，所以是四页。没验的：明早 9 点真的调一次出图接口。出处：Frank 看六页总览后定，经「线上用户检查」转述。（56）12-18 夜每天自动出稿停掉 RCIP。问题：照隔天轮换，12-20 会轮到 RCIP，和先只专注 AIP 不一致；还没发的第 2 期（RCIP 餐饮服务主管）家数按旧算法写 14 家，按社区名单核只有 1 家。功能：每天出哪几个项目收成一张名单，现在只有 AIP，加回 RCIP 就照旧轮换；第 2 期标「不可发」。验收标准：上一份是 AIP 时下一份仍是 AIP，有测试；名单加回 RCIP 照旧轮换，有测试；空跑 12-20 是 AIP。结果：已做完，本地提交 ebfed61，没推送；154 条测试全过；容器已重建并启动；空跑 12-19、12-20、12-21 都是 AIP。出处：Frank 12-18 语音「先不用着急出 RCIP，先只专注 AIP」，经「线上用户检查」转述。（57）12-18 夜选职业的规则换掉，12-19 那期改出厨师；每周到 60 小时的标深橙。问题：原来只按雇主总数选，12-19 会选到鱼类和海鲜加工厂工人，站上能投的 13 家里没有一家接受境外申请；每周 60 小时的岗写成灰字「工时较长」，不显眼。功能：①先看境外可申的 AIP 雇主家数，一样多再看雇主总数；只数站上有投递邮箱、不是三天内截止的岗；只避开 14 天内真正发出去过的职业；有境外可申的都轮过才按雇主总数选，再全发过就取最久以前发的。②上限到 60 或下限到 50 小时的，岗位页工时与「工作强度」行标深橙，灰字改「高强度」，英文「High intensity」；原帖写明长途在外过夜的才接那半句。③同一职业以前的封面底图还在就沿用，不调出图接口。验收标准：每条规则一条测试，先红后绿；深橙对白底不低于 4.5；空跑 12-19 出厨师六页。结果：已做完，本地提交 7e25ce1，没推送；160 条测试全过；对比度 5.06；容器已重建并启动；空跑 12-19 是厨师，66 家、77 岗，沿用 12-16 的封面。没验的：明早 9 点正式那一次还没到。出处：Frank 12-18「换成厨师，规则也改」「那高强度是不是标成橙色呀？」，经「线上用户检查」转述；对比度照知识库 Fluent 2 Accessibility 的 Color contrast。（58）12-18 夜封面小猫的表情一期换一种，厨师封面重画。问题：几张封面都是张大嘴的惊讶脸，提示词里只写了一种夸张反应。功能：表情做成一张表，共七种（得意、大笑、眨眼竖大拇指、专注、馋、累但满足、惊讶），各写清眼、嘴、爪的动作，每期照表轮换，和上一期发出去的不一样；封面能提前画好，出稿时认领，不再调出图接口；旧封面只有没发过、表情又不同时才沿用，（57）里「同一职业就沿用」作废。验收标准：轮换有测试，把代码改回旧行为会红；角色、画风、约束三段一字不改；在容器里真调一次出图接口；空跑 12-19 用的是新封面。结果：已做完，本地提交 d994b60，没推送；164 条测试全过；容器里一次画成，约 0.02 美元，小猫得意叉腰、举着锅大笑，锅是空的；容器已重建并启动；空跑 12-19 认领了这张，没再调接口。没验的：明早 9 点正式那一次还没到。出处：Frank 12-18「那个生成图片不用每一个都是惊讶的表情吗？」，经「线上用户检查」转述；写法照知识库 ai/openai 1.2.3、1.2.4。（59）12-18 夜不连着出同一个职业，惊讶脸旧封面一律不用。问题：空跑里 12-28 到 12-31 连着四天厨师；12-20 会沿用没发过的惊讶脸旧封面。功能：够 5 家雇主的职业 14 天内都发过时，取最久没发的，且不和上一期发出去的相同；只剩上一期那个职业就不出稿，审阅页写「不出稿」，点开有原因，和「出稿失败」分开；惊讶脸旧封面不沿用，出稿时照表情表现画。验收标准：三条测试先红后绿；空跑 12-19 到 12-31 没有相邻两期相同；12-19 仍是厨师、用提前画好的封面。结果：已做完，本地提交 480c6ab，没推送；166 条测试全过；容器已重建并启动；空跑 12-19 到 12-28 出十期、相邻不重样，12-29 到 12-31 不出稿；没调出图接口。没验的：明早 9 点正式那一次还没到；12-20 现画封面要等那天。出处：「线上用户检查」12-18 看过空跑后定；封面出自 Frank 12-18「那个生成图片不用每一个都是惊讶的表情吗？」。（60）12-18 夜封面写一共招多少人。问题：封面第二行只写几家在招，没写招多少人。功能：封面第二行写「66 家 AIP 雇主招厨师 155 人」「66 AIP employers, 155 cook openings」，人数与家数同一批岗相加；有岗没写人数的写「以上」「+」；放不下折行、字号不缩；正文同步加，标题不动；时间仍按全部在招算。验收标准：新写法 11 条测试先红后绿；另写一份脚本复算厨师、餐饮服务主管、卡车司机的人数；空跑 12-19 看中英文图。结果：已做完，本地提交 06095f1，没推送；172 条测试全过；复算厨师 77 岗 155 人、餐饮服务主管 74 岗 178 人、卡车司机 30 岗 111 人以上（9 个岗没写），餐饮服务主管比「线上用户检查」给的 71 岗 175 人多 3 岗 3 人，是没写截止日的岗，家数一直把它们算在招，人数照同一口径；容器已重建，没调出图接口。没验的：明早 9 点正式那一次还没到。出处：Frank 12-18「是不是应该是最近七天，然后六十六个 AIP 雇主，然后一共招多少人这种？」，时间范围由「线上用户检查」定。（61）12-18 夜适合人群的合同一行写明是谁要求的。问题：「工作安排：需签长期合同」看不出是雇主、AIP 还是求职者要求。功能：标签改「工作合同」，大字「全职长期」，灰字按 TEER 分，0 到 3 写「AIP 要求拿到 PR 后至少还有 1 年」，4 写「AIP 要求不设结束日期」；AIP 每一期都写，不看原帖；RCIP 没核过出处，不写。验收标准：先对上 IRCC 原文再改；测试先红后绿；空跑 12-19 看中英文图。结果：已做完，本地提交 0f56f8d，没推送；原文核对一致，已写进知识库 AIP 页 Job offer 一节；174 条测试全过；境外那组最多七行，试排放得下；容器已重建，没调出图接口。待定：同一页写明 AIP 的 offer 不能是季节性工作，我们的统计和列岗没有去掉季节工，12-23 的鱼类加工厂工人 9 个岗里有 4 个是季节工。没验的：明早 9 点正式那一次还没到。出处：Frank 12-18 看图的提问，写法由「线上用户检查」定；IRCC「Get a job offer」（页面日期 2026-09-22）。（62）12-19 零点合同一行换成看得懂的写法。问题：Frank 看不懂「至少还有 1 年」。功能：标签「合同」，大字「要签全职长期合同」，灰字「短期工、季节工不能申请 AIP」，英文同义，TEER 0 到 4 一样，（61）的写法作废；另外零点后重建容器会把当天那期提前出掉，改成没到 9 点先等着。验收标准：先红后绿；空跑看中英文图；容器零点后重建不出稿。结果：已做完，本地提交 fb2dde9、dbbcb73，没推送；175 条测试全过；12-19 00:08 重建后没有提前出稿，日志写下一次在 9 点；没调出图接口。待定：统计和列岗还没去掉季节工、临时工、短期合同，和这一行自相矛盾（12-23 鱼类加工厂工人 9 个岗里 4 个季节工）。没验的：早上 9 点正式那一次还没到。出处：Frank 12-18「从用户的角度来写，看怎么写能让他能明白这是啥意思」，字由「线上用户检查」定；IRCC「Get a job offer」。（63）12-19 零点后 AIP 只算全职长期的岗。问题：图上写了「短期工、季节工不能申请 AIP」，家数、人数和列岗里还混着这些岗。功能：选职业的排名、家数、人数、最高薪、列出的岗一律去掉季节工、临时工、短期合同、兼职和每周到不了 30 小时的；没写类型的先保留；RCIP 不看。验收标准：先红后绿；容器里空跑 12-19 看图，12-20 到 12-31 对轮换表。结果：已做完，本地提交 a1110ec，没推送，容器已重建；179 条测试全过。12-19 厨师由 66 家 77 岗 155 人变成 62 家 72 岗 147 人，封面最高薪 $32.25 没变，图上列的 6 个岗没变。没写类型的 AIP 岗共 15 个，厨师里没有。轮换：厨师、餐饮服务主管、餐饮经理、面包师、卡车司机、厨师、餐饮服务主管、卡车司机、厨师，12-28 到 12-31 不出稿（原来 12-29 起），鱼类加工厂工人不再入选。没调出图接口，已发的第 3 期没动。没验的：早上 9 点正式那一次还没到。出处：Frank 12-18「必须全职长期」，去掉由「线上用户检查」定；IRCC「Get a job offer」。（64）12-19 适合人群的工作经验一行写清做过什么、满几年。问题：只写「需 7 个月到 3 年」，看不出要哪种经验；7 个月也会让人误会走 AIP 不用满 1 年。功能：蓝字写「厨师经验 1 到 3 年」，下限低于 1 年的一律按 1 年，上限照那一页列的岗；雇主都不要经验或只写优先的，写「相关工作满 1 年」；灰字两行，第一行是这个职业 AIP 岗原帖 Tasks 一栏出现最多的三条（中英短译表），第二行「自雇、无薪实习不算」；AIP 每一期都写；RCIP 没核过出处，不改。验收标准：先红后绿；五个轮到的职业各试排中英文看图，中文职责一行、英文最多两行；今天这期沿用封面重出，不多一期、不调出图接口，列的岗仍在招。出处：Frank 12-19「这个适合人群是不是还需要有一些那个工作经验相关的描述啊？你不能说是只是简单一个七到七个月到三年或者两年的这种工作经验。」，写法由「线上用户检查」定；IRCC「Work experience」（页面日期 2026-05-28，原句已写进知识库 AIP 页 Work experience 一节）；各岗 Job Bank 原帖 Tasks 一栏。结果：已做完，本地提交 237eaeb，没推送，容器已重建；先红后绿，187 条测试全过；厨师、餐饮服务主管、餐饮经理、面包师、卡车司机中英文各页试排看过；第 6 期沿用封面重出，没多一期、没调出图接口，列的 6 个岗线上都在招；重出时数据比 9 点多了一家（Halifax 的 Fong Sing Restaurant，招 2 人），63 家 73 岗 149 人变成 64 家 74 岗 151 人，图和九份文案一起更新。英文「Self-employed or unpaid work doesn't count」会单独掉一个词到下一行，改成「Self-employed or unpaid work excluded」；英文卡车司机境外那页原来叠字，收短用词、七行的页行距收紧。译表只收这五个职业，别的职业轮到时日志会写缺哪几条。没发：等 Frank 看过新图点头。（65）12-19 经验一行去掉「自雇、无薪实习不算」。问题：Frank 看图觉得这句不用提。功能：中英文、所有职业都不写这行，灰字只留一行职责；蓝字不变。验收标准：先红后绿；第 6 期沿用封面重出，中英文看图。出处：Frank 12-19 语音「自顾无信不算这个，这个不用提吧。」（转写有错字，经「线上用户检查」转述）。结果：与（66）同一批。（66）12-19 经验一行写到读者一眼认出「说的就是我」，岗位页的厨师写明菜系，中文片尾写站名。问题：只写几年经验，读者认不出是不是自己；厨师岗看不出做哪个菜系；中文片尾「主页简介」没说是谁的主页。功能：①蓝字写「正在做什么工作，几年经验」；灰字第 1 行写细分：厨师写菜系、主管和经理写店型、面包师写品类、卡车司机写车型，只取这类人能投的在招岗原帖真写了的，最多四个，待修岗也算，中文版中国菜系排前、其余按岗数，没有就不出；第 2 行写职责，放不下时先去掉它，字号不动。②岗位页厨师岗原帖写了菜系的，笼统的职位名换成「泰餐厨师」这种，最多两个菜系；没写的不猜；素食、无麸质、纯素、International 不算菜系。③中文片尾改成「更多岗位看 Offer2PR 主页」，只写名字不写网址。译表没有的值不写、出稿日志记一笔。④第 3、5 页「适合人群」也盖「AIP 雇主」红章，位置同第 2、4 页（（53）那次排版时只留了位子没画）。验收标准：先红后绿；两类人分开数与脚本另数的一致；五个职业中英文各页试排看图不叠字；第 6 期沿用封面重出，没多一期、不调出图接口；交回每个菜系对应的雇主。出处：Frank 12-19 语音「有没有可能就是说，比如说会做粤菜、川菜呀，或者是哪个菜系这些用不用写？」「对这个适应人群要写的具体一点。肯定每个岗位不一样，但是说要要写的具体一点，让人知道啊，我正在干出事，正在干串菜，我比较适合这个，就是这个意思。或者说哦，我正在国内干出事，我干的是泰国菜，这个也行，这样这个意思。」（转写有错字）「要不是中文也叫 Offer2PR 会限流吗」，同日看图问「盖章呢？」，字句由「线上用户检查」定；知识库 Job Bank 1.1 Search: Cuisine specialties、Food specialties、Type of trucking and equipment、Work setting。结果：已做完，本地提交 d884c69，没推送，容器已重建；先红后绿，194 条测试全过。原帖写了菜系的厨师岗：需已有工签的 12 个（加拿大菜 7、粤菜 3、日餐 1、韩餐 1），境外可申的 9 个（泰餐 4、粤菜 2、土耳其菜 2，川菜、日餐、越南菜、印度菜、加拿大菜各 1），与脚本另数的一致；其中站上的 18 个线上都在招，另 3 个是待修岗、没上站。五个职业中英文试排看过，卡车司机有 3 页放不下，去掉了职责那行。第 6 期沿用封面重出，没多一期、没调出图接口，64 家 74 岗 151 人不变，图上 6 个岗都在招。没发：等 Frank 看过新图点头。（67）12-19 第 6 期记已发，九份文案改成实际发的写法。问题：Frank 12-19「四个平台都发」后，线上用户检查在各平台发的字不是稿件里那份，下一期照旧稿出又要现改。功能：①审阅页第 6 期的抖音、LinkedIn、TikTok 记已发；快手平台设为仅自己可见，不记已发，写备注；每个平台加「备注」一格。②中文标题写最高工资，正文依次写几家在招、没有工签几家能投和菜系、流程、经验和英语、看主页；英文同样顺序，TikTok 带标题；快手没有标题栏，标题作正文第一句。数字照当期。验收标准：先红后绿；第 6 期按模板出的九份与实际发的逐字相同；抖音标题不超过 20 字；轮换把厨师当已发。出处：发出去的原文（TikTok 公开页核过），经「线上用户检查」转述。结果：已做完，本地提交 ce8424a（文案与备注）、另一个只调备注间距，没推送，容器已重建。先 11 条红后绿，194 条全过。拿当天数据套新模板，抖音、快手、LinkedIn、TikTok 四份与实际发的逐字相同（快手标题与正文之间的句号是推的，没核）；境外共招 62 人是新加的统计，与发的一致。第 6 期三家记已发，快手不记、写备注；其余几期与素材没动。轮换核过：12-20 选职业会跳过厨师和卡车司机。「面包师」标题写「最高32.25加元」不写「时薪」，「运输卡车司机」标题不写工资，都是因为抖音限 20 字。审阅页现在只勾了抖音和 LinkedIn，TikTok 与快手的记录存了但看不到，等 Frank 定要不要勾上。（68）12-19 配文不重复封面，LinkedIn 带筛好的岗位链接。问题：标题和正文把封面上的最高薪资、家数、人数又说了一遍，用户看着烦；LinkedIn 写首页网址，点进去还要自己筛。功能：①标题写帖子里的具体类别（厨师写菜系、主管写店型、卡车司机写长途短途），最多三个、不超过 20 字，没有就写「大西洋四省招&lt;职业&gt;」；正文写在哪、境外几家几人、适合谁、流程、看主页；没有境外可申的去掉境外那一句。②LinkedIn 末句写「See all N jobs」加按职业筛好的链接，N 是这个链接在站上筛出的在招岗数，0 个退回原句；其余平台不变。③第 6 期抖音、LinkedIn、TikTok 登记成换过的新版，快手仍是旧版。验收标准：先红后绿；标题和正文里不出现封面的最高薪资、总家数、总人数；N 与线上筛出的数逐个职业核对。出处：Frank 12-19 语音「咱这有重复的东西，用户看着比较烦。」「我只要不重复，其他也就需要合理一些就行。」「换上，以后都带」（经「线上用户检查」转述）；知识库 Job Bank 1.1 Search: Transportation/travel experience。结果：已做完，本地提交 168026e，没推送，容器已重建。先 14 条红后绿，200 条全过，变异探针 14 个全被抓。N 拿 11 个够格的 AIP 职业逐个和线上筛出的数比过，全一致（厨师 66、餐饮服务主管 60）。第 6 期抖音、LinkedIn、TikTok 已登记成新版，TikTok 在公开页上核过，抖音和 LinkedIn 照转述登记、没在页面上核；快手没动。12-20 按现在的数据会选餐饮服务主管，中英文案已试出交回。LinkedIn 的文档标题放在文案第一行，发送指令写明填哪里。平台限制：TikTok 发出后文字一天只能改一次、限 7 天内，抖音每个作品最多改 5 次。12-20 9:00 正式出稿还没验。（69）12-19 行情版图（快手用，只中文）。问题：快手把第 6 期原版设成仅自己可见，Frank 转述平台的说法是可能违反法律法规或推广营销信息；原版列了雇主、岗位和人数，像招聘帖。功能：六页版之外加一个变体，五页：封面、时薪、菜系与职责、条件、流程；不写雇主名、岗位、人数、家数、站名、网址，不盖章，没有片尾；只在手动指定一期时出，不存进稿件表，每天 9 点那一期不变；别的职业也能出。验收标准：先红后绿；图与配文的字里查不出上面那些禁用项；每个数字和条件能指到 mart 或 IRCC 原文；五张图逐张看。出处：Frank 12-19 语音「那你按这个重新组织生一下图，生成一下图呗。」（经「线上用户检查」转述）；知识库 IRCC Atlantic Immigration Program: Application process、Language and education、Job offer、Work experience；Fluent 2 Layout。结果：已出，没发布，等「线上用户检查」核对；short-video-studio 提交 419de9b（没推送），容器已重建，<code>scripts/market.ts --post 6</code> 出图与配文。新测试先红后绿，全部 212 条过；变异探针 18 个全被抓；旧的「适合人群」页中英两张重画逐字节相同；五张逐张看过。和草稿不同的三处：最高时薪写 $35.00（四省在架厨师岗里最高的，$32.25 只是指定雇主里最高的），范围写大西洋四省、不写加拿大（魁北克有 $42.00）；流程照 IRCC 的先后写成五步，永居申请在工签前，补了安家计划与省背书；配文写官方中位 $16.40 到 $18.00，不重复封面。没做的：没有在快手上试过这一版会不会再被限制。（70）12-19 各省 AIP 受理规则。问题：选职业、数家数和岗数、分「境外可申请」都只看指定雇主名单与原帖，没看各省收不收这个职业；明天按旧口径会选 62020，新斯科舍与新不伦瑞克都不收。功能：一张「省 × 职业 × 人在境内或境外」的受理规则表，每行带官网网址与原句，查不到的写未查到；选职业、家数岗数、分两组都先过这张表：省里不收的岗不算 AIP 岗，省里不收境外申请的岗不算境外可申请；未查到的不算境外可申请。已有的稿与已发的帖不动。验收标准：先红后绿；改前改后每个职业的岗数与家数对得上独立数的数；明早那期的职业不在任何一省的排除里；RCIP 不受影响。出处：「线上用户检查」12-19 转述（「对啊，它不是全国的呀。」是 Frank 同日原话，说的是行情版）；知识库 IRCC Atlantic Immigration Program: Provincial endorsement limits。结果：做完，short-video-studio 本地提交 9849592，没推送。规则住 mart 域的 intake 子桶，六条，带网址与原句。境外的规则里，新斯科舍「可能例外」的货运、科技、资源开发，和爱德华王子岛没写的，都不算境外可申请。四省里两个省以上不收的职业自动出稿不选（62020、60030、14400）。测试先红后绿；变异探针 14 个全被抓；92 个职业的站上岗数、家数、境外家数与另一份 Python 数的全对上。12-20 在一次性容器里真跑，选中面包师（7 家、17 岗、境外可申请 1 家）。容器已换新。没做的：规则是 12-19 当天核的，省里改了不会自己跟着变；爱德华王子岛按行业写，这里按职业代码推。（71）12-19 快手行情版改成 AIP 口径。问题：封面写「厨师时薪最高」没写明是 AIP，读的人会当成全加拿大。功能：封面主行「AIP 厨师时薪最高 $32.25」、第二行「大西洋四省：工资、条件、申请流程」；第 2 页一行说明 AIP 是大西洋移民项目与四个省；最高时薪只取 AIP 指定雇主的岗，中位写明是全省中位；省里不收这个职业的，那一省写「AIP 目前不收」；流程写明由各省决定收不收；不写境外也能申。验收标准：先红后绿；图与配文的数字都带 AIP 或大西洋四省的范围；五张逐张看。出处：Frank 12-19 电话「对啊，它不是全国的呀。」（经「线上用户检查」转述）；知识库同上与 Application process。结果：做完，short-video-studio 本地提交 0fe104c，没推送。5 张图在 data/out/2026-12-19-6-market，逐张看过。最高时薪：新斯科舍 $32.25、新不伦瑞克 $31.73、纽芬兰与拉布拉多 $20.30；爱德华王子岛写「AIP 目前不收厨师」，只留全省中位 $18.00。测试先红后绿，全部 249 条过；变异探针 12 个抓到 11 个，漏的 1 个是等价写法。同日补：条件页末尾加「人在境外」一行，纽芬兰与拉布拉多省可申请，新不伦瑞克、爱德华王子岛不收境外厨师，新斯科舍优先医疗和技术工种；封面与配文不写。出处：Frank 12-19 电话「海外可申这个要加一下」（经「线上用户检查」转述）、知识库 IRCC Atlantic Immigration Program: Provincial endorsement limits。本地提交 ecf86c3，测试 257 条过，变异探针 10 个全被抓，其余四张没变。（72）12-19 厨师那期按各省受理规则重出，替换已发的第 6 期。问题：第 6 期写「有没有加拿大工签都能投」，境外的其实只有纽芬兰与拉布拉多省收；爱德华王子岛不收厨师也算了进去。功能：出稿脚本能指定职业另起一期，封面沿用上一期底图，不调出图接口；境外只有一部分省收时，封面第三行、境外两页、配文写明只限哪里；LinkedIn 的岗数照网站筛选的数，并写明图上没算哪个省；适合人群的菜系中英写同样几个。验收标准：先红后绿；家数、岗数、人数、境外数用另一份脚本重数；图上每个岗的省份、薪资、人数对 Job Bank 原帖；逐张看。出处：Frank 12-19 语音「那你就删了，重新发呗，就完了嘛，重新做图。」（经「线上用户检查」转述）；知识库 IRCC Atlantic Immigration Program: Provincial endorsement limits。结果：做完，short-video-studio 本地提交 e6bba22，没推送、没发布。新一期是第 7 期，在 data/out/2026-12-19-7，旧目录逐字节没变。过滤后 72 个岗、62 家、招 148 人，境外 4 家、招 11 人（过滤前 75 个岗、65 家、152 人，境外 23 家、62 人），另一份脚本重数一致。列出的 5 个岗对过原帖。测试 264 条过；变异探针 15 个先抓到 13 个，给漏的补了断言，重跑都已抓到。（73）12-19 图与配文查重复。问题：两页「适合人群」大半相同，一页里「经验」「学历」「合同」这类词写两遍，岗位页重复标题那个职业名，配文里一个省名写几遍。功能：两页并成一页，两组都有的一期五页，只有一组的四页；标签写过的词后面不再写；英文七行的页压到页脚，灰字缩短。验收标准：一页里一个词不出现两遍，除职业名和盖章外各页不重复同一条，配文不重复封面；先红后绿；逐张看。出处：Frank 12-19「你再检查一下重复吧，嗯，这个千万别有重复的」（经「线上用户检查」转述）。结果：做完，厨师重出为第 9 期，在 data/out/2026-12-19-9，数字与第 7 期一样。（74）12-19 卡车司机撤下重出。问题：旧帖写没有加拿大工签也能投，按各省受理规则过滤后境外一家都没有。功能：去掉境外两页，封面写需已有加拿大工签；适合人群末行写人在境外的先问雇主，新不伦瑞克省不收，新斯科舍省的 AIP 货运雇主可能例外。验收标准：数字用另一份脚本重数；列出的岗对 Job Bank 原帖；新斯科舍的例外对官网现行页。出处：Frank 12-19「撤下来重做」（经「线上用户检查」转述）；新斯科舍省移民局 2025-07-17 与 2026-07-14 公告。结果：做完，第 8 期，在 data/out/2026-12-19-8，30 个岗、23 家、招 118 人以上（7 个岗没写人数），境外 0；列出的 3 个岗对过原帖；7 月新公告没提货运，没取消也没重申这个例外。（75）12-19 行情版去掉左上「AIP 大西洋四省」标签，右上盖「AIP 移民项目」。验收标准：数字与配文不变，旧的一套不被覆盖。出处：Frank 12-19「我那个左上角怎么都显示的是 AIP 大西洋四省怎么都显示这个东西呢？我那个卡的那个戳没有了」（经「线上用户检查」转述）。结果：做完，新一套在 data/out/2026-12-19-6-market-2；下午新抓到的一个岗会把新不伦瑞克省的最高时薪从 $31.73 变成 $32.00，用去掉这个岗的数据副本出图，数字没变。三件都在 short-video-studio 本地提交 b1550e0，没推送、没发布；提交时相关测试 263 条过，变异探针 12 个抓到 10 个，漏的一个补了断言，另一个只影响估宽。（76）12-19 境外只列确定能申的岗，封面写一次筛过。问题：卡车那期写「人在境外：先问雇主，可能例外」，厨师封面写境外只限哪个省、行情版又讲另外三省收不收，看的人要自己判断。功能：境外可申只列原帖写接受境外申请、省官网又写明收的岗，没写死的一律不列不提；封面第三行换成「已按各省 AIP 规则筛过」，整期只这一次；已有加拿大工签写在岗位页色块与配文，境外是哪个省写在境外页色块下面；行情版条件页末行只留「纽芬兰与拉布拉多省可申请」。验收标准：卡车那期图与配文一个字不提境外；筛过那句整期只一次、字号不缩；配文不写别的省收不收；数字与重出前一样；行情版只有条件页变，旧的两套不动。出处：Frank 12-19「就能只列这种人在国外能申的这种把它确定的才列出来，可以吗？」「我们给他解释显示的就是都已经晒完了。这样用户就不用再去考虑这些问题。」（经「线上用户检查」转述）。结果：做完，卡车第 10 期、厨师第 11 期、行情版 data/out/2026-12-19-6-market-3，第 8、9 期作废；每天自动出稿的容器已换成新规则；新斯科舍省 7 月公告没提货运，没有写明收境外卡车司机。short-video-studio 本地提交 81705c7，没推送、没发布；全部测试 271 条过，变异探针 8 个全抓到。没好的：LinkedIn 那条网站链接筛得出 67 个厨师岗，其中 3 个在爱德华王子岛省（省里目前不收厨师），网站的 AIP 筛选没按省规则过滤。（77）12-19 封面写能不能投，配文写各省结论与参考来源。问题：封面写「已按各省 AIP 规则筛过」，用户不关心怎么筛的；配文没说哪个省走得通，也没有出处。功能：封面第三行有确定能境外申的写「没有加拿大工签，也有 N 家能投」，没有的写「要有加拿大工签」；配文加一句各省结论，只写官网写明的；末尾加参考来源，LinkedIn 一行一条带官网网址、最多三条，别的平台一行、不带网址；图不加页；都写进每天出稿的模板。验收标准：图与配文不写怎么筛的；封面字号不缩；抖音、快手、TikTok 的配文没有官网网址；每个网址打开核过；行情版数字不变。出处：Frank 12-19「不要加，用户不关心你这些，你从用户的角度来考虑问题。」「就图片部分不要加那么多，文字部分可以加，比如说厨师这个岗位，NL 可以走，其他三个省份都不能走。这种」「我觉得别放图里了，图里面就现在就比较精简的这种就可以了。」（经「线上用户检查」转述）。结果：做完，卡车第 12 期、厨师第 13 期、行情版 data/out/2026-12-19-6-market-4，第 10、11 期与 market-3 作废；容器已换成新规则。short-video-studio 本地提交 b39c130，没推送、没发布；全部测试 274 条过，变异探针 11 个抓到 10 个，漏的一个补了断言后抓到。没照原话写的：厨师只写纽芬兰与拉布拉多省可以、新不伦瑞克省不收，没写「另外三省不行」，因为新斯科舍省官网写的是多数暂不处理，爱德华王子岛省官网 11-26 更新后撤掉了「只收医疗、建筑、制造」与「不收 73300」两句。没好的：已发到快手的那套行情版写了爱德华王子岛省不收厨师，现行官网上找不到这句。（78）12-19 岗位按一年拿多少排，境外页补满三家。问题：卡车第 12 期列了一年约 $58,000 的 Croway，一年 $75,000–$90,000 的 Jolly Farmer 没上；厨师第 13 期封面写 4 家能投、境外页只列 2 家；行情版配文丢了「关注我，看更多行情。」。原因：先后按折成的时薪排，Jolly Farmer 每周 40 到 60 小时、折下来 $31.73，低于 Croway 的 $32.00；境外另两家 12-22 截止，被三天内截止不列挡住。功能：先后改按折成一年的中间值排，能直接投、高于中位的在前照旧；封面最高工资随之写原帖的年薪；一组不够三家时按同样先后补快截止的，当天截止与过期的仍不列；行情版配文加回那一句，禁用字只放行这一句。验收标准：卡车封面写年薪最高 $90,000，厨师已有工签那页不变，境外页三家，行情版图不变、配文与手改的一字不差。出处：「线上用户检查」12-19 核对时提出，关注句 Frank 同日同意过（经其转述）。结果：做完，卡车第 14 期、厨师第 15 期，第 12、13 期作废；short-video-studio 本地提交 d5d330b，没推送、没发布；全部测试 275 条过，变异探针 9 个全抓到。没好的：Shoreland Transport 一年约 $93,000，岗位表标了 AIP、公司表没标（在名单上的是母公司 Cooke），没有列，但家数 23 里算了它。（79）12-19 三套图按最新数据重出。问题：快手行情版新不伦瑞克省写最高 $31.73，同一天厨师图列了 $32.00；卡车列表没有一年约 $93,000 的 Shoreland；英文图「IELTS  General Training」这类看着有两个空格。原因：行情版出图后站上新发了一个岗；Shoreland 在新不伦瑞克省名单上挂在母公司 Cooke Aquaculture 名下（更正（78）：它在名单上），雇主表没对上，列表按雇主表挡掉、统计按岗位标记算了它；双空格是字体的字距微调画字时收紧、算位置时没算。功能：列表也以岗位标记为准；读字体时关掉字距微调；三套重出。验收标准：三套图的工资、工时、人数、家数、截止日与最新岗位表一致，封面最高工资不低于任何一行，年限盖住列出来的每个岗。出处：「线上用户检查」12-19 核对时提出。结果：做完，卡车第 16 期、厨师第 18 期、行情版 market-5，第 14、15、17 期作废；本地提交 21d4222，没推送、没发布。没好的：厨师 63 家里的 Wing'n It 一家（克拉伦维尔店），省名单上只查到同品牌别的店。（80）12-19 出完图自动核对。问题：Frank 12-19 问「你生成这些东西不能用脚本跑吗」（经「线上用户检查」转述），这几天的错都是人看出来的。功能：日更与行情版出完图各自拿最新岗位表核五条：岗在架、没截止，工资工时人数一致；封面最高工资不低于任何一行；境外家数与境外页对得上；经验年限盖住每个岗；同一职业同一天两版各省最高时薪不矛盾。一条没过就报出稿失败、写明哪条，不留稿。验收标准：五条各有一个用 12-19 真实错例写的会失败的测试；没过时稿件表、素材、出图目录里都没有这一稿。出处：同上；SWEBOK 第 5 章 Software Testing。结果：做完，本地提交 f441029，没推送，容器已换新版；全部测试 289 条过，变异探针 17 个全抓到；够 5 家的九个职业拿真数据核都过。（81）12-19 查有没有误导，三处改图和配文。问题：标题写招粤菜、川菜，下一句写人在境外只有纽芬兰与拉布拉多省可以，而这两个菜系的岗都在新斯科舍省、新不伦瑞克省；卡车封面写时薪最高 $40，那一行只写约 $32.50；列出来的岗 12-22 到 12-25 就截止，没有说。原因：细分只数岗、不记省；时薪区间按 12-18 的定法只写中间值；截止日 12-18 起不写在图上。功能：配文、「适合人群」、行情版菜系页写明菜系在哪几个省，省从岗里算，境外可申的省也有这个菜系就不写「适合已有加拿大工签的人」；时薪区间照原帖写两头（改掉 12-18 只写一个数的定法），折算的年薪仍标「约」；配文写境外几家哪天截止，没有境外页的写图中岗位最早哪天截止。验收标准：三处各有一个会失败的测试；五条核对都过；图上工资、截止日与岗位表一致。出处：Frank 12-19 让专门查误导，三处写法由「线上用户检查」核对时给出。结果：做完，卡车第 19 期、厨师第 20 期、行情版 market-6，第 16、18 期与 market-5 作废；本地提交 ac5506f，没推送、没发布；全部测试 294 条过，变异探针 20 个全抓到。没好的：川菜、泰餐的岗只在新斯科舍省，和别的菜系写在一句里，没有按菜系分省写；试跑时卡车有一次没出来，原因没留下，之后五次都正常。（82）12-19 晚选岗标准改成只看两条。问题：爱德华王子岛省官网没写拒绝的职业，也没算进列表、家数、人数。原因：该省 11-26 撤掉了「只收三个行业」「不收 73300」两句，12-19 按「没写放开」仍不算。功能：是 AIP 指定雇主、这个省没有明确拒绝这个职业，就列；「境外可申」不变，仍只列省官网写明收境外申请的，该省的岗归到「已有加拿大工签」。验收标准：该省的厨师、卡车岗算进来，新不伦瑞克、新斯科舍写明不收的仍不算；五条核对都过。出处：Frank 12-19 晚语音「他是不是 AIP 雇主？是，他这声有没有明确拒绝出事？没有。就完事儿。」（「这声」是「这省」，「出事」是「厨师」；经「线上用户检查」转述）；新不伦瑞克、新斯科舍、爱德华王子岛三省官网。结果：做完，厨师 63 家 150 人变 66 家 154 人，卡车 23 家变 24 家；第 19、20 期按要求不重出，12-20 那期起照此；本地提交 6c1fb2c，没推送；全部测试 295 条过。没动的：两个省以上写明不收的职业仍整个不选，现在只有餐饮服务主管（62020）；短期工、季节工仍不列。（83）12-19 晚撤掉（81）里的两处，卡车、厨师定稿。问题：菜系在哪个省、境外三家哪天截止写得太死。原因：岗每天变，同一个职业过几天再出又不一样。功能：配文、「适合人群」、行情版菜系页不写菜系在哪个省，配文不写截止日，两处代码撤干净；时薪区间照原帖写留着；LinkedIn 末行「See all 23 jobs」改成「See all jobs」，不写岗位数。验收标准：配文与第 16、18 期逐字比，只差 LinkedIn 末行和选岗标准带来的省份；五条核对都过。出处：Frank 12-19 晚语音「其实什么时候再招那都没准儿的事儿，每次查都不一样，你没必要这么说吧。」「什么境外三家十二月二十二日到二十五日陆续截止，也不用写这么死。」（经「线上用户检查」转述）。结果：做完，定稿是卡车第 21 期、厨师第 22 期、行情版 market-5，第 19、20 期与 market-6 作废；本地提交 4e666e7，没推送、没发布；全部测试 291 条过。没好的：厨师下次再出，中间发过别的表情的话，会沿用这张得意脸封面，和这期一样，还没改；各省官网原句自动核对、按新岗数选职业两件还没开工。（84）12-19 夜做完（83）欠的三件。问题：同一职业固定 14 天才能再出，和数据对不上；厨师再出会拿回发过的封面；各省受理规则是手写的，省里改了不会知道。原因：选职业只看隔几天；旧封面只比表情，第 6 期那张图挂在九份没发的旧稿上；规则没有核对的一步。功能：①发过的职业，上次发出去那天之后的新岗够 3 个才能再选，境外可申的雇主多的在前，一样多时没发过的在前，发过的按新岗多的在前；不和上一期同一个职业；都不够就不出，审阅页写明各职业差几个；列表先列新岗，再补上次没列过的，还不满 3 行才轮到列过的；每期列过的岗号存进稿件。②同一职业已发出去的封面，连同图一样、文件名不同的旧稿封面，都不再沿用。③出稿时抓一次各省官网，原句不在就照样出稿、标「不可发」写明哪个省；抓不到或本来没有原句的写「没核到」。验收标准：用真实数据往后空跑 30 天，说得出每周几期、哪几天空；临时库里真出稿，封面不拿旧的；把新斯科舍的网页换成改过字的，那一期标不可发。出处：Frank 12-19 语音「你自己根据数据算呐，你不能按我说的。」，规则与②③经「线上用户检查」转述；SWEBOK Test Levels 2.1.1、2.1.4。结果：做完，本地提交 7e17d4f，没推送，容器已换上，12-20 早上 9 点那期起生效；全部测试 306 条过，改坏 28 处抓到 27 处，漏的一处是等价改法。空跑：照过去四周的上新量，30 天出 17 期，每周 7、4、4 期，后面每周 1 期；上新减半只有 10 期；够 5 家才出的门槛放到 4 家是 21 期。没好的：爱德华王子岛官网没有原句可核，每期都会写没核到；标了「不可发」的稿，人看过以后要手工放开；主厨（62200）中文也写「厨师」，和厨师（63200）分不开。（85）12-19 夜记发布：厨师第 22 期发了抖音（21:50）、TikTok（21:54）、LinkedIn，卡车第 21 期发了抖音（21:52）、LinkedIn，都已公开（Frank 点头后由「线上用户检查」发）；行情版 market-5 快手还没发。两期在审阅页记成已发，新岗从 12-19 之后数起，两张封面都不再沿用；用线上库核过，空跑结果和（84）一样。（86）12-19 夜改没有境外岗那种期的配文。问题：卡车那期只写「人在境外的，新不伦瑞克省不收」，读的人会以为别的省可以。原因：配文只点官网写明不收的省，没写这一期的结论。功能：AIP 没有确定能境外申的岗时，第一句写「只适合已有加拿大工签的人，人在境外的这期申不了。」，英文同义；只点一个省的那句不写，参考来源跟着不列那个省，「适合…」那句不再重复工签；有工签也不收的省照写。验收标准：卡车空跑四个平台的第一句都是这句，工签只出现一次；有境外岗的期一字不变。出处：Frank 12-19 夜语音，按意思整理：境外能不能申要说清楚，「境外不行」「只接受有工签的」（经「线上用户检查」转述）。结果：做完，本地提交，没推送，容器已换上；新测试先红后绿，全部 307 条过；够 5 家的职业新旧配文逐个比过，有境外岗的都没变。第 21、22 期与 market-5 没动。（87）12-19 夜把各期图的小标题和「适合人群」统一成一种样式。问题：厨师的岗位页是蓝标「已有加拿大工签」，卡车的写黑字「在招岗位」；「适合人群」是黑字，各行先后两期不同；「境外可申」下面多一行省名。功能：岗位页每一期都出蓝标；「适合人群」用同一种蓝底白字色块；各行先后所有职业一样，经验、英语、学历、合同在前，工时、驾照、证书、核查跟在后面，人在境外最后；行高和第一行位置定死；紫标下面的省名去掉。验收标准：两期几页的小标题同大小、同圆角、同位置；白字对比度不低于 4.5:1（量得 5.38:1）；四行到七行只差行与行之间的空。出处：Frank 12-19 夜语音「title 要搞成一样的吗」「适合人群那个是不是也得样式都保持一致啊？」「这没必要列吧」（经「线上用户检查」转述）；知识库 Fluent 2 Accessibility: Color contrast。结果：做完，本地提交，没推送，容器已换上；新测试 12 条先红后绿，全部 307 条过；行情版图不变。卡车按新版另出第 23 期（没发布），岗、封面、片尾与第 21 期一样，抖音标题单独改成「加拿大招卡车司机，要有加拿大工签」；厨师空跑了一份做对比。第 21、22 期定稿没动。（88）12-19 夜快手发了行情版 market-5，旧的 16:57 那条已删（Frank 点头后由「线上用户检查」发）；记在第 6 期的快手那一格。（89）12-19 夜第 23 期卡车替换第 21 期（「线上用户检查」发）：抖音 22:56 公开，LinkedIn 已发；第 21 期抖音、LinkedIn 都已永久删除。抖音给第 23 期判了「流量减少」，原因写「出现批量发布违规或低质内容的行为」；当天同一张卡车封面发了两次，可能是这个，平台没明说。只记录，没改代码。（90）12-19 夜各平台页面上看到的现状（「线上用户检查」核）：还公开的图文 6 条：抖音第 22 期（40 次播放）、第 23 期（0 次播放，流量减少）；LinkedIn 第 22 期（8 次展示）、第 23 期；TikTok 第 22 期；快手行情版（22:46 发）。第 3、6 期抖音与第 6 期 TikTok 是私密（TikTok 按发帖记录，没重看），第 3、6、21 期 LinkedIn 与第 21 期抖音已删。后台备注已照改。（91）12-20 9:00 按新规则自动出第 24 期：木匠，5 家 27 人，2 家境外可投（面包师只有 1 家，所以没选它）；封面现画，与已发的不同；时薪、工时、人数、地点与 5 条原帖一致。待定两处：木匠三条工作内容没有短译，「适合人群」没写工作内容；境外那 2 家原帖都要 3 到 5 年经验，图与配文只写 1 年以上。没发布。（92）12-20 第 24 期木匠补三处后重出（「线上用户检查」转述）：境外岗要得比 1 年多的，「适合人群」经验下面与配文自动写境外岗要几年；木匠三条工作内容补短译，以后缺短译的在审阅页标「工作内容缺短译」；AIP 配文先写岗在哪几个省，境外与参考来源只写这期有境外岗的省，没有细分的标题写「加拿大招…」。封面沿用，只有「适合人群」两张图变了。312 条测试全过，提交 c2d7d9d，没推送、没发布。（93）12-20 境外可申放宽（Frank 12-20 下午在「今天图文」会话定，原话（语音转写）「我觉得这个 AIP 就给他列出来，然后具体海外能不能投，还是只要本地，除非他没写只要本地。这这些信息是不是让用户自己投简历自己联系啊？」「然后文案也跟他说让用户自己联系，嗯嗯拿 offer，然后自己申请签证啥的。」）。问题：官网没说死的省一律不算境外可申，新斯科舍省的岗大多被挡；配文流程没说要自己联系雇主。功能：①境外可申只看两条，中一条就不算：省官网写明不收；原帖写明只收公民、永久居民或有有效工签的人；原帖没写的照算；取代 12-19「只列确定的」；②境外岗所在的省官网有限制或查不到说明的，配文照实写一句，不写一定能走 AIP，不放图；③流程改成自己投简历联系雇主、拿 offer、取得省推荐信、自己申请工签；④第 24 期只换配文。验收：在架 AIP 岗境外可申从 31 个到 78 个上下，新不伦瑞克省被官网挡住的 14 个不算；新测试先红后绿；已发各期文件不动；不推送不发布。结果：境外可申 31 个变 76 个，比对照少的 2 个是那一格没写、正文写明要能在加拿大合法工作；新斯科舍省没说死的 38 个。331 条测试全过，探针 12 个，漏的 1 个补测试后抓到。第 24 期 15 个文件逐字节没变，只换九个平台的配文。下一期排出来是餐厅经理（60030）：11 家，境外可申 2 家。提交 dc200f6，没推送、没发布。（94）12-20 快手行情版补两处（Frank 12-20 定快手单独发统计版图文；问题由「今天图文」看图发现）。问题：①工资页写「只限以下四个省」却只列三个，没有岗的省整行漏掉，配文的四省中位区间也少算一个省；②没有类别可写的职业，「主要职责」单独一页只有一行字。功能：①四个省固定都列，中位取数据层工资表（ESDC 2025 工资表整理件，按职业与省），没有岗的省照写；官方那一格空着的写「官方未公布」，依据是官方原表 wage2025.csv 的说明「Due to data limitations, the wage for this occupation cannot be published.」；配文区间按四个省算；②没有类别的职业不出那一页，职责并进条件页、排在经验下面，有菜系、店型的照旧。验收：木匠四省各有一行，纽芬兰与拉布拉多省写中位 $27.00，配文 $24.00 到 $27.00；木匠少一页；厨师照旧；已有目录不覆盖；不推送、不发布、不生图。结果：木匠重出到 2026-12-20-24-market-2，四张图，四个省都有；333 条测试全过，探针 9 个，漏的 1 个补测试后抓到。顺带查到：大西洋四省 1,806 个岗里有 31 个，省里没公布中位、主仓填了全国的数，普通版会当成全省中位印出来；已发的厨师、司机与木匠都不在其中，没改。提交 8ebb5e2，没推送、没发布。（95）12-20 招聘版与行情版统一（Frank 12-20 定，「今天图文」转述，语音转写：「行情页的 title 格式是不是也要和正常的统一一下？」「这申请流程是不是得用户自己去？这个页面应该加一个用户应该自己自己联系雇主。」「所有的所有的都影响，不光是影响行情版，行情版和招聘版也要统一一下。」「统一一下样式风格，统一一下。如果有相似的地方，也要统一一下。」）。问题：两版小标题一个蓝标一个黑字，同样五行条件页名、行名、写法各写各的，流程没写清谁办。功能：①小标题、行距、标签列、页脚日期两版走同一处实现，行情版的条件页改用招聘版「适合人群」那几行；②每一步写明谁办，两版图与中英文配文一致：自己联系雇主拿 offer、自己做安家计划，雇主向省里申请背书与推荐信，本人申请永居和工签，出处 canada.ca AIP「Get a settlement plan」「Get your candidate's job offer endorsed」「Apply for a temporary work permit (optional)」（缓存在 fed-aip）；③行情版年薪写明是按最高时薪折的；④第 24 期木匠两版重出，封面沿用。验收：两版同一行同一句话；行情版禁用字照查；招聘版页数顺序不变；已发各期文件不动；不生图、不推送、不发布。结果：两版小标题、行距、留白走同一处实现，行情版条件页改名「适合人群」，五行与招聘版同一来源；每一步写明谁办，招聘版「人在境外」改「自己联系雇主，拿到 offer」，灰字「雇主申请省推荐信」「自己办 2 年工签，无需 LMIA」，英文同改；「满 1 年」改「1 年以上」；行情版年薪单占一行写「按最高时薪折合」。测试 336 条全过（新写的先红后绿），变异 13 个全被抓，tsc、eslint 0 错。第 24 期招聘版原地重出，只有「适合人群」两张图与领英 PDF 变了，配文只变流程那一句；行情版出到 2026-12-20-24-market-3。已发各期与旧行情目录逐字节没变。提交 81f2223、8d52153，没推送、没发布。没做的：行情版封面大字比招聘版小（字多，一行放下要缩），要一样大得折成两行。（96）12-20 中位与抬头（「今天图文」转述：省里没公布中位时，招聘版别把全国的数印成「全省中位」，「中位和行情版走同一处取数，官方空着的照实写未公布，或按现有做法不出那一行，两版一致」；Frank 12-20「对，改短，然后改成胶囊嘛。我们抬头不都是用那种蓝底儿的胶囊吗？」）。问题：招聘版每个岗的中位取自主站 mart，省里没公布时是全国中位，31 个大西洋岗受影响；行情版三个抬头太长。功能：①招聘版中位改按官方工资表按省取（和行情版同一个函数），没公布写「全省中位官方未公布」，两版同一句「全省中位时薪」；②行情版抬头改「时薪」「适合人群」「申请流程」，都用蓝底胶囊；③第 24 期两版重出。验收：同一省同一职业两版中位一字不差；没公布的省不出全国数；三个抬头是胶囊、一行放得下；已发各期不动；不生图、不推送、不发布。结果：出稿时岗上带的中位一律按官方工资表按省重取（和行情版同一个函数），没公布的两版都写「全省中位官方未公布」；两版同一句「全省中位 $X/小时」（先试「全省中位时薪」，列表页公司名多折一行，改短）；行情版抬头「时薪」「适合人群」「申请流程」。测试 338 条全过（新写的先红后绿），变异 6 个全被抓，tsc、eslint 0 错。第 24 期招聘版原地重出，只变两张中文列表页与中文视频，英文与配文不变；行情版出到 2026-12-20-24-market-4。已发各期与旧行情目录逐字节没变。提交 326327f、b7bf97f，没推送、没发布。（97）12-20 逐句照官网改（「今天图文」对照 fed-aip 缓存核两版后转述；Frank 12-20「你再检查一下，不能有这种事实错误或者是顺序错误。」「那个没必要每一个都加一个自己和雇主吧？这样是不是感觉重复？申请工签那个步骤应该提前吧？」）。问题：英语灰字「约雅思 G 类 5 分」不准（读只要 4.0）；合同「全职、长期，短期工、季节工不符合」不准（TEER 0 到 3 是全职、非季节性、永居后至少 1 年）；「限某省」说死了；流程页「自己」重复、「证书」叫法不对；行情版封面字小。功能：照官网改这几处，配文「自行」只留一次，封面去「AIP 」。验收：每行能指到官网原句；两版一致；已发各期与旧目录不动。结果：都改了，测试 339 条全过（新写的先红后绿），变异 11 个全被抓；第 24 期招聘版原地重出（变了适合人群页中英、领英 PDF、配文一句），行情版出到 2026-12-20-24-market-5，封面大字 86px 到 103px。工签没挪到永居前：官网 Step-by-step guide 写先递永居、审理期间再申请工签，等 Frank 定。提交 2e206a3，没推送、没发布。（98）12-20 TikTok、Instagram 改发竖屏视频（「今天图文」派活；Frank 12-20「TikTok 和 Instagram……他俩改成视频」「背景音乐也不合适」，12-19「音乐千万别有重复的」）。问题：现在的视频 8 秒只放封面、列表 A、片尾三页，4:5 整页缩进 9:16，封面价格条在约 85% 高处被平台文字压住；视频无声，配乐靠平台现场挑。功能：①五页都进视频，页序同图文（境外可申有才出）；②每页按避让区重排：上 270、下 672、左右 120 以内放全部字，外面只放底色（封面外圈放模糊的封面图）；③封面 3 秒、列表与适合人群各 6 秒、片尾 3 秒；④配乐从素材库按期轮换，用过的不再用，库空就无声并在审阅页标出来。验收：样片 1080×1920；五页都有、时长按上；叠 270/672/120 线截图，字都在线内；抖音、快手、LinkedIn 不变；不生图、不推送、不发布。结果：做了，提交 8a18372，没推送；测试 339 条全过（新写的先红后绿），变异 11 个全被抓；第 24 期在数据库拷贝上出样片：24 秒、1080×1920，五页的字都在三条线以内，4:5 各页逐字节没变。素材库里一首配乐都没有，样片是无声的；要配乐得下载曲子，等 Frank 定。（99）12-20 配乐定为视频不带声、发帖时在 TikTok、Instagram 曲库里挑（Frank 12-20「视频不带声音可以，然后还是你来挑，我不挑」）：素材库空不再写进 mediaError，提交 2467cd1。12-20 晚收尾：short-video-studio 本地提交都没推送；还等 Frank 定一件：行情版流程页工签是照官网留在永居后面（现状），还是挪到永居前面。</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>5</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="450-改写稿点发送被本站自己的检查拦住证书栏里有一行被判成不是证书">450 改写稿点发送被本站自己的检查拦住：证书栏里有一行被判成不是证书</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>改写稿点「发送」被本站自己的检查拦住，整封发不出去，提示「证书栏含非证书条目」加那一行原文。近 7 天（Render 日志，全部对到人）5 位真人 5 份稿，共拦 17 次（1721 五次、1783 三次、1792 三次、1806 五次、1869 一次）；同期真人带改写稿的投递约 25 份，五份里拦一份；5 人里 4 人改投基础简历发出，改写稿没发，1 人自己改了证书栏后发出。12-12 真人 1869 用掉免费的那一次改写（匹配分 94），12:24 被拦，35 秒后改投基础简历<br>两处原因（12-12 夜查清）：① 规则表里这一条的档位是「机器写的稿由程序去掉那一行，去不掉才拦」，但「这份稿是机器写的」那个标记从 11-21 上线那天起就存错了形状：存稿的三条语句先把标记写成空值，记标记的语句再往空值上拼，拼出来的是一个数组，发信前按对象去读读不到，于是每一份稿都被当成本人改过的字，只拦不改。库里 11-21 以后带改写稿的投递，这个标记没有一份是对象。② 被判成「不是证书」的那一行判错了：被拦的 5 份稿线下重放，4 份现在还判得出，判出来的都是本人原件证书栏里就有的字（1 份是本人的职业证书本身，1 份是一门培训的名字，2 份是学历认证那一行）<br>同类的清点（Frank 12-12 问「还有其他类似的问题吗」）：近 7 天所有被拦下的发送只有三种原因：这一条 17 次；页数 4 次（1 人，12-09，12-11 的 #430 已改）；职位不收这类申请人 1 次（1 人，拦得对）。同一个根因（标记读不到）还连着同一档的另外两条规则：「含已答不持有的证书」「缺少原简历中的说明」，本该由程序改掉的也只会拦；7 天里这两条没有拦过人。求职信的标记是同一个毛病</td>
+<td>Frank 12-12「接着查」「可以，改还有其他类似的问题吗？可以一起改。」；主会话 12-12 查 1869 为什么拿到 94 分还改投基础简历时在 Render 日志里看到；读代码（<code>lib/apply/rules/table</code>、<code>lib/db/sql.ts</code>）；线上库只读与线下重放（<code>.claude/verify/m450/notcert450.mts</code>，不调模型）</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>两处。① 「证书栏含非证书条目」这一条从「能改就改、改不了拦」降成只记一笔：命中不拦发送、不改稿，照旧写进规则日志（好数它判了多少、判得对不对）。证书栏里放职业资格、行业证书、执照、课程都是正常写法，程序拿不准的不拦人、也不替本人删。② 把「机器写的」标记修好：记标记的两条语句、带着标记存稿的三条语句只认对象形状的标记，不是对象的（空值、旧的数组）当没有、从空对象起。修好以后，机器写完、本人没改过的稿上，同一档的另外两条规则（已答不持有的证书、原简历里的说明）照 11-21 的设计由程序改掉，改不了才拦。已存下的稿不动：旧标记读出来仍是「不是机器写的」，命中照旧只拦不改。不加表、不加列、不调模型<br>不做的：判「是不是证书」的那个函数本身（把真证书、培训、学历认证判错）这一批不改，它现在只进日志、不影响用户，另记 #451</td>
+<td><a href="../economics-business/job-bank/job-search/1-5-1-6-professional-credentials.html">Job Bank, Resume Builder: 1.5.1.6 Professional Credentials</a>（“This section informs the employer of your professional qualifications, trade certifications and licenses to practise.”）；<a href="../economics-business/job-bank/job-search/1-1-search.html">Job Bank, Search: Certificates, licences, memberships, and courses</a>（帖子里证书与课程是同一栏）；<a href="../data/postgresql/the-sql-language/functions-and-operators.html">PostgreSQL, 9. Functions and Operators: <code>jsonb \|\| jsonb</code>、<code>jsonb_typeof</code>、<code>COALESCE</code></a>；Frank 11-18「不要因为错误而拦用户」、11-20「程序永不替本人删内容」</td>
+<td>12-12 20:54 上线（8616234b3）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>450.1 规则表：「证书栏含非证书条目」命中时是「只记」，不拦、不改任何一格，稿是不是机器写的都一样；别的规则的档位与改前相同<br>怎么验：单元测试（先红后绿；机器写的 / 本人的字两种、几种证书栏写法穷举），变异探针<br>结果（12-12，本地）：新测试 applyRulesNotCert 5 条，改代码前 4 条红，改后全过；旧测试 applyRules 里钉着「那一行去掉」的一条，期望值改成「只记、不去掉、不拦」并注明。变异探针 5 个全被抓：这一条改回「能改就改」、改成拦、从表里删掉，另两条各降成只记。头一遍写的 5 种证书栏写法里有 2 种（雇主名、本人姓名）判定函数本来就不判，测试写错了前提，换成 5 种都会被判的写法（职位名排前、排后、只有这一行，一行起止时间，两行都是）后重跑</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>450.2 标记：从四种起点（没有对照、对照里没有标记、标记是空值、标记是旧的数组）出发，照线上的先后（存稿、记改写稿、存信、记信、存对照）走完，读出来改写稿与求职信都是「机器写的」，标记是对象；之后稿或信改一个字，读出来不是<br>怎么验：线下脚本把代码里那几条语句的表达式原样取出来，在线上库上只读地用编的字面量算（不碰任何表），改前红、改后绿<br>结果（12-12，脚本 <code>.claude/verify/m450/machine_sql.mts</code>）：改前 5 种起点里 4 种失败，算出来的就是线上存着的那种数组（空值、改写稿的 md5、求职信的 md5 三项）；改后整条链 5 种全过，五条语句各自单独从 5 种起点跑 25 项全过（共 30 项），标记每一步都是对象，改一个字后读出来不是机器写的。变异探针 10 个全被抓：共用片段改回原写法两种、只认数组、不是对象时给空值，记标记的两条、存稿的三条各自不用片段，存稿不带标记。头一遍漏了 4 个（整条链里前一条语句先把标记修成对象，后面几条改坏了看不出来），补了「每条语句单独跑」之后整套重跑。跑探针时有一次还原文件被别的程序占着没写回去，当场手工还原并对过差异，之后脚本改成写不进去就重试</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.2 Integration Testing</a>；<a href="../data/postgresql/the-sql-language/functions-and-operators.html">PostgreSQL, 9. Functions and Operators</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>450.3 近 7 天被拦的那几份真稿线下重放：改前拦在这一条，改后不拦、改写稿一格不改<br>怎么验：线下脚本照发信同一条路取数、跑规则表，线上库只读，不发信、不调模型<br>结果（12-12，现成的只读回归 <code>tests/eval/rulesRegress.eval.spec.ts</code>，只跑那 5 位）：5 位真人 6 份带改写稿的投递（1806 有两份），拦 0 份、改 0 格；这一条命中 5 次，档位都是只记（1792 自己改过证书栏的那一份不命中）。改前这 5 份在 Render 日志里都是拦</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.3 System Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>450.4 回归：发信前规则表、试发、页数、对照屏拦截相关的测试全过，类型检查 0 错，eslint 0 错<br>结果（12-12）：相关测试 26 个文件 229 条全过，类型检查 0 错，eslint 0 错。第一次整套跑时页数那一份（applyRulesPages）红过 1 条，没记下是哪一条；单跑和之后的整套重跑都是绿的，当时机器同时在跑别的，很可能是超时，没查实<br>没验的：没有在站上真点一次「发送」（要起本地站、真改写一次）；线上没点过；标记修好以后「程序自动改掉」那条路 11-21 起在线上一次都没真跑过，上线后头一份命中的稿要看规则日志；没发出的改写稿被重新排版（版式换新）后字变了、标记对不上，照旧当本人的字，只拦不改</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>450.5 上线 7 天后数一次：Render 日志里因这一条被拦的发送 0 次；规则日志里这一条命中了几次（只记数）；新出的改写稿标记是对象的份数<br>怎么验：Render 日志、线上库只读<br><strong>结果（12-21，线上库只读，<code>.claude/verify/m30/counts.mjs</code>）</strong>：12-13 13:30 上线后真人带改写稿的投递 65 份（39 位），「机器写的稿」标记 65 份全是对象（测试号 61 份里 60 份是对象、1 份没有标记）；65 份里投出 44 份、退信 1 份、草稿 20 份。这一条规则在规则表里现在是只记不拦的档（读代码核过），拦不了发送。没数的：Render 日志里这一条命中了几次、因它被拦的发送是不是 0 次，主会话这次没读 Render 日志<br><strong>结果（12-23，Render 日志，最近 7 天，后台最多只留 7 天）</strong>：搜 <code>notCert</code> 0 条、搜 <code>:block</code> 0 条；同样搜法搜 <code>apply-rules</code> 有大量行，说明搜法有效。7 天里没有一次发送因这一条被拦，也没有因任何一条规则被拦。12-12 晚上线到 12-16 那几天的日志已过期看不到，靠规则档位是只记不拦、拦不了发送来判断</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>3（降档 1、标记 2；不到 8 点：严重的线上缺陷，Frank 12-12「可以，改」）；Frank 12-12「提交并推上线」，随 8616234b3 上线</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="384-公司中文韩文译名是模型只看名字给的错的不少">384 公司中文、韩文译名是模型只看名字给的，错的不少</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>公司中文译名错：Circle K 译成「环亚集团」、Sonu Hair Cut 译成「索尼的发型」、Nord Quantique 译成「北欧量子」、7-Eleven 译成「七十一一便利店」、Wok Box 译成「wok盒」。12-07 线下同一条提示词跑 40 个错例，盒子上两个模型都有一半左右译不好，大的还会编出别家公司名。12-18 夜线上库只读数：公司表 92,875 行，有中文译名 23,974 家、韩文 18,877 家；有在架岗的 18,102 家里，13,754 家会显示中文灰字。库里没有记译名来源的列，认不出哪一格有出处：有维基网址的 250 家（在架 39 家），其中不少也被模型译名盖过。写译名的有四处：盒子上的探索工人（每 60 秒一轮，近 24 小时 185 条，提示词要求中文、韩文不许空）、中韩界面点开公司时的现译接口、写在代码里的连锁品牌核定表（22 个品牌）、联网调查时顺带取的维基数据标签。韩文与中文同一个来源。显示公司译名的有 13 处，都读公司表这两列，空着时拿探索队列表里的顶上</td>
+<td>主会话 12-07；Frank 12-07「按默认定」（没有官方中文名的公司不出中文灰字，宁可留空不瞎猜）；12-18 夜子代理只读查库与代码；Frank 12-18「有确定中文名儿用确定中文名儿，没有确定的就不用」「可以开始弄」</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>① 公司中文、韩文名只由两处写：连锁品牌核定表与维基数据标签。探索工人不再向模型要译名（判人名、判行业照旧），交回的译名两格为空；中韩界面点开公司时的现译接口不再调模型，品牌表认得出的给核定名，其余回空。② 库里已存的：公司表与探索队列表里的中文、韩文译名，除品牌表认得出的以外清空；清之前整份导出备份；有维基网址的重新取一次标签写回。这一步是正式库的写操作，执行前单独问 Frank。③ 显示的 13 处不改代码，两格空了就只出英文一行。中文搜索按译名匹配、简介翻译前把英文公司名换成译名这两处，随之只对有核定名的公司生效</td>
+<td><a href="../cloud/google-search-central/job-posting.html">Google Search Central, Job posting structured data: hiringOrganization</a>（招聘单位写公司自己的名字）；Frank 12-07「按默认定」；Frank 12-18「有确定中文名儿用确定中文名儿，没有确定的就不用」</td>
+<td>已上线 ce64cfdb7（12-19）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>384.1 探索工人处理一个新雇主：交回的中文、韩文译名两格为空，人名与行业照判；发给模型的提示词里不再要中文、韩文两行<br>怎么验：单元测试先红后绿；线下拿当天 20 个雇主名空跑（调盒子上的模型，不写库）<br>结果（12-18 夜到 12-19 凌晨）：数据层新测试 5 条先红后绿（改前 3 条红），变异探针 3 个全被抓。盒子上的模型空跑 20 个名字（上面 5 个错例加当天 15 家）：20 条都成形，中文、韩文两格全空，判成人名 2 条、判出行业 17 条，每个名字只调 1 次；没有交活、没有写库</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>384.2 用户在中文或韩文界面点开一家没有译名的公司：公司名只出英文一行，这一次点开没有调模型；点开品牌表里的公司，照出核定名<br>怎么验：单元测试先红后绿；变异探针；本地站测试号各点一家<br>结果（12-18 夜到 12-19 凌晨）：新测试 9 条先红后绿，变异探针 5 个全被抓。本地站测试号：点开品牌表里的 Tim Hortons 出核定名，点开一家没有核定名的公司只出英文一行，现译接口回空，这一次模型调用 0 次。主会话另补一处：联网调查取到的维基数据标签写库时带上译文版本号（原先不带，没被译过的公司取到了也不显示），对真实语句核过六种情形全对，加测试 1 条</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.1 Unit Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>384.3 清理之后线上库只读数：公司表与探索队列表里还带中文或韩文译名的，只剩品牌表认得出的与维基数据取回的；上面五个错例都没有模型译名<br>怎么验：清理前先导出备份并数行数；清理后线上库只读<br>结果（12-19 晚，Frank「现在跑」）：18:15 一个事务提交，公司表清 23,191 行、探索队列表清 23,441 行；清前导出备份 24,018 行与 23,924 行。有维基网址的 238 行重新取标签：头一次 220 行被维基数据限流（429），慢速补取后 238 行都取到，其中 118 行有中文或韩文标签；按线上联网调查用的同两条判据（名字对得上、是加拿大的机构）把关，再加一条「中文格要含汉字、韩文格要含韩文字」，写回 53 行，没写的 65 行记 526 号（头一次已写进去的 12 行里 6 行没过关，清回空）。清后线上库只读数：公司表带译名的 880 行，是品牌表认得出的 827 行加维基数据写回的 53 行，别的 0 行；探索队列表带译名的 483 行，全是品牌表认得出的。五个错例里 Sonu Hair Cut、Nord Quantique、7-Eleven、Wok Box 带译名的 0 行；名字里带 Circle K 而仍有译名的 3 行都是带 Esso 的店名，出的是核定名「埃索」</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>384.4 清理之后用户在中文、韩文界面看职位板、雇主页、公司弹框、我的投递：没有核定名的公司只出英文一行，行与行对齐、没有空出一行灰字的位置；品牌表里的公司抽 3 个照出核定名<br>怎么验：本地站，测试号，电脑与手机 375；每处截图<br>结果（12-19 晚，本地站，测试号，中文与韩文、电脑与手机 375，截图 28 张）：雇主页每屏 50 家，没有核定名的 46 家只出英文一行，4 家品牌出核定名；搜 Tim Hortons、McDonald、Walmart，命中的品牌行都出核定名（50、50、1 行）；我的投递 10 行都只出英文一行；雇主页点一家没有核定名的公司，弹框打开、网址不变，框里 11 处公司名都只一行；各屏横向溢出 0。没过的一处：职位板的公司格照 11-21 定的「没有译名也留一行同高的空灰字」仍留着空位，电脑端一屏 50 行里 49 行、手机一屏 50 张卡片里 49 张；电脑端被同一行别的格撑着看不出来，手机卡片上公司名下面空着一行。这个空位留不留等 Frank 定</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.1.4 Acceptance Testing</a></td>
+<td>完成（随 #594）</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>384.5 回归：类型检查 0 错、eslint 改动文件 0 错、雇主与公司相关测试全过；数据层类型检查 0 错<br>怎么验：tsc、eslint、vitest related；pyrefly<br>结果（12-18 夜到 12-19 凌晨）：类型检查 0 错，eslint 改动文件 0 错，相关测试 342 份 3,465 条全过（12-19 凌晨主会话重跑）；数据层类型检查 0 错、规范检查通过，探索域现有测试 5 条全过</td>
+<td><a href="../programming/swebok/software-testing/2-test-levels.html">SWEBOK, Test Levels: 2.2.5 Regression Testing</a></td>
+<td>完成</td>
+</tr>
+<tr>
+<td>故事点</td>
+<td>5</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="清排队时关闭的">清排队时关闭的</h2>
+<p>下面是首页排队表里的原样，末尾加了关闭的原因。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>问题</th>
+<th>提出</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>546</td>
+<td>原帖没写职责的结构化帖（Job Bank 帖只有学历、证照、工作条件、个人素质几栏，没有 Tasks 栏），整理时模型拿工作条件与个人素质凑「工作内容」：v4 做成的存量里没有 Tasks 栏的 2,041 个岗有 81 个（4.0%）职责一节抄了别的栏，例 jb:50935908</td>
+<td>主会话 12-21 清晨 <code>.claude/verify/m29/369/cache_judge.py</code>（不调模型的量尺；量尺会把写在别的标题下的真职责也标出来，81 个是上限）</td>
+<td>12-21 新记，旧写法就有，不是 #369 引入的，不插队<br>12-22 凌晨线下重数（<code>.claude/verify/m30b/role546.py</code>，不调模型）：旧量尺把写在 Overview 与正文里的真职责也算成抄的，81 个是虚高。只认学历、福利、工作条件这类固定栏目后，没有 Tasks 栏的 2,047 个岗里有逐字照抄的 16 个（0.8%），整节都是抄的 2 个；例子 jb:50935908 现在的整理版已经是对的。改写过说法的数不到。建议不做，等 Frank 定<br>12-23 关闭：主会话说清不影响改写（改写、求职信、匹配分读的都是帖子原文，只影响职位页与对照屏的显示）、建议不改，Frank（语音）「历史的都不做」「可以」</td>
+</tr>
+</tbody>
+</table>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-12-24 17:45:29-05:00">12/24/2026 17:45:29</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

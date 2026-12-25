@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>2. Email Sender Guidelines FAQ | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="Gmail, 2. Email sender guidelines FAQ (Google Workspace Admin Help): who is a bulk sender, enforcement, error codes, spam rate, one-click unsubscribe and DMARC alignment; terms in this site&#39;s own words (Summary rows).">
+      <link rel="icon" href="../../favicon.svg">
+      <link rel="stylesheet" href="../../public/atlas.min.css">
+      <link rel="stylesheet" href="../../public/kb.css">
+      <meta name="kb:rel" content="../../">
+      <meta name="kb:navrel" content="../../toc.html">
+      <meta name="kb:tocrel" content="../toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../../index.html" aria-label="Peng Wang">
+          <img src="../../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="2-email-sender-guidelines-faq">2. Email Sender Guidelines FAQ</h1>
+
+<h2 id="glossary">Glossary</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>2. Email Sender Guidelines FAQ</strong><br>邮件发件人指南常见问题</td>
+<td>(Summary) Google's companion to the Email sender guidelines (formerly the bulk sender guidelines), giving <strong>further detail on its requirements</strong> and noting that from November 2025 Gmail <strong>steps up enforcement</strong>, with temporary and permanent rejections.</td>
+<td>（概述）Google 为邮件发件人指南（原名批量发件人指南）配的问答，<strong>进一步说明其中的要求</strong>，并说明自 2025 年 11 月起 Gmail <strong>加强执行</strong>，会出现临时和永久拒收。</td>
+<td><a href="https://support.google.com/a/answer/14229414?hl=en">Google, n.d.-b, para. 1–2</a></td>
+</tr>
+<tr>
+<td><strong>Bulk Sender</strong><br>批量发件人</td>
+<td>(Summary) A sender of <strong>close to 5,000 messages or more</strong> to personal Gmail accounts <strong>within 24 hours</strong>, counting every message sent from the same primary domain.</td>
+<td>（概述）在 <strong>24 小时内</strong>向个人 Gmail 账户发送<strong>接近 5,000 封或更多</strong>邮件的发件人，按同一主域发出的全部邮件合计。</td>
+<td><a href="https://support.google.com/a/answer/14229414?hl=en#bulk-sender-def">Google, n.d.-b, &quot;What is a bulk sender?&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Primary Domain</strong><br>主域</td>
+<td>(Summary) The domain under which <strong>subdomains are counted together</strong>: 2,500 messages from a domain and 2,500 from one of its subdomains <strong>make 5,000</strong> from the primary domain.</td>
+<td>（概述）<strong>其下各子域合并计数</strong>的那个域：从某个域发 2,500 封、从它的一个子域再发 2,500 封，主域<strong>合计就是 5,000 封</strong>。</td>
+<td><a href="https://support.google.com/a/answer/14229414?hl=en#bulk-sender-def">Google, n.d.-b, &quot;What is a bulk sender?&quot;, &quot;Sending domains&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Bulk Sender Status</strong><br>批量发件人身份</td>
+<td>(Summary) A classification that <strong>never expires</strong>: a sender that meets the bulk criteria once <strong>stays a bulk sender</strong>, whatever it changes later.</td>
+<td>（概述）一种<strong>永不过期</strong>的归类：只要有一次达到批量标准，<strong>就永久是批量发件人</strong>，之后怎么改发信做法都不变。</td>
+<td><a href="https://support.google.com/a/answer/14229414?hl=en#expiration">Google, n.d.-b, &quot;Does bulk sender status expire?&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Google Workspace Account</strong><br>Google Workspace 账户</td>
+<td>(Summary) A work or school account; the sender guidelines <strong>do not apply to mail sent to it</strong>, but Workspace users must meet them <strong>when sending to personal Gmail accounts</strong>.</td>
+<td>（概述）工作或学校账户；发件人指南<strong>不适用于发往它的邮件</strong>，但 Workspace 用户<strong>向个人 Gmail 账户发信时</strong>也必须遵守。</td>
+<td><a href="https://support.google.com/a/answer/14229414?hl=en#email-to-ws">Google, n.d.-b, &quot;Do the sender guidelines apply to messages sent to Google Workspace accounts?&quot;</a></td>
+</tr>
+<tr>
+<td><strong>New Domain</strong><br>新域</td>
+<td>(Summary) A domain that <strong>has not sent more than 5,000 emails a day</strong> to personal Gmail accounts since January 1, 2024; enforcement on such domains <strong>runs on a faster timetable</strong>.</td>
+<td>（概述）自 2024 年 1 月 1 日以来<strong>从未在一天内向个人 Gmail 账户发送超过 5,000 封</strong>邮件的域；对这类域的执行<strong>进度更快</strong>。</td>
+<td><a href="https://support.google.com/a/answer/14229414?hl=en#timeline-new">Google, n.d.-b, &quot;What is the timeline for enforcement on new domains?&quot;</a></td>
+</tr>
+<tr>
+<td><strong>From: Header Impersonation</strong><br>From: 头冒用</td>
+<td>(Summary) Sending a message with <strong>a @gmail address in the From: header</strong> that was <strong>not sent from a Gmail server</strong>, a common form of spoofing.</td>
+<td>（概述）发出的邮件 <strong>From: 头里是 @gmail 地址</strong>，却<strong>并非从 Gmail 服务器发出</strong>，这是常见的仿冒方式。</td>
+<td><a href="https://support.google.com/a/answer/14229414?hl=en#from-header">Google, n.d.-b, &quot;Who does Gmail From: header spoofing enforcement apply to?&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Enforcement</strong><br>执行措施</td>
+<td>(Summary) What Gmail does when requirements are missed: misalignment, missing SPF and DKIM, invalid DNS, no TLS or non-RFC 5322 format bring <strong>failure codes or spam foldering</strong>; a spam rate over 0.3%, no DMARC record, no one-click unsubscribe or unsubscribes not honored within 48 hours make <strong>delivery support and mitigation unavailable</strong>.</td>
+<td>（概述）未达要求时 Gmail 的做法：未对齐、缺 SPF 和 DKIM、DNS 无效、未用 TLS 或格式不符 RFC 5322，会收到<strong>失败代码或被放进垃圾箱</strong>；垃圾邮件率超过 0.3%、没有 DMARC 记录、没有一键退订或 48 小时内未处理退订，则<strong>得不到投递支持和缓解处理</strong>。</td>
+<td><a href="https://support.google.com/a/answer/14229414?hl=en#reqs-not-met">Google, n.d.-b, &quot;What happens if senders don't meet the requirements in the sender guidelines?&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Error Code</strong><br>错误代码</td>
+<td>(Summary) The code in a rejection that <strong>names the requirement not met</strong>: 4.7.23 and 5.7.25 PTR, 4.7.27 and 5.7.27 SPF, 4.7.29 and 5.7.29 TLS, 4.7.30 and 5.7.30 DKIM, 4.7.31 DMARC record, 4.7.32 From: alignment; <strong>4.x codes rate limit</strong> the mail and 5.x codes block it.</td>
+<td>（概述）拒收时给出的、<strong>指明哪条要求未满足</strong>的代码：4.7.23 与 5.7.25 是 PTR，4.7.27 与 5.7.27 是 SPF，4.7.29 与 5.7.29 是 TLS，4.7.30 与 5.7.30 是 DKIM，4.7.31 是 DMARC 记录，4.7.32 是 From: 对齐；<strong>4.x 代码表示限速</strong>，5.x 代码表示拦截。</td>
+<td><a href="https://support.google.com/a/answer/14229414?hl=en#error-codes">Google, n.d.-b, &quot;What error codes will you send?&quot;</a></td>
+</tr>
+<tr>
+<td><strong>User-Reported Spam Rate</strong><br>用户举报垃圾邮件率</td>
+<td>(Summary) The spam rate, <strong>calculated daily</strong>, which should stay below 0.1% and <strong>never reach 0.3%</strong>; its effect on inbox delivery is graduated.</td>
+<td>（概述）<strong>按天计算</strong>的垃圾邮件率，应低于 0.1% 且<strong>永远不达到 0.3%</strong>；它对进收件箱的影响是逐级加重的。</td>
+<td><a href="https://support.google.com/a/answer/14229414?hl=en#spam-rate">Google, n.d.-b, &quot;What time range or duration is used when calculating spam rate?&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Mitigation</strong><br>缓解处理</td>
+<td>(Summary) Google's help with a bulk sender's delivery problems, open <strong>only to senders that meet every requirement</strong>; a spam rate over 0.3% removes it until the rate <strong>stays below 0.3% for 7 consecutive days</strong>.</td>
+<td>（概述）Google 为批量发件人的投递问题提供的帮助，<strong>只对满足全部要求的发件人开放</strong>；垃圾邮件率超过 0.3% 即失去资格，直到<strong>连续 7 天低于 0.3%</strong>。</td>
+<td><a href="https://support.google.com/a/answer/14229414?hl=en#spam-exceeds">Google, n.d.-b, &quot;What happens when sender spam rate exceeds the maximum spam rate allowed by the guidelines?&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Transactional Message</strong><br>事务性邮件</td>
+<td>(Summary) A message such as a <strong>password reset, reservation confirmation or form submission confirmation</strong>, which is <strong>excluded from the one-click unsubscribe requirement</strong>.</td>
+<td>（概述）诸如<strong>密码重置、预订确认或表单提交确认</strong>之类的邮件，<strong>不在一键退订要求之内</strong>。</td>
+<td><a href="https://support.google.com/a/answer/14229414?hl=en#one-click-all-msgs">Google, n.d.-b, &quot;Do all messages require one-click unsubscribe?&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Promotional Message</strong><br>促销邮件</td>
+<td>(Summary) A marketing message, for which <strong>one-click unsubscribe is required</strong>; whether a message is promotional or transactional is decided <strong>by its recipients, not by Google</strong>.</td>
+<td>（概述）营销类邮件，<strong>必须支持一键退订</strong>；一封邮件算促销还是事务性，<strong>由收件人而不是 Google 判定</strong>。</td>
+<td><a href="https://support.google.com/a/answer/14229414?hl=en#promotional">Google, n.d.-b, &quot;How is the distinction made between promotional and transactional messages&quot;</a></td>
+</tr>
+<tr>
+<td><strong>List-Unsubscribe Header</strong><br>List-Unsubscribe 邮件头</td>
+<td>(Summary) The header that meets the one-click requirement as RFC 8058 describes it, <strong>removing the user from the mailing list directly</strong>; mailto and URL links <strong>do not meet the requirement</strong>, and the body is not checked in its place.</td>
+<td>（概述）按 RFC 8058 所述满足一键退订要求的邮件头，<strong>直接把用户从邮件列表中移除</strong>；mailto 和网址链接<strong>不满足这项要求</strong>，Gmail 也不会改去正文里找退订链接。</td>
+<td><a href="https://support.google.com/a/answer/14229414?hl=en#one-click-rfc8058">Google, n.d.-b, &quot;How do I implement a one-click unsubscribe that meets RFC 8058 requirements?&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Unsubscribe Link</strong><br>退订链接</td>
+<td>(Summary) A link in the message body, <strong>in addition to the header</strong>, which does not have to be one-click and <strong>may lead to a preferences page</strong>.</td>
+<td>（概述）正文里的链接，<strong>是邮件头之外的补充</strong>，不必是一键式的，<strong>可以指向偏好设置页</strong>。</td>
+<td><a href="https://support.google.com/a/answer/14229414?hl=en#more-unsubscribe-links">Google, n.d.-b, &quot;If I include an additional unsubscribe link in my message content, does it have to be a one-click unsubscribe link?&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Unsubscribe Request</strong><br>退订请求</td>
+<td>(Summary) A recipient's request to leave a list, which Google recommends <strong>fulfilling within 48 hours</strong>; one-click removes the recipient <strong>only from the list tied to that message</strong>.</td>
+<td>（概述）收件人退出列表的请求，Google 建议<strong>在 48 小时内处理完</strong>；一键退订只把收件人<strong>从该邮件对应的列表中移除</strong>。</td>
+<td><a href="https://support.google.com/a/answer/14229414?hl=en#howlong-unsubscribe">Google, n.d.-b, &quot;When recipients use one-click unsubscribe, how long do I have to remove them from the mailing list?&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Mailto Link</strong><br>mailto 链接</td>
+<td>(Summary) A link still supported by Gmail but <strong>not meeting the one-click requirement</strong>, which needs List-Unsubscribe headers with <strong>one HTTPS URL</strong>.</td>
+<td>（概述）Gmail 仍支持的链接，但<strong>不满足一键退订要求</strong>；该要求需要 List-Unsubscribe 头并含<strong>一个 HTTPS 地址</strong>。</td>
+<td><a href="https://support.google.com/a/answer/14229414?hl=en#mailto">Google, n.d.-b, &quot;Can I continue to use mailto links?&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Landing Page</strong><br>落地页</td>
+<td>(Summary) A web page a link leads to; a one-click unsubscribe <strong>that opens a landing page</strong> does <strong>not comply with RFC 8058</strong>.</td>
+<td>（概述）链接打开的网页；<strong>打开落地页的</strong>一键退订<strong>不符合 RFC 8058</strong>。</td>
+<td><a href="https://support.google.com/a/answer/14229414?hl=en#landing-page">Google, n.d.-b, &quot;Can a one-click unsubscribe link to a landing or preferences page?&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Organizational Domain</strong><br>组织域</td>
+<td>(Summary) The domain at which alignment is checked: for bulk senders the organizational domain in From: must <strong>match the SPF or the DKIM organizational domain</strong>, and aligning both is recommended as <strong>it will likely become a requirement</strong>.</td>
+<td>（概述）检查对齐时所用的域：批量发件人 From: 中的组织域须<strong>与 SPF 或 DKIM 的组织域一致</strong>；建议两者都对齐，因为<strong>这很可能会成为要求</strong>。</td>
+<td><a href="https://support.google.com/a/answer/14229414?hl=en#dmarc-align">Google, n.d.-b, &quot;What is the DMARC alignment requirement for bulk senders?&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Indirect Message</strong><br>间接邮件</td>
+<td>(Summary) A <strong>forwarded or mailing list message</strong>, for which <strong>DMARC alignment is not required</strong>.</td>
+<td>（概述）<strong>转发或经邮件列表发出的邮件</strong>，对它<strong>不要求 DMARC 对齐</strong>。</td>
+<td><a href="https://support.google.com/a/answer/14229414?hl=en#dmarc-align">Google, n.d.-b, &quot;What is the DMARC alignment requirement for bulk senders?&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Compliance Status Dashboard</strong><br>合规状态仪表板</td>
+<td>(Summary) A view in Postmaster Tools that <strong>shows whether a sender meets</strong> the requirements of <strong>the Email sender guidelines</strong>.</td>
+<td>（概述）Postmaster Tools 里的一个视图，<strong>显示发件人是否满足</strong>由<strong>邮件发件人指南</strong>规定的要求。</td>
+<td><a href="https://support.google.com/a/answer/14229414?hl=en">Google, n.d.-b, para. 4</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="references">References</h2>
+<p>Google. (n.d.-b). <em>Email sender guidelines FAQ</em>. Google Workspace Admin Help. Retrieved November 10, 2026, from <a href="https://support.google.com/a/answer/14229414?hl=en">https://support.google.com/a/answer/14229414?hl=en</a></p>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-11-30 16:08:07-05:00">11/30/2026 16:08:07</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

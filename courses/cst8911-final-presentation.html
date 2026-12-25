@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>CST8911 Final Presentation: My Slides | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="CST8911 final group presentation (MagicalCompanyTechX cloud migration, Group 3, 2026-12-14): my slides 5 to 7, each with the slide, then each part of the slide as numbered English lines to read aloud (British voice) and their Chinese translation. My own practice text. Local review page, not for publishing.">
+      <link rel="icon" href="../favicon.svg">
+      <link rel="stylesheet" href="../public/atlas.min.css">
+      <link rel="stylesheet" href="../public/kb.css">
+      <meta name="kb:rel" content="../">
+      <meta name="kb:navrel" content="../toc.html">
+      <meta name="kb:tocrel" content="toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../index.html" aria-label="Peng Wang">
+          <img src="../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="cst8911-final-presentation-my-slides">CST8911 Final Presentation: My Slides</h1>
+
+<h2 id="slide-5-migration-approach-and-waves">Slide 5: Migration approach and waves</h2>
+<p><img src="media/cst8911/slide05.png" alt="Slide 5: Migration approach and waves"></p>
+<h3 id="51-framework-top-bar框架上面的阶段条">5.1 Framework, top bar（框架，上面的阶段条）</h3>
+<blockquote>
+<p>We follow the Cloud Adoption Framework, <strong>and</strong> this slide is the Adopt stage.</p>
+</blockquote>
+<p>我们按 Cloud Adoption Framework 来做，这一页是 Adopt 阶段。</p>
+<h3 id="52-waves-timeline分批中间的时间表">5.2 Waves, timeline（分批，中间的时间表）</h3>
+<blockquote>
+<ul>
+<li>Wave 0 prepares the network, accounts, policies and VPN.</li>
+<li>Wave 1 moves email, timesheet and accounting to SaaS.</li>
+<li>Wave 2 moves the file server to Azure file shares.</li>
+<li>Wave 3 moves the intranet to SharePoint Online.</li>
+<li>A two-week pilot tests the data load into Azure SQL.</li>
+<li>Wave 4 moves the portal to App Service <strong>and</strong> the database to Azure SQL.</li>
+<li>Wave 5 closes the server room.</li>
+</ul>
+</blockquote>
+<ul>
+<li>Wave 0 准备网络、账号、策略和 VPN。</li>
+<li>Wave 1 把邮件、工时和财务换成 SaaS。</li>
+<li>Wave 2 把文件服务器搬到 Azure 文件共享。</li>
+<li>Wave 3 把内网搬到 SharePoint Online。</li>
+<li>两周的试点，测试数据导入 Azure SQL。</li>
+<li>Wave 4 把门户网站搬到 App Service，数据库搬到 Azure SQL。</li>
+<li>Wave 5 关掉机房。</li>
+</ul>
+<h3 id="53-strategy-right-column策略右边一栏">5.3 Strategy, right column（策略，右边一栏）</h3>
+<blockquote>
+<ul>
+<li>We retire the VMware hosts, the database server <strong>and</strong> Active Directory.</li>
+<li>We re-purchase email, timesheet, accounting <strong>and</strong> the intranet as SaaS.</li>
+<li>We re-platform the files, the portal <strong>and</strong> the database to PaaS.</li>
+<li>We re-factor the nightly batch into Azure Functions.</li>
+</ul>
+</blockquote>
+<ul>
+<li>淘汰 VMware 主机、数据库服务器和 Active Directory。</li>
+<li>邮件、工时、财务和内网改买 SaaS。</li>
+<li>文件、门户网站和数据库搬到 PaaS。</li>
+<li>夜间批处理重构成 Azure Functions。</li>
+</ul>
+<h3 id="54-note-bottom-line注意底部一行">5.4 Note, bottom line（注意，底部一行）</h3>
+<blockquote>
+<p>We make no portal changes during the two busy seasons or the week of February results.</p>
+</blockquote>
+<p>两个旺季和二月出结果的那一周，门户网站不做任何改动。</p>
+<h2 id="slide-6-six-steps-of-service-migration">Slide 6: Six steps of service migration</h2>
+<p><img src="media/cst8911/slide06.png" alt="Slide 6: Six steps of service migration"></p>
+<h3 id="61-six-steps-top-row六个步骤上面一排">6.1 Six steps, top row（六个步骤，上面一排）</h3>
+<blockquote>
+<ul>
+<li>We assess the systems, the baseline and the dependencies.</li>
+<li>We select Azure with two Canadian regions.</li>
+<li>We prepare the network, identity, policy and logs.</li>
+<li>We plan the schedule, the owner and the rollback.</li>
+<li>We copy the data, switch the app, <strong>and then</strong> switch DNS.</li>
+<li>We validate that the counts match <strong>and</strong> pages load in 3 seconds.</li>
+</ul>
+</blockquote>
+<ul>
+<li>评估：系统、性能基线和依赖关系。</li>
+<li>选择：Azure，两个加拿大区域。</li>
+<li>准备：网络、身份、策略和日志。</li>
+<li>计划：时间表、负责人和回退方案。</li>
+<li>迁移：复制数据、切换应用，然后切换 DNS。</li>
+<li>验证：数据条数对上，页面 3 秒内打开。</li>
+</ul>
+<h3 id="62-downtime-left-box停机时间左下框">6.2 Downtime, left box（停机时间，左下框）</h3>
+<blockquote>
+<ul>
+<li>Internal systems stop for a few hours on a weekend.</li>
+<li>The portal stops on one Saturday night between March and May, within 4 hours.</li>
+</ul>
+</blockquote>
+<ul>
+<li>内部系统在周末停几个小时。</li>
+<li>门户网站在 3 月到 5 月的某个周六晚上停，4 小时以内。</li>
+</ul>
+<h3 id="63-rollback-right-box回退右下框">6.3 Rollback, right box（回退，右下框）</h3>
+<blockquote>
+<ul>
+<li><strong>If</strong> checks fail, we point DNS back to the server room.</li>
+<li>We keep the old systems for 4 weeks, or 2 weeks for email.</li>
+</ul>
+</blockquote>
+<ul>
+<li>检查没通过，就把 DNS 指回机房。</li>
+<li>旧系统保留 4 周，邮件保留 2 周。</li>
+</ul>
+<h2 id="slide-7-target-architecture-on-azure">Slide 7: Target architecture on Azure</h2>
+<p><img src="media/cst8911/slide07.png" alt="Slide 7: Target architecture on Azure"></p>
+<h3 id="71-design架构">7.1 Design（架构）</h3>
+<blockquote>
+<p>We use a hub-and-spoke design.</p>
+</blockquote>
+<p>我们用中心辐射（hub-and-spoke）架构。</p>
+<h3 id="72-hub中心hub">7.2 Hub（中心，Hub）</h3>
+<blockquote>
+<p>The hub has the VPN Gateway <strong>and</strong> Azure Monitor.</p>
+</blockquote>
+<p>中心里有 VPN 网关和 Azure Monitor。</p>
+<h3 id="73-spoke-1-portal分支-1门户网站">7.3 Spoke 1: portal（分支 1：门户网站）</h3>
+<blockquote>
+<ul>
+<li>Application Gateway with a WAF is the only entry from the internet.</li>
+<li>App Service runs the portal on 2 to 10 instances.</li>
+<li>Azure SQL keeps the applicant data.</li>
+<li>Blob Storage keeps data files and reports, <strong>and</strong> Functions loads data and builds reports every night.</li>
+</ul>
+</blockquote>
+<ul>
+<li>带 WAF 的 Application Gateway 是从互联网进来的唯一入口。</li>
+<li>App Service 用 2 到 10 个实例运行门户网站。</li>
+<li>Azure SQL 存申请人的数据。</li>
+<li>Blob Storage 存数据文件和报表，Functions 负责导入数据并每晚生成报表。</li>
+</ul>
+<h3 id="74-spoke-2-files分支-2文件">7.4 Spoke 2: files（分支 2：文件）</h3>
+<blockquote>
+<ul>
+<li>The file shares open only through the VPN.</li>
+<li>Azure Backup copies them every day.</li>
+</ul>
+</blockquote>
+<ul>
+<li>文件共享只能通过 VPN 访问。</li>
+<li>Azure Backup 每天备份一次。</li>
+</ul>
+<h3 id="75-everywhere所有部分">7.5 Everywhere（所有部分）</h3>
+<blockquote>
+<ul>
+<li>Entra ID, RBAC, Policy, Key Vault <strong>and</strong> Defender cover every part.</li>
+<li>Private endpoints keep the data off the public internet.</li>
+</ul>
+</blockquote>
+<ul>
+<li>Entra ID、RBAC、Policy、Key Vault 和 Defender 覆盖所有部分。</li>
+<li>私有终结点让数据不暴露在公网上。</li>
+</ul>
+<h3 id="76-backup备份">7.6 Backup（备份）</h3>
+<blockquote>
+<p>A backup copy stays in Canada East.</p>
+</blockquote>
+<p>备份副本放在 Canada East。</p>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-12-14 15:32:44-05:00">12/14/2026 15:32:44</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

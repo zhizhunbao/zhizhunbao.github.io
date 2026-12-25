@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>Video from Still Images | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="Ways to turn a few still images into a short vertical video: FFmpeg, MoviePy, Remotion, hosted video APIs, and AI video generation, compared on install size, render time, price, license, transitions and music.">
+      <link rel="icon" href="../../favicon.svg">
+      <link rel="stylesheet" href="../../public/atlas.min.css">
+      <link rel="stylesheet" href="../../public/kb.css">
+      <meta name="kb:rel" content="../../">
+      <meta name="kb:navrel" content="../../toc.html">
+      <meta name="kb:tocrel" content="../toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../../index.html" aria-label="Peng Wang">
+          <img src="../../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="video-from-still-images">Video from Still Images</h1>
+
+<p>Turning three or four finished images into a video of a few seconds, with transitions and a music track. Five kinds of tool can do it. The Glossary gives each in its publisher's words; the Comparison table adds sizes and render times measured on one machine.</p>
+<h2 id="glossary">Glossary</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>FFmpeg concat demuxer</strong><br>FFmpeg 拼接分离器</td>
+<td>&quot;<strong>Virtual concatenation script demuxer.</strong>&quot;</td>
+<td><strong>虚拟拼接脚本分离器</strong>（按脚本逐张读入，每张可设 <code>duration</code>）。</td>
+<td><a href="https://ffmpeg.org/ffmpeg-formats.html#concat-1">FFmpeg, n.d.-b, &quot;3.6 concat&quot;</a></td>
+</tr>
+<tr>
+<td><strong>FFmpeg xfade</strong><br>FFmpeg 交叉过渡滤镜</td>
+<td>&quot;Apply <strong>cross fade</strong> from one input video stream to another input video stream. The cross fade is applied for <strong>specified duration</strong>.&quot;</td>
+<td>从一路输入视频流到另一路输入视频流做<strong>交叉淡化</strong>，在<strong>指定时长</strong>内完成。</td>
+<td><a href="https://ffmpeg.org/ffmpeg-filters.html#xfade">FFmpeg, n.d.-a, &quot;11.293 xfade&quot;</a></td>
+</tr>
+<tr>
+<td><strong>FFmpeg license</strong><br>FFmpeg 许可</td>
+<td>&quot;FFmpeg is licensed under the <strong>GNU Lesser General Public License (LGPL) version 2.1</strong> or later. However, FFmpeg incorporates several optional parts and optimizations that are covered by the <strong>GNU General Public License (GPL) version 2</strong> or later. If those parts get used the GPL applies to all of FFmpeg.&quot;</td>
+<td>FFmpeg 按 <strong>LGPL 2.1</strong> 或更高版本授权；但其中一些可选部分与优化属于 <strong>GPL 2</strong> 或更高版本，用到这些部分时整个 FFmpeg 都按 GPL。</td>
+<td><a href="https://ffmpeg.org/legal.html">FFmpeg, n.d.-c, &quot;License&quot;</a></td>
+</tr>
+<tr>
+<td><strong>MoviePy</strong><br>MoviePy</td>
+<td>&quot;MoviePy depends on the software <strong>ffmpeg</strong> for video reading and writing&quot; … &quot;it should be <strong>automatically downloaded/installed by ImageIO</strong> during your first use of MoviePy&quot;</td>
+<td>MoviePy 读写视频靠 <strong>ffmpeg</strong>；第一次用时会由 <strong>ImageIO 自动下载安装</strong>。</td>
+<td><a href="https://zulko.github.io/moviepy/getting_started/install.html">Zulko, n.d.-a, &quot;Installation&quot;</a></td>
+</tr>
+<tr>
+<td><strong>MoviePy concatenation</strong><br>MoviePy 拼接</td>
+<td>&quot;Concatenation can be done very easily with the function <strong>concatenate_videoclips()</strong>.&quot;</td>
+<td>用 <strong>concatenate_videoclips()</strong> 就能很容易地拼接。</td>
+<td><a href="https://zulko.github.io/moviepy/user_guide/compositing.html">Zulko, n.d.-b, &quot;Compositing multiple clips&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Remotion license</strong><br>Remotion 许可</td>
+<td>&quot;Remotion is <strong>completely free</strong> to use for any <strong>individual or small company</strong> - no catch.&quot; &quot;For individuals and companies of <strong>up to 3 people</strong>&quot;</td>
+<td>Remotion 对<strong>个人或小公司完全免费</strong>，没有附加条件；适用于<strong>最多 3 人</strong>的个人与公司。</td>
+<td><a href="https://www.remotion.dev/docs/license/pricing">Remotion, n.d.-c, &quot;License &amp; Pricing&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Remotion in Docker</strong><br>Remotion 的 Docker 镜像</td>
+<td>&quot;Install <strong>Chrome Headless Shell</strong>.&quot;</td>
+<td>安装<strong>无界面 Chrome</strong>（官方 Dockerfile 以 <code>node:22-bookworm-slim</code> 起，先装 Chrome 依赖的系统库）。</td>
+<td><a href="https://www.remotion.dev/docs/docker">Remotion, n.d.-a, &quot;Dockerizing a Remotion app&quot;, step 5</a></td>
+</tr>
+<tr>
+<td><strong>Remotion transitions</strong><br>Remotion 转场</td>
+<td>&quot;This package provides the <strong>&lt;TransitionSeries&gt;</strong> component for <strong>transitioning between two scenes</strong> as well as timing presets.&quot;</td>
+<td>这个包提供 <strong>&lt;TransitionSeries&gt;</strong> 组件，用于<strong>两个场景之间的转场</strong>，并带时间预设。</td>
+<td><a href="https://www.remotion.dev/docs/transitions">Remotion, n.d.-d, &quot;@remotion/transitions&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Shotstack</strong><br>Shotstack 托管接口</td>
+<td>&quot;<strong>Pay as you go costs 20¢ a minute</strong> and suits occasional videos.&quot; &quot;By the second, <strong>rounded down</strong>. A 30-second video uses half a minute.&quot;</td>
+<td><strong>按量付费每分钟 20 美分</strong>，适合偶尔出片；按秒计、<strong>向下取整</strong>，30 秒视频算半分钟。</td>
+<td><a href="https://shotstack.io/pricing/">Shotstack, n.d., &quot;Pricing&quot;, FAQ</a></td>
+</tr>
+<tr>
+<td><strong>Creatomate</strong><br>Creatomate 托管接口</td>
+<td>&quot;Free videos and images render as <strong>small previews of up to 480 pixels</strong>; a paid plan renders them at full size.&quot;</td>
+<td>免费档的视频和图片只渲染成<strong>最大 480 像素的小预览</strong>；付费档才出完整尺寸。</td>
+<td><a href="https://creatomate.com/pricing">Creatomate, n.d., &quot;Pricing&quot;, FAQ</a></td>
+</tr>
+<tr>
+<td><strong>OpenAI Sora (retired)</strong><br>OpenAI Sora（已停）</td>
+<td>&quot;The Sora 2 models and Videos API were <strong>shut down on September 24, 2026</strong> and are no longer available. <strong>No one-to-one replacement API</strong> is available.&quot;</td>
+<td>Sora 2 模型和视频接口已于 <strong>2026 年 9 月 24 日关停</strong>，不能再用；<strong>没有一对一的替代接口</strong>。</td>
+<td><a href="https://developers.openai.com/api/docs/guides/video-generation">OpenAI, n.d., &quot;Video generation with Sora&quot;</a></td>
+</tr>
+<tr>
+<td><strong>Gemini Omni Flash</strong><br>Gemini Omni Flash</td>
+<td>&quot;It excels at turning text prompts and reference images into <strong>3 to 15 second videos</strong> with native audio&quot; … &quot;<strong>$0.104/s for 1080p</strong> with upsampling&quot;</td>
+<td>擅长把文字提示和参考图变成 <strong>3 到 15 秒</strong>带原生音频的视频；1080p（升采样）约<strong>每秒 0.104 美元</strong>。Veo 3.1 Preview 在 Gemini API 里已关停。</td>
+<td><a href="https://ai.google.dev/gemini-api/docs/video">Google, n.d.-b, &quot;Video generation in the Gemini API&quot;</a>; <a href="https://ai.google.dev/gemini-api/docs/pricing">Google, n.d.-a, &quot;Gemini Omni 1.2 Flash&quot;</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="comparison">Comparison</h2>
+<p>One 8-second 1080x1920 video from three PNG images, two transitions and one music track. &quot;Measured&quot; rows were run on 2026-12-17 on a 16-thread laptop, three runs each; Docker sizes were read from <code>apt-get</code> and <code>du</code> inside <code>python:3.12-slim</code> (179 MB base).</p>
+<table>
+<thead>
+<tr>
+<th>Way</th>
+<th>What to install</th>
+<th>Added to a Docker image</th>
+<th>Time for one 8 s video</th>
+<th>Cost</th>
+<th>License</th>
+<th>Transitions and music</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FFmpeg directly</td>
+<td><code>ffmpeg</code> (apt)</td>
+<td>467 MB (measured)</td>
+<td>2.5 s concat only, 3.1 s with two <code>xfade</code> transitions (measured, on the host)</td>
+<td>Free</td>
+<td>LGPL 2.1, or GPL 2 when GPL parts such as libx264 are built in</td>
+<td><code>xfade</code> transitions; music mixed as a second input</td>
+</tr>
+<tr>
+<td>MoviePy 2.2.1</td>
+<td><code>pip install moviepy</code> (brings its own FFmpeg through imageio-ffmpeg)</td>
+<td>266 MB of Python packages (measured)</td>
+<td>56 to 64 s with two cross-fades (measured, in the container)</td>
+<td>Free</td>
+<td>MIT; imageio-ffmpeg BSD-2-Clause</td>
+<td>Cross-fade effects; <code>with_audio</code></td>
+</tr>
+<tr>
+<td>Remotion</td>
+<td>Node, npm packages, Chrome Headless Shell and its system libraries</td>
+<td>Not measured</td>
+<td>Not measured</td>
+<td>Free for up to 3 people; companies from $25 a month</td>
+<td>Remotion License</td>
+<td><code>&lt;TransitionSeries&gt;</code>; audio component</td>
+</tr>
+<tr>
+<td>Shotstack</td>
+<td>Nothing local; HTTPS API</td>
+<td>None</td>
+<td>Not stated</td>
+<td>20¢ a minute pay as you go, so about 2.7¢ for 8 s; top-ups from $10</td>
+<td>Service terms</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Creatomate</td>
+<td>Nothing local; HTTPS API</td>
+<td>None</td>
+<td>Not stated</td>
+<td>Free plan only 480-pixel previews; paid from $45 a month</td>
+<td>Service terms</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>AI video generation</td>
+<td>Nothing local; HTTPS API</td>
+<td>None</td>
+<td>OpenAI Sora shut down 2026-09-24; Gemini Omni Flash time not stated</td>
+<td>Gemini Omni Flash about $0.83 for 8 s at 1080p</td>
+<td>Service terms</td>
+<td>Generates new motion; cannot keep exact text from the input images</td>
+</tr>
+</tbody>
+</table>
+<h2 id="references">References</h2>
+<p>Creatomate. (n.d.). <em>Pricing</em>. Retrieved December 17, 2026, from <a href="https://creatomate.com/pricing">https://creatomate.com/pricing</a></p>
+<p>FFmpeg. (n.d.-a). <em>FFmpeg filters documentation</em>. Retrieved December 17, 2026, from <a href="https://ffmpeg.org/ffmpeg-filters.html#xfade">https://ffmpeg.org/ffmpeg-filters.html#xfade</a></p>
+<p>FFmpeg. (n.d.-b). <em>FFmpeg formats documentation</em>. Retrieved December 17, 2026, from <a href="https://ffmpeg.org/ffmpeg-formats.html#concat-1">https://ffmpeg.org/ffmpeg-formats.html#concat-1</a></p>
+<p>FFmpeg. (n.d.-c). <em>Legal</em>. Retrieved December 17, 2026, from <a href="https://ffmpeg.org/legal.html">https://ffmpeg.org/legal.html</a></p>
+<p>Google. (n.d.-a). <em>Gemini Developer API pricing</em>. Retrieved December 17, 2026, from <a href="https://ai.google.dev/gemini-api/docs/pricing">https://ai.google.dev/gemini-api/docs/pricing</a></p>
+<p>Google. (n.d.-b). <em>Video generation in the Gemini API</em>. Retrieved December 17, 2026, from <a href="https://ai.google.dev/gemini-api/docs/video">https://ai.google.dev/gemini-api/docs/video</a></p>
+<p>OpenAI. (n.d.). <em>Video generation with Sora</em>. Retrieved December 17, 2026, from <a href="https://developers.openai.com/api/docs/guides/video-generation">https://developers.openai.com/api/docs/guides/video-generation</a></p>
+<p>Remotion. (n.d.-a). <em>Dockerizing a Remotion app</em>. Retrieved December 17, 2026, from <a href="https://www.remotion.dev/docs/docker">https://www.remotion.dev/docs/docker</a></p>
+<p>Remotion. (n.d.-b). <em>5.0 license changes</em>. Retrieved December 17, 2026, from <a href="https://www.remotion.dev/docs/license/5-0-changes">https://www.remotion.dev/docs/license/5-0-changes</a></p>
+<p>Remotion. (n.d.-c). <em>License &amp; pricing</em>. Retrieved December 17, 2026, from <a href="https://www.remotion.dev/docs/license/pricing">https://www.remotion.dev/docs/license/pricing</a></p>
+<p>Remotion. (n.d.-d). *@remotion/transitions*. Retrieved December 17, 2026, from <a href="https://www.remotion.dev/docs/transitions">https://www.remotion.dev/docs/transitions</a></p>
+<p>Shotstack. (n.d.). <em>Pricing</em>. Retrieved December 17, 2026, from <a href="https://shotstack.io/pricing/">https://shotstack.io/pricing/</a></p>
+<p>Zulko. (n.d.-a). <em>Installation</em>. MoviePy documentation. Retrieved December 17, 2026, from <a href="https://zulko.github.io/moviepy/getting_started/install.html">https://zulko.github.io/moviepy/getting_started/install.html</a></p>
+<p>Zulko. (n.d.-b). <em>Compositing multiple clips</em>. MoviePy documentation. Retrieved December 17, 2026, from <a href="https://zulko.github.io/moviepy/user_guide/compositing.html">https://zulko.github.io/moviepy/user_guide/compositing.html</a></p>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-12-24 17:51:46-05:00">12/24/2026 17:51:46</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

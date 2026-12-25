@@ -1,0 +1,130 @@
+{
+ "voice": "en-GB-SoniaNeural",
+ "rate": "-10%",
+ "zhVoice": "zh-CN-XiaoxiaoNeural",
+ "headings": false,
+ "sections": {
+  "5.1": [
+   "cst8911/audio/s5-1/01.mp3"
+  ],
+  "5.2": [
+   "cst8911/audio/s5-2/01.mp3",
+   "cst8911/audio/s5-2/02.mp3",
+   "cst8911/audio/s5-2/03.mp3",
+   "cst8911/audio/s5-2/04.mp3",
+   "cst8911/audio/s5-2/05.mp3",
+   "cst8911/audio/s5-2/06.mp3",
+   "cst8911/audio/s5-2/07.mp3"
+  ],
+  "5.3": [
+   "cst8911/audio/s5-3/01.mp3",
+   "cst8911/audio/s5-3/02.mp3",
+   "cst8911/audio/s5-3/03.mp3",
+   "cst8911/audio/s5-3/04.mp3"
+  ],
+  "5.4": [
+   "cst8911/audio/s5-4/01.mp3"
+  ],
+  "6.1": [
+   "cst8911/audio/s6-1/01.mp3",
+   "cst8911/audio/s6-1/02.mp3",
+   "cst8911/audio/s6-1/03.mp3",
+   "cst8911/audio/s6-1/04.mp3",
+   "cst8911/audio/s6-1/05.mp3",
+   "cst8911/audio/s6-1/06.mp3"
+  ],
+  "6.2": [
+   "cst8911/audio/s6-2/01.mp3",
+   "cst8911/audio/s6-2/02.mp3"
+  ],
+  "6.3": [
+   "cst8911/audio/s6-3/01.mp3",
+   "cst8911/audio/s6-3/02.mp3"
+  ],
+  "7.1": [
+   "cst8911/audio/s7-1/01.mp3"
+  ],
+  "7.2": [
+   "cst8911/audio/s7-2/01.mp3"
+  ],
+  "7.3": [
+   "cst8911/audio/s7-3/01.mp3",
+   "cst8911/audio/s7-3/02.mp3",
+   "cst8911/audio/s7-3/03.mp3",
+   "cst8911/audio/s7-3/04.mp3"
+  ],
+  "7.4": [
+   "cst8911/audio/s7-4/01.mp3",
+   "cst8911/audio/s7-4/02.mp3"
+  ],
+  "7.5": [
+   "cst8911/audio/s7-5/01.mp3",
+   "cst8911/audio/s7-5/02.mp3"
+  ],
+  "7.6": [
+   "cst8911/audio/s7-6/01.mp3"
+  ]
+ },
+ "zh": {
+  "5.1": [
+   "cst8911/audio/s5-1/zh01.mp3"
+  ],
+  "5.2": [
+   "cst8911/audio/s5-2/zh01.mp3",
+   "cst8911/audio/s5-2/zh02.mp3",
+   "cst8911/audio/s5-2/zh03.mp3",
+   "cst8911/audio/s5-2/zh04.mp3",
+   "cst8911/audio/s5-2/zh05.mp3",
+   "cst8911/audio/s5-2/zh06.mp3",
+   "cst8911/audio/s5-2/zh07.mp3"
+  ],
+  "5.3": [
+   "cst8911/audio/s5-3/zh01.mp3",
+   "cst8911/audio/s5-3/zh02.mp3",
+   "cst8911/audio/s5-3/zh03.mp3",
+   "cst8911/audio/s5-3/zh04.mp3"
+  ],
+  "5.4": [
+   "cst8911/audio/s5-4/zh01.mp3"
+  ],
+  "6.1": [
+   "cst8911/audio/s6-1/zh01.mp3",
+   "cst8911/audio/s6-1/zh02.mp3",
+   "cst8911/audio/s6-1/zh03.mp3",
+   "cst8911/audio/s6-1/zh04.mp3",
+   "cst8911/audio/s6-1/zh05.mp3",
+   "cst8911/audio/s6-1/zh06.mp3"
+  ],
+  "6.2": [
+   "cst8911/audio/s6-2/zh01.mp3",
+   "cst8911/audio/s6-2/zh02.mp3"
+  ],
+  "6.3": [
+   "cst8911/audio/s6-3/zh01.mp3",
+   "cst8911/audio/s6-3/zh02.mp3"
+  ],
+  "7.1": [
+   "cst8911/audio/s7-1/zh01.mp3"
+  ],
+  "7.2": [
+   "cst8911/audio/s7-2/zh01.mp3"
+  ],
+  "7.3": [
+   "cst8911/audio/s7-3/zh01.mp3",
+   "cst8911/audio/s7-3/zh02.mp3",
+   "cst8911/audio/s7-3/zh03.mp3",
+   "cst8911/audio/s7-3/zh04.mp3"
+  ],
+  "7.4": [
+   "cst8911/audio/s7-4/zh01.mp3",
+   "cst8911/audio/s7-4/zh02.mp3"
+  ],
+  "7.5": [
+   "cst8911/audio/s7-5/zh01.mp3",
+   "cst8911/audio/s7-5/zh02.mp3"
+  ],
+  "7.6": [
+   "cst8911/audio/s7-6/zh01.mp3"
+  ]
+ }
+}

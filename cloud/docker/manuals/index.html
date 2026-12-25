@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html class="layout layout-holy-grail show-table-of-contents conceptual show-breadcrumb default-focus theme-light" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>3 Manuals | Peng Wang Knowledge Base </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="Docker, 3 Manuals: 3.1 Overview, 3.2 Docker Agentic Platform, 3.3 AI, 3.4 Docker Desktop, 3.5 Docker Engine, 3.6 Docker Offload, 3.7 Docker Build, 3.8 Docker Build Cloud, 3.9 Docker Compose, 3.10 Docker Extensions, 3.11 Deprecated products and features, 3.12 Release lifecycle, 3.13 Docker Hardened Images, 3.14 Docker Hub, 3.15 Docker Scout, 3.16 Accounts, 3.17 Subscription and billing, 3.18 Security, 3.19 FAQs, 3.20 Support, 3.21 Release notes, 3.22 Testcontainers, 3.23 Testcontainers Cloud.">
+      <link rel="icon" href="../../../favicon.svg">
+      <link rel="stylesheet" href="../../../public/atlas.min.css">
+      <link rel="stylesheet" href="../../../public/kb.css">
+      <meta name="kb:rel" content="../../../">
+      <meta name="kb:navrel" content="../../../toc.html">
+      <meta name="kb:tocrel" content="../../toc.html">
+      <script>
+        (function () {
+          var t = 'auto'; try { t = localStorage.getItem('kb-theme') || 'auto' } catch (e) {}
+          if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.classList.remove('theme-light', 'theme-dark')
+          document.documentElement.classList.add('theme-' + t)
+        })()
+      </script>
+      <script type="module" src="../../../public/kb.js"></script>
+  </head>
+  <body class="layout-body">
+    <header class="layout-body-header background-color-body-medium">
+      <a class="visually-hidden-until-focused position-fixed inner-focus" href="#main">Skip to main content</a>
+      <div id="kb-primary-nav" class="site-header">
+        <button id="kb-menu-button" class="button button-clear inner-focus display-none-tablet" type="button" aria-label="Table of contents" aria-expanded="false">
+          <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 3.5h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"></path></svg></span>
+        </button>
+        <a class="site-header-logo" href="../../../index.html" aria-label="Peng Wang">
+          <img src="../../../logo.svg" alt="" width="24" height="24">
+        </a>
+        <div class="site-header-divider"></div>
+        <a class="site-header-brand" href="../../../index.html"><span>Peng Wang</span></a>
+        <nav class="site-header-nav display-none display-flex-tablet" aria-label="Global">
+          <ul id="kb-nav" class="display-flex"></ul>
+        </nav>
+        <form id="kb-search" class="kb-search margin-left-auto" role="search" aria-label="Search">
+          <button id="kb-search-toggle" class="kb-search-toggle button button-clear inner-focus" type="button" aria-label="Open search">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          </button>
+          <span class="kb-search-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-.71.71-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"></path></svg></span>
+          <input id="kb-search-input" class="input input-sm" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+          <ul id="kb-search-results" class="kb-search-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+      <div id="kb-secondary-nav" class="display-none display-flex-tablet">
+        <div class="site-header width-full">
+          <a id="kb-section-brand" class="site-header-brand font-size-h6 padding-inline-none margin-right-xxs" href="../../../index.html"><span>Peng Wang</span></a>
+          <nav class="site-header-nav width-auto" aria-label="Site">
+            <ul id="kb-section-nav" class="display-flex"></ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="layout-body-menu" class="layout-body-menu border-right display-flex background-color-body-medium" aria-label="Table of contents">
+      <div id="left-container" class="left-container display-none display-block-tablet padding-none width-full">
+        <nav id="affixed-left-container" class="position-sticky display-flex flex-direction-column padding-left-sm padding-bottom-sm" aria-label="Primary">
+          <ul id="kb-mobile-nav" class="kb-mobile-nav display-none-tablet" aria-label="Site sections"></ul>
+          <div id="kb-toc-title" class="kb-toc-title display-none-tablet">
+            <span>Table of contents</span>
+            <button id="kb-toc-close" class="button button-clear button-sm inner-focus" type="button" aria-label="Close">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M3.35 2.65L8 7.29l4.65-4.64.7.7L8.71 8l4.64 4.65-.7.7L8 8.71l-4.65 4.64-.7-.7L7.29 8 2.65 3.35z"></path></svg></span>
+            </button>
+          </div>
+          <div id="kb-toc-header" class="display-flex flex-direction-row-reverse align-items-center">
+            <button id="kb-toc-collapse" class="button button-clear button-sm inner-focus" type="button" aria-label="Collapse" aria-expanded="true">
+              <span class="icon display-none-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8.35 3.65l.7.7L5.41 8l3.64 3.65-.7.7L4 8zm4 0l.7.7L9.41 8l3.64 3.65-.7.7L8 8z"></path></svg></span>
+              <span class="icon display-none display-inline-layout-menu-collapsed" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M7.65 3.65l-.7.7L10.59 8l-3.64 3.65.7.7L12 8zm-4 0l-.7.7L6.59 8l-3.64 3.65.7.7L8 8z"></path></svg></span>
+            </button>
+          </div>
+          <form role="search" aria-label="Find by title" class="kb-filter margin-bottom-xxs display-none-layout-menu-collapsed">
+            <span class="kb-filter-icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M1 3h14v1H1zm2 4h10v1H3zm2 4h6v1H5z"></path></svg></span>
+            <input id="kb-toc-filter" class="input input-sm width-full" type="search" placeholder="Find by title" autocomplete="off" aria-label="Find by title">
+          </form>
+          <ul id="kb-toc" class="tree table-of-contents is-vertically-scrollable flex-grow-1 flex-shrink-1 padding-right-sm display-none-layout-menu-collapsed" role="tree" aria-label="Table of contents"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <main id="main" role="main" class="layout-body-main">
+      <div class="reading-width margin-inline-auto layout-padding padding-top-sm padding-bottom-lg">
+        <div id="article-header" class="margin-bottom-xs display-flex align-items-center">
+          <nav aria-label="Breadcrumb" class="flex-grow-1">
+            <ol id="kb-breadcrumbs" class="breadcrumbs"></ol>
+          </nav>
+          <button class="kb-toc-button button button-clear button-sm inner-focus display-none-tablet" type="button" aria-label="Table of contents" title="Table of contents">
+            <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M1 2h2v2H1zm4 .5h10v1H5zM1 7h2v2H1zm4 .5h10v1H5zM1 12h2v2H1zm4 .5h10v1H5z"></path></svg></span>
+          </button>
+        </div>
+        <article class="content" data-uid="">
+<h1 id="3-manuals">3 Manuals</h1>
+
+<h2 id="classification">Classification</h2>
+<p><img src="media/manuals.png" alt="3 Manuals: the Manuals menu of Docker Docs, in menu order and numbered here, each group with its pages."></p>
+<h2 id="glossary">Glossary</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+<th>中文翻译</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>3 Manuals</strong><br>手册</td>
+<td>(No definition)</td>
+<td>（无定义）</td>
+<td><a href="https://docs.docker.com/manuals/">Docker Inc., n.d.-o, &quot;Manuals&quot;, top navigation</a></td>
+</tr>
+<tr>
+<td><strong><a href="ai-overview.html">3.1 Overview</a></strong><br>概述</td>
+<td>(context) &quot;Docker provides <strong>tools for working with AI</strong> across <strong>your development workflow</strong>.&quot;</td>
+<td>（语境）Docker 提供<strong>用于处理 AI 的工具</strong>，覆盖<strong>你的开发工作流</strong>。</td>
+<td><a href="https://docs.docker.com/ai-overview/#:%7E:text=Docker%20provides%20tools%20for%20working%20with%20AI%20across">Docker Inc., n.d.-c, &quot;Docker AI overview&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="agentic-platform/index.html">3.2 Docker Agentic Platform</a></strong><br>Docker 智能体平台</td>
+<td>&quot;<strong>Docker Agentic Platform</strong> lets you <strong>run agents and tools in isolated cloud sandboxes</strong>.&quot;</td>
+<td><strong>Docker Agentic Platform</strong> 让你能够<strong>在隔离的云沙箱中运行智能体和工具</strong>。</td>
+<td><a href="https://docs.docker.com/agentic-platform/#:%7E:text=Docker%20Agentic%20Platform%20lets%20you%20run%20agents%20and">Docker Inc., n.d.-b, &quot;Docker Agentic Platform&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="ai/index.html">3.3 AI</a></strong><br>AI</td>
+<td>(No definition)</td>
+<td>（无定义）</td>
+<td><a href="https://docs.docker.com/manuals/">Docker Inc., n.d.-o, &quot;AI&quot;, documentation menu</a></td>
+</tr>
+<tr>
+<td><strong><a href="desktop/index.html">3.4 Docker Desktop</a></strong><br>Docker Desktop</td>
+<td>&quot;<strong>Docker Desktop</strong> is <strong>a one-click-install application</strong> for your Mac, Linux, or Windows environment that lets you <strong>build, share, and run containerized applications and microservices</strong>.&quot;</td>
+<td><strong>Docker Desktop</strong> 是<strong>一款一键安装的应用程序</strong>，适用于你的 Mac、Linux 或 Windows 环境，让你能够<strong>构建、共享和运行容器化应用程序和微服务</strong>。</td>
+<td><a href="https://docs.docker.com/desktop/#:%7E:text=Docker%20Desktop%20is%20a%20one-click-install%20application%20for%20your">Docker Inc., n.d.-g, &quot;Docker Desktop&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="engine/index.html">3.5 Docker Engine</a></strong><br>Docker 引擎</td>
+<td>&quot;Docker Engine is <strong>an open source containerization technology</strong> for <strong>building and containerizing your applications</strong>.&quot;</td>
+<td>Docker Engine 是<strong>一种开源容器化技术</strong>，用于<strong>构建和容器化你的应用</strong>。</td>
+<td><a href="https://docs.docker.com/engine/#:%7E:text=Docker%20Engine%20is%20an%20open%20source%20containerization%20technology">Docker Inc., n.d.-h, &quot;Docker Engine&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="offload/index.html">3.6 Docker Offload</a></strong><br>Docker Offload</td>
+<td>&quot;<strong>Docker Offload</strong> is <strong>a fully managed service</strong> that lets you <strong>offload building and running containers to the cloud</strong> using the Docker tools you already know.&quot;</td>
+<td><strong>Docker Offload</strong> 是<strong>一项全托管服务</strong>，让你能用已经熟悉的 Docker 工具<strong>把构建和运行容器卸载到云端</strong>。</td>
+<td><a href="https://docs.docker.com/offload/#:%7E:text=Docker%20Offload%20is%20a%20fully%20managed%20service%20that">Docker Inc., n.d.-l, &quot;Docker Offload&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="build/index.html">3.7 Docker Build</a></strong><br>Docker 构建</td>
+<td>&quot;<strong>Docker Build</strong> is one of <strong>Docker Engine's most used features</strong>.&quot;</td>
+<td><strong>Docker Build</strong> 是 <strong>Docker Engine 最常用的功能</strong>之一。</td>
+<td><a href="https://docs.docker.com/build/#:%7E:text=Docker%20Build%20is%20one%20of%20Docker%20Engine%27s%20most">Docker Inc., n.d.-d, &quot;Docker Build&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="build-cloud/index.html">3.8 Docker Build Cloud</a></strong><br>Docker 云构建</td>
+<td>&quot;<strong>Docker Build Cloud</strong> is <strong>a service</strong> that lets you <strong>build your container images faster</strong>, both locally and in CI.&quot;</td>
+<td><strong>Docker Build Cloud</strong> 是<strong>一项服务</strong>，让你能够在本地和 CI 中都<strong>更快地构建容器镜像</strong>。</td>
+<td><a href="https://docs.docker.com/build-cloud/#:%7E:text=Docker%20Build%20Cloud%20is%20a%20service%20that%20lets">Docker Inc., n.d.-e, &quot;Docker Build Cloud&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="compose/index.html">3.9 Docker Compose</a></strong><br>Docker Compose</td>
+<td>&quot;<strong>Docker Compose</strong> is <strong>a tool</strong> for <strong>defining and running multi-container applications</strong>.&quot;</td>
+<td><strong>Docker Compose</strong> 是<strong>一种工具</strong>，用于<strong>定义和运行多容器应用程序</strong>。</td>
+<td><a href="https://docs.docker.com/compose/#:%7E:text=Docker%20Compose%20is%20a%20tool%20for%20defining%20and">Docker Inc., n.d.-f, &quot;Docker Compose&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="extensions/index.html">3.10 Docker Extensions</a></strong><br>Docker 扩展</td>
+<td>&quot;<strong>Docker Extensions</strong> let you <strong>use third-party tools within Docker Desktop</strong> to extend its functionality.&quot;</td>
+<td><strong>Docker Extensions</strong> 让你能够<strong>在 Docker Desktop 中使用第三方工具</strong>来扩展其功能。</td>
+<td><a href="https://docs.docker.com/extensions/#:%7E:text=Docker%20Extensions%20let%20you%20use%20third-party%20tools%20within">Docker Inc., n.d.-i, &quot;Docker Extensions&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="retired.html">3.11 Deprecated products and features</a></strong><br>已弃用的产品和功能</td>
+<td>(No definition)</td>
+<td>（无定义）</td>
+<td><a href="https://docs.docker.com/manuals/">Docker Inc., n.d.-o, &quot;Deprecated products and features&quot;, documentation menu</a></td>
+</tr>
+<tr>
+<td><strong><a href="release-lifecycle.html">3.12 Release lifecycle</a></strong><br>发布生命周期</td>
+<td>(No definition)</td>
+<td>（无定义）</td>
+<td><a href="https://docs.docker.com/manuals/">Docker Inc., n.d.-o, &quot;Release lifecycle&quot;, documentation menu</a></td>
+</tr>
+<tr>
+<td><strong><a href="dhi/index.html">3.13 Docker Hardened Images</a></strong><br>Docker 加固镜像</td>
+<td>&quot;<strong>Docker Hardened Images (DHI)</strong> provide <strong>minimal, secure, and production-ready container images</strong>, Helm charts, and system packages maintained by Docker.&quot;</td>
+<td><strong>Docker Hardened Images</strong>（DHI）提供由 Docker 维护的<strong>精简、安全、可用于生产的容器镜像</strong>、Helm chart 和系统软件包。</td>
+<td><a href="https://docs.docker.com/dhi/#:%7E:text=Docker%20Hardened%20Images%20%28DHI%29%20provide%20minimal%2C%20secure%2C%20and">Docker Inc., n.d.-j, &quot;Docker Hardened Images&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="docker-hub/index.html">3.14 Docker Hub</a></strong><br>Docker Hub</td>
+<td>&quot;<strong>Docker Hub</strong> simplifies development with <strong>the world's largest container registry</strong> for storing, managing, and sharing Docker images.&quot;</td>
+<td><strong>Docker Hub</strong> 以<strong>世界上最大的容器注册表</strong>简化开发，用于存储、管理和共享 Docker 镜像。</td>
+<td><a href="https://docs.docker.com/docker-hub/#:%7E:text=Docker%20Hub%20simplifies%20development%20with%20the%20world%27s%20largest">Docker Inc., n.d.-k, &quot;Docker Hub&quot;, para. 2</a></td>
+</tr>
+<tr>
+<td><strong><a href="scout/index.html">3.15 Docker Scout</a></strong><br>Docker Scout</td>
+<td>&quot;<strong>Docker Scout</strong> is <strong>a solution for proactively enhancing your software supply chain security</strong>.&quot;</td>
+<td><strong>Docker Scout</strong> 是<strong>一种主动增强软件供应链安全的解决方案</strong>。</td>
+<td><a href="https://docs.docker.com/scout/#:%7E:text=Docker%20Scout%20is%20a%20solution%20for%20proactively%20enhancing">Docker Inc., n.d.-m, &quot;Docker Scout&quot;, para. 2</a></td>
+</tr>
+<tr>
+<td><strong><a href="accounts/index.html">3.16 Accounts</a></strong><br>账户</td>
+<td>&quot;<strong>A Docker account</strong> identifies you and lets you <strong>access Docker products</strong>.&quot;</td>
+<td><strong>Docker 账户</strong>用于识别你的身份，并让你能够<strong>访问 Docker 产品</strong>。</td>
+<td><a href="https://docs.docker.com/accounts/#:%7E:text=A%20Docker%20account%20identifies%20you%20and%20lets%20you">Docker Inc., n.d.-a, &quot;Accounts&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="subscription-billing/index.html">3.17 Subscription and billing</a></strong><br>订阅与计费</td>
+<td>&quot;<strong>Docker subscriptions</strong> determine <strong>the products, features, and usage</strong> included with an individual account or organization.&quot;</td>
+<td><strong>Docker 订阅</strong>决定个人账户或组织所包含的<strong>产品、功能和用量</strong>。</td>
+<td><a href="https://docs.docker.com/subscription-billing/#:%7E:text=Docker%20subscriptions%20determine%20the%20products%2C%20features%2C%20and%20usage">Docker Inc., n.d.-n, &quot;Subscription and billing&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="security/index.html">3.18 Security</a></strong><br>安全</td>
+<td>(context) &quot;Use these settings to <strong>protect your own sign-in</strong>, and to <strong>control who can join an organization</strong> and what they can do.&quot;</td>
+<td>（语境）使用这些设置来<strong>保护你自己的登录</strong>，并<strong>控制谁可以加入组织</strong>以及他们能做什么。</td>
+<td><a href="https://docs.docker.com/security/#:%7E:text=Use%20these%20settings%20to%20protect%20your%20own%20sign-in%2C">Docker Inc., n.d.-r, &quot;Security&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="faqs/index.html">3.19 FAQs</a></strong><br>常见问题</td>
+<td>(context) &quot;<strong>Answers to common questions</strong> about <strong>Docker accounts, organizations, companies, subscriptions, billing, and security</strong>.&quot;</td>
+<td>（语境）关于 <strong>Docker 账户、组织、公司、订阅、计费和安全</strong>的<strong>常见问题解答</strong>。</td>
+<td><a href="https://docs.docker.com/faqs/#:%7E:text=Answers%20to%20common%20questions%20about%20Docker%20accounts%2C%20organizations%2C">Docker Inc., n.d.-p, &quot;FAQs&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="support.html">3.20 Support</a></strong><br>支持</td>
+<td>(context) &quot;Docker offers <strong>multiple support channels</strong> depending on <strong>your subscription level and needs</strong>.&quot;</td>
+<td>（语境）Docker 提供<strong>多种支持渠道</strong>，取决于<strong>你的订阅级别和需求</strong>。</td>
+<td><a href="https://docs.docker.com/support/#:%7E:text=Docker%20offers%20multiple%20support%20channels%20depending%20on%20your">Docker Inc., n.d.-q, &quot;Support&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="platform-release-notes.html">3.21 Release notes</a></strong><br>发行说明</td>
+<td>(No definition)</td>
+<td>（无定义）</td>
+<td><a href="https://docs.docker.com/manuals/">Docker Inc., n.d.-o, &quot;Release notes&quot;, documentation menu</a></td>
+</tr>
+<tr>
+<td><strong><a href="testcontainers.html">3.22 Testcontainers</a></strong><br>Testcontainers</td>
+<td>&quot;<strong>Testcontainers</strong> is <strong>a set of open source libraries</strong> that provides easy and lightweight APIs for <strong>bootstrapping local development and test dependencies</strong> with real services wrapped in Docker containers.&quot;</td>
+<td><strong>Testcontainers</strong> 是<strong>一组开源库</strong>，提供简单轻量的 API，用封装在 Docker 容器中的真实服务来<strong>启动本地开发和测试依赖</strong>。</td>
+<td><a href="https://docs.docker.com/testcontainers/#:%7E:text=Testcontainers%20is%20a%20set%20of%20open%20source%20libraries">Docker Inc., n.d.-s, &quot;Testcontainers&quot;, para. 1</a></td>
+</tr>
+<tr>
+<td><strong><a href="tcc.html">3.23 Testcontainers Cloud</a></strong><br>Testcontainers Cloud</td>
+<td>(No definition)</td>
+<td>（无定义）</td>
+<td><a href="https://docs.docker.com/manuals/">Docker Inc., n.d.-o, &quot;Testcontainers Cloud&quot;, documentation menu</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="references">References</h2>
+<p>Docker Inc. (n.d.-a). <em>Accounts</em>. Docker Docs. Retrieved December 10, 2026, from <a href="https://docs.docker.com/accounts/">https://docs.docker.com/accounts/</a></p>
+<p>Docker Inc. (n.d.-b). <em>Docker Agentic Platform</em>. Docker Docs. Retrieved December 10, 2026, from <a href="https://docs.docker.com/agentic-platform/">https://docs.docker.com/agentic-platform/</a></p>
+<p>Docker Inc. (n.d.-c). <em>Docker AI overview</em>. Docker Docs. Retrieved December 10, 2026, from <a href="https://docs.docker.com/ai-overview/">https://docs.docker.com/ai-overview/</a></p>
+<p>Docker Inc. (n.d.-d). <em>Docker Build</em>. Docker Docs. Retrieved December 10, 2026, from <a href="https://docs.docker.com/build/">https://docs.docker.com/build/</a></p>
+<p>Docker Inc. (n.d.-e). <em>Docker Build Cloud</em>. Docker Docs. Retrieved December 10, 2026, from <a href="https://docs.docker.com/build-cloud/">https://docs.docker.com/build-cloud/</a></p>
+<p>Docker Inc. (n.d.-f). <em>Docker Compose</em>. Docker Docs. Retrieved December 10, 2026, from <a href="https://docs.docker.com/compose/">https://docs.docker.com/compose/</a></p>
+<p>Docker Inc. (n.d.-g). <em>Docker Desktop</em>. Docker Docs. Retrieved December 10, 2026, from <a href="https://docs.docker.com/desktop/">https://docs.docker.com/desktop/</a></p>
+<p>Docker Inc. (n.d.-h). <em>Docker Engine</em>. Docker Docs. Retrieved November 2, 2026, from <a href="https://docs.docker.com/engine/">https://docs.docker.com/engine/</a></p>
+<p>Docker Inc. (n.d.-i). <em>Docker Extensions</em>. Docker Docs. Retrieved December 10, 2026, from <a href="https://docs.docker.com/extensions/">https://docs.docker.com/extensions/</a></p>
+<p>Docker Inc. (n.d.-j). <em>Docker Hardened Images</em>. Docker Docs. Retrieved December 10, 2026, from <a href="https://docs.docker.com/dhi/">https://docs.docker.com/dhi/</a></p>
+<p>Docker Inc. (n.d.-k). <em>Docker Hub</em>. Docker Docs. Retrieved December 10, 2026, from <a href="https://docs.docker.com/docker-hub/">https://docs.docker.com/docker-hub/</a></p>
+<p>Docker Inc. (n.d.-l). <em>Docker Offload</em>. Docker Docs. Retrieved December 10, 2026, from <a href="https://docs.docker.com/offload/">https://docs.docker.com/offload/</a></p>
+<p>Docker Inc. (n.d.-m). <em>Docker Scout</em>. Docker Docs. Retrieved December 10, 2026, from <a href="https://docs.docker.com/scout/">https://docs.docker.com/scout/</a></p>
+<p>Docker Inc. (n.d.-n). <em>Docker subscriptions and billing</em>. Docker Docs. Retrieved December 10, 2026, from <a href="https://docs.docker.com/subscription-billing/">https://docs.docker.com/subscription-billing/</a></p>
+<p>Docker Inc. (n.d.-o). <em>Documentation categories</em>. Docker Docs. Retrieved December 10, 2026, from <a href="https://docs.docker.com/manuals/">https://docs.docker.com/manuals/</a></p>
+<p>Docker Inc. (n.d.-p). <em>FAQs</em>. Docker Docs. Retrieved December 10, 2026, from <a href="https://docs.docker.com/faqs/">https://docs.docker.com/faqs/</a></p>
+<p>Docker Inc. (n.d.-q). <em>Get support for Docker products</em>. Docker Docs. Retrieved December 10, 2026, from <a href="https://docs.docker.com/support/">https://docs.docker.com/support/</a></p>
+<p>Docker Inc. (n.d.-r). <em>Secure Docker accounts and organizations</em>. Docker Docs. Retrieved December 10, 2026, from <a href="https://docs.docker.com/security/">https://docs.docker.com/security/</a></p>
+<p>Docker Inc. (n.d.-s). <em>Testcontainers</em>. Docker Docs. Retrieved December 10, 2026, from <a href="https://docs.docker.com/testcontainers/">https://docs.docker.com/testcontainers/</a></p>
+
+</article>
+        <nav id="center-doc-outline" class="doc-outline display-none-desktop margin-bottom-sm" aria-label="In this article" hidden>
+          <h2 class="title is-6 margin-block-xs">In this article</h2>
+          <ol id="kb-center-outline" class="border-left padding-left-xxs"></ol>
+        </nav>
+        <div id="article-metadata-footer" class="page-metadata-container margin-top-lg">
+          <ul class="metadata page-metadata">
+            <li><span class="badge badge-sm">Last updated on <time datetime="2026-12-10 14:01:35-05:00">12/10/2026 14:01:35</time></span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside id="layout-body-aside" class="layout-body-aside" aria-label="Additional resources">
+      <div class="right-container padding-sm display-none display-block-desktop height-full">
+        <div id="affixed-right-container" class="position-sticky">
+          <nav id="side-doc-outline" class="doc-outline padding-bottom-xs margin-bottom-xs" aria-label="In this article" hidden>
+            <h2 class="title is-6 margin-top-xxs margin-bottom-xs">In this article</h2>
+            <ol id="kb-outline" class="padding-right-xxs"></ol>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout-body-footer">
+      <footer id="footer" class="footer-layout padding-xs padding-sm-desktop border-top" role="contentinfo">
+        <div class="display-flex gap-xs flex-wrap-wrap">
+          <div class="kb-theme position-relative flex-shrink-0">
+            <button class="kb-theme-button button button-clear button-sm inner-focus" type="button" aria-expanded="false">
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7.5 1h1v2h-1zm0 12h1v2h-1zM1 7.5h2v1H1zm12 0h2v1h-2zM3.05 3.76l.7-.7 1.42 1.41-.71.71zm7.78 7.78l.71-.71 1.41 1.42-.7.7zM3.05 12.24l1.41-1.41.71.71-1.42 1.41zm7.78-7.78l1.42-1.41.7.7-1.41 1.42z"></path></svg></span>
+              <span>Theme</span>
+              <span class="icon" aria-hidden="true"><svg viewbox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.35 5.65l.7-.7L8 8.88l3.95-3.93.7.7L8 10.3z"></path></svg></span>
+            </button>
+            <ul class="kb-theme-menu" hidden>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="light">Light</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="dark">Dark</button></li>
+              <li><button type="button" class="button button-clear button-sm button-block" data-theme="auto">Auto</button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="links" aria-label="Site links">
+            <li><a href="https://github.com/zhizhunbao">GitHub<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/peng-wang-2156b438a/">LinkedIn<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="mailto:wang1059@algonquinlive.com">Email</a></li>
+            <li><a href="https://github.com/zhizhunbao/zhizhunbao.github.io">Source<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li><a href="https://creativecommons.org/licenses/by/4.0/">Content license<span class="kb-ext" aria-hidden="true"><svg viewbox="0 0 16 16" width="11" height="11"><path fill="currentColor" d="M9 2h5v5h-1V3.7L7.35 9.35l-.7-.7L12.3 3H9zM3 4h4v1H4v7h7V9h1v4H3z"></path></svg></span></a></li>
+            <li>&copy; Peng Wang 2026</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>
