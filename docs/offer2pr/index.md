@@ -12,63 +12,52 @@ ms.date: 2026-12-06
 
 每个问题一块，含问题、功能、验收标准三部分。
 
-### 608 科技公司没有收全
+### 628 十一份移民数据停了没更新
 
 | 类别 | 内容 | 来源 | 状态 |
 | --- | --- | --- | --- |
-| 问题 | 现在科技类在招的雇主 197 家，渥太华 16 家，多数靠政府招聘网。直接从公司官网抓岗的只有 48 家。Google、Microsoft、IBM 不在板上，Shopify、Kinaxis 在板上但是 0 个岗<br>补（12-24 做 #618 时看到）：48 家里还有 15 家登记了官网、一个岗都抓不到（地址认不出招聘系统，或是还不会读的系统）：Cisco、Skyworks、N-able、Quest、Syntronic、Superna、Pivotree、RBR、Fidus、Edgewater、BluWave-ai、Trellis、NewRocket、InitLive、W3 Business Network，这一批一起接 | Frank 12-23（语音）「我现在应该包含所有的科技公司了吗」「所以接进来嘛」；12-23 连库只读 | 处理中 |
-| 功能 | 列一张还没接的科技公司名单，逐家看它的招聘系统能不能抓；能抓的登记进来，和现有 48 家同一条路。对方拦程序访问的不硬抓，记下原因。新接的科技公司收全加拿大的岗，不只留渥太华<br>做法（12-24 逐家查完定的）：① 有公开职位清单的（Workday、Greenhouse、Lever、Ashby、SmartRecruiters、SuccessFactors、Oracle、Eightfold、Phenom 等）登记进现有读法，约 200 家、三千多个加拿大的岗；② 补四种读法：职位页自带 schema.org JobPosting 数据的通用读法、Rippling、UltiPro、Amazon；③ 现有读法补齐：Workday 的职位页存下来只取新岗、超过 2,000 条按省分开取，SmartRecruiters 翻页，Oracle 认公司自己的网址；④ 名单与每家结论存成一张表。Google、Fortinet 的站点写明不许程序读，不接 | Frank 12-23（见问题行）、（语音）「全收全收」（答的是「新接的科技公司，收全加拿大的岗，可以吗」）；[Offer2PR](../projects/offer2pr.md) | 处理中 |
-| 验收标准 | 608.1 名单里每一家都有结论：已接上几个岗，或接不了的原因<br>怎么验：逐家跑一遍，列表核对 | [SWEBOK, Test Levels: 2.1.2 Integration Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 验收标准 | 608.2 用户在职位页选「公司官网」，看得到新接的公司，渥太华以外的岗也在，点开正文、地点都对，点「官网投递」到得了那个岗<br>怎么验：上线后每家抽一个岗点开 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 问题 | 十一份移民数据停了没更新，网站上放的是旧数 | Frank 12-24（语音）「那都更新一下吧」 | 处理中 |
+| 问题 | 不列颠哥伦比亚省 6 份（停在 12-09）：官网换了证书，新证书的签发机构不在容器系统的名单里，抓官方指南就断，后面几步都没跑 | [welcomebc.ca](https://www.welcomebc.ca/) | 处理中 |
+| 问题 | 魁北克省 3 份（停在 12-11、11-19）：官方把 PEQ 关闭通告换了说法，并写明不再有新的收件期、已经不能申请；我们只认旧说法。后两份是跟着没跑 | [魁北克省 PEQ 页](https://www.quebec.ca/immigration/permanente/travailleurs-qualifies/programme-experience-quebecoise) | 处理中 |
+| 问题 | 阿尔伯塔省 1 份（停在 12-04）：今年配额 6,603 已用完，联邦另给了少量超发，已发 6,612；我们要求「已发加剩余等于配额」，把它当错数拦了 | [阿尔伯塔省 AAIP Processing information](https://www.alberta.ca/aaip-processing-information) | 处理中 |
+| 问题 | 萨斯喀彻温省 1 份（停在 12-03）：整页换成 2027 年。限额行业只写百分比、不再写名额数；收件窗口从 15 行变成 4 行，其中 Retail 那行官方少写一格 | [萨斯喀彻温省 SINP Processing Statistics](https://www.saskatchewan.ca/residents/moving-to-saskatchewan/live-in-saskatchewan/by-immigrating/saskatchewan-immigrant-nominee-program/sinp-processing-statistics) | 处理中 |
+| 问题 | 通道步骤表 1 份：8 个省的官网改了字，62 处对不上原文就整份不写，停更三天。更新别的数据时才查到 | 重跑时发现，12-24 | 改好，待上线核 |
+| 问题 | 魁北克省受监管职业清单换成 11-18 版，折行的位置变了：每页重印的表头混进了 11 个职业的监管机构名，还有几处工作名断在换页处。新旧逐项比对时查到 | [魁北克省受监管职业清单（PDF）](https://cdn-contenu.quebec.ca/cdn-contenu/immigration/formulaires/fr/PSTQ/LIS_PSTQ_PTA_Professions_reglementees.pdf)；12-24 对比 | 改好，待上线核 |
+| 问题 | 上线后看图发现：萨斯喀彻温省 5,500 是 2027 年的配额，页面标题写成「2026 年配额」，下面写截至 2026-09。官方配额表换成 2027 年，处理时长还是 2026 年第 3 季度，我们把两边当成一个期 | [萨斯喀彻温省 SINP Processing Statistics](https://www.saskatchewan.ca/residents/moving-to-saskatchewan/live-in-saskatchewan/by-immigrating/saskatchewan-immigrant-nominee-program/sinp-processing-statistics)；正式站截图 12-24 | 完成 |
+| 问题 | 新不伦瑞克省关键工人试点的出处链接，官方换了文件地址，旧地址打不开（内容一字不差） | [新不伦瑞克省 Critical Worker Pilot](https://www.gnb.ca/en/topic/family-home-community/immigration/critical-worker-pilot.html) | 完成 |
+| 问题 | 阿尔伯塔省执法通道的审理进度，官方写「Not applicable」，页面写成「本站未收录」 | [阿尔伯塔省 AAIP Processing information](https://www.alberta.ca/aaip-processing-information) | 完成 |
+| 问题 | 职业技能表 1 份（停在 11-16）：定时任务登记了，容器从没启动过 | 查容器名单，12-24 | 改好，待上线核 |
+| 功能 | 抓取时系统名单和 httpx 自带的证书名单一起认，校验照常做，不关 | [HTTPX, SSL](https://www.python-httpx.org/advanced/ssl/)；Frank 12-24（语音）「那都更新一下吧」 | 处理中 |
+| 功能 | PEQ 关闭通告按句子结构认（收件期那一句里的两个日期），不再认死某个动词；官方写明不再收件的，通道状态改成已关闭，也不再挂到魁北克省的职位上 | [魁北克省 PEQ 页](https://www.quebec.ca/immigration/permanente/travailleurs-qualifies/programme-experience-quebecoise)；状态词的定义见代码里的通道状态表（已关停的不挂岗位） | 处理中 |
+| 功能 | 阿尔伯塔省对账：剩余为 0 时，允许已发多于配额；其余照旧拦 | [阿尔伯塔省 AAIP Processing information](https://www.alberta.ca/aaip-processing-information) | 处理中 |
+| 功能 | 萨斯喀彻温省：名额数没写就留空，不拿百分比去算；官方少写一格的那行只记名额上限，已用和剩余留空 | [萨斯喀彻温省 SINP Processing Statistics](https://www.saskatchewan.ca/residents/moving-to-saskatchewan/live-in-saskatchewan/by-immigrating/saskatchewan-immigrant-nominee-program/sinp-processing-statistics) | 处理中 |
+| 功能 | 通道步骤表按官网现在的原文逐条改好；魁北克省清单的表头两种折法都认，跨页断开的工作名和机构名各自接回去 | 同上两条问题的来源 | 改好，待上线核 |
+| 功能 | 配额按自己的年份记，2027 年的写「2027 年配额」，不带 2026 年季度推出来的截至月；人工核对表里萨斯喀彻温省 2026 年的数从 4,761 改成官方年内追加后的 5,261 | [萨斯喀彻温省 SINP Processing Statistics](https://www.saskatchewan.ca/residents/moving-to-saskatchewan/live-in-saskatchewan/by-immigrating/saskatchewan-immigrant-nominee-program/sinp-processing-statistics) | 完成 |
+| 功能 | 出处链接换成官网现在挂的地址；官方写「Not applicable」的写成官方未公布 | 同上两条问题的来源 | 完成 |
+| 功能 | 启动职业技能表的定时任务（12-24 19:17 启动，头一轮跑通：33 项技能、516 个职业） | Frank 12-24（语音）「那都更新一下吧」 | 改好，待上线核 |
+| 验收标准 | 628.1 自测：四省现在的官方原文各一条，先红后绿；旧写法照样认；真错的数（剩余不为 0 又对不上、收件窗口认不出行业）照样拦<br>怎么验：数据层自测<br>结果（12-24）：改前红、改后绿；省提名、步骤表、抓取三块自测全过 | [SWEBOK, Test Levels: 2.1.1 Unit Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
+| 验收标准 | 628.2 十一份全部更新到当天，逐个数和官方页面对得上<br>怎么验：重跑，新旧两份逐项比，变了的都去官方原文里找<br>结果（12-24）：都更新到当天。阿尔伯塔省、萨斯喀彻温省两份共 268 个数，官网页面上都找得到；不列颠哥伦比亚省各份重抓后数字没变；魁北克省 516 个职业里 495 个一样，20 个只是官方加注了部委的新名字，1 个是官方改了大小写又加注新名字 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
+| 验收标准 | 628.3 用户在网站上看到的是新数：萨斯喀彻温省 2027 年配额 5,500 和 1 月 12、13 日的收件窗口；阿尔伯塔省剩余 0；PEQ 写已关闭，魁北克省的职位上不再出 PEQ<br>怎么验：正式站手机 375 中英文、电脑中英韩真点，截图<br>结果（12-24，正式站）：配额 5,500、阿尔伯塔省剩余 0、PEQ 已从魁北克省的职位、通道页和步骤页撤下，都对上了。还差一处：收件窗口页面只写「1 月窗口」，没写到 12、13 日（库里有日期） | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 验收标准 | 628.4 别的省、别的来源没有被带坏<br>怎么验：全部数据层闸和自测；换证书名单后把别的抓取各跑一次<br>结果（12-24）：数据层自测和各道闸全过；各抓取容器没有证书报错；21:28 那轮重建 104 个源全部在期。招聘板 CareerBeacon 三天前起拒绝访问，与这次无关 | [SWEBOK, Test Levels: 2.1.1 Unit Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
 | 故事点 | 5 |  |  |
 
-### 616 大型连锁零售的官网没接
+### 637 正式站时快时慢，职位名没有索引
 
 | 类别 | 内容 | 来源 | 状态 |
 | --- | --- | --- | --- |
-| 问题 | 大型连锁的招聘官网一家都没接，板上只有它们发到政府招聘网的那一点：Costco、Giant Tiger、IKEA、Staples、Winners 板上没有这家公司；Walmart、Home Depot、Loblaw、Best Buy 有公司没有岗；Canadian Tire 58 个、Dollarama 8 个、Sobeys 9 个（各家加盟店自己发的） | Frank 12-24（语音）「像 Costco，加拿大泰，Gentle Tiger，这些常规的公司都没接进来吧」（听写，按 Canadian Tire、Giant Tiger 办）；12-24 连库只读 | 处理中 |
-| 功能 | 先逐家看官网能不能抓，能抓的与 #608 同一条路接进来，收全加拿大。12-22 试过一轮：Canadian Tire、Home Depot、Walmart 用的是 Workday，有公开接口（限流，别连着试）；Loblaw 用 Paradox；Costco、Giant Tiger、IKEA、Staples、Sobeys 网站打得开，用什么系统没认出来；RONA、Winners、Best Buy、T&T 拦了程序，用 Frank 的浏览器打开招聘页看：岗从哪个招聘系统来，那个系统有公开接口的就接接口，每小时自动更新；没有的，记下来单独问 Frank。遇到人机验证停下，不绕。<br>12-24 逐家看完：能接的有 Walmart、Loblaw、Sobeys、Starbucks、Staples、Kent、Co-op、Giant Tiger、Dollar Tree、Rexall、RONA、Save-On-Foods、Home Depot、Farm Boy、Canadian Tire、IKEA、Indigo、Best Buy 等；Costco 官网只有 23 个长期收简历的岗位名称，没有门店、没有日期，不是在招的岗；Metro、T&T 的职位接口拦程序。连锁同一个岗位在几百家店发的是同一段正文：正文一样的只整理一次，盒子不多跑<br>#608 里拦程序的科技公司同样办 | Frank 12-24（见问题行）、（语音）「拦的话，你可以用我的浏览器啊」；12-22 试探记录；[Offer2PR](../projects/offer2pr.md) | 处理中 |
-| 验收标准 | 616.1 每一家都有结论：接上了几个岗，或接不了的原因；拦程序的几家都用浏览器看过才下结论；同一个岗不与政府招聘网来的重复<br>怎么验：逐家跑一遍列表核对；按公司、职位、城市查重 | [SWEBOK, Test Levels: 2.1.2 Integration Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 验收标准 | 616.2 用户搜 Costco、Canadian Tire、Giant Tiger，接上的看得到在招岗，点「官网投递」到得了那个岗<br>怎么验：上线后每家抽一个岗点开 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 故事点 | 5 |  |  |
-
-### 623 职位表换了筛选以后，长的薪资尾巴被切掉
-
-| 类别 | 内容 | 来源 | 状态 |
-| --- | --- | --- | --- |
-| 问题 | 1366 宽的电脑上打开职位页，再点侧栏换筛选，「$60K–$80K/yr」只显示到「$60K–$80K/y」，「$100K–$120K/yr」的「/yr」全没了。列宽在第一次打开时定住（#570），薪资列给了 91 像素，长的要 104 到 119。直接打开那个网址不切。#605 只验了默认那一屏，没验换筛选，漏了 | 12-24 验第三批时看图发现；本地站量了九种筛选各 50 条 | 处理中 |
-| 功能 | 薪资列给够宽，换什么筛选都显示全；让出来的宽度从公司、职位、地址里匀，这三列的断词不能因此变多 | #605；[Offer2PR](../projects/offer2pr.md) | 处理中 |
-| 验收标准 | 623.1 用户在 1366、1440、1920 宽的电脑上打开职位页，连着换九种筛选，薪资每一条都显示完整、都是一行，公司名与职位名在词中间断开的不比现在多<br>怎么验：单元测试先红后绿；本地站中英韩真点，逐条量，截图 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
+| 问题 | 正式站时快时慢：多数页面不到 1 秒，偶尔 4 到 13 秒。中文、韩文打开职位列表时，每个还没译名的职位名都要把 25.9 万行的职位表从头扫一遍，一次几秒，几条同时跑就把数据库占住，别的页面跟着等。职位名这一列没有能用的索引。12-24 22:20 那一阵，这些查询来自本地测试站（直连正式库） | Frank 12-24「现在这个线上性能 很慢吗」；12-24 连库只读 | 完成 12-24 |
+| 功能 | 给正式库职位表的职位名（不分大小写）加一个索引，按职位名找译名不再扫全表；不锁表、不改数据、不用换版。建表语句在 docs/sql/fix-jobs-title-lower-index.sql | Frank 12-24「加索引」；[PostgreSQL, Indexes](../data/postgresql/the-sql-language/indexes.md) | 完成 12-24 |
+| 验收标准 | 637.1 网站按职位名查译名时走索引，一次不到 50 毫秒（加之前 1.0 到 1.5 秒）<br>怎么验：连正式库看执行计划，同一句查 4 次计时<br>结果（12-24 22:47，正式库）：3 秒建好，占 4.5 MB；执行计划走 idx_jobs_title_lower，4 次 28 到 35 毫秒（含网络） | [SWEBOK, Test Levels: 2.1.2 Integration Testing](../programming/swebok/software-testing/2-test-levels.md) | 完成 |
+| 验收标准 | 637.2 用户打开正式站首页，连着 20 次没有一次等过 3 秒<br>怎么验：正式站计时<br>结果（12-24 22:47，正式站）：首页 20 次最快 0.31 秒、最慢 1.40 秒；雇主页新不伦瑞克省 12 次最慢 0.69 秒。这时本地测试站已不占数据库，不全是索引的功劳。23:29 换版后再测没过：首页、安大略省职位页各有一次等了 24 秒，当时正在灌库，公司在招岗那条查询跑了 90 多秒（灌库停了以后同一条 0.1 秒）。剩下的是灌库期间拖慢线上这一半，做法还没定 | 未完成 |
 | 故事点 | 1 |  |  |
-
-### 624 同一处地址分成两行，或后面多带一截正文
-
-| 类别 | 内容 | 来源 | 状态 |
-| --- | --- | --- | --- |
-| 问题 | ① Rogers 的地址写成「8200 Dixie Road (101), Brampton, ON Travel Requirements: None Bac」：从正文里抽地址时连后面的字一起抽了，全站 72 个岗（Rogers 58、Sienna 13、加拿大央行 1）；括号里是门店内部编号，同一栋楼也因此分成几行。② 华为一条写「4321 Still Creek」，一条写「4321 Still Creek Drive」，邮编一样，雇主页分成两行；同一家公司、同一个邮编、一条比另一条少写几个字的全站 34 处 | Frank 12-24 截图「这种怎么处理」；当天数过 | 处理中 |
-| 功能 | 抽地址到「市, 省码 邮编」为止，内部编号去掉；同一家公司同城同邮编、一条地址是另一条的前半截，短的统一写成长的（有两条长的、分不清是哪一条就不动）。雇主页与职位页取同一格，一起变 | #602、#606；[Offer2PR](../projects/offer2pr.md) | 处理中 |
-| 不改 | 帖子只写了城市、这家公司在那座城又有两处以上的，照旧写「Brampton, ON, Canada」单独一行：不知道是哪一处，不猜（#602） |  |  |
-| 验收标准 | 624.1 雇主页 Rogers 的每一行地址到「市, 省码」为止，没有正文、没有内部编号；Dixie Road 只有一行；全站官网岗的地址没有带正文的<br>怎么验：单元测试先红后绿；线下重建后全表数；上线后在正式站点开 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 验收标准 | 624.2 雇主页华为温哥华只有一行「4321 Still Creek Drive」，岗数是两行相加；其余 33 处逐条看过，没有把两个地方并成一个；岗的总数不变<br>怎么验：同上 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 故事点 | 1 |  |  |
-
-### 617 医院、养老院、社区机构、市政府的官网没接
-
-| 类别 | 内容 | 来源 | 状态 |
-| --- | --- | --- | --- |
-| 问题 | 这类单位的招聘官网，现在只接了 Sienna 养老院一家（只留渥太华，在招 12 个）。板上其余的岗是它们发到政府招聘网等处的零散几个。按名字查：带「医院」的 41 家在招、共 53 个岗，其中还混着动物医院；像养老院的 65 家、98 个岗，混着少量同名的酒店；社区机构 11 家、17 个岗；市镇政府 8 家、17 个岗。The Ottawa Hospital、University Health Network 有公司没有岗；CHEO、Fraser Health、City of Ottawa、City of Toronto 按这几个名字查不到 | Frank 12-24（语音）「还有一些医院，包括一些养老院，社区啊，这些都还没建呢，是吧」；12-24 连库只读 | 待做 |
-| 功能 | 先列名单，分四类：医院与各省卫生局、连锁养老院、社区机构、市政府；逐家看官网能不能抓，能抓的与 #608、#616 同一条路接进来，收全加拿大；拦程序的照 #616 用 Frank 的浏览器看。12-22 试过一轮：CHEO 用 Workday，City of Ottawa 用 SuccessFactors，Queensway Carleton Hospital、Extendicare、Bayshore 网站打得开；Montfort Hospital 拦程序；Ottawa Hospital 没连上。按岗数从多到少接 | Frank 12-24（见问题行）；12-22 试探记录；[Offer2PR](../projects/offer2pr.md) | 待做 |
-| 验收标准 | 617.1 名单上每一家都有结论：接上了几个岗，或接不了的原因；同一个岗不与政府招聘网来的重复<br>怎么验：逐家跑一遍列表核对；按单位、职位、城市查重 | [SWEBOK, Test Levels: 2.1.2 Integration Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 验收标准 | 617.2 用户在雇主页选「医疗健康」「政府与公立」，看得到接上的医院、养老院、市政府和在招岗，点「官网投递」到得了那个岗<br>怎么验：上线后每类抽两家点开 | [SWEBOK, Test Levels: 2.1.4 Acceptance Testing](../programming/swebok/software-testing/2-test-levels.md) | 未完成 |
-| 故事点 | 8 |  |  |
 
 ### 到时候再核的
 
 做完的块已在当天页面，只剩下面几条要等上线或等日子；核完把结果写回当天页面，这里删掉那一行。
 
-| 验收标准 | 核什么 | 什么时候 | 记在哪一页 |
+| 验收标准 | 核什么 | 什么时候 | 完成 |
 |---|---|---|---|
-| 545.3 | 网站走翻译盒子的调用超时 0 次 | 12-24 晚 | [2026-12-23](2026-12-23.md) |
+| 545.3 | 网站走翻译盒子的调用超时 0 次。12-24 22:55 数过，没过：当天 49 次调用里超时 9 次（整理职位正文 6 次、读简历 3 次），都是等满 90 秒。另有 406 次失败是 22:46 到 22:50 核 #608 时逐家点开 258 个岗造成的，不算用户的；没有写进坏数据。原因待查 | 12-24 晚 | [2026-12-23](2026-12-23.md) |
 | 625.5 | 已登录的人落到「Google 登录没成功」那个网址的人数，应为 0 | 12-25 晚 | [2026-12-24](2026-12-24.md) |
 | 622.2 | 点开没有译名的公司，10 分钟内出中文名；超过的逐个看原因 | 12-25 下午 | [2026-12-24](2026-12-24.md) |
 | 459.7、462.7 | 跳过答题、沿用上一次改写各有几人用 | 约 12-28 | [2026-12-14](2026-12-14.md) |
@@ -91,7 +80,16 @@ ms.date: 2026-12-06
 
 只放还没做的。做完的、关掉的在当天的页面。
 
-暂无。
+| 编号 | 问题 | 来源 |
+|---|---|---|
+| 651 | 雇主类型写错：Alberta Health Services、Nova Scotia Health、Trillium Health Partners 等公立医院与省卫生机构写成「私营企业」。名字里没有 hospital 或 health authority 的认不出来，新接的 30 家带 health 的里大部分是公立 | 12-25 05:20 核 617.2 时在雇主页看到 |
+| 652 | 官网岗的正文整理跟不上。点开时现整理，12-25 当天 25 次里 13 次等满 90 秒超时，弹框一直停在「AI 整理中，先看原文」（YMCA BC 的 Medical Office Assistant 2，正文 8,369 字）。官网岗 20,641 个里只有 758 个有整理版；后台最近每小时整理约 25 个，剩下的要一个月左右。盒子上的 qwen3.8 要 18.3 GB，显存只装下 14.6 GB：显卡共 24 GB，盒子上别的账号跑的两个程序（语音转文字、一个无障碍服务）占了约 7 GB | Frank 12-25「这个 没整理成功啊」；调用记录与容器日志 |
+| 653 | 官网岗的职业码一个都没判出来。从 12-24 21:27 起每一轮都在检索候选那一步等满 120 秒超时，11 轮判出 0 个，排着 5,774 个岗；职业向量那个定时任务也是同样超时。这些岗没有职业码就上不了板（617 里等着判的 2,511 个也在内） | 查 652 时看容器日志发现，12-25 |
+| 655 | 只招内部员工的岗也上了板：YMCA BC 的 Medical Office Assistant 2（Internal Posting）、ISSofBC 的语言教师（Internal Only），外面的人投不了。同一个 YMCA 岗的区写成 Prince Rupert，实际在 Prince George | 看 652 的截图时发现，12-25 |
+| 661 | 一个岗同时在里士满（不列颠哥伦比亚省）和渥太华招的，城市写渥太华，门牌却是里士满的：MDA Space 有 3 个岗写着 13800 Commerce Parkway, Richmond，另有 1 个区写成里士满。规矩是地点里写着渥太华就整岗归渥太华，门牌照抄了另一处的。全站地址写着省份或邮编、与岗位的省对不上的共 24 个，官网岗只有这 3 个 | 12-25 核 #658 时在正式站看到，连库只读数过 |
+| 663 | 街名缩写带句点的门牌只读到一半：正文写着「857 York Mills Rd. (055), North York, ON」，只取到「857 York Mills Rd」，后面的市和省码丢了；市对不上的整条不留，对得上的补市。官网岗 26 个，Rogers 占 24 个。地点没写错，少了门牌或门牌不全 | 12-25 核 #638 时查库看到，拿全部官网岗原文数过 |
+| 665 | Gas Bar（加油站）的岗，中文译名写成「燃气酒吧」：Student Gas Bar Attendant 显示成「学生燃气酒吧服务员」 | 12-25 核 #662 时在正式站看到，只见到这一个，没数过全站有多少 |
+
 
 ## 分批
 
@@ -99,10 +97,9 @@ ms.date: 2026-12-06
 
 | 批 | 功能 | 故事点 | 开工前要先有 |
 |---|---|---|---|
-| 四 | 608 科技公司官网；616 大型连锁官网；623 换筛选后薪资被切；624 同一处地址写法不一 | 12 | 拦程序的用 Frank 的浏览器看 |
-| 五 | 617 医院、养老院、社区机构、市政府官网 | 8 | 无 |
+| 四 | 628 停更的移民数据（同批其余的都已上线核完） | 5 | 无 |
 
-12-24 分的（Frank 12-24 语音「那你先分批吧」），按批依次做，每批做完测完等 Frank 说「推上线」。第一、二、三批 12-24 已上线，记在[当天页面](2026-12-24.md)。以前各批的变动在当天的页面。
+12-24 分的（Frank 12-24 语音「那你先分批吧」），按批依次做，每批做完测完等 Frank 说「推上线」。第一、二、三批 12-24 已上线，记在[当天页面](2026-12-24.md)；第五、六批 12-25 已上线，记在[当天页面](2026-12-25.md)。以前各批的变动在当天的页面。
 
 ## 规矩
 
@@ -127,7 +124,8 @@ ms.date: 2026-12-06
 
 | 日期 | 记录 |
 |---|---|
-| [2026‑12‑24](2026-12-24.md) | #626、#625、#622、#621、#615、#614、#613、#612、#611、#610、#620、#609、#606、#605、#619、#618、#607 |
+| [2026‑12‑25](2026-12-25.md) | #666、#664、#662（含 #650）、#660、#659、#658、#657、#656、#654、#638、#617 |
+| [2026‑12‑24](2026-12-24.md) | #627、#626、#625、#622、#621、#615、#614、#613、#612、#611、#610、#620、#609、#606、#605、#619、#618、#607 |
 | [2026‑12‑23](2026-12-23.md) | #604、#603、#602、#601、#600、#599、#598、#597、#596、#595、#545、#593、#594、#585、#592、#591、#590、#589、#581、#588、#587、#582、#584、#583、#580、#579；做完后从首页挪来的旧块 4 个：#384、#529、#501、#450 |
 | [2026‑12‑22](2026-12-22.md) | #573、#469、#567、#572、#571、#570、#569、#568、#566、#565、#564、#563、#562、#561、#560、#559、#558、#557、#526、#547、#556、#542 |
 | [2026‑12‑21](2026-12-21.md) | #550（含 #548、#551）、#555、#554、#553、#552、#539、#369、#527、#541、#533、#534、#535、#536、#538、#355、#543、#544、#397、#398；上线后数完收掉的旧块 6 个：#356、#359、#448、#449、#458、#476；清排队时关闭的 4 条：#399、#360、#364、#549 |
